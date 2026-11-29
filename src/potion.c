@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 potion.c 2026/06/20_22:26:43 NetHack-5.0:1.290 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -2273,7 +2273,7 @@ dodip(void)
     if (inaccessible_equipment(obj, "浸す", FALSE))
         return ECMD_OK;
 
-    is_hands = (obj == &hands_obj);
+    is_hands = (obj == &pseudoobj[pseudo_hands] || Is_pseudoobj(obj));
     drink_ok_extra = 0;
     /*
      * Bypass safe_qbuf() since it doesn't handle varying suffix without
@@ -2440,12 +2440,17 @@ potion_dip(struct obj *obj, struct obj *potion)
         pline("それはクラインの壺ではなく、ただの薬瓶だ!");
         return ECMD_OK;
     }
-    if (obj == &hands_obj) {
-        You("%sは瓶の口に入らなかった!",
-            jp_body_part(HAND));
-        return ECMD_OK;
+    if (Is_pseudoobj(obj)) {
+        if (obj == &pseudoobj[pseudo_hands]) {
+            You("%sは瓶の口に入らなかった!",
+                jp_body_part(HAND));
+            return ECMD_OK;
+        } else {
+            impossible("Unexpected non-hands pseudoobj in %s() %d", __func__,
+                       __LINE__);
+            return ECMD_TIME;
+        }
     }
-
     obj->pickup_prev = 0; /* no longer 'recently picked up' */
     potion->in_use = TRUE; /* assume it will be used up */
     if (potion->otyp == POT_WATER) {

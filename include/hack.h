@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 hack.h 2026/10/27_11:20:36 NetHack-5.0:1.309 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Pasi Kallinen, 2017. */
@@ -474,6 +474,7 @@ struct entity {
 struct enum_dump {
     int val;
     const char *nm;
+    const char *comment;
 };
 
 /*
@@ -964,6 +965,21 @@ struct autopickup_exception {
     boolean grab;
     struct autopickup_exception *next;
 };
+
+enum pseudoobj_indices {
+    pseudo_nothing,
+    pseudo_hands,
+    pseudo_terrain,
+    pseudo_failedwish,
+    pseudo_failedterrain,
+    pseudo_max
+};
+#define Is_pseudoobj(o) \
+    ((o) == &pseudoobj[pseudo_nothing]           \
+     || (o) == &pseudoobj[pseudo_hands]          \
+     || (o) == &pseudoobj[pseudo_terrain]        \
+     || (o) == &pseudoobj[pseudo_failedwish]     \
+     || (o) == &pseudoobj[pseudo_failedterrain])
 
 /* at most one of `door' and `box' should be non-null at any given time */
 struct xlock_s {

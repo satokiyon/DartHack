@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-27. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 decl.h 2026/10/18_12:54:26 NetHack-5.0:1.415 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2007. */
@@ -978,6 +978,8 @@ struct instance_globals_t {
     /* uhitm.c */
     int twohits; /* 0: single hit; 1: first of 2; 2: second of 2 */
 
+    boolean tallied_wish;  /* has wish been tallied yet for this wish? */
+
     boolean havestate;
 };
 
@@ -1318,7 +1320,7 @@ struct const_globals {
 
 extern const struct const_globals cg;
 
-extern struct obj hands_obj;
+extern struct obj pseudoobj[pseudo_max];
 
 #endif /* DECL_H */
 

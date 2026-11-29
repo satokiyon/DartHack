@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 files.c 2026/11/03_16:37:53 NetHack-5.0:1.459 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -2547,7 +2547,7 @@ fopen_wizkit_file(void)
 staticfn void
 wizkit_addinv(struct obj *obj)
 {
-    if (!obj || obj == &hands_obj)
+    if (!obj || Is_pseudoobj(obj))
         return;
 
     /* subset of starting inventory pre-ID */
@@ -2579,7 +2579,7 @@ proc_wizkit_line(char *buf)
     otmp = readobjnam(buf, (struct obj *) 0);
 
     if (otmp) {
-        if (otmp != &hands_obj) {
+        if (!Is_pseudoobj(otmp)) {
             wish_history_add(buf);
             wizkit_addinv(otmp);
         }

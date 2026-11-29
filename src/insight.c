@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 insight.c 2026/06/20_22:26:43 NetHack-5.0:1.141 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /* Copyright (c) Michael Allison, 2024.                           */
@@ -2140,9 +2140,9 @@ show_conduct(int final)
     }
 
     if (!u.uconduct.wishes) {
-        you_have_X("願いを一度も使っていない");
+        you_have_X("願いを一度も試みていない");
     } else {
-        Sprintf(buf, "%ld回願いを使った", u.uconduct.wishes);
+        Sprintf(buf, "%ld回願いを試みた", u.uconduct.wishes);
         if (u.uconduct.wisharti) {
             /* if wisharti == wishes
              *  1 wish (for an artifact)
@@ -2163,6 +2163,10 @@ show_conduct(int final)
             Sprintf(eos(buf), "%sに使用）",
                 (u.uconduct.wisharti == 1L) ? "アーティファクト"
                             : "アーティファクト群");
+            if (u.uconduct.failed_wishes) {
+                Sprintf(eos(buf), "、うち%ld回失敗",
+                        u.uconduct.failed_wishes);
+            }
         }
         you_have_X(buf);
 

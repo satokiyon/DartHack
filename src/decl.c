@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 decl.c 2026/10/18_12:54:26 NetHack-5.0:1.374 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2009. */
@@ -817,6 +817,7 @@ static const struct instance_globals_t g_init_t = {
     WIN_ERR, /* toptenwin */
     /* uhitm.c */
     0, /* twohits */
+    FALSE,  /* tallied_wish */
     /**/
     TRUE, /* havestate*/
 };
@@ -1261,8 +1262,11 @@ decl_globals_init(void)
 #endif
 }
 
-/* fields in 'hands_obj' don't matter, just its distinct address */
-struct obj hands_obj = DUMMY;
+/* fields in these pseudoobj variables don't matter, just their distinct addresses
+ *  { pseudo_nothing, pseudo_hands, pseudo_terrain, pseudo_failedwish,
+          pseudo_failedterrain }
+ */
+struct obj pseudoobj[pseudo_max] = { DUMMY, DUMMY, DUMMY, DUMMY, DUMMY };
 
 /* gcc 12.2's static analyzer thinks that some fields of svc.context.victual
    are uninitialized when compiling 'bite(eat.c)' but that's impossible;

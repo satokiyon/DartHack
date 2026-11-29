@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 you.h 2026/06/20_22:26:43 NetHack-5.0:1.91 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2016. */
@@ -164,7 +164,7 @@ struct u_conduct {     /* number of times... */
     long reserved1;
     long reserved2;
     long reserved3;
-    long reserved4;
+    long failed_wishes; /* consumes reserved4 */
 };
 
 struct u_roleplay {
