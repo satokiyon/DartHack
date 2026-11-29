@@ -1818,4 +1818,24 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get floatingTextEnabledDesc =>
       'ダメージ・ミス・回復・状態変化などをマップ上にポップアップ表示します（「アニメーション」設定とは独立して切替可能）';
+
+  @override
+  String get ageGateVerificationTitle => '年齢確認が必要です';
+
+  @override
+  String get ageGateVerificationBody =>
+      'お住まいの地域の法令により、このアプリを利用するには Google Play ストアで年齢確認を完了する必要があります。Google Play ストアで設定を確認した後、アプリを再起動してください。';
+
+  @override
+  String get ageGateParentalTitle => '保護者の承認が必要です';
+
+  @override
+  String get ageGateParentalBody =>
+      '保護者の承認が確認できないため、現在このアプリを利用できません。保護者の承認が完了した後、再度アプリを起動してください。';
+
+  @override
+  String get ageGateOpenPlayStore => 'Google Play を開く';
+
+  @override
+  String get ageGateExitApp => 'アプリを終了';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:darthack/config/ad_config.dart';
+import 'package:darthack/models/age_signals_decision.dart';
 import 'package:darthack/utils/rewarded_ad_manager.dart';
 
 /// 表示時の振る舞いを切り替えられるフェイク広告
@@ -74,6 +75,9 @@ class FakeRewardedAdPlatformAdapter implements RewardedAdPlatformAdapter {
   bool initialized = false;
   int startPreloaderCalls = 0;
   PreloadCallback? lastPreloadCallback;
+  final List<String> callOrder = <String>[];
+  RequestConfiguration? lastRequestConfiguration;
+  bool updateConfigShouldThrow = false;
 
   DisplayableRewardedAd? nextPollAd;
   bool pollShouldThrow = false;
@@ -87,7 +91,19 @@ class FakeRewardedAdPlatformAdapter implements RewardedAdPlatformAdapter {
   void Function(DisplayableRewardedAd ad)? heldOnAdLoaded;
 
   @override
+  Future<void> updateRequestConfiguration(
+    RequestConfiguration configuration,
+  ) async {
+    callOrder.add('updateRequestConfiguration');
+    if (updateConfigShouldThrow) {
+      throw StateError('Simulated updateRequestConfiguration failure');
+    }
+    lastRequestConfiguration = configuration;
+  }
+
+  @override
   Future<void> initializeMobileAds() async {
+    callOrder.add('initializeMobileAds');
     initialized = true;
   }
 
@@ -346,6 +362,71 @@ void main() {
       // ユーザーが視聴を終えて閉じる
       ad.onDismissed!();
       expect(rec.sentResults, <int>[0]);
+    });
+  });
+
+  group('年齢に応じた AdMob TFAT 設定（updateRequestConfiguration）', () {
+    test('child 指定時は AgeRestrictedTreatment.child と MaxAdContentRating.g が initialize より前に適用されること', () async {
+      await RewardedAdManager.initializeAndPreload(
+        adAgeTreatment: AdAgeTreatment.child,
+      );
+
+      expect(fakeAdapter.callOrder, <String>[
+        'updateRequestConfiguration',
+        'initializeMobileAds',
+      ]);
+      expect(
+        fakeAdapter.lastRequestConfiguration?.ageRestrictedTreatment,
+        AgeRestrictedTreatment.child,
+      );
+      expect(
+        fakeAdapter.lastRequestConfiguration?.maxAdContentRating,
+        MaxAdContentRating.g,
+      );
+      expect(fakeAdapter.initialized, isTrue);
+      expect(fakeAdapter.startPreloaderCalls, 1);
+    });
+
+    test('teen 指定時は AgeRestrictedTreatment.teen と MaxAdContentRating.t が initialize より前に適用されること', () async {
+      await RewardedAdManager.initializeAndPreload(
+        adAgeTreatment: AdAgeTreatment.teen,
+      );
+
+      expect(fakeAdapter.callOrder, <String>[
+        'updateRequestConfiguration',
+        'initializeMobileAds',
+      ]);
+      expect(
+        fakeAdapter.lastRequestConfiguration?.ageRestrictedTreatment,
+        AgeRestrictedTreatment.teen,
+      );
+      expect(
+        fakeAdapter.lastRequestConfiguration?.maxAdContentRating,
+        MaxAdContentRating.t,
+      );
+      expect(fakeAdapter.initialized, isTrue);
+    });
+
+    test('unspecified 指定時は updateRequestConfiguration を呼ばずに標準初期化されること', () async {
+      await RewardedAdManager.initializeAndPreload(
+        adAgeTreatment: AdAgeTreatment.unspecified,
+      );
+
+      expect(fakeAdapter.callOrder, <String>['initializeMobileAds']);
+      expect(fakeAdapter.lastRequestConfiguration, isNull);
+      expect(fakeAdapter.initialized, isTrue);
+    });
+
+    test('updateRequestConfiguration が失敗した場合は安全側として AdMob 初期化を中断すること', () async {
+      fakeAdapter.updateConfigShouldThrow = true;
+
+      await RewardedAdManager.initializeAndPreload(
+        adAgeTreatment: AdAgeTreatment.child,
+      );
+
+      expect(fakeAdapter.callOrder, <String>['updateRequestConfiguration']);
+      expect(fakeAdapter.initialized, isFalse);
+      expect(fakeAdapter.startPreloaderCalls, 0);
     });
   });
 }

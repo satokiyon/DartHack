@@ -1868,4 +1868,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get floatingTextEnabledDesc =>
       'Show damage, misses, healing, and status changes as pop-up text on the map (independent of Smooth Animations)';
+
+  @override
+  String get ageGateVerificationTitle => 'Age Verification Required';
+
+  @override
+  String get ageGateVerificationBody =>
+      'Due to local laws in your region, you must complete age verification in the Google Play Store before using this app. Please verify your age in Google Play and restart the app.';
+
+  @override
+  String get ageGateParentalTitle => 'Parental Approval Required';
+
+  @override
+  String get ageGateParentalBody =>
+      'Parental approval is required to use this app. Please restart the app after your parent or guardian has approved it.';
+
+  @override
+  String get ageGateOpenPlayStore => 'Open Google Play';
+
+  @override
+  String get ageGateExitApp => 'Exit App';
 }

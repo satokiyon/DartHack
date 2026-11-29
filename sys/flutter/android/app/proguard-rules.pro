@@ -45,3 +45,6 @@
 -keep interface kotlin.coroutines.Continuation {
     public void resumeWith(java.lang.Object);
 }
+
+# Google Play Age Signals API
+-keep class com.google.android.play.agesignals.** { *; }

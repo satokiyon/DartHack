@@ -691,5 +691,11 @@
   "mapAnimationSpeedNormal": "Normal",
   "mapAnimationSpeedSlow": "Slow",
   "floatingTextEnabled": "Floating Text",
-  "floatingTextEnabledDesc": "Show damage, misses, healing, and status changes as pop-up text on the map (independent of Smooth Animations)"
+  "floatingTextEnabledDesc": "Show damage, misses, healing, and status changes as pop-up text on the map (independent of Smooth Animations)",
+  "ageGateVerificationTitle": "Age Verification Required",
+  "ageGateVerificationBody": "Due to local laws in your region, you must complete age verification in the Google Play Store before using this app. Please verify your age in Google Play and restart the app.",
+  "ageGateParentalTitle": "Parental Approval Required",
+  "ageGateParentalBody": "Parental approval is required to use this app. Please restart the app after your parent or guardian has approved it.",
+  "ageGateOpenPlayStore": "Open Google Play",
+  "ageGateExitApp": "Exit App"
 }

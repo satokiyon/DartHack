@@ -128,6 +128,7 @@ scratch/
 !/docs/spoiler_markdown_pipeline_guide.md
 !/docs/map_tap_targeting_detection_issue.md
 !/docs/map_animation_vfx_architecture.md
+!/docs/play_age_signals_architecture.md
 
 
 #logfiles

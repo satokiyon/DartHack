@@ -67,8 +67,11 @@ export 'widgets/status_bar_view.dart'
         splitVerticalStatusFields,
         parseStatusLine;
 import 'l10n/app_localizations.dart';
+import 'models/age_signals_decision.dart';
+import 'screens/age_gate_blocked_screen.dart';
 import 'screens/start_screen.dart';
 import 'screens/end_screen.dart';
+import 'services/age_signals_service.dart';
 import 'services/sound_manager.dart';
 import 'services/font_manager.dart';
 import 'services/tileset_manager.dart';
@@ -77,7 +80,6 @@ import 'input/hardware_key_router.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await AppPrefs.getInstance();
-  unawaited(RewardedAdManager.initializeAndPreload());
   await SoundManager.instance.initialize();
   await FontManager.instance.init();
   await TilesetManager.instance.init();
@@ -211,8 +213,14 @@ class _MyHomePageState extends State<MyHomePage>
   bool _isGameFinished = false;
   bool _waitingForInput = false;
   bool _assetsReady = false;
+  bool _ageGateChecked = false;
+  AgeGateAction _ageGateAction = AgeGateAction.allow;
+  bool _hasExplicitLanguagePref = false;
   String _assetsPath = '';
   bool _exitDialogShown = false;
+
+  bool get _canStartGame =>
+      _assetsReady && _ageGateChecked && !_ageGateAction.isBlocked;
 
   // タイルセット用変数
   ui.Image? _tileImage;
@@ -394,7 +402,40 @@ class _MyHomePageState extends State<MyHomePage>
     _loadPreferences().then((_) {
       _applyScreenMode(_screenMode);
       _initAssets();
+      unawaited(_checkAgeSignals());
     });
+  }
+
+  /// Play Age Signals API による起動時年齢チェック（アセット初期化と並列実行）
+  Future<void> _checkAgeSignals() async {
+    final decision = await AgeSignalsService.checkOnStartup();
+    if (!decision.isBlocked) {
+      // 全広告リクエスト（リワード・バナー）より前に TFAT 設定を確実に完了させる
+      final applied =
+          await RewardedAdManager.applyAgeTreatment(decision.adAgeTreatment);
+      if (applied) {
+        unawaited(RewardedAdManager.initializeAndPreload());
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _ageGateChecked = true;
+      _ageGateAction = decision.gateAction;
+    });
+  }
+
+  /// ブロック画面で使用する言語ロケールを決定する
+  ///
+  /// ユーザーが明示的に言語を保存済みの場合はその言語を使用し、
+  /// 未保存（米国・ブラジルからの新規インストール直後等）の場合は
+  /// 端末のシステムロケール（日本語以外は英語）を使用する。
+  Locale _resolveBlockedScreenLocale() {
+    if (_hasExplicitLanguagePref) {
+      return Locale(_selectedLanguage);
+    }
+    final systemLang =
+        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+    return Locale(systemLang == 'ja' ? 'ja' : 'en');
   }
 
   /// いずれかのドロワーメニュー（左右・上下）が開いているかどうか
@@ -520,7 +561,9 @@ class _MyHomePageState extends State<MyHomePage>
       _msgOpacity = prefs.getDouble('msg_opacity') ?? 0.70;
 
       // 言語設定のロード
-      _selectedLanguage = prefs.getString('selected_language') ?? 'ja';
+      final savedLanguage = prefs.getString('selected_language');
+      _hasExplicitLanguagePref = savedLanguage != null;
+      _selectedLanguage = savedLanguage ?? 'ja';
       _mapAnimController.isJapanese = (_selectedLanguage == 'ja');
       _mapAnimController.canLiftFloatingGlyph = true;
 
@@ -1368,7 +1411,7 @@ class _MyHomePageState extends State<MyHomePage>
         return KeyEventResult.handled;
 
       case TitleSubmit():
-        if (!_assetsReady) return KeyEventResult.handled;
+        if (!_canStartGame) return KeyEventResult.handled;
         switch (_titleFocus) {
           case TitleScreenFocusTarget.none:
           case TitleScreenFocusTarget.startGame:
@@ -1393,7 +1436,7 @@ class _MyHomePageState extends State<MyHomePage>
         return KeyEventResult.handled;
 
       case TitleSpaceAction():
-        if (!_assetsReady) return KeyEventResult.handled;
+        if (!_canStartGame) return KeyEventResult.handled;
         switch (_titleFocus) {
           case TitleScreenFocusTarget.language:
             _changeLanguage(_selectedLanguage == 'ja' ? 'en' : 'ja');
@@ -3086,7 +3129,7 @@ class _MyHomePageState extends State<MyHomePage>
   }
 
   Future<void> _startGame() async {
-    if (_isGameRunning) return;
+    if (_isGameRunning || !_canStartGame) return;
 
     // Cコアのロード可能性を事前検証（ロード失敗時はゲーム開始を阻止）
     try {
@@ -5372,7 +5415,7 @@ class _MyHomePageState extends State<MyHomePage>
 
   Widget _buildStartScreen() {
     return StartScreen(
-      assetsReady: _assetsReady,
+      assetsReady: _canStartGame,
       selectedLanguage: _selectedLanguage,
       onLanguageChanged: _changeLanguage,
       onStartGame: _startGame,
@@ -5387,6 +5430,17 @@ class _MyHomePageState extends State<MyHomePage>
 
   @override
   Widget build(BuildContext context) {
+    if (_ageGateAction.isBlocked) {
+      return Localizations.override(
+        context: context,
+        locale: _resolveBlockedScreenLocale(),
+        child: AgeGateBlockedScreen(
+          action: _ageGateAction,
+          onOpenPlayStore: AgeSignalsService.openPlayStore,
+          onExitApp: AgeSignalsService.exitApp,
+        ),
+      );
+    }
     final screenSize = MediaQuery.of(context).size;
     final permLayout = _computePermInventLayout(screenSize);
     _updateEffectiveScales(permLayout.padClampAvailableWidth);

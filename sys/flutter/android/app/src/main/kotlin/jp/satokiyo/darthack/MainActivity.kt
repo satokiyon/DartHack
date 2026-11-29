@@ -12,6 +12,7 @@ class MainActivity : FlutterActivity() {
     private val SCREEN_MODE_CHANNEL = "jp.satokiyo.darthack/screen_mode"
     private var channel: MethodChannel? = null
     private var screenModeChannel: MethodChannel? = null
+    private var ageSignalsBridge: AgeSignalsBridge? = null
 
     private var interceptVolumeUp = false
     private var interceptVolumeDown = false
@@ -43,6 +44,8 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        ageSignalsBridge = AgeSignalsBridge(this).also { it.register(flutterEngine) }
     }
 
     private fun applyScreenMode(mode: Int) {

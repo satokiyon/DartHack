@@ -91,6 +91,10 @@ flutter {
     source = "../.."
 }
 
+dependencies {
+    implementation("com.google.android.play:age-signals:0.0.6")
+}
+
 val copyDefaultsNh = tasks.register("copyDefaultsNh") {
     val srcFile = file("../../config/defaults.nh")
     val destFile = file("../../assets/nethackdir/common/defaults.nh")

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import '../config/ad_config.dart';
+import '../models/age_signals_decision.dart';
 
 /// 表示可能なリワード広告の抽象インターフェース (テストDI用)
 abstract class DisplayableRewardedAd {
@@ -59,6 +60,7 @@ class GoogleMobileAdsRewardedAdWrapper implements DisplayableRewardedAd {
 
 /// リワード広告プラットフォーム操作の抽象インターフェース (テストDI用)
 abstract class RewardedAdPlatformAdapter {
+  Future<void> updateRequestConfiguration(RequestConfiguration configuration);
   Future<void> initializeMobileAds();
   Future<void> startPreloader({
     required String preloadId,
@@ -75,6 +77,13 @@ abstract class RewardedAdPlatformAdapter {
 
 /// Google Mobile Ads 公式 SDK による標準アダプタ実装
 class DefaultRewardedAdPlatformAdapter implements RewardedAdPlatformAdapter {
+  @override
+  Future<void> updateRequestConfiguration(
+    RequestConfiguration configuration,
+  ) async {
+    await MobileAds.instance.updateRequestConfiguration(configuration);
+  }
+
   @override
   Future<void> initializeMobileAds() async {
     await MobileAds.instance.initialize();
@@ -183,10 +192,50 @@ class RewardedAdManager {
     _pendingSessionId = null;
   }
 
+  /// 年齢区分に応じた AdMob の TFAT（AgeRestrictedTreatment）および
+  /// コンテンツレーティング上限をグローバル設定へ適用する。
+  ///
+  /// 必ず [initializeAndPreload] や最初の広告リクエストより前に実行すること。
+  /// 適用に失敗した場合は false を返し、無制限広告の誤配信を防ぐ。
+  static Future<bool> applyAgeTreatment(AdAgeTreatment treatment) async {
+    if (!AdConfig.isMobilePlatform) return true;
+    final RequestConfiguration? config = switch (treatment) {
+      AdAgeTreatment.child => RequestConfiguration(
+          ageRestrictedTreatment: AgeRestrictedTreatment.child,
+          maxAdContentRating: MaxAdContentRating.g,
+        ),
+      AdAgeTreatment.teen => RequestConfiguration(
+          ageRestrictedTreatment: AgeRestrictedTreatment.teen,
+          maxAdContentRating: MaxAdContentRating.t,
+        ),
+      AdAgeTreatment.unspecified => null,
+    };
+    if (config == null) return true;
+
+    try {
+      await _adapter.updateRequestConfiguration(config);
+      return true;
+    } catch (e, st) {
+      debugPrint(
+        'RewardedAdManager: updateRequestConfiguration failed ($treatment): $e\n$st',
+      );
+      return false;
+    }
+  }
+
   /// アプリ起動時の AdMob 初期化およびリワード広告の先行プリロード
-  static Future<void> initializeAndPreload() async {
+  static Future<void> initializeAndPreload({
+    AdAgeTreatment? adAgeTreatment,
+  }) async {
     // 非モバイル環境ではネイティブ SDK が存在しないため初期化自体を行わない
     if (!AdConfig.isMobilePlatform) return;
+    if (adAgeTreatment != null) {
+      final applied = await applyAgeTreatment(adAgeTreatment);
+      if (!applied) {
+        // 制限設定の適用に失敗した場合は安全側として初期化を中断する
+        return;
+      }
+    }
     try {
       await _adapter.initializeMobileAds();
       startPreloading();

@@ -3523,6 +3523,42 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'ダメージ・ミス・回復・状態変化などをマップ上にポップアップ表示します（「アニメーション」設定とは独立して切替可能）'**
   String get floatingTextEnabledDesc;
+
+  /// No description provided for @ageGateVerificationTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'年齢確認が必要です'**
+  String get ageGateVerificationTitle;
+
+  /// No description provided for @ageGateVerificationBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'お住まいの地域の法令により、このアプリを利用するには Google Play ストアで年齢確認を完了する必要があります。Google Play ストアで設定を確認した後、アプリを再起動してください。'**
+  String get ageGateVerificationBody;
+
+  /// No description provided for @ageGateParentalTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'保護者の承認が必要です'**
+  String get ageGateParentalTitle;
+
+  /// No description provided for @ageGateParentalBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'保護者の承認が確認できないため、現在このアプリを利用できません。保護者の承認が完了した後、再度アプリを起動してください。'**
+  String get ageGateParentalBody;
+
+  /// No description provided for @ageGateOpenPlayStore.
+  ///
+  /// In ja, this message translates to:
+  /// **'Google Play を開く'**
+  String get ageGateOpenPlayStore;
+
+  /// No description provided for @ageGateExitApp.
+  ///
+  /// In ja, this message translates to:
+  /// **'アプリを終了'**
+  String get ageGateExitApp;
 }
 
 class _AppLocalizationsDelegate

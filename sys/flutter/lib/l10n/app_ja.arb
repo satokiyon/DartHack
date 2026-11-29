@@ -692,5 +692,11 @@
   "mapAnimationSpeedNormal": "標準",
   "mapAnimationSpeedSlow": "遅い",
   "floatingTextEnabled": "フローティングテキスト",
-  "floatingTextEnabledDesc": "ダメージ・ミス・回復・状態変化などをマップ上にポップアップ表示します（「アニメーション」設定とは独立して切替可能）"
+  "floatingTextEnabledDesc": "ダメージ・ミス・回復・状態変化などをマップ上にポップアップ表示します（「アニメーション」設定とは独立して切替可能）",
+  "ageGateVerificationTitle": "年齢確認が必要です",
+  "ageGateVerificationBody": "お住まいの地域の法令により、このアプリを利用するには Google Play ストアで年齢確認を完了する必要があります。Google Play ストアで設定を確認した後、アプリを再起動してください。",
+  "ageGateParentalTitle": "保護者の承認が必要です",
+  "ageGateParentalBody": "保護者の承認が確認できないため、現在このアプリを利用できません。保護者の承認が完了した後、再度アプリを起動してください。",
+  "ageGateOpenPlayStore": "Google Play を開く",
+  "ageGateExitApp": "アプリを終了"
 }
