@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 objclass.h 2026/06/20_22:26:43 NetHack-5.0:1.45 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Pasi Kallinen, 2018. */
@@ -140,7 +140,10 @@ enum objclass_classes {
 #define OBJCLASS_CLASS_ENUM
 #include "defsym.h"
 #undef OBJCLASS_CLASS_ENUM
-    MAXOCLASSES
+    MAXOCLASSES,
+    BURNING_OIL,  /* MAXOCLASSES + 1 Can be used as input to explode */
+    MON_EXPLODE,  /* MAXOCLASSES + 2 Exploding monster (e.g. gas spore) */
+    TRAP_EXPLODE, /* MAXOCLASSES + 3 */
 };
 
 /* Default characters for object classes */
@@ -152,10 +155,6 @@ enum objclass_syms {
 
 /* for mkobj() use ONLY! odd '-SPBOOK_CLASS' is in case of unsigned enums */
 #define SPBOOK_no_NOVEL (0 - (int) SPBOOK_CLASS)
-
-#define BURNING_OIL (MAXOCLASSES + 1) /* explode への入力として使用可能 */
-#define MON_EXPLODE (MAXOCLASSES + 2) /* 爆発するモンスター（例: ガス胞子） */
-#define TRAP_EXPLODE (MAXOCLASSES + 3)
 
 #if 0 /* moved to decl.h so that makedefs.c won't see them */
 extern const struct class_sym

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-08. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 mcastu.h 2026/04/01_14:59:22 NetHack-5.0:1.3 $ */
 /* Copyright (c) Pasi Kallinen 2026. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -15,7 +15,7 @@
 #elif defined(DUMP_MCASTU_ENUM1)
 #define MONSPELL(def, lvl, flags) MCAST_DUMPENUM_##def
 #elif defined(DUMP_MCASTU_ENUM2)
-#define MONSPELL(def, lvl, flags) { MCAST_DUMPENUM_##def, #def }
+#define MONSPELL(def, lvl, flags) { MCAST_DUMPENUM_##def, #def, 0 }
 #endif
 
 MONSPELL(PSI_BOLT,     0, MCF_HOSTILE|MCF_SIGHT),

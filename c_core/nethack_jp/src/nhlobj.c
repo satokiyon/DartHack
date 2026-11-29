@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
 /* $NHDT-Header: NetHack 5.0 nhlobj.c 2026/06/20_22:26:43 NetHack-5.0:1.44 $ */
 /*      Copyright (c) 2019 by Pasi Kallinen */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -361,7 +361,7 @@ l_obj_new_readobjnam(lua_State *L)
 
         Sprintf(buf, "%s", luaL_checkstring(L, 1));
         lua_pop(L, 1);
-        if ((otmp = readobjnam(buf, NULL)) == &hands_obj)
+        if ((otmp = readobjnam(buf, NULL)) && Is_pseudoobj(otmp))
             otmp = NULL;
         (void) l_obj_push(L, otmp);
         return 1;
