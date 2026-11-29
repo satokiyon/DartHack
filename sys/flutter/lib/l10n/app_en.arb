@@ -207,13 +207,13 @@
   "dpadModeCtrl": "^(Ctrl): Straight run (ignore forks)",
   "dpadModeMCmd": "m: Move without picking items",
   "dpadModeFCmd": "F: Force fight",
-  "mapTapTravelTitle": "Action on Far Tap (Auto-Travel)",
+  "mapTapTravelTitle": "Action on Far Tap",
   "mapTapTravelSub": "Left-click also follows this tap setting.",
   "mapTapMenu": "Show Menu (Travel / Look)",
   "mapTapAlways": "Immediate Travel (Always)",
   "mapTapAfterScroll": "Immediate Travel (After Scroll/Zoom)",
   "mapTapDisabled": "Disabled",
-  "mouseSettingsHeader": "Mouse Controls (PC / External Mouse)",
+  "mouseSettingsHeader": "Mouse Actions (When Mouse Connected)",
   "mouseRightClickTitle": "Right-Click Action",
   "mouseMiddleClickTitle": "Middle-Click Action",
   "mouseWheelTitle": "Mouse Wheel Action",
@@ -697,5 +697,8 @@
   "ageGateParentalTitle": "Parental Approval Required",
   "ageGateParentalBody": "Parental approval is required to use this app. Please restart the app after your parent or guardian has approved it.",
   "ageGateOpenPlayStore": "Open Google Play",
-  "ageGateExitApp": "Exit App"
+  "ageGateExitApp": "Exit App",
+  "screenGroupCamera": "Camera & Scrolling",
+  "screenGroupPermInvent": "Permanent Inventory",
+  "screenGroupAnimation": "Animations & Effects"
 }

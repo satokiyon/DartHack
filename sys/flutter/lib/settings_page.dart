@@ -891,6 +891,68 @@ class _SettingsPageState extends State<SettingsPage> {
     ];
   }
 
+  /// セクション内の関連項目をまとめる薄い枠線付きサブグループカード
+  Widget _buildSettingSubGroupCard({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required List<Widget> children,
+  }) {
+    final List<Widget> bodyItems = [];
+    for (int i = 0; i < children.length; i++) {
+      bodyItems.add(children[i]);
+      if (i < children.length - 1) {
+        bodyItems.add(const Divider(
+          height: 1,
+          indent: 16,
+          endIndent: 16,
+          color: Colors.white12,
+        ));
+      }
+    }
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFF252730),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Colors.white12),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(9),
+        child: Material(
+          color: Colors.transparent,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                color: Colors.white.withValues(alpha: 0.04),
+                child: Row(
+                  children: [
+                    Icon(icon, size: 16, color: iconColor),
+                    const SizedBox(width: 8),
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: iconColor,
+                        letterSpacing: 0.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1, color: Colors.white12),
+              ...bodyItems,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   /// プルダウン設定項目の共通ビルダー
   Widget _buildDropdownSettingTile<T>({
     required String title,
@@ -921,266 +983,299 @@ class _SettingsPageState extends State<SettingsPage> {
         leading: const Icon(Icons.fullscreen, color: Colors.greenAccent),
         title: Text(l10n.secScreenTitle),
         subtitle: Text(l10n.secScreenSub),
-        children: _withDividers([
-          _buildDropdownSettingTile<int>(
-            title: l10n.screenMode,
-            value: _screenMode,
-            items: [
-              DropdownMenuItem(value: 0, child: Text(l10n.screenModeNormal)),
-              DropdownMenuItem(value: 1, child: Text(l10n.screenModeImmersive)),
-            ],
-            onChanged: (val) {
-              if (val != null) {
-                setState(() => _screenMode = val);
-                _saveSetting('screen_mode', val);
-              }
-            },
-          ),
-          _SettingsSwitchTile(
-            title: Text(l10n.usePhysicalKeyboardNotation),
-            subtitle: Text(l10n.usePhysicalKeyboardNotationSub),
-            value: _usePhysicalKeyboardNotation,
-            onChanged: (val) {
-              setState(() => _usePhysicalKeyboardNotation = val);
-              _saveSetting('use_physical_keyboard_notation', val);
-            },
-          ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.cameraFollowMode,
-            value: _cameraFollowMode,
-            items: [
-              DropdownMenuItem(value: 'center', child: Text(l10n.cameraModeCenter)),
-              DropdownMenuItem(value: 'fixed', child: Text(l10n.cameraModeFixed)),
-            ],
-            onChanged: (val) {
-              if (val != null) {
-                setState(() => _cameraFollowMode = val);
-                _saveSetting('camera_follow_mode', val);
-              }
-            },
-          ),
-          _SettingsSliderTile(
-            child: ListTile(
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(l10n.scrollMargin),
-                  Text('$_scrollMargin', style: const TextStyle(fontSize: 14, color: Colors.white70)),
-                ],
-              ),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _SettingsSlider(
-                    child: Slider(
-                      value: _scrollMargin.toDouble(),
-                      min: 1.0,
-                      max: 10.0,
-                      divisions: 9,
-                      label: '$_scrollMargin',
-                      onChanged: _cameraFollowMode == 'fixed'
-                          ? (val) {
-                              final intVal = val.round();
-                              setState(() => _scrollMargin = intVal);
-                              _saveSetting('scroll_margin', intVal);
-                            }
-                          : null,
-                    ),
-                  ),
-                  Text(
-                    _cameraFollowMode == 'fixed' ? l10n.scrollMarginDesc : l10n.cameraScrollOnlyFixed,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: _cameraFollowMode == 'fixed' ? Colors.white60 : Colors.white38,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          _SettingsSliderTile(
-            child: ListTile(
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(l10n.scrollAmount),
-                  Text('$_scrollAmount', style: const TextStyle(fontSize: 14, color: Colors.white70)),
-                ],
-              ),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _SettingsSlider(
-                    child: Slider(
-                      value: _scrollAmount.toDouble(),
-                      min: 1.0,
-                      max: 10.0,
-                      divisions: 9,
-                      label: '$_scrollAmount',
-                      onChanged: _cameraFollowMode == 'fixed'
-                          ? (val) {
-                              final intVal = val.round();
-                              setState(() => _scrollAmount = intVal);
-                              _saveSetting('scroll_amount', intVal);
-                            }
-                          : null,
-                    ),
-                  ),
-                  Text(
-                    _cameraFollowMode == 'fixed' ? l10n.scrollAmountDesc : l10n.cameraScrollOnlyFixed,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: _cameraFollowMode == 'fixed' ? Colors.white60 : Colors.white38,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.msgInsetMode,
-            description: _cameraFollowMode == 'fixed' ? l10n.msgInsetModeDesc : l10n.cameraScrollOnlyFixed,
-            value: _mapFixedMsgInsetMode,
-            items: [
-              DropdownMenuItem(value: 'auto', child: Text(l10n.msgInsetModeAuto)),
-              DropdownMenuItem(value: 'always_on', child: Text(l10n.msgInsetModeAlwaysOn)),
-              DropdownMenuItem(value: 'always_off', child: Text(l10n.msgInsetModeAlwaysOff)),
-            ],
-            onChanged: (val) {
-              if (_cameraFollowMode == 'fixed' && val != null) {
-                setState(() => _mapFixedMsgInsetMode = val);
-                _saveSetting('map_fixed_msg_inset_mode', val);
-              }
-            },
-          ),
-          _SettingsSwitchTile(
-            title: Text(l10n.msgAvoidFlip),
-            subtitle: Text(
-              _cameraFollowMode == 'fixed' ? l10n.msgAvoidFlipDesc : l10n.cameraScrollOnlyFixed,
-              style: TextStyle(
-                fontSize: 12,
-                color: _cameraFollowMode == 'fixed' ? Colors.white60 : Colors.white38,
-              ),
-            ),
-            value: _mapFixedMsgAvoidFlip,
-            onChanged: _cameraFollowMode == 'fixed'
-                ? (val) {
-                    setState(() => _mapFixedMsgAvoidFlip = val);
-                    _saveSetting('map_fixed_msg_avoid_flip', val);
-                  }
-                : null,
-          ),
-          _SettingsSwitchTile(
-            title: Text(l10n.mapAnimationEnabled),
-            subtitle: Text(l10n.mapAnimationEnabledDesc),
-            value: _mapAnimationEnabled,
-            onChanged: (val) {
-              setState(() => _mapAnimationEnabled = val);
-              _saveSetting('map_animation_enabled', val);
-            },
-          ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.mapAnimationSpeed,
-            description: _mapAnimationEnabled
-                ? l10n.mapAnimationSpeedDesc
-                : l10n.mapAnimationSpeedOnlyEnabled,
-            value: _mapAnimationSpeed,
-            items: [
-              DropdownMenuItem(value: 'fast', child: Text(l10n.mapAnimationSpeedFast)),
-              DropdownMenuItem(value: 'normal', child: Text(l10n.mapAnimationSpeedNormal)),
-              DropdownMenuItem(value: 'slow', child: Text(l10n.mapAnimationSpeedSlow)),
-            ],
-            onChanged: _mapAnimationEnabled
-                ? (val) {
+        children: [
+          Material(
+            color: const Color(0xFF1E1F24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildDropdownSettingTile<int>(
+                  title: l10n.screenMode,
+                  value: _screenMode,
+                  items: [
+                    DropdownMenuItem(value: 0, child: Text(l10n.screenModeNormal)),
+                    DropdownMenuItem(value: 1, child: Text(l10n.screenModeImmersive)),
+                  ],
+                  onChanged: (val) {
                     if (val != null) {
-                      setState(() => _mapAnimationSpeed = val);
-                      _saveSetting('map_animation_speed', val);
+                      setState(() => _screenMode = val);
+                      _saveSetting('screen_mode', val);
                     }
-                  }
-                : null,
-          ),
-          _SettingsSwitchTile(
-            title: Text(l10n.floatingTextEnabled),
-            subtitle: Text(l10n.floatingTextEnabledDesc),
-            value: _floatingTextEnabled,
-            onChanged: (val) {
-              setState(() => _floatingTextEnabled = val);
-              _saveSetting('floating_text_enabled', val);
-            },
-          ),
-          _SettingsSwitchTile(
-            title: Text(l10n.optPermInvent),
-            subtitle: Text(l10n.permInventSub),
-            value: _optPermInvent,
-            onChanged: (val) {
-              setState(() => _optPermInvent = val);
-              _saveGameOption('nh_opt_perm_invent', val);
-            },
-          ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.permInventPosition,
-            value: _permInventPosition,
-            items: [
-              DropdownMenuItem(value: 'right', child: Text(l10n.permInventPosRight)),
-              DropdownMenuItem(value: 'left', child: Text(l10n.permInventPosLeft)),
-            ],
-            onChanged: (val) {
-              if (_optPermInvent && val != null) {
-                setState(() => _permInventPosition = val);
-                _saveSetting('perm_invent_position', val);
-              }
-            },
-          ),
-          _SettingsSliderTile(
-            child: ListTile(
-              enabled: _optPermInvent,
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    l10n.permInventWidth,
-                    style: TextStyle(color: _optPermInvent ? Colors.white : Colors.white38),
-                  ),
-                  Text(
-                    '${(_permInventWidthRatio * 100).round()}%',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: _optPermInvent ? Colors.white70 : Colors.white38,
+                  },
+                ),
+                const Divider(height: 1, indent: 16, endIndent: 16, color: Colors.white12),
+                _SettingsSwitchTile(
+                  title: Text(l10n.usePhysicalKeyboardNotation),
+                  subtitle: Text(l10n.usePhysicalKeyboardNotationSub),
+                  value: _usePhysicalKeyboardNotation,
+                  onChanged: (val) {
+                    setState(() => _usePhysicalKeyboardNotation = val);
+                    _saveSetting('use_physical_keyboard_notation', val);
+                  },
+                ),
+                const SizedBox(height: 4),
+                _buildSettingSubGroupCard(
+                  icon: Icons.videocam_outlined,
+                  iconColor: const Color(0xFF81D4FA),
+                  title: l10n.screenGroupCamera,
+                  children: [
+                    _buildDropdownSettingTile<String>(
+                      title: l10n.cameraFollowMode,
+                      value: _cameraFollowMode,
+                      items: [
+                        DropdownMenuItem(value: 'center', child: Text(l10n.cameraModeCenter)),
+                        DropdownMenuItem(value: 'fixed', child: Text(l10n.cameraModeFixed)),
+                      ],
+                      onChanged: (val) {
+                        if (val != null) {
+                          setState(() => _cameraFollowMode = val);
+                          _saveSetting('camera_follow_mode', val);
+                        }
+                      },
                     ),
-                  ),
-                ],
-              ),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _SettingsSlider(
-                    child: Slider(
-                      value: _permInventWidthRatio.clamp(0.20, 0.45),
-                      min: 0.20,
-                      max: 0.45,
-                      divisions: 25,
-                      label: '${(_permInventWidthRatio * 100).round()}%',
-                      onChanged: _optPermInvent
+                    _SettingsSliderTile(
+                      child: ListTile(
+                        title: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(l10n.scrollMargin),
+                            Text('$_scrollMargin', style: const TextStyle(fontSize: 14, color: Colors.white70)),
+                          ],
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _SettingsSlider(
+                              child: Slider(
+                                value: _scrollMargin.toDouble(),
+                                min: 1.0,
+                                max: 10.0,
+                                divisions: 9,
+                                label: '$_scrollMargin',
+                                onChanged: _cameraFollowMode == 'fixed'
+                                    ? (val) {
+                                        final intVal = val.round();
+                                        setState(() => _scrollMargin = intVal);
+                                        _saveSetting('scroll_margin', intVal);
+                                      }
+                                    : null,
+                              ),
+                            ),
+                            Text(
+                              _cameraFollowMode == 'fixed' ? l10n.scrollMarginDesc : l10n.cameraScrollOnlyFixed,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: _cameraFollowMode == 'fixed' ? Colors.white60 : Colors.white38,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    _SettingsSliderTile(
+                      child: ListTile(
+                        title: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(l10n.scrollAmount),
+                            Text('$_scrollAmount', style: const TextStyle(fontSize: 14, color: Colors.white70)),
+                          ],
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _SettingsSlider(
+                              child: Slider(
+                                value: _scrollAmount.toDouble(),
+                                min: 1.0,
+                                max: 10.0,
+                                divisions: 9,
+                                label: '$_scrollAmount',
+                                onChanged: _cameraFollowMode == 'fixed'
+                                    ? (val) {
+                                        final intVal = val.round();
+                                        setState(() => _scrollAmount = intVal);
+                                        _saveSetting('scroll_amount', intVal);
+                                      }
+                                    : null,
+                              ),
+                            ),
+                            Text(
+                              _cameraFollowMode == 'fixed' ? l10n.scrollAmountDesc : l10n.cameraScrollOnlyFixed,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: _cameraFollowMode == 'fixed' ? Colors.white60 : Colors.white38,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    _buildDropdownSettingTile<String>(
+                      title: l10n.msgInsetMode,
+                      description: _cameraFollowMode == 'fixed' ? l10n.msgInsetModeDesc : l10n.cameraScrollOnlyFixed,
+                      value: _mapFixedMsgInsetMode,
+                      items: [
+                        DropdownMenuItem(value: 'auto', child: Text(l10n.msgInsetModeAuto)),
+                        DropdownMenuItem(value: 'always_on', child: Text(l10n.msgInsetModeAlwaysOn)),
+                        DropdownMenuItem(value: 'always_off', child: Text(l10n.msgInsetModeAlwaysOff)),
+                      ],
+                      onChanged: (val) {
+                        if (_cameraFollowMode == 'fixed' && val != null) {
+                          setState(() => _mapFixedMsgInsetMode = val);
+                          _saveSetting('map_fixed_msg_inset_mode', val);
+                        }
+                      },
+                    ),
+                    _SettingsSwitchTile(
+                      title: Text(l10n.msgAvoidFlip),
+                      subtitle: Text(
+                        _cameraFollowMode == 'fixed' ? l10n.msgAvoidFlipDesc : l10n.cameraScrollOnlyFixed,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: _cameraFollowMode == 'fixed' ? Colors.white60 : Colors.white38,
+                        ),
+                      ),
+                      value: _mapFixedMsgAvoidFlip,
+                      onChanged: _cameraFollowMode == 'fixed'
                           ? (val) {
-                              final rounded = (val * 100).round() / 100.0;
-                              setState(() => _permInventWidthRatio = rounded);
-                              _saveSetting('perm_invent_width_ratio', rounded);
+                              setState(() => _mapFixedMsgAvoidFlip = val);
+                              _saveSetting('map_fixed_msg_avoid_flip', val);
                             }
                           : null,
                     ),
-                  ),
-                  Text(
-                    l10n.permInventWidthSub,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: _optPermInvent ? Colors.white60 : Colors.white38,
+                  ],
+                ),
+                _buildSettingSubGroupCard(
+                  icon: Icons.inventory_2_outlined,
+                  iconColor: const Color(0xFFFFCC80),
+                  title: l10n.screenGroupPermInvent,
+                  children: [
+                    _SettingsSwitchTile(
+                      title: Text(l10n.optPermInvent),
+                      subtitle: Text(l10n.permInventSub),
+                      value: _optPermInvent,
+                      onChanged: (val) {
+                        setState(() => _optPermInvent = val);
+                        _saveGameOption('nh_opt_perm_invent', val);
+                      },
                     ),
-                  ),
-                ],
-              ),
+                    _buildDropdownSettingTile<String>(
+                      title: l10n.permInventPosition,
+                      value: _permInventPosition,
+                      items: [
+                        DropdownMenuItem(value: 'right', child: Text(l10n.permInventPosRight)),
+                        DropdownMenuItem(value: 'left', child: Text(l10n.permInventPosLeft)),
+                      ],
+                      onChanged: (val) {
+                        if (_optPermInvent && val != null) {
+                          setState(() => _permInventPosition = val);
+                          _saveSetting('perm_invent_position', val);
+                        }
+                      },
+                    ),
+                    _SettingsSliderTile(
+                      child: ListTile(
+                        enabled: _optPermInvent,
+                        title: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              l10n.permInventWidth,
+                              style: TextStyle(color: _optPermInvent ? Colors.white : Colors.white38),
+                            ),
+                            Text(
+                              '${(_permInventWidthRatio * 100).round()}%',
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: _optPermInvent ? Colors.white70 : Colors.white38,
+                              ),
+                            ),
+                          ],
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _SettingsSlider(
+                              child: Slider(
+                                value: _permInventWidthRatio.clamp(0.20, 0.45),
+                                min: 0.20,
+                                max: 0.45,
+                                divisions: 25,
+                                label: '${(_permInventWidthRatio * 100).round()}%',
+                                onChanged: _optPermInvent
+                                    ? (val) {
+                                        final rounded = (val * 100).round() / 100.0;
+                                        setState(() => _permInventWidthRatio = rounded);
+                                        _saveSetting('perm_invent_width_ratio', rounded);
+                                      }
+                                    : null,
+                              ),
+                            ),
+                            Text(
+                              l10n.permInventWidthSub,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: _optPermInvent ? Colors.white60 : Colors.white38,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                _buildSettingSubGroupCard(
+                  icon: Icons.auto_awesome_outlined,
+                  iconColor: const Color(0xFFCE93D8),
+                  title: l10n.screenGroupAnimation,
+                  children: [
+                    _SettingsSwitchTile(
+                      title: Text(l10n.mapAnimationEnabled),
+                      subtitle: Text(l10n.mapAnimationEnabledDesc),
+                      value: _mapAnimationEnabled,
+                      onChanged: (val) {
+                        setState(() => _mapAnimationEnabled = val);
+                        _saveSetting('map_animation_enabled', val);
+                      },
+                    ),
+                    _buildDropdownSettingTile<String>(
+                      title: l10n.mapAnimationSpeed,
+                      description: _mapAnimationEnabled
+                          ? l10n.mapAnimationSpeedDesc
+                          : l10n.mapAnimationSpeedOnlyEnabled,
+                      value: _mapAnimationSpeed,
+                      items: [
+                        DropdownMenuItem(value: 'fast', child: Text(l10n.mapAnimationSpeedFast)),
+                        DropdownMenuItem(value: 'normal', child: Text(l10n.mapAnimationSpeedNormal)),
+                        DropdownMenuItem(value: 'slow', child: Text(l10n.mapAnimationSpeedSlow)),
+                      ],
+                      onChanged: _mapAnimationEnabled
+                          ? (val) {
+                              if (val != null) {
+                                setState(() => _mapAnimationSpeed = val);
+                                _saveSetting('map_animation_speed', val);
+                              }
+                            }
+                          : null,
+                    ),
+                    _SettingsSwitchTile(
+                      title: Text(l10n.floatingTextEnabled),
+                      subtitle: Text(l10n.floatingTextEnabledDesc),
+                      value: _floatingTextEnabled,
+                      onChanged: (val) {
+                        setState(() => _floatingTextEnabled = val);
+                        _saveSetting('floating_text_enabled', val);
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+              ],
             ),
           ),
-        ]),
+        ],
       ),
     );
   }
@@ -2482,82 +2577,6 @@ class _SettingsPageState extends State<SettingsPage> {
               }
             },
           ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.mapTapTravelTitle,
-            description: l10n.mapTapTravelSub,
-            value: _mapTapTravelMode,
-            items: [
-              DropdownMenuItem(value: 'menu', child: Text(l10n.mapTapMenu)),
-              DropdownMenuItem(value: 'always', child: Text(l10n.mapTapAlways)),
-              DropdownMenuItem(value: 'after_scroll', child: Text(l10n.mapTapAfterScroll)),
-              DropdownMenuItem(value: 'disabled', child: Text(l10n.mapTapDisabled)),
-            ],
-            onChanged: (val) {
-              if (val != null) {
-                setState(() => _mapTapTravelMode = val);
-                _saveSetting('map_tap_travel_mode', val);
-              }
-            },
-          ),
-          ListTile(
-            dense: true,
-            leading: const Icon(Icons.mouse, color: Colors.amber, size: 20),
-            title: Text(
-              l10n.mouseSettingsHeader,
-              style: const TextStyle(
-                color: Colors.amber,
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
-              ),
-            ),
-          ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.mouseRightClickTitle,
-            value: _mouseRightClickAction,
-            items: [
-              DropdownMenuItem(value: 'menu', child: Text(l10n.mouseBtnMenu)),
-              DropdownMenuItem(value: 'smart', child: Text(l10n.mouseBtnSmart)),
-              DropdownMenuItem(value: 'action', child: Text(l10n.mouseBtnAction)),
-              DropdownMenuItem(value: 'disabled', child: Text(l10n.mouseBtnDisabled)),
-            ],
-            onChanged: (val) {
-              if (val != null) {
-                setState(() => _mouseRightClickAction = val);
-                _saveSetting('mouse_right_click_action', val);
-              }
-            },
-          ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.mouseWheelTitle,
-            value: _mouseWheelAction,
-            items: [
-              DropdownMenuItem(value: 'zoom', child: Text(l10n.mouseWheelZoom)),
-              DropdownMenuItem(value: 'scroll', child: Text(l10n.mouseWheelScroll)),
-              DropdownMenuItem(value: 'disabled', child: Text(l10n.mouseWheelDisabled)),
-            ],
-            onChanged: (val) {
-              if (val != null) {
-                setState(() => _mouseWheelAction = val);
-                _saveSetting('mouse_wheel_action', val);
-              }
-            },
-          ),
-          _buildDropdownSettingTile<String>(
-            title: l10n.mouseMiddleClickTitle,
-            value: _mouseMiddleClickAction,
-            items: [
-              DropdownMenuItem(value: 'disabled', child: Text(l10n.mouseBtnDisabled)),
-              DropdownMenuItem(value: 'menu', child: Text(l10n.mouseBtnMenu)),
-              DropdownMenuItem(value: 'smart', child: Text(l10n.mouseBtnSmart)),
-              DropdownMenuItem(value: 'action', child: Text(l10n.mouseBtnAction)),
-            ],
-            onChanged: (val) {
-              if (val != null) {
-                setState(() => _mouseMiddleClickAction = val);
-                _saveSetting('mouse_middle_click_action', val);
-              }
-            },
-          ),
           _SettingsSliderTile(
             child: ListTile(
               title: Text(l10n.shortcutPadScaleTitle),
@@ -2629,6 +2648,77 @@ class _SettingsPageState extends State<SettingsPage> {
                 _saveSetting('drawer_position', val);
               }
             },
+          ),
+          _buildSettingSubGroupCard(
+            icon: Icons.mouse,
+            iconColor: Colors.amber,
+            title: l10n.mouseSettingsHeader,
+            children: [
+              _buildDropdownSettingTile<String>(
+                title: l10n.mapTapTravelTitle,
+                description: l10n.mapTapTravelSub,
+                value: _mapTapTravelMode,
+                items: [
+                  DropdownMenuItem(value: 'menu', child: Text(l10n.mapTapMenu)),
+                  DropdownMenuItem(value: 'always', child: Text(l10n.mapTapAlways)),
+                  DropdownMenuItem(value: 'after_scroll', child: Text(l10n.mapTapAfterScroll)),
+                  DropdownMenuItem(value: 'disabled', child: Text(l10n.mapTapDisabled)),
+                ],
+                onChanged: (val) {
+                  if (val != null) {
+                    setState(() => _mapTapTravelMode = val);
+                    _saveSetting('map_tap_travel_mode', val);
+                  }
+                },
+              ),
+              _buildDropdownSettingTile<String>(
+                title: l10n.mouseRightClickTitle,
+                value: _mouseRightClickAction,
+                items: [
+                  DropdownMenuItem(value: 'menu', child: Text(l10n.mouseBtnMenu)),
+                  DropdownMenuItem(value: 'smart', child: Text(l10n.mouseBtnSmart)),
+                  DropdownMenuItem(value: 'action', child: Text(l10n.mouseBtnAction)),
+                  DropdownMenuItem(value: 'disabled', child: Text(l10n.mouseBtnDisabled)),
+                ],
+                onChanged: (val) {
+                  if (val != null) {
+                    setState(() => _mouseRightClickAction = val);
+                    _saveSetting('mouse_right_click_action', val);
+                  }
+                },
+              ),
+              _buildDropdownSettingTile<String>(
+                title: l10n.mouseWheelTitle,
+                value: _mouseWheelAction,
+                items: [
+                  DropdownMenuItem(value: 'zoom', child: Text(l10n.mouseWheelZoom)),
+                  DropdownMenuItem(value: 'scroll', child: Text(l10n.mouseWheelScroll)),
+                  DropdownMenuItem(value: 'disabled', child: Text(l10n.mouseWheelDisabled)),
+                ],
+                onChanged: (val) {
+                  if (val != null) {
+                    setState(() => _mouseWheelAction = val);
+                    _saveSetting('mouse_wheel_action', val);
+                  }
+                },
+              ),
+              _buildDropdownSettingTile<String>(
+                title: l10n.mouseMiddleClickTitle,
+                value: _mouseMiddleClickAction,
+                items: [
+                  DropdownMenuItem(value: 'disabled', child: Text(l10n.mouseBtnDisabled)),
+                  DropdownMenuItem(value: 'menu', child: Text(l10n.mouseBtnMenu)),
+                  DropdownMenuItem(value: 'smart', child: Text(l10n.mouseBtnSmart)),
+                  DropdownMenuItem(value: 'action', child: Text(l10n.mouseBtnAction)),
+                ],
+                onChanged: (val) {
+                  if (val != null) {
+                    setState(() => _mouseMiddleClickAction = val);
+                    _saveSetting('mouse_middle_click_action', val);
+                  }
+                },
+              ),
+            ],
           ),
         ]),
       ),

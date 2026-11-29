@@ -614,7 +614,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dpadModeFCmd => 'F: Force fight';
 
   @override
-  String get mapTapTravelTitle => 'Action on Far Tap (Auto-Travel)';
+  String get mapTapTravelTitle => 'Action on Far Tap';
 
   @override
   String get mapTapTravelSub => 'Left-click also follows this tap setting.';
@@ -632,7 +632,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapTapDisabled => 'Disabled';
 
   @override
-  String get mouseSettingsHeader => 'Mouse Controls (PC / External Mouse)';
+  String get mouseSettingsHeader => 'Mouse Actions (When Mouse Connected)';
 
   @override
   String get mouseRightClickTitle => 'Right-Click Action';
@@ -1888,4 +1888,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ageGateExitApp => 'Exit App';
+
+  @override
+  String get screenGroupCamera => 'Camera & Scrolling';
+
+  @override
+  String get screenGroupPermInvent => 'Permanent Inventory';
+
+  @override
+  String get screenGroupAnimation => 'Animations & Effects';
 }

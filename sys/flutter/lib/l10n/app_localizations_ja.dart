@@ -605,7 +605,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dpadModeFCmd => 'F: 強制攻撃';
 
   @override
-  String get mapTapTravelTitle => '離れたマスのタップ時動作（自動移動）';
+  String get mapTapTravelTitle => '離れたマスのタップ時動作';
 
   @override
   String get mapTapTravelSub => '左クリックも指タップと同じ設定で動作します';
@@ -623,7 +623,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mapTapDisabled => '無効';
 
   @override
-  String get mouseSettingsHeader => 'マウス操作設定（PC・マウス接続時）';
+  String get mouseSettingsHeader => 'マウス動作設定(マウス接続時)';
 
   @override
   String get mouseRightClickTitle => '右クリック時の動作';
@@ -1838,4 +1838,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ageGateExitApp => 'アプリを終了';
+
+  @override
+  String get screenGroupCamera => 'カメラ・スクロール';
+
+  @override
+  String get screenGroupPermInvent => '常時表示インベントリ';
+
+  @override
+  String get screenGroupAnimation => 'アニメーション・演出';
 }

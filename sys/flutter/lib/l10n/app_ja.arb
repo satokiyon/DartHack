@@ -208,13 +208,13 @@
   "dpadModeCtrl": "^(Ctrl): 直進(分岐無視)",
   "dpadModeMCmd": "m: 拾わずに移動",
   "dpadModeFCmd": "F: 強制攻撃",
-  "mapTapTravelTitle": "離れたマスのタップ時動作（自動移動）",
+  "mapTapTravelTitle": "離れたマスのタップ時動作",
   "mapTapTravelSub": "左クリックも指タップと同じ設定で動作します",
   "mapTapMenu": "メニュー表示（移動・記号確認）",
   "mapTapAlways": "即時移動（常に有効）",
   "mapTapAfterScroll": "即時移動（スクロール・ズーム直後のみ）",
   "mapTapDisabled": "無効",
-  "mouseSettingsHeader": "マウス操作設定（PC・マウス接続時）",
+  "mouseSettingsHeader": "マウス動作設定(マウス接続時)",
   "mouseRightClickTitle": "右クリック時の動作",
   "mouseMiddleClickTitle": "中ボタン（ホイールクリック）の動作",
   "mouseWheelTitle": "マウスホイールの動作",
@@ -698,5 +698,8 @@
   "ageGateParentalTitle": "保護者の承認が必要です",
   "ageGateParentalBody": "保護者の承認が確認できないため、現在このアプリを利用できません。保護者の承認が完了した後、再度アプリを起動してください。",
   "ageGateOpenPlayStore": "Google Play を開く",
-  "ageGateExitApp": "アプリを終了"
+  "ageGateExitApp": "アプリを終了",
+  "screenGroupCamera": "カメラ・スクロール",
+  "screenGroupPermInvent": "常時表示インベントリ",
+  "screenGroupAnimation": "アニメーション・演出"
 }

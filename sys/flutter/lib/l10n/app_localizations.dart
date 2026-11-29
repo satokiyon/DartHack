@@ -1271,7 +1271,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapTapTravelTitle.
   ///
   /// In ja, this message translates to:
-  /// **'離れたマスのタップ時動作（自動移動）'**
+  /// **'離れたマスのタップ時動作'**
   String get mapTapTravelTitle;
 
   /// No description provided for @mapTapTravelSub.
@@ -1307,7 +1307,7 @@ abstract class AppLocalizations {
   /// No description provided for @mouseSettingsHeader.
   ///
   /// In ja, this message translates to:
-  /// **'マウス操作設定（PC・マウス接続時）'**
+  /// **'マウス動作設定(マウス接続時)'**
   String get mouseSettingsHeader;
 
   /// No description provided for @mouseRightClickTitle.
@@ -3559,6 +3559,24 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'アプリを終了'**
   String get ageGateExitApp;
+
+  /// No description provided for @screenGroupCamera.
+  ///
+  /// In ja, this message translates to:
+  /// **'カメラ・スクロール'**
+  String get screenGroupCamera;
+
+  /// No description provided for @screenGroupPermInvent.
+  ///
+  /// In ja, this message translates to:
+  /// **'常時表示インベントリ'**
+  String get screenGroupPermInvent;
+
+  /// No description provided for @screenGroupAnimation.
+  ///
+  /// In ja, this message translates to:
+  /// **'アニメーション・演出'**
+  String get screenGroupAnimation;
 }
 
 class _AppLocalizationsDelegate
