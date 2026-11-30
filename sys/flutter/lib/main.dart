@@ -237,9 +237,9 @@ class _MyHomePageState extends State<MyHomePage>
   double _currentScale = 1.0; // ピンチズームで設定された現在のズーム率を保持する状態変数
   TapDownDetails? _lastMapTapDownDetails; // マップタップ時の座標一時保持用
   final Map<int, ({Offset localPosition, int buttons})> _activeMouseButtonDowns = {}; // 右クリック・中ボタン押下状態管理用
-  String _cameraFollowMode = 'center'; // 'center': 常時センタリング, 'fixed': マップ固定・端スクロール
-  int _scrollMargin = 3;
-  int _scrollAmount = 3;
+  String _cameraFollowMode = MapCamera.defaultFollowMode(); // 'center': 常時センタリング, 'fixed': マップ固定・端スクロール
+  int _scrollMargin = MapCamera.defaultScrollMargin();
+  int _scrollAmount = MapCamera.defaultScrollAmount();
   int _cameraFocusX = -1; // フォーカスセル座標 (0..79)
   int _cameraFocusY = -1; // フォーカスセル座標 (0..20)
   bool _forceCameraReposition = true; // 強制再配置フラグ
@@ -530,9 +530,9 @@ class _MyHomePageState extends State<MyHomePage>
       if (!const ['menu', 'smart', 'action', 'disabled'].contains(_mouseMiddleClickAction)) {
         _mouseMiddleClickAction = 'disabled';
       }
-      _cameraFollowMode = prefs.getString('camera_follow_mode') ?? 'center';
-      _scrollMargin = prefs.getInt('scroll_margin') ?? 3;
-      _scrollAmount = prefs.getInt('scroll_amount') ?? 3;
+      _cameraFollowMode = prefs.getString('camera_follow_mode') ?? MapCamera.defaultFollowMode();
+      _scrollMargin = prefs.getInt('scroll_margin') ?? MapCamera.defaultScrollMargin();
+      _scrollAmount = prefs.getInt('scroll_amount') ?? MapCamera.defaultScrollAmount();
       _mapFixedMsgInsetMode = prefs.getString('map_fixed_msg_inset_mode') ?? 'auto';
       _mapFixedMsgAvoidFlip = prefs.getBool('map_fixed_msg_avoid_flip') ?? true;
       _mapAnimationEnabled = prefs.getBool('map_animation_enabled') ?? true;

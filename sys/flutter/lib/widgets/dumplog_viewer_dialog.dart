@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/dumplog_document.dart';
@@ -41,7 +43,7 @@ class _DumplogViewerDialogState extends State<DumplogViewerDialog> {
   String? _errorMessage;
   final Map<int, bool> _expandedMap = {};
   bool _isCloseButtonFocused = false;
-  bool _usePhysicalKeyboardNotation = false;
+  bool _usePhysicalKeyboardNotation = !kIsWeb && Platform.isWindows;
   bool _copiedFeedback = false;
   Timer? _copiedResetTimer;
 
@@ -50,11 +52,15 @@ class _DumplogViewerDialogState extends State<DumplogViewerDialog> {
     super.initState();
     _scrollController = ScrollController();
     _focusNode = FocusNode();
+    final defaultNotation = !kIsWeb && Platform.isWindows;
     if (widget.usePhysicalKeyboardNotation != null) {
       _usePhysicalKeyboardNotation = widget.usePhysicalKeyboardNotation!;
     } else if (AppPrefs.instance != null) {
       _usePhysicalKeyboardNotation =
-          AppPrefs.instance!.getBool('use_physical_keyboard_notation') ?? false;
+          AppPrefs.instance!.getBool('use_physical_keyboard_notation') ??
+              defaultNotation;
+    } else {
+      _usePhysicalKeyboardNotation = defaultNotation;
     }
 
     if (widget.initialDocument != null) {

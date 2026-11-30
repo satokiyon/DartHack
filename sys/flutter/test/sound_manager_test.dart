@@ -467,8 +467,19 @@ void main() {
       // 元に戻す
       await manager.setMuted(false);
       await manager.setBgmEnabled(true);
-      await manager.setBgmVolume(0.5);
-      await manager.setSeVolume(0.8);
+      await manager.setBgmVolume(SoundManager.defaultBgmVolume);
+      await manager.setSeVolume(SoundManager.defaultSeVolume);
+    });
+
+    test('syncFromPrefs applies default volumes when prefs are empty', () async {
+      final manager = SoundManager.instance;
+      await AppPrefs.setMockInitialValues({});
+
+      await manager.syncFromPrefs();
+
+      expect(manager.bgmVolume, 0.8);
+      expect(manager.seVolume, 0.6);
+      expect(manager.ambienceVolume, 0.6);
     });
 
     test('SoundManager debounces rapid same SE events within 60ms', () async {

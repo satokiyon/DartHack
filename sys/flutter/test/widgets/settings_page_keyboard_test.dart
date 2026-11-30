@@ -622,17 +622,28 @@ void main() {
         equals(Colors.amberAccent.withValues(alpha: 0.25)),
       );
 
-      // 左右キーで値が変更できること（右キーを押す）
-      expect(find.textContaining('常時センタリング'), findsOneWidget);
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pumpAndSettle();
-      // 'fixed'（マップ固定）に切り替わっていること
-      expect(find.textContaining('マップ固定'), findsOneWidget);
+      // 左右キーで値が変更できること（Windows は 'fixed' 開始、それ以外は 'center' 開始）
+      if (Platform.isWindows) {
+        expect(find.textContaining('マップ固定'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('常時センタリング'), findsOneWidget);
 
-      // 左キーを押すと元の 'center'（常時センタリング）に戻ること
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
-      await tester.pumpAndSettle();
-      expect(find.textContaining('常時センタリング'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('マップ固定'), findsOneWidget);
+      } else {
+        expect(find.textContaining('常時センタリング'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        // 'fixed'（マップ固定）に切り替わっていること
+        expect(find.textContaining('マップ固定'), findsOneWidget);
+
+        // 左キーを押すと元の 'center'（常時センタリング）に戻ること
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('常時センタリング'), findsOneWidget);
+      }
 
       // Enter キーを押すと選択ダイアログが表示されること
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -825,39 +836,62 @@ void main() {
       );
       expect(dialogItemFinders, findsNWidgets(2)); // 'center' と 'fixed'
 
-      // 初期フォーカス（'center'）の背景色がアンバー色（alpha: 0.35）であること
+      // ダイアログ内の選択肢コンテナ（1番目: 'center', 2番目: 'fixed'）
       final firstItemContainer = find.descendant(
         of: dialogItemFinders.first,
         matching: find.byType(AnimatedContainer),
       ).first;
-      final firstDecor = tester.widget<AnimatedContainer>(firstItemContainer).decoration as BoxDecoration?;
-      expect(firstDecor?.color, equals(Colors.amberAccent.withValues(alpha: 0.35)));
-
-      // 2番目のアイテム（'fixed'）の背景色は透明であること
       final secondItemContainer = find.descendant(
         of: dialogItemFinders.last,
         matching: find.byType(AnimatedContainer),
       ).first;
-      final secondDecor = tester.widget<AnimatedContainer>(secondItemContainer).decoration as BoxDecoration?;
-      expect(secondDecor?.color, equals(Colors.transparent));
 
-      // 下キー（ArrowDown）を押下 -> 2番目のアイテムへフォーカス移動
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-      await tester.pumpAndSettle();
+      if (Platform.isWindows) {
+        // Windows は 'fixed'（2番目）が初期フォーカス
+        final firstDecor = tester.widget<AnimatedContainer>(firstItemContainer).decoration as BoxDecoration?;
+        final secondDecor = tester.widget<AnimatedContainer>(secondItemContainer).decoration as BoxDecoration?;
+        expect(firstDecor?.color, equals(Colors.transparent));
+        expect(secondDecor?.color, equals(Colors.amberAccent.withValues(alpha: 0.35)));
 
-      // 移動先（'fixed'）の背景色がアンバー色になり、移動元（'center'）は透明に戻ること！
-      final firstDecorAfter = tester.widget<AnimatedContainer>(firstItemContainer).decoration as BoxDecoration?;
-      final secondDecorAfter = tester.widget<AnimatedContainer>(secondItemContainer).decoration as BoxDecoration?;
-      expect(firstDecorAfter?.color, equals(Colors.transparent));
-      expect(secondDecorAfter?.color, equals(Colors.amberAccent.withValues(alpha: 0.35)));
+        // 上キー（ArrowUp）を押下 -> 1番目のアイテムへフォーカス移動
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+        await tester.pumpAndSettle();
 
-      // Enter キーを押下 -> 選択中の 'fixed' が決定されてダイアログが閉じる
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-      expect(find.byType(SimpleDialog), findsNothing);
+        final firstDecorAfter = tester.widget<AnimatedContainer>(firstItemContainer).decoration as BoxDecoration?;
+        final secondDecorAfter = tester.widget<AnimatedContainer>(secondItemContainer).decoration as BoxDecoration?;
+        expect(firstDecorAfter?.color, equals(Colors.amberAccent.withValues(alpha: 0.35)));
+        expect(secondDecorAfter?.color, equals(Colors.transparent));
 
-      // 設定値が「マップ固定」に変更されていること
-      expect(find.textContaining('マップ固定'), findsOneWidget);
+        // Enter キーを押下 -> 選択中の 'center' が決定されてダイアログが閉じる
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(find.byType(SimpleDialog), findsNothing);
+        expect(find.textContaining('常時センタリング'), findsOneWidget);
+      } else {
+        // 非 Windows は 'center'（1番目）が初期フォーカス
+        final firstDecor = tester.widget<AnimatedContainer>(firstItemContainer).decoration as BoxDecoration?;
+        final secondDecor = tester.widget<AnimatedContainer>(secondItemContainer).decoration as BoxDecoration?;
+        expect(firstDecor?.color, equals(Colors.amberAccent.withValues(alpha: 0.35)));
+        expect(secondDecor?.color, equals(Colors.transparent));
+
+        // 下キー（ArrowDown）を押下 -> 2番目のアイテムへフォーカス移動
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pumpAndSettle();
+
+        // 移動先（'fixed'）の背景色がアンバー色になり、移動元（'center'）は透明に戻ること！
+        final firstDecorAfter = tester.widget<AnimatedContainer>(firstItemContainer).decoration as BoxDecoration?;
+        final secondDecorAfter = tester.widget<AnimatedContainer>(secondItemContainer).decoration as BoxDecoration?;
+        expect(firstDecorAfter?.color, equals(Colors.transparent));
+        expect(secondDecorAfter?.color, equals(Colors.amberAccent.withValues(alpha: 0.35)));
+
+        // Enter キーを押下 -> 選択中の 'fixed' が決定されてダイアログが閉じる
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expect(find.byType(SimpleDialog), findsNothing);
+
+        // 設定値が「マップ固定」に変更されていること
+        expect(find.textContaining('マップ固定'), findsOneWidget);
+      }
     });
 
     testWidgets('valueがnullのプルダウン（一括フォント変更）でもダイアログの先頭アイテムが初期フォーカスされ上下キーで追従すること', (tester) async {
@@ -925,6 +959,8 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('Open Settings'));
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pumpAndSettle();
 
       // 「画面表示設定」カードを展開

@@ -342,5 +342,19 @@ void main() {
       expect(finalScreenY, closeTo(viewH * 0.4, 0.01));
     });
   });
+
+  group('MapCamera platform default settings', () {
+    test('Windows 版はマップ固定・スクロールマージン 5・スクロール量 5 を返す', () {
+      expect(MapCamera.defaultFollowMode(isWindows: true), 'fixed');
+      expect(MapCamera.defaultScrollMargin(isWindows: true), 5);
+      expect(MapCamera.defaultScrollAmount(isWindows: true), 5);
+    });
+
+    test('非 Windows 版（Android 等）は常時センタリング・スクロールマージン 3・スクロール量 3 を返す', () {
+      expect(MapCamera.defaultFollowMode(isWindows: false), 'center');
+      expect(MapCamera.defaultScrollMargin(isWindows: false), 3);
+      expect(MapCamera.defaultScrollAmount(isWindows: false), 3);
+    });
+  });
 }
 

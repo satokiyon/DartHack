@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/topten_entry.dart';
@@ -626,18 +628,22 @@ class _ScoreboardDialogState extends State<ScoreboardDialog> {
   late final FocusNode _focusNode;
   final GlobalKey<TopTenWidgetState> _topTenKey = GlobalKey<TopTenWidgetState>();
   bool _isCloseButtonFocused = false;
-  bool _usePhysicalKeyboardNotation = false;
+  bool _usePhysicalKeyboardNotation = !kIsWeb && Platform.isWindows;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController();
     _focusNode = FocusNode();
+    final defaultNotation = !kIsWeb && Platform.isWindows;
     if (widget.usePhysicalKeyboardNotation != null) {
       _usePhysicalKeyboardNotation = widget.usePhysicalKeyboardNotation!;
     } else if (AppPrefs.instance != null) {
       _usePhysicalKeyboardNotation =
-          AppPrefs.instance!.getBool('use_physical_keyboard_notation') ?? false;
+          AppPrefs.instance!.getBool('use_physical_keyboard_notation') ??
+              defaultNotation;
+    } else {
+      _usePhysicalKeyboardNotation = defaultNotation;
     }
   }
 

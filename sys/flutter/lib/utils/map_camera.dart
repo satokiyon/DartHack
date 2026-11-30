@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// マップ固定モード（Fixed Map Mode）における 1 軸分のカメラ平行移動量および
@@ -7,6 +9,26 @@ import 'package:flutter/material.dart';
 /// 座標系: screen = canvas * scale + t
 /// （キャンバス上の座標 canvas に scale を掛け、平行移動量 t を加えたものが画面座標 screen となる）
 class MapCamera {
+  /// カメラ追従モードのプラットフォーム別デフォルト値。
+  /// Windows 版はマップ固定 (`'fixed'`)、それ以外は常時センタリング (`'center'`)。
+  static String defaultFollowMode({bool? isWindows}) {
+    final win = isWindows ?? (!kIsWeb && Platform.isWindows);
+    return win ? 'fixed' : 'center';
+  }
+
+  /// スクロールマージンのプラットフォーム別デフォルト値。
+  /// Windows 版は 5、それ以外は 3。
+  static int defaultScrollMargin({bool? isWindows}) {
+    final win = isWindows ?? (!kIsWeb && Platform.isWindows);
+    return win ? 5 : 3;
+  }
+
+  /// スクロール量のプラットフォーム別デフォルト値。
+  /// Windows 版は 5、それ以外は 3。
+  static int defaultScrollAmount({bool? isWindows}) {
+    final win = isWindows ?? (!kIsWeb && Platform.isWindows);
+    return win ? 5 : 3;
+  }
   /// 1 軸分の新しい平行移動量 `t` を算出する。
   ///
   /// [viewStart]: 実効ビューポートの開始座標（X軸なら left, Y軸なら top）

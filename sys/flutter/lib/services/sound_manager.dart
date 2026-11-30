@@ -187,9 +187,14 @@ class SoundManager {
   @visibleForTesting
   bool get ambienceWasPlayingBeforeBackground => _ambienceWasPlayingBeforeBackground;
 
-  double _seVolume = 0.8;
-  double _bgmVolume = 0.5;
-  double _ambienceVolume = 0.6;
+  /// 各音量のデフォルト値
+  static const double defaultBgmVolume = 0.8;
+  static const double defaultSeVolume = 0.6;
+  static const double defaultAmbienceVolume = 0.6;
+
+  double _seVolume = defaultSeVolume;
+  double _bgmVolume = defaultBgmVolume;
+  double _ambienceVolume = defaultAmbienceVolume;
   double _voiceVolume = 0.8;
   bool _muted = false;
   bool _bgmEnabled = true;
@@ -223,9 +228,9 @@ class SoundManager {
 
     try {
       final prefs = await AppPrefs.getInstance();
-      _seVolume = prefs.getDouble('sound_se_volume') ?? 0.8;
-      _bgmVolume = prefs.getDouble('sound_bgm_volume') ?? 0.5;
-      _ambienceVolume = prefs.getDouble('sound_ambience_volume') ?? 0.6;
+      _seVolume = prefs.getDouble('sound_se_volume') ?? defaultSeVolume;
+      _bgmVolume = prefs.getDouble('sound_bgm_volume') ?? defaultBgmVolume;
+      _ambienceVolume = prefs.getDouble('sound_ambience_volume') ?? defaultAmbienceVolume;
       _voiceVolume = prefs.getDouble('sound_voice_volume') ?? 0.8;
       _muted = prefs.getBool('sound_muted') ?? false;
       _bgmEnabled = prefs.getBool('sound_bgm_enabled') ?? true;
@@ -1117,9 +1122,9 @@ class SoundManager {
     final bgmEnabled = prefs.getBool('sound_bgm_enabled') ?? true;
     final seEnabled = prefs.getBool('sound_se_enabled') ?? true;
     final ambEnabled = prefs.getBool('sound_ambience_enabled') ?? true;
-    final bgmVol = prefs.getDouble('sound_bgm_volume') ?? 0.5;
-    final seVol = prefs.getDouble('sound_se_volume') ?? 0.8;
-    final ambVol = prefs.getDouble('sound_ambience_volume') ?? 0.6;
+    final bgmVol = prefs.getDouble('sound_bgm_volume') ?? defaultBgmVolume;
+    final seVol = prefs.getDouble('sound_se_volume') ?? defaultSeVolume;
+    final ambVol = prefs.getDouble('sound_ambience_volume') ?? defaultAmbienceVolume;
 
     await setMuted(muted);
     await setBgmEnabled(bgmEnabled);

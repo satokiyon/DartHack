@@ -222,7 +222,11 @@ void main() {
         MaterialApp(
           locale: const Locale('ja'),
           home: Scaffold(
-            body: ScoreDetailDialog(entry: entryWithDump, isJp: true),
+            body: ScoreDetailDialog(
+              entry: entryWithDump,
+              isJp: true,
+              usePhysicalKeyboardNotation: false,
+            ),
           ),
         ),
       );
@@ -255,7 +259,11 @@ void main() {
         MaterialApp(
           locale: const Locale('ja'),
           home: Scaffold(
-            body: ScoreDetailDialog(entry: entryNoDump, isJp: true),
+            body: ScoreDetailDialog(
+              entry: entryNoDump,
+              isJp: true,
+              usePhysicalKeyboardNotation: false,
+            ),
           ),
         ),
       );
@@ -263,6 +271,36 @@ void main() {
 
       expect(find.text('ダンプを見る'), findsNothing);
       expect(find.text('閉じる'), findsOneWidget);
+    });
+
+    testWidgets('ScoreDetailDialog は設定未保存時にプラットフォーム別デフォルトのキー表記を適用すること', (tester) async {
+      final entryWithDump = TopTenEntry(
+        rank: 1,
+        score: '500',
+        nameAndProfile: 'Taro ワルキューレ/ドワーフ/女/秩序',
+        details: const ['ジャッカルに殺された'],
+        isCurrent: true,
+        xlog: sampleXlog,
+        dumplogPath: dumpFile.path,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: ScoreDetailDialog(entry: entryWithDump, isJp: true),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      if (Platform.isWindows) {
+        expect(find.text('d:ダンプを見る'), findsOneWidget);
+        expect(find.text('Esc:閉じる'), findsOneWidget);
+      } else {
+        expect(find.text('ダンプを見る'), findsOneWidget);
+        expect(find.text('閉じる'), findsOneWidget);
+      }
     });
 
     testWidgets('ScoreDetailDialog で d キーにより DumplogViewerDialog が開き Esc で閉じられること', (tester) async {

@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'dart:math' as math;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/topten_entry.dart';
@@ -31,7 +33,7 @@ class _ScoreDetailDialogState extends State<ScoreDetailDialog> {
   late final ScrollController _scrollController;
   late final FocusNode _focusNode;
   _DetailFooterFocus _footerFocus = _DetailFooterFocus.none;
-  bool _usePhysicalKeyboardNotation = false;
+  bool _usePhysicalKeyboardNotation = !kIsWeb && Platform.isWindows;
 
   bool get _hasDumplog =>
       widget.entry.dumplogPath != null && widget.entry.dumplogPath!.isNotEmpty;
@@ -58,11 +60,15 @@ class _ScoreDetailDialogState extends State<ScoreDetailDialog> {
     super.initState();
     _scrollController = ScrollController();
     _focusNode = FocusNode();
+    final defaultNotation = !kIsWeb && Platform.isWindows;
     if (widget.usePhysicalKeyboardNotation != null) {
       _usePhysicalKeyboardNotation = widget.usePhysicalKeyboardNotation!;
     } else if (AppPrefs.instance != null) {
       _usePhysicalKeyboardNotation =
-          AppPrefs.instance!.getBool('use_physical_keyboard_notation') ?? false;
+          AppPrefs.instance!.getBool('use_physical_keyboard_notation') ??
+              defaultNotation;
+    } else {
+      _usePhysicalKeyboardNotation = defaultNotation;
     }
   }
 

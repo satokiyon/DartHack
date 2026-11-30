@@ -12,6 +12,7 @@ import 'models/ext_cmd_entry.dart';
 import 'nethack_cmd_panel.dart';
 import 'nethack_ffi.dart';
 import 'utils/defaults_helper.dart';
+import 'utils/map_camera.dart';
 import 'utils/scale_clamp.dart';
 import 'widgets/shortcut_edit_dialog.dart';
 import 'l10n/app_localizations.dart';
@@ -138,7 +139,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _adFeaturesEnabled = true;
   bool _adFeatureNewLevelRest = true;
   bool _adFeatureExitHighlight = true;
-  bool _usePhysicalKeyboardNotation = false;
+  bool _usePhysicalKeyboardNotation = Platform.isWindows;
   int _screenMode = 0; // 0: 通常, 1: イマーシブ
   double _padOpacity = 0.8;
   double _dpadScale = 1.0;
@@ -166,9 +167,9 @@ class _SettingsPageState extends State<SettingsPage> {
   String _mouseRightClickAction = 'menu';
   String _mouseWheelAction = 'zoom';
   String _mouseMiddleClickAction = 'disabled';
-  String _cameraFollowMode = 'center';
-  int _scrollMargin = 3;
-  int _scrollAmount = 3;
+  String _cameraFollowMode = MapCamera.defaultFollowMode();
+  int _scrollMargin = MapCamera.defaultScrollMargin();
+  int _scrollAmount = MapCamera.defaultScrollAmount();
   String _mapFixedMsgInsetMode = 'auto';
   bool _mapFixedMsgAvoidFlip = true;
   bool _optPermInvent = false;
@@ -183,11 +184,11 @@ class _SettingsPageState extends State<SettingsPage> {
   // サウンド設定
   bool _soundMasterEnabled = true;
   bool _soundBgmEnabled = true;
-  double _soundBgmVolume = 0.5;
+  double _soundBgmVolume = SoundManager.defaultBgmVolume;
   bool _soundSeEnabled = true;
-  double _soundSeVolume = 0.8;
+  double _soundSeVolume = SoundManager.defaultSeVolume;
   bool _soundAmbienceEnabled = true;
-  double _soundAmbienceVolume = 0.6;
+  double _soundAmbienceVolume = SoundManager.defaultAmbienceVolume;
 
   // defaults.nh 連動ゲームオプション
   int _optTutorialMode = 0;
@@ -411,9 +412,9 @@ class _SettingsPageState extends State<SettingsPage> {
           prefs.getBool('use_physical_keyboard_notation') ?? Platform.isWindows;
       final screenModeRaw = prefs.getInt('screen_mode');
       _screenMode = (screenModeRaw == 1) ? 1 : 0;
-      _cameraFollowMode = prefs.getString('camera_follow_mode') ?? 'center';
-      _scrollMargin = prefs.getInt('scroll_margin') ?? 3;
-      _scrollAmount = prefs.getInt('scroll_amount') ?? 3;
+      _cameraFollowMode = prefs.getString('camera_follow_mode') ?? MapCamera.defaultFollowMode();
+      _scrollMargin = prefs.getInt('scroll_margin') ?? MapCamera.defaultScrollMargin();
+      _scrollAmount = prefs.getInt('scroll_amount') ?? MapCamera.defaultScrollAmount();
       _mapFixedMsgInsetMode = prefs.getString('map_fixed_msg_inset_mode') ?? 'auto';
       _mapFixedMsgAvoidFlip = prefs.getBool('map_fixed_msg_avoid_flip') ?? true;
       _mapAnimationEnabled = prefs.getBool('map_animation_enabled') ?? true;
@@ -492,11 +493,11 @@ class _SettingsPageState extends State<SettingsPage> {
       // サウンド設定のロード
       _soundMasterEnabled = !(prefs.getBool('sound_muted') ?? false);
       _soundBgmEnabled = prefs.getBool('sound_bgm_enabled') ?? true;
-      _soundBgmVolume = prefs.getDouble('sound_bgm_volume') ?? 0.5;
+      _soundBgmVolume = prefs.getDouble('sound_bgm_volume') ?? SoundManager.defaultBgmVolume;
       _soundSeEnabled = prefs.getBool('sound_se_enabled') ?? true;
-      _soundSeVolume = prefs.getDouble('sound_se_volume') ?? 0.8;
+      _soundSeVolume = prefs.getDouble('sound_se_volume') ?? SoundManager.defaultSeVolume;
       _soundAmbienceEnabled = prefs.getBool('sound_ambience_enabled') ?? true;
-      _soundAmbienceVolume = prefs.getDouble('sound_ambience_volume') ?? 0.6;
+      _soundAmbienceVolume = prefs.getDouble('sound_ambience_volume') ?? SoundManager.defaultAmbienceVolume;
 
       // ゲームオプション (defaults.nh 連動) のロード
       _optTutorialMode = prefs.getInt('nh_opt_tutorial_mode') ?? 0;
@@ -3383,9 +3384,9 @@ class _SettingsPageState extends State<SettingsPage> {
     await SoundManager.instance.setBgmEnabled(true);
     await SoundManager.instance.setSeEnabled(true);
     await SoundManager.instance.setAmbienceEnabled(true);
-    await SoundManager.instance.setBgmVolume(0.5);
-    await SoundManager.instance.setSeVolume(0.8);
-    await SoundManager.instance.setAmbienceVolume(0.6);
+    await SoundManager.instance.setBgmVolume(SoundManager.defaultBgmVolume);
+    await SoundManager.instance.setSeVolume(SoundManager.defaultSeVolume);
+    await SoundManager.instance.setAmbienceVolume(SoundManager.defaultAmbienceVolume);
 
     await _loadAllSettings();
     _syncNativeKeySettings();
