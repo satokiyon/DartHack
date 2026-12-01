@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-01. */
 /* $NHDT-Header: NetHack 5.0 decl.h 2026/10/18_12:54:26 NetHack-5.0:1.415 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2007. */
@@ -928,6 +928,9 @@ struct instance_globals_s {
     /* vision.c */
     int seethru; /* 'bubble' debugging: clouds and water don't block light */
 
+    /* display.c */
+    long stored_4bit_valuemask, stored_4bit_removalmask;
+
     boolean havestate;
 };
 
@@ -1316,6 +1319,12 @@ struct const_globals {
     const struct monst zeromonst;  /* used to zero out a struct monst */
     const anything zeroany;        /* used to zero out union any */
     const NhRect zeroNhRect;       /* used to zero out NhRect */
+    const size_t coordxy_bits;     /* number of bits in coordxy type */
+    const coordxy coordxy_mask;    /* holds mask of coordxy type (all 1's) */
+    const size_t long_bits;        /* number of bits in long type */
+    const long long_mask;          /* holds mask of long type (all 1's) */
+    const size_t int_bits;         /* number of bits in int type */
+    const int int_mask;            /* holds mask of int type (all 1's) */
 };
 
 extern const struct const_globals cg;
