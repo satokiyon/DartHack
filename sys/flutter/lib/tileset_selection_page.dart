@@ -5,6 +5,7 @@ import 'utils/app_prefs.dart';
 import 'l10n/app_localizations.dart';
 import 'models/tileset_info.dart';
 import 'services/tileset_manager.dart';
+import 'utils/responsive_window_layout.dart';
 
 /// タイルセットの比較・選択・カスタム追加画面
 class TilesetSelectionPage extends StatefulWidget {
@@ -198,7 +199,14 @@ class _TilesetSelectionPageState extends State<TilesetSelectionPage> {
             ],
           ),
           body: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+            padding: ResponsiveWindowLayout.computeCenteredListPadding(
+              screenSize: MediaQuery.sizeOf(context),
+              maxContentWidth: 760.0,
+              fontScale: ResponsiveWindowLayout.effectiveUiFontScale(context),
+              baseHorizontalPadding: 16.0,
+              top: 12.0,
+              bottom: 12.0,
+            ),
             itemCount: tilesets.length + 1, // +1 は上部のインポートカード
             separatorBuilder: (context, index) => const SizedBox(height: 12),
             itemBuilder: (context, index) {

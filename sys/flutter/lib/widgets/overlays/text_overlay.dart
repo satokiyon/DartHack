@@ -1,9 +1,11 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/text_formatter.dart';
 import '../../utils/dialog_header_helper.dart';
+import '../../utils/responsive_window_layout.dart';
 import '../../models/tombstone_data.dart';
 import '../../models/topten_entry.dart';
 import '../tombstone_widget.dart';
@@ -375,15 +377,202 @@ class TextOverlayState extends State<TextOverlay> {
     return rawText.substring(spacesToRemove).trimRight();
   }
 
+  List<String> _dedentTombstoneForMeasure(List<String> source) {
+    int? minSpaces;
+    for (final line in source) {
+      if (line.trim().isEmpty) continue;
+      int count = 0;
+      while (count < line.length && line.codeUnitAt(count) == 0x20) {
+        count++;
+      }
+      if (minSpaces == null || count < minSpaces) {
+        minSpaces = count;
+      }
+    }
+    if (minSpaces == null || minSpaces <= 0) return source;
+    final cut = minSpaces;
+    return source
+        .map((line) => line.length >= cut ? line.substring(cut) : line.trimLeft())
+        .toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isJp = _cachedIsJp ?? (Localizations.localeOf(context).languageCode == 'ja');
+    final screenSize = MediaQuery.sizeOf(context);
+    final shouldConstrain = ResponsiveWindowLayout.shouldConstrainWidth(screenSize);
+    final uiScale = ResponsiveWindowLayout.effectiveUiFontScale(context);
+    final menuScale = FontManager.instance.menuFontSize / 14.0;
+    final menuTextScaler = TextScaler.linear(menuScale);
+
+    final isTombstone = widget.textLines.length >= 13 &&
+        ((widget.textLines.any((line) => line.contains('REST')) &&
+            widget.textLines.any((line) => line.contains('PEACE'))) ||
+        widget.textLines.any((line) => line.contains('REST    \\')));
+
+    final hasAnyTile = widget.useTiles &&
+        widget.tileImage != null &&
+        widget.textTiles.any((t) => t >= 0);
+
+    bool shouldReformat = false;
+    if (!isTombstone && !_cachedIsTopTen) {
+      // 1. Cコアからの明示的なプレーンテキスト種別フラグ判定
+      // PLAIN_TEXT_QUEST = 2 (クエスト文章), PLAIN_TEXT_DATABASE = 3 (データベース検索結果)
+      if (widget.plainType == 2 || widget.plainType == 3) {
+        shouldReformat = true;
+      } else {
+        // 2. 先頭10行のスキャンによるオプトイン判定 (小説、歴史、ライセンスのみ)
+        for (int i = 0; i < widget.textLines.length && i < 10; i++) {
+          final l = widget.textLines[i].trim();
+
+          // 小説 (tribute / tribute_jp)
+          if (l.contains('Terry Pratchett') ||
+              l.contains('テリー・プラチェット 著') ||
+              l.contains('『魔法の色』')) {
+            shouldReformat = true;
+            break;
+          }
+
+          // 一般ヘルプのうち「NetHack の簡易な歴史」と「NetHack ライセンス」
+          if (l.contains('NetHack 5.0 版履歴ファイル') ||
+              l.contains('NetHack History file for release') ||
+              l.contains('見よ、定命の者よ。NetHackの起源を') ||
+              l.contains('Behold, mortal, the origins of NetHack') ||
+              l.contains('NETHACK GENERAL PUBLIC LICENSE') ||
+              l.contains('NetHack General Public License')) {
+            shouldReformat = true;
+            break;
+          }
+        }
+      }
+    }
+
+    final displayLines = shouldReformat
+        ? TextFormatter.reformatLines(widget.textLines)
+        : widget.textLines;
+
+    int minLeadingSpaces = 999;
+    if (!isTombstone && !_cachedIsTopTen) {
+      for (final line in displayLines) {
+        final trimmed = line.trim();
+        if (trimmed.isEmpty || RegExp(r'^[-=\s]+$').hasMatch(trimmed)) continue;
+        if (DialogHeaderHelper.isDialogTitleHeader(line)) continue;
+
+        int spaces = 0;
+        while (spaces < line.length && line[spaces] == ' ') {
+          spaces++;
+        }
+        if (spaces < minLeadingSpaces) {
+          minLeadingSpaces = spaces;
+        }
+      }
+      if (minLeadingSpaces == 999) minLeadingSpaces = 0;
+    } else {
+      minLeadingSpaces = 0;
+    }
+
+    double? constrainedCardWidth;
+    if (shouldConstrain) {
+      final safetyMargin = ResponsiveWindowLayout.safetyMarginForFont(menuScale);
+      if (isTombstone) {
+        if (widget.tombstoneDisplayMode == 0) {
+          final preferred = ResponsiveWindowLayout.scaleWidthForFont(
+            482.0,
+            uiScale,
+            minScale: 1.0,
+            maxScale: 1.2,
+          );
+          constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
+            screenSize: screenSize,
+            preferredWidth: preferred,
+            minWidth: 360.0,
+            maxWidth: 560.0,
+            outerHorizontalMargin: 32.0,
+          );
+        } else {
+          final dedentedTombLines = _dedentTombstoneForMeasure(widget.textLines);
+          final maxLineWidth = ResponsiveWindowLayout.measureMaxLineWidth(
+            lines: dedentedTombLines,
+            style: FontManager.platformMonospaceStyle(
+              fontSize: 13,
+              height: 1.25,
+              color: Colors.white,
+            ),
+            textScaler: menuTextScaler,
+            context: context,
+          );
+          constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
+            screenSize: screenSize,
+            preferredWidth: maxLineWidth + 48.0 + safetyMargin,
+            minWidth: ResponsiveWindowLayout.scaleWidthForFont(360.0, uiScale),
+            maxWidth: screenSize.width * 0.92,
+            outerHorizontalMargin: 32.0,
+          );
+        }
+      } else if (_cachedIsTopTen) {
+        constrainedCardWidth = ResponsiveWindowLayout.computeFixedMaxWidth(
+          screenSize: screenSize,
+          maxWidth: 640.0,
+          fontScale: math.max(menuScale, uiScale),
+          outerHorizontalMargin: 32.0,
+        );
+      } else {
+        final measuredLines = displayLines
+            .map((line) => _adjustTextIndent(line, minLeadingSpaces))
+            .where((line) => line.isNotEmpty);
+        final hasTitleHeader = displayLines.any(DialogHeaderHelper.isDialogTitleHeader);
+        final maxLineWidth = ResponsiveWindowLayout.measureMaxLineWidth(
+          lines: measuredLines,
+          style: FontManager.instance.getStyle(
+            FontTarget.menu,
+            color: Colors.white,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            height: 1.35,
+          ),
+          textScaler: menuTextScaler,
+          context: context,
+        );
+        // 実消費クローム: Card(24)+Border(2)+ContainerPadding(20)=46px (タイル有+30px、タイトルバッジ有は最小88px)
+        final actualChrome = math.max(
+          46.0 + (hasAnyTile ? 30.0 : 0.0),
+          hasTitleHeader ? 88.0 : 0.0,
+        );
+        final horizontalChrome = actualChrome + safetyMargin;
+        if (shouldReformat) {
+          constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
+            screenSize: screenSize,
+            preferredWidth: maxLineWidth + horizontalChrome,
+            minWidth: ResponsiveWindowLayout.scaleWidthForFont(
+              420.0,
+              math.max(menuScale, uiScale),
+            ),
+            maxWidth: ResponsiveWindowLayout.scaleWidthForFont(740.0, menuScale),
+            outerHorizontalMargin: 32.0,
+          );
+        } else {
+          constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
+            screenSize: screenSize,
+            preferredWidth: maxLineWidth + horizontalChrome,
+            minWidth: ResponsiveWindowLayout.scaleWidthForFont(380.0, uiScale),
+            maxWidth: screenSize.width * 0.92,
+            outerHorizontalMargin: 32.0,
+          );
+        }
+      }
+    }
+
     return Positioned.fill(
       child: Container(
         color: Colors.black.withValues(alpha: 0.92),
         padding: EdgeInsets.fromLTRB(16, 16, 16, widget.bottomInset),
-        child: Card(
+        child: Align(
+          alignment: Alignment.center,
+          child: SizedBox(
+            width: constrainedCardWidth ?? double.infinity,
+            height: double.infinity,
+            child: Card(
           margin: EdgeInsets.zero,
           color: const Color(0xFF12161D),
           elevation: 12,
@@ -399,14 +588,9 @@ class TextOverlayState extends State<TextOverlay> {
                 Expanded(
                   child: MediaQuery(
                     data: MediaQuery.of(context).copyWith(
-                      textScaler: TextScaler.linear(FontManager.instance.menuFontSize / 14.0),
+                      textScaler: menuTextScaler,
                     ),
                     child: () {
-                    final isTombstone = widget.textLines.length >= 13 &&
-                        ((widget.textLines.any((line) => line.contains('REST')) &&
-                            widget.textLines.any((line) => line.contains('PEACE'))) ||
-                        widget.textLines.any((line) => line.contains('REST    \\')));
-
                     if (isTombstone) {
                       if (widget.tombstoneDisplayMode == 0) {
                         final data = TombstoneData.parse(widget.textLines);
@@ -435,60 +619,6 @@ class TextOverlayState extends State<TextOverlay> {
                         unrecordedMessage: _cachedUnrecordedMessage,
                       );
                     }
-
-                    final hasAnyTile = widget.useTiles && widget.tileImage != null && widget.textTiles.any((t) => t >= 0);
-
-                    bool shouldReformat = false;
-
-                    // 1. Cコアからの明示的なプレーンテキスト種別フラグ判定
-                    // PLAIN_TEXT_QUEST = 2 (クエスト文章), PLAIN_TEXT_DATABASE = 3 (データベース検索結果)
-                    if (widget.plainType == 2 || widget.plainType == 3) {
-                      shouldReformat = true;
-                    } else {
-                      // 2. 先頭10行のスキャンによるオプトイン判定 (小説、歴史、ライセンスのみ)
-                      for (int i = 0; i < widget.textLines.length && i < 10; i++) {
-                        final l = widget.textLines[i].trim();
-
-                        // 小説 (tribute / tribute_jp)
-                        if (l.contains('Terry Pratchett') ||
-                            l.contains('テリー・プラチェット 著') ||
-                            l.contains('『魔法の色』')) {
-                          shouldReformat = true;
-                          break;
-                        }
-
-                        // 一般ヘルプのうち「NetHack の簡易な歴史」と「NetHack ライセンス」
-                        if (l.contains('NetHack 5.0 版履歴ファイル') ||
-                            l.contains('NetHack History file for release') ||
-                            l.contains('見よ、定命の者よ。NetHackの起源を') ||
-                            l.contains('Behold, mortal, the origins of NetHack') ||
-                            l.contains('NETHACK GENERAL PUBLIC LICENSE') ||
-                            l.contains('NetHack General Public License')) {
-                          shouldReformat = true;
-                          break;
-                        }
-                      }
-                    }
-
-                    final displayLines = shouldReformat
-                        ? TextFormatter.reformatLines(widget.textLines)
-                        : widget.textLines;
-
-                    int minLeadingSpaces = 999;
-                    for (final line in displayLines) {
-                      final trimmed = line.trim();
-                      if (trimmed.isEmpty || RegExp(r'^[-=\s]+$').hasMatch(trimmed)) continue;
-                      if (DialogHeaderHelper.isDialogTitleHeader(line)) continue;
-
-                      int spaces = 0;
-                      while (spaces < line.length && line[spaces] == ' ') {
-                        spaces++;
-                      }
-                      if (spaces < minLeadingSpaces) {
-                        minLeadingSpaces = spaces;
-                      }
-                    }
-                    if (minLeadingSpaces == 999) minLeadingSpaces = 0;
 
                     return Container(
                       width: double.infinity,
@@ -613,6 +743,8 @@ class TextOverlayState extends State<TextOverlay> {
                 ),
               ],
             ),
+          ),
+        ),
           ),
         ),
       ),

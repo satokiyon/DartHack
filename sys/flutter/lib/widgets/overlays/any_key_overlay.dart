@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../l10n/app_localizations.dart';
+import '../../utils/responsive_window_layout.dart';
 
 /// AnyKeyOverlay での Tab キーフォーカス対象
 enum AnyKeyFocusTarget {
@@ -164,7 +165,17 @@ class AnyKeyOverlayState extends State<AnyKeyOverlay> {
             child: Center(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-                child: Card(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: ResponsiveWindowLayout.computeFixedMaxWidth(
+                      screenSize: MediaQuery.sizeOf(context),
+                      maxWidth: 520.0,
+                      fontScale:
+                          ResponsiveWindowLayout.effectiveUiFontScale(context),
+                      outerHorizontalMargin: 32.0,
+                    ),
+                  ),
+                  child: Card(
                   margin: const EdgeInsets.all(12),
                   color: const Color(0xFF141A22),
                   elevation: 12,
@@ -386,6 +397,7 @@ class AnyKeyOverlayState extends State<AnyKeyOverlay> {
                       ],
                     ),
                   ),
+                ),
                 ),
               ),
             ),

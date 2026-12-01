@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'l10n/app_localizations.dart';
 import 'services/font_manager.dart';
+import 'utils/responsive_window_layout.dart';
 
 class DefaultsEditor extends StatefulWidget {
   final String defaultsFilePath;
@@ -223,56 +224,67 @@ class _DefaultsEditorState extends State<DefaultsEditor> {
                       ),
                     ),
                   )
-                : Column(
-                    children: [
-                      Container(
-                        width: double.infinity,
-                        color: Colors.amber.withValues(alpha: 0.15),
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.info_outline, color: Colors.amber, size: 20),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                l10n.defaultsEditNotice,
-                                style: const TextStyle(color: Colors.amber, fontSize: 13),
-                              ),
-                            ),
-                          ],
-                        ),
+                : Center(
+                    child: SizedBox(
+                      width: ResponsiveWindowLayout.computeFixedMaxWidth(
+                        screenSize: MediaQuery.sizeOf(context),
+                        maxWidth: 840.0,
+                        fontScale:
+                            ResponsiveWindowLayout.effectiveUiFontScale(context),
+                        outerHorizontalMargin: 0.0,
                       ),
-                      Expanded(
-                        child: FontManager.wrapMenuContent(
-                          context,
-                          child: Container(
-                            padding: const EdgeInsets.all(12.0),
-                            color: Colors.grey[950],
-                            child: TextField(
-                              controller: _controller,
-                              maxLines: null,
-                              keyboardType: TextInputType.multiline,
-                              style: FontManager.instance.getStyle(
-                                FontTarget.menu,
-                                fontSize: 14,
-                                color: Colors.white70,
-                              ),
-                              decoration: InputDecoration(
-                                border: InputBorder.none,
-                                hintText: l10n.enterOptionHint,
-                              ),
-                              onChanged: (val) {
-                                if (!_hasChanges) {
-                                  setState(() {
-                                    _hasChanges = true;
-                                  });
-                                }
-                              },
+                      child: Column(
+                        children: [
+                          Container(
+                            width: double.infinity,
+                            color: Colors.amber.withValues(alpha: 0.15),
+                            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.info_outline, color: Colors.amber, size: 20),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    l10n.defaultsEditNotice,
+                                    style: const TextStyle(color: Colors.amber, fontSize: 13),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
+                          Expanded(
+                            child: FontManager.wrapMenuContent(
+                              context,
+                              child: Container(
+                                padding: const EdgeInsets.all(12.0),
+                                color: Colors.grey[950],
+                                child: TextField(
+                                  controller: _controller,
+                                  maxLines: null,
+                                  keyboardType: TextInputType.multiline,
+                                  style: FontManager.instance.getStyle(
+                                    FontTarget.menu,
+                                    fontSize: 14,
+                                    color: Colors.white70,
+                                  ),
+                                  decoration: InputDecoration(
+                                    border: InputBorder.none,
+                                    hintText: l10n.enterOptionHint,
+                                  ),
+                                  onChanged: (val) {
+                                    if (!_hasChanges) {
+                                      setState(() {
+                                        _hasChanges = true;
+                                      });
+                                    }
+                                  },
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
       ),
     );

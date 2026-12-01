@@ -7,6 +7,7 @@ import '../utils/app_prefs.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/font_manager.dart';
+import '../utils/responsive_window_layout.dart';
 import 'guidebook_dialog.dart';
 import 'keyboard_help_dialog.dart';
 
@@ -1784,7 +1785,12 @@ class _SpoilerDialogState extends State<SpoilerDialog> {
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
-    final dialogWidth = screenSize.width * 0.94;
+    final dialogWidth = ResponsiveWindowLayout.computeFixedMaxWidth(
+      screenSize: screenSize,
+      maxWidth: 820.0,
+      fontScale: ResponsiveWindowLayout.effectiveUiFontScale(context),
+      outerHorizontalMargin: screenSize.width * 0.06,
+    ).clamp(280.0, screenSize.width);
     final dialogHeight = screenSize.height * 0.92;
     final l10n = AppLocalizations.of(context);
 

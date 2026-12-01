@@ -1,7 +1,9 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../l10n/app_localizations.dart';
 import '../services/font_manager.dart';
+import '../utils/responsive_window_layout.dart';
 
 void showMsgHistoryPanel({
   required BuildContext context,
@@ -9,12 +11,25 @@ void showMsgHistoryPanel({
   required double msgFontSize,
 }) {
   final l10n = AppLocalizations.of(context)!;
+  final screenSize = MediaQuery.sizeOf(context);
+  final uiScale = ResponsiveWindowLayout.effectiveUiFontScale(context);
+  final msgScale = msgFontSize / 13.0;
+  final sheetMaxWidth = ResponsiveWindowLayout.shouldConstrainWidth(screenSize)
+      ? ResponsiveWindowLayout.computeFixedMaxWidth(
+          screenSize: screenSize,
+          maxWidth: 720.0,
+          fontScale: math.max(uiScale, msgScale),
+          outerHorizontalMargin: 32.0,
+        )
+      : null;
   showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     isDismissible: true,
     enableDrag: true,
     backgroundColor: Colors.transparent,
+    constraints:
+        sheetMaxWidth != null ? BoxConstraints(maxWidth: sheetMaxWidth) : null,
     builder: (sheetContext) {
       return DraggableScrollableSheet(
         initialChildSize: 0.6,

@@ -8,6 +8,7 @@ import '../utils/app_prefs.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/font_manager.dart';
+import '../utils/responsive_window_layout.dart';
 import 'spoiler_dialog.dart';
 import 'keyboard_help_dialog.dart';
 
@@ -2021,11 +2022,17 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
-    final screenWidth = mediaQuery.size.width;
-    final screenHeight = mediaQuery.size.height;
+    final screenSize = mediaQuery.size;
+    final screenWidth = screenSize.width;
+    final screenHeight = screenSize.height;
     final l10n = AppLocalizations.of(context);
 
-    final dialogWidth = (screenWidth * 0.94).clamp(320.0, 960.0);
+    final dialogWidth = ResponsiveWindowLayout.computeFixedMaxWidth(
+      screenSize: screenSize,
+      maxWidth: 820.0,
+      fontScale: ResponsiveWindowLayout.effectiveUiFontScale(context),
+      outerHorizontalMargin: screenWidth * 0.06,
+    ).clamp(280.0, screenWidth);
     final dialogHeight = (screenHeight * 0.92).clamp(420.0, 1100.0);
 
     final canRestoreScroll = GuidebookDialog._savedIsJp == _isJp &&

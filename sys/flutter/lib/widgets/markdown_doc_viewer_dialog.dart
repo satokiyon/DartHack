@@ -6,6 +6,7 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/font_manager.dart';
+import '../utils/responsive_window_layout.dart';
 import 'keyboard_help_dialog.dart';
 
 /// 汎用 Markdown ドキュメントビューワのスクロール位置保持用データ
@@ -1421,7 +1422,12 @@ class _MarkdownDocViewerDialogState extends State<MarkdownDocViewerDialog> {
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
-    final dialogWidth = screenSize.width * 0.94;
+    final dialogWidth = ResponsiveWindowLayout.computeFixedMaxWidth(
+      screenSize: screenSize,
+      maxWidth: 820.0,
+      fontScale: ResponsiveWindowLayout.effectiveUiFontScale(context),
+      outerHorizontalMargin: screenSize.width * 0.06,
+    ).clamp(280.0, screenSize.width);
     final dialogHeight = screenSize.height * 0.92;
     final l10n = AppLocalizations.of(context);
 

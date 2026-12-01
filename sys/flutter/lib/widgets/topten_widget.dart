@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/topten_entry.dart';
 import '../utils/app_prefs.dart';
+import '../utils/responsive_window_layout.dart';
 import 'keyboard_help_dialog.dart';
 import 'score_detail_dialog.dart';
 
@@ -820,7 +821,15 @@ class _ScoreboardDialogState extends State<ScoreboardDialog> {
         onKeyEvent: _onKeyEvent,
         child: Container(
           width: double.infinity,
-          constraints: const BoxConstraints(maxWidth: 600, maxHeight: 600),
+          constraints: BoxConstraints(
+            maxWidth: ResponsiveWindowLayout.computeFixedMaxWidth(
+              screenSize: MediaQuery.sizeOf(context),
+              maxWidth: 640.0,
+              fontScale: ResponsiveWindowLayout.effectiveUiFontScale(context),
+              outerHorizontalMargin: 32.0,
+            ),
+            maxHeight: 600,
+          ),
           padding: const EdgeInsets.all(16),
           child: Column(
             mainAxisSize: MainAxisSize.min,

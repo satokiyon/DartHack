@@ -13,6 +13,7 @@ import 'nethack_cmd_panel.dart';
 import 'nethack_ffi.dart';
 import 'utils/defaults_helper.dart';
 import 'utils/map_camera.dart';
+import 'utils/responsive_window_layout.dart';
 import 'utils/scale_clamp.dart';
 import 'widgets/shortcut_edit_dialog.dart';
 import 'l10n/app_localizations.dart';
@@ -4613,6 +4614,11 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             body: ListView(
               controller: _scrollController,
+              padding: ResponsiveWindowLayout.computeCenteredListPadding(
+                screenSize: MediaQuery.sizeOf(context),
+                maxContentWidth: 760.0,
+                fontScale: ResponsiveWindowLayout.effectiveUiFontScale(context),
+              ),
               children: [
                 _buildTilesetSection(), //タイル／シンボル設定
                 _buildFontSection(), //フォント設定

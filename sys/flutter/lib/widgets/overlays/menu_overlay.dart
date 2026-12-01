@@ -1,9 +1,11 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../nethack_screen.dart';
 import '../../utils/dialog_header_helper.dart';
 import '../../utils/nethack_colors.dart';
+import '../../utils/responsive_window_layout.dart';
 import '../menu_item_tile_painter.dart';
 import '../../services/font_manager.dart';
 import '../../input/hardware_key_router.dart';
@@ -962,11 +964,173 @@ class MenuOverlayState extends State<MenuOverlay> {
       );
     }
 
+    final screenSize = MediaQuery.sizeOf(context);
+    final shouldConstrain = ResponsiveWindowLayout.shouldConstrainWidth(screenSize);
+    double? constrainedCardWidth;
+
+    if (shouldConstrain) {
+      final uiScale = ResponsiveWindowLayout.effectiveUiFontScale(context);
+      final menuScale = FontManager.instance.menuFontSize / 14.0;
+      final controlScale = math.max(uiScale, menuScale);
+      final safetyMargin = ResponsiveWindowLayout.safetyMarginForFont(menuScale);
+
+      double preferredWidth;
+      if (tabLayout != null) {
+        // タブ区切りメニュー（魔法一覧・スキル一覧等）は既存の実測合計幅に
+        // Card余白(24) + 枠線(2) + ListView余白(12) + ゆとり幅を加算
+        preferredWidth = tabLayout.minTotalWidth + 38.0 + safetyMargin;
+      } else {
+        final displayStrings = <String>[];
+        final extCmdDescStrings = <String>[];
+        bool hasSelectableItem = false;
+        bool hasCanAdvanceSkill = false;
+
+        for (final item in filteredItems) {
+          final isCategory = _isMenuCategoryItem(item);
+          final isSelectable = widget.menuHow > 0 &&
+              item.ident != 0 &&
+              item.ident != 4294967294 &&
+              !isCategory;
+          if (isSelectable) {
+            hasSelectableItem = true;
+          }
+
+          final isPrintableAccel =
+              item.accelerator >= 0x21 && item.accelerator <= 0x7E;
+          final accLabel = (!isCategory &&
+                  !(isEnhanceMenu && isSelectable) &&
+                  isPrintableAccel)
+              ? "${String.fromCharCode(item.accelerator)} - "
+              : "";
+
+          if (isExtCmdMenu) {
+            final itemText = item.text.trim();
+            if (itemText.isEmpty) continue;
+            final tabIndex = itemText.indexOf('\t');
+            if (tabIndex >= 0) {
+              final cmd = itemText.substring(0, tabIndex).trim();
+              final desc = itemText.substring(tabIndex + 1).trim();
+              if (cmd.isNotEmpty) displayStrings.add("$accLabel$cmd");
+              if (desc.isNotEmpty) extCmdDescStrings.add(desc);
+            } else {
+              displayStrings.add("$accLabel$itemText");
+            }
+            continue;
+          }
+
+          final commandText = _adjustMenuIndent(item.text, minLeadingSpaces);
+          if (commandText.isEmpty) continue;
+          if (isEnhanceMenu && isSelectable && item.text.contains('#')) {
+            hasCanAdvanceSkill = true;
+          }
+
+          String suffix = "";
+          if (isMultiSelectMenu &&
+              isSelectable &&
+              _selectedCounts.containsKey(item.ident)) {
+            final selectedCount = _selectedCounts[item.ident] ?? 0;
+            final maxCount = _parseMaxCount(item.text);
+            suffix = l10n?.selectedCountLabel(selectedCount, maxCount) ??
+                " ($selectedCount個選択中 / $maxCount)";
+          }
+          displayStrings.add("$accLabel$commandText$suffix");
+        }
+
+        double maxItemWidth = ResponsiveWindowLayout.measureMaxLineWidth(
+          lines: displayStrings,
+          style: TextStyle(
+            fontFamily: menuFontFamily,
+            fontFamilyFallback: FontManager.defaultJapaneseFallbacks,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
+          textScaler: menuTextScaler,
+          context: context,
+        );
+
+        if (extCmdDescStrings.isNotEmpty) {
+          final maxDescWidth = ResponsiveWindowLayout.measureMaxLineWidth(
+            lines: extCmdDescStrings,
+            style: TextStyle(
+              fontFamily: menuFontFamily,
+              fontFamilyFallback: FontManager.defaultJapaneseFallbacks,
+              fontSize: 12,
+            ),
+            textScaler: menuTextScaler,
+            context: context,
+          );
+          if (maxDescWidth > maxItemWidth) {
+            maxItemWidth = maxDescWidth;
+          }
+        }
+
+        final promptWidth = widget.menuPrompt.isNotEmpty
+            ? ResponsiveWindowLayout.measureMaxLineWidth(
+                  lines: [widget.menuPrompt],
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                  textScaler: MediaQuery.textScalerOf(context),
+                  context: context,
+                ) +
+                64.0 +
+                safetyMargin +
+                ((widget.pendingCount != null && widget.pendingCount! > 0)
+                    ? 100.0
+                    : 0.0)
+            : 0.0;
+
+        // 実消費クローム幅（タイル有無に関わらず leading 24px 枠が常に存在）:
+        // - isPlain 行 (#attributes 等): Card(24)+Border(2)+ListView(12)+RowPadding(20)+Tile(24)+Gap(6) = 88px
+        // - 単一選択 / 拡張コマンド ListTile: Card(24)+Border(2)+ListView(12)+contentPadding(16)+minLeadingWidth(40)+gap(8) = 102px
+        // - 複数選択 ListTile+Checkbox: Card(24)+Border(2)+ListView(12)+contentPadding(16)+Tile(24)+Gap(4)+Checkbox(24)+gap(8) = 114px
+        // - #enhance 強化可能行 (trailing アイコンあり): 102 + 38 = 140px
+        final double actualChrome;
+        if (hasCanAdvanceSkill) {
+          actualChrome = 140.0;
+        } else if (isMultiSelectMenu && hasSelectableItem) {
+          actualChrome = 114.0;
+        } else if (hasSelectableItem || isExtCmdMenu) {
+          actualChrome = 102.0;
+        } else {
+          actualChrome = 88.0;
+        }
+        final itemChrome = actualChrome + safetyMargin;
+        preferredWidth = math.max(maxItemWidth + itemChrome, promptWidth);
+      }
+
+      final minWidth = isExtCmdMenu
+          ? ResponsiveWindowLayout.scaleWidthForFont(520.0, uiScale)
+          : isMultiSelectMenu
+              ? ResponsiveWindowLayout.scaleWidthForFont(460.0, uiScale)
+              : ResponsiveWindowLayout.scaleWidthForFont(
+                  380.0,
+                  controlScale,
+                  minScale: 0.85,
+                  maxScale: 1.5,
+                );
+      final maxWidth = screenSize.width * 0.92;
+
+      constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
+        screenSize: screenSize,
+        preferredWidth: preferredWidth,
+        minWidth: minWidth,
+        maxWidth: maxWidth,
+        outerHorizontalMargin: 32.0,
+      );
+    }
+
     return Positioned.fill(
       child: Container(
-          color: Colors.black.withValues(alpha: 0.92),
-          padding: EdgeInsets.fromLTRB(16, 16, 16, widget.bottomInset),
-        child: Card(
+        color: Colors.black.withValues(alpha: 0.92),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, widget.bottomInset),
+        child: Align(
+          alignment: Alignment.center,
+          child: SizedBox(
+            width: constrainedCardWidth ?? double.infinity,
+            height: double.infinity,
+            child: Card(
           margin: EdgeInsets.zero,
           color: const Color(0xFF12161D),
           elevation: 12,
@@ -1514,6 +1678,8 @@ class MenuOverlayState extends State<MenuOverlay> {
                 ),
               ],
             ),
+          ),
+        ),
           ),
         ),
       ),

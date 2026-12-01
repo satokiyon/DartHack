@@ -8,6 +8,7 @@ import '../models/dumplog_document.dart';
 import '../models/topten_entry.dart';
 import '../services/font_manager.dart';
 import '../utils/app_prefs.dart';
+import '../utils/responsive_window_layout.dart';
 import 'keyboard_help_dialog.dart';
 import 'tombstone_widget.dart';
 
@@ -46,6 +47,10 @@ class _DumplogViewerDialogState extends State<DumplogViewerDialog> {
   bool _usePhysicalKeyboardNotation = !kIsWeb && Platform.isWindows;
   bool _copiedFeedback = false;
   Timer? _copiedResetTimer;
+  DumplogDocument? _cachedMeasuredDoc;
+  double? _cachedMeasuredMenuFontSize;
+  String? _cachedMeasuredDefaultFontFamily;
+  double _cachedMonospaceWidth = 0.0;
 
   @override
   void initState() {
@@ -518,16 +523,72 @@ class _DumplogViewerDialogState extends State<DumplogViewerDialog> {
     );
   }
 
+  double _getMeasuredMonospaceWidth(
+    BuildContext context,
+    DumplogDocument? doc,
+    double menuFontSize,
+  ) {
+    if (doc == null) return 0.0;
+    final defaultFamily = DefaultTextStyle.of(context).style.fontFamily;
+    if (identical(_cachedMeasuredDoc, doc) &&
+        _cachedMeasuredMenuFontSize == menuFontSize &&
+        _cachedMeasuredDefaultFontFamily == defaultFamily) {
+      return _cachedMonospaceWidth;
+    }
+
+    final monoLines = <String>[];
+    for (final section in doc.sections) {
+      if (section.isMonospaceScrollable ||
+          section.type == DumplogSectionType.tombstone) {
+        monoLines.addAll(section.lines);
+      }
+    }
+
+    final measured = ResponsiveWindowLayout.measureMaxLineWidth(
+      lines: monoLines,
+      style: FontManager.platformMonospaceStyle(
+        fontSize: 11.5,
+        height: 1.25,
+        color: Colors.white,
+      ),
+      textScaler: TextScaler.linear(menuFontSize / 14.0),
+      context: context,
+    );
+
+    _cachedMeasuredDoc = doc;
+    _cachedMeasuredMenuFontSize = menuFontSize;
+    _cachedMeasuredDefaultFontFamily = defaultFamily;
+    _cachedMonospaceWidth = measured;
+    return measured;
+  }
+
   @override
   Widget build(BuildContext context) {
     final jaMode =
         widget.isJp ?? (Localizations.localeOf(context).languageCode == 'ja');
     final screenSize = MediaQuery.sizeOf(context);
-    final maxDialogWidth =
-        math.min(680.0, math.max(280.0, screenSize.width - 20));
-    final maxDialogHeight =
-        math.min(760.0, math.max(260.0, screenSize.height * 0.90));
     final doc = _document;
+    final uiScale = ResponsiveWindowLayout.effectiveUiFontScale(context);
+    final menuFontSize = FontManager.instance.menuFontSize;
+    final menuScale = menuFontSize / 14.0;
+    final measuredMonoWidth =
+        _getMeasuredMonospaceWidth(context, doc, menuFontSize);
+
+    // 実消費クローム: Dialog内余白(28) + ScrollView右余白(6) + SectionCard枠線(2) + 内余白(20) + 垂直スクロールバー余裕(12) = 68px
+    // さらにフォント倍率連動の右側ゆとり幅 (+48px相当) を加算
+    final horizontalChrome =
+        68.0 + ResponsiveWindowLayout.safetyMarginForFont(menuScale);
+    final baseMinWidth = ResponsiveWindowLayout.scaleWidthForFont(
+      680.0,
+      math.max(menuScale, uiScale),
+    );
+    final targetWidth = measuredMonoWidth > 0
+        ? math.max(baseMinWidth, measuredMonoWidth + horizontalChrome)
+        : baseMinWidth;
+    final availableWidth = math.max(280.0, screenSize.width - 24.0);
+    final maxDialogWidth = math.min(targetWidth, availableWidth);
+    final maxDialogHeight =
+        math.min(900.0, math.max(260.0, screenSize.height * 0.90));
     final allExpanded = _areAllExpanded;
 
     return Dialog(
