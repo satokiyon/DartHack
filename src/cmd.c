@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 cmd.c 2026/09/30_14:47:34 NetHack-5.0:1.788 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -3632,6 +3632,9 @@ reset_cmd_vars(boolean reset_cmdq)
     if (reset_cmdq) {
         cmdq_clear(CQ_CANNED);
         cmdq_clear(CQ_REPEAT);
+        /* コマンドキュー破棄時は未消費のクリック座標とフラグもクリアする */
+        gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
+        iflags.getdir_click = 0;
     }
 }
 
@@ -4975,8 +4978,11 @@ click_to_cmd(coordxy x, coordxy y, int mod)
 
     if (mod >= 1 && mod <= NUM_MOUSE_BUTTONS) {
         if (gc.Cmd.mousebtn[mod-1]) {
-            cmdq_add_ec(CQ_CANNED, gc.Cmd.mousebtn[mod-1]->ef_funct);
-            iflags.getdir_click = mod;
+            int (*fn)(void) = gc.Cmd.mousebtn[mod-1]->ef_funct;
+
+            cmdq_add_ec(CQ_CANNED, fn);
+            /* getdir_click は dotherecmdmenu 専用のため、他コマンドでは 0 にクリアする */
+            iflags.getdir_click = (fn == dotherecmdmenu) ? mod : 0;
         }
     }
 }
@@ -4988,8 +4994,17 @@ domouseaction(void)
     struct obj *o;
     int dir;
 
+    /* クリック座標とフラグを消費して後続の #therecmdmenu への残留を防ぐ */
+    iflags.getdir_click = 0;
+    if (!isok(gc.clicklook_cc.x, gc.clicklook_cc.y)) {
+        gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
+        reset_cmd_vars(TRUE);
+        return ECMD_OK;
+    }
+
     x = gc.clicklook_cc.x - u.ux;
     y = gc.clicklook_cc.y - u.uy;
+    gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
 
     if (flags.travelcmd) {
         if (abs(x) <= 1 && abs(y) <= 1) {
@@ -5449,12 +5464,17 @@ dotravel_target(void)
 staticfn int
 doclicklook(void)
 {
-    if (!isok(gc.clicklook_cc.x, gc.clicklook_cc.y))
+    coordxy x = gc.clicklook_cc.x;
+    coordxy y = gc.clicklook_cc.y;
+
+    /* 座標とフラグを確実に消費・クリアする */
+    gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
+    iflags.getdir_click = 0;
+    if (!isok(x, y))
         return ECMD_OK;
 
     svc.context.move = FALSE;
-    clicklook_at(gc.clicklook_cc.x, gc.clicklook_cc.y);
-    gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
+    clicklook_at(x, y);
 
     return ECMD_OK;
 }
