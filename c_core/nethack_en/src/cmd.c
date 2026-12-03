@@ -3626,6 +3626,9 @@ reset_cmd_vars(boolean reset_cmdq)
     if (reset_cmdq) {
         cmdq_clear(CQ_CANNED);
         cmdq_clear(CQ_REPEAT);
+        /* DartHack: コマンドキュー破棄時は未消費のクリック座標とフラグもクリアする */
+        gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
+        iflags.getdir_click = 0;
     }
 }
 
@@ -4975,8 +4978,11 @@ click_to_cmd(coordxy x, coordxy y, int mod)
 
     if (mod >= 1 && mod <= NUM_MOUSE_BUTTONS) {
         if (gc.Cmd.mousebtn[mod-1]) {
-            cmdq_add_ec(CQ_CANNED, gc.Cmd.mousebtn[mod-1]->ef_funct);
-            iflags.getdir_click = mod;
+            int (*fn)(void) = gc.Cmd.mousebtn[mod-1]->ef_funct;
+
+            cmdq_add_ec(CQ_CANNED, fn);
+            /* DartHack: getdir_click は dotherecmdmenu 専用のため、他コマンドでは 0 にクリアする */
+            iflags.getdir_click = (fn == dotherecmdmenu) ? mod : 0;
         }
     }
 }
@@ -4988,14 +4994,17 @@ domouseaction(void)
     struct obj *o;
     int dir;
 
-    /* DartHack: 無効なマップ座標に対する安全ガード */
+    /* DartHack: クリック座標とフラグを消費して後続の #therecmdmenu への残留を防ぐ */
+    iflags.getdir_click = 0;
     if (!isok(gc.clicklook_cc.x, gc.clicklook_cc.y)) {
+        gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
         reset_cmd_vars(TRUE);
         return ECMD_OK;
     }
 
     x = gc.clicklook_cc.x - u.ux;
     y = gc.clicklook_cc.y - u.uy;
+    gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
 
     if (flags.travelcmd) {
         if (abs(x) <= 1 && abs(y) <= 1) {
@@ -5460,12 +5469,17 @@ dotravel_target(void)
 staticfn int
 doclicklook(void)
 {
-    if (!isok(gc.clicklook_cc.x, gc.clicklook_cc.y))
+    coordxy x = gc.clicklook_cc.x;
+    coordxy y = gc.clicklook_cc.y;
+
+    /* DartHack: 座標とフラグを確実に消費・クリアする */
+    gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
+    iflags.getdir_click = 0;
+    if (!isok(x, y))
         return ECMD_OK;
 
     svc.context.move = FALSE;
-    auto_describe(gc.clicklook_cc.x, gc.clicklook_cc.y);
-    gc.clicklook_cc.x = gc.clicklook_cc.y = -1;
+    auto_describe(x, y);
 
     return ECMD_OK;
 }
