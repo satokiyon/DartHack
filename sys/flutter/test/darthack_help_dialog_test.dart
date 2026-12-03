@@ -125,8 +125,8 @@ void main() {
       }
 
       for (final entry in [
-        (file: jaFile, isJp: true, locale: const Locale('ja'), ch16: '16. 高度な設定'),
-        (file: enFile, isJp: false, locale: const Locale('en'), ch16: '16. Advanced'),
+        (file: jaFile, isJp: true, locale: const Locale('ja'), ch18: '18. 高度な設定'),
+        (file: enFile, isJp: false, locale: const Locale('en'), ch18: '18. Advanced'),
       ]) {
         final content = entry.file.readAsStringSync();
         await tester.pumpWidget(
@@ -148,19 +148,19 @@ void main() {
         expect(find.textContaining('<br>'), findsNothing);
         expect(find.textContaining('####'), findsNothing);
 
-        // 目次を開き、絞り込みで16章が抽出されていること
+        // 目次を開き、絞り込みで18章が抽出されていること
         await tester.tap(find.byIcon(Icons.toc));
         await tester.pumpAndSettle();
         final tocFilterField = find.descendant(
           of: find.byType(BottomSheet),
           matching: find.byType(TextField),
         );
-        await tester.enterText(tocFilterField, '16.');
+        await tester.enterText(tocFilterField, '18.');
         await tester.pumpAndSettle();
         expect(
           find.descendant(
             of: find.byType(BottomSheet),
-            matching: find.textContaining(entry.ch16),
+            matching: find.textContaining(entry.ch18),
           ),
           findsOneWidget,
         );
