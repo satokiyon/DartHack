@@ -40,11 +40,17 @@ void main() {
       expect(wipeIdx, greaterThanOrEqualTo(0));
       expect(closeIdx, wipeIdx + 1);
       expect(downStairIdx, closeIdx + 1);
-      // ユーザー指示で追加されたコマンド
+      // ユーザー指示で追加・配置されたコマンド（f はショートカットへ移動し、跡地に ^a を配置）
       expect(items.contains('t'), isTrue);
-      expect(items.contains('f'), isTrue);
+      expect(items.contains('^a'), isTrue);
+      expect(items.contains('f'), isFalse);
       expect(items.contains('x'), isTrue);
       expect(items.contains('a'), isTrue);
+      final throwIdx = items.indexOf('t');
+      final againIdx = items.indexOf('^a');
+      final swapIdx = items.indexOf('x');
+      expect(againIdx, throwIdx + 1);
+      expect(swapIdx, againIdx + 1);
       // 削除されたコマンド（i, o, ,, F, ^x, ^o, ? 等）
       expect(items.contains('i'), isFalse);
       expect(items.contains('o'), isFalse);
@@ -72,7 +78,7 @@ void main() {
       expect(NetHackShortcutPad.defaultShortcuts, [
         'i', '/', ',',
         '#therecmdmenu', '#herecmdmenu', '#chat',
-        'e', '^a', r'\e',
+        'e', 'f', r'\e',
       ]);
     });
 

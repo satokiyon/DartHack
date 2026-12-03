@@ -11,7 +11,7 @@ class NetHackShortcutPad extends StatefulWidget {
   final double opacity;
 
   static const List<String> defaultShortcuts = [
-    'i', '/', ',', '#therecmdmenu', '#herecmdmenu', '#chat', 'e', '^a', r'\e'
+    'i', '/', ',', '#therecmdmenu', '#herecmdmenu', '#chat', 'e', 'f', r'\e'
   ];
 
   const NetHackShortcutPad({

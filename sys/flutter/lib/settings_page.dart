@@ -10,6 +10,7 @@ import 'utils/app_prefs.dart';
 import 'defaults_editor.dart';
 import 'models/ext_cmd_entry.dart';
 import 'nethack_cmd_panel.dart';
+import 'nethack_shortcut_pad.dart';
 import 'nethack_ffi.dart';
 import 'utils/defaults_helper.dart';
 import 'utils/map_camera.dart';
@@ -248,9 +249,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   // ショートカット設定 (0～8)
   final List<String> _shortcuts = List.filled(9, "");
-  final List<String> _defaultShortcuts = [
-    'i', '/', ',', '#therecmdmenu', '#herecmdmenu', '#chat', 'e', '^a', r'\e'
-  ];
+  List<String> get _defaultShortcuts => NetHackShortcutPad.defaultShortcuts;
 
   String _buttonDisplayMode = 'label';
 

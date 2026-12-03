@@ -139,7 +139,7 @@ class NetHackCmdPanel extends StatefulWidget {
     {
       'nameJp': '標準',
       'nameEn': 'Default',
-      'cmds': r'[Kbd] # 20s . : ; d q t f x a E ^p ^t D p M-p M-o M-w c _>. _<.',
+      'cmds': r'[Kbd] # 20s . : ; d q t ^a x a E ^p ^t D p M-p M-o M-w c _>. _<.',
     },
     {
       'nameJp': '戦闘',
