@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 mhtext.c 2026/06/20_22:26:43 NetHack-5.0:1.41 $ */
 /* Copyright (C) 2001 by Alex Kompel */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -347,17 +347,17 @@ NHEditHookWndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         break;
 
     case WM_CHAR:
-        switch(wParam) {
-        case MENU_FIRST_PAGE:
+        switch(get_menu_key_cmd(wParam)) {
+        case MENUCMD_FIRST_PAGE:
             SendMessage(hWnd, EM_SCROLL, SB_TOP, 0);
             return 0;
-        case MENU_LAST_PAGE:
+        case MENUCMD_LAST_PAGE:
             SendMessage(hWnd, EM_SCROLL, SB_BOTTOM, 0);
             return 0;
-        case MENU_NEXT_PAGE:
+        case MENUCMD_NEXT_PAGE:
             SendMessage(hWnd, EM_SCROLL, SB_PAGEDOWN, 0);
             return 0;
-        case MENU_PREVIOUS_PAGE:
+        case MENUCMD_PREVIOUS_PAGE:
             SendMessage(hWnd, EM_SCROLL, SB_PAGEUP, 0);
             return 0;
         }

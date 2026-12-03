@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* NetHack 5.0	tile2pict.c	*/
 /* $NHDT-Header: NetHack 5.0 tile2pict.c 2026/09/30_14:47:34 NetHack-5.0:1.1 $ */
 /* Copyright (c) Ingo Paschke, 2026. */
@@ -213,8 +213,11 @@ build_pict_8bpp(unsigned char **out_buf, size_t *out_len)
         free(rowtmp);
     }
 
-    put_be16(0x00FF);            /* endPic */
-    if (gPicLen & 1) put_byte(0); /* word-align */
+    /* PICT v2 opcodes must start on a word boundary; pad the odd-length
+       pixel data before endPic, not after it. */
+    if (gPicLen & 1)
+        put_byte(0);
+    put_be16(0x00FF); /* endPic */
 
     /* Patch picSize at offset 0. QuickDraw uses the resource handle's
        size, not picSize, so this is informational; saturate to 0 when
@@ -341,8 +344,10 @@ build_pict_4bpp(const unsigned char *sheet4,
         free(rowcomp);
     }
 
-    put_be16(0x00FF);           /* endPic */
-    if (gPicLen & 1) put_byte(0);
+    /* PICT v2 opcodes must start on a word boundary. */
+    if (gPicLen & 1)
+        put_byte(0);
+    put_be16(0x00FF); /* endPic */
 
     unsigned short shortsize = (gPicLen <= 0xFFFF) ? (unsigned short) gPicLen : 0;
     gPicBuf[size_off]     = (unsigned char) (shortsize >> 8);

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-21. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 // $NHDT-Header: NetHack 5.0 qt_menu.cpp 2026/11/06_21:44:16 NetHack-5.0:1.64 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -708,19 +708,34 @@ void NetHackQtMenuWindow::keyPressEvent(QKeyEvent *key_event)
                || (key == '#' && !counting)
                || key == '\b' || key == '\177') {
         InputCount(key);
-    } else if (key == MENU_SELECT_ALL || key == MENU_SELECT_PAGE) {
-        All();
-    } else if (key == MENU_INVERT_ALL || key == MENU_INVERT_PAGE) {
-        Invert();
-    } else if (key == MENU_UNSELECT_ALL || key == MENU_UNSELECT_PAGE) {
-        ChooseNone();
-    } else if (key == MENU_SEARCH) {
-        Search();
     } else {
-        // multiple matches are possible with gch
-        for (int row = 0; row < itemcount; ++row)
-            if (key == (uchar) itemlist[row].gch)
-                ToggleSelect(row, false);
+        int menucmd = get_menu_key_cmd(key);
+
+        switch (menucmd) {
+        case MENUCMD_SELECT_ALL:
+        case MENUCMD_SELECT_PAGE:
+            All();
+            break;
+        case MENUCMD_INVERT_ALL:
+        case MENUCMD_INVERT_PAGE:
+            Invert();
+            break;
+        case MENUCMD_UNSELECT_ALL:
+        case MENUCMD_UNSELECT_PAGE:
+            ChooseNone();
+            break;
+        case MENUCMD_SEARCH:
+            Search();
+            break;
+        case MENUCMD_NONE:
+        default:
+            // multiple matches are possible with gch
+            for (int row = 0; row < itemcount; ++row)
+                if (key == (uchar) itemlist[row].gch)
+                    ToggleSelect(row, false);
+            break;
+        }
+
     }
 }
 
@@ -1329,8 +1344,9 @@ void NetHackQtTextWindow::Search()
 void NetHackQtTextWindow::keyPressEvent(QKeyEvent *key_event)
 {
     uchar key = keyValue(key_event);
+    int menucmd = get_menu_key_cmd(key);
 
-    if (key == MENU_SEARCH) {
+    if (menucmd == MENUCMD_SEARCH) {
         if (!use_rip)
             Search();
     } else if (key == '\n' || key == '\r' || key == ' ') {

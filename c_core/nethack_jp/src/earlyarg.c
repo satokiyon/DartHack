@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 earlyarg.c 2026/07/20_20:11:01 NetHack-5.0:1.15 $ */
 /* Copyright (c) Robert Patrick Rankin, 2012. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -916,6 +916,10 @@ static const struct enum_dump glyph_offsets_dump[] = {
     int i, j, nmwidth;
     char comment[BUFSZ];
 
+    if (nomakedefs.git_sha) {
+        raw_printf("/* NetHack Git SHA: %s */",
+                   nomakedefs.git_sha);
+    }
     for (i = 0; i < NUM_ENUM_DUMPS; ++ i) {
         raw_printf("enum %s = {", edmp[i].title);
         for (j = 0; j < edmp[i].szd; ++j) {
@@ -942,6 +946,9 @@ static const struct enum_dump glyph_offsets_dump[] = {
         raw_print("");
     }
     raw_print("");
+#if defined(WIN32) && !defined(WIN32CON)
+    wait_synch();
+#endif
 }
 #undef UNPREFIXED_COUNT
 #endif /* NODUMPENUMS */
@@ -953,4 +960,4 @@ dump_glyphnames(void)
 }
 #endif /* !NODUMPENUMS */
 
-/*allmain.c*/
+/*earlyarg.c*/

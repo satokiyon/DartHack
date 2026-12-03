@@ -262,6 +262,7 @@ SRC     =../src
 SSYS    =../sys/share
 SNDSYS  =../sound/windsound
 MSWSYS  =../sys/windows
+UNIXSYS =../sys/unix
 TTY     =../win/tty
 MSWIN   =../win/win32
 WCHAIN  =../win/chain
@@ -1537,6 +1538,9 @@ $(GAMEDIR)/NetHack.txt: $(DOC)/nethack.txt
 
 $(GAMEDIR)/record:
 	touch $@
+
+$(GAMEDIR)/sysconf.template: $(UNIXSYS)/sysconf $(MSWSYS)/sysconf-addons.txt
+	cat $(UNIXSYS)/sysconf $(MSWSYS)/sysconf-addons.txt >> $@
 
 $(GAMEDIR)/%: $(DAT)/%
 	cp $< $@
