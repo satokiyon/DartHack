@@ -915,6 +915,10 @@ static const struct enum_dump glyph_offsets_dump[] = {
     int i, j, nmwidth;
     char comment[BUFSZ];
 
+    if (nomakedefs.git_sha) {
+        raw_printf("/* NetHack Git SHA: %s */",
+                   nomakedefs.git_sha);
+    }
     for (i = 0; i < NUM_ENUM_DUMPS; ++ i) {
         raw_printf("enum %s = {", edmp[i].title);
         for (j = 0; j < edmp[i].szd; ++j) {
@@ -941,6 +945,9 @@ static const struct enum_dump glyph_offsets_dump[] = {
         raw_print("");
     }
     raw_print("");
+#if defined(WIN32) && !defined(WIN32CON)
+    wait_synch();
+#endif
 }
 #undef UNPREFIXED_COUNT
 #endif /* NODUMPENUMS */
@@ -952,4 +959,4 @@ dump_glyphnames(void)
 }
 #endif /* !NODUMPENUMS */
 
-/*allmain.c*/
+/*earlyarg.c*/
