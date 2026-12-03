@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 mhmap.c 2026/07/06_15:00:50 NetHack-5.0:1.118 $ */
 /* Copyright (C) 2001 by Alex Kompel      */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -785,10 +785,14 @@ onMSNHCommand(HWND hWnd, WPARAM wParam, LPARAM lParam)
                 if (index >= msg_data->max_size)
                     break;
                 glyphinfo = &data->map[col][row];
-                if (glyphinfo->gm.u && glyphinfo->gm.u->utf8str) {
+                /* NetHackJP: H_UTF8 以外のときは ttychar (0..255) を CP437 変換に渡す */
+                if (SYMHANDLING(H_UTF8) && glyphinfo->gm.u
+                    && glyphinfo->gm.u->utf8str) {
                     ch = glyphinfo->gm.u->utf32ch;
                 } else {
-                    ch = glyphinfo->ttychar;
+                    ch = (unsigned char) glyphinfo->ttychar;
+                    if (!ch)
+                        ch = ' ';
                 }
                 winos_ascii_to_wide(msg_data->buffer + index, ch);
                 index += wcslen(msg_data->buffer + index);

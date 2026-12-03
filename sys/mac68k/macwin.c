@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-08. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 macwin.c 2015/05/25_00:13:16 NetHack-5.0:1.102 $ */
 /* Copyright (c) Jon W{tte, Hao-Yang Wang, Jonathan Handler 1992. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -3064,7 +3064,7 @@ mac_select_menu(winid win, int how, menu_item **selected_list)
     mac_display_nhwindow(win, FALSE);
 
     for (;;) {
-        c = map_menu_cmd(mac_nhgetch());
+        c = mac_nhgetch();
         if (c == CHAR_ESC) {
             /* deselect everything */
             aWin->miSelLen = 0;

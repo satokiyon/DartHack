@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-08. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 winmisc.c 2026/06/20_16:31:49 NetHack-5.0:1.72 $ */
 /* Copyright (c) Dean Luick, 1992                                 */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -2001,6 +2001,7 @@ ec_key(Widget w, XEvent *event, String *params, Cardinal *num_params)
 {
     char ch;
     int i, pass;
+    int menucmd;
     float shown, top;
     Arg arg[2];
     Widget hbar, vbar;
@@ -2022,6 +2023,8 @@ ec_key(Widget w, XEvent *event, String *params, Cardinal *num_params)
         return;
     }
     ch = buf[0]; /* first byte for special-key dispatch */
+    /* NetHackJP: only map single-byte ASCII keys to menu control commands */
+    menucmd = (n == 1) ? get_menu_key_cmd(ch) : MENUCMD_NONE;
 
     if (ch == '?') {
         extend_help((Widget) 0, (XtPointer) 0, (XtPointer) 0);
@@ -2042,20 +2045,20 @@ ec_key(Widget w, XEvent *event, String *params, Cardinal *num_params)
         exit_x_event = TRUE; /* leave event loop */
         ec_active = FALSE;
         return;
-    } else if (ch == MENU_FIRST_PAGE || ch == MENU_LAST_PAGE) {
+    } else if (menucmd == MENUCMD_FIRST_PAGE || menucmd == MENUCMD_LAST_PAGE) {
         find_scrollbars(w, (Widget) 0, &hbar, &vbar);
         if (vbar) {
-            top = (ch == MENU_FIRST_PAGE) ? 0.0 : 1.0;
+            top = (menucmd == MENUCMD_FIRST_PAGE) ? 0.0 : 1.0;
             XtCallCallbacks(vbar, XtNjumpProc, &top);
         }
         return;
-    } else if (ch == MENU_NEXT_PAGE || ch == MENU_PREVIOUS_PAGE) {
+    } else if (menucmd == MENUCMD_NEXT_PAGE || menucmd == MENUCMD_PREVIOUS_PAGE) {
         find_scrollbars(w, (Widget) 0, &hbar, &vbar);
         if (vbar) {
             XtSetArg(arg[0], nhStr(XtNshown), &shown);
             XtSetArg(arg[1], nhStr(XtNtopOfThumb), &top);
             XtGetValues(vbar, arg, TWO);
-            top += ((ch == MENU_NEXT_PAGE) ? shown : -shown);
+            top += ((menucmd == MENUCMD_NEXT_PAGE) ? shown : -shown);
             XtCallCallbacks(vbar, XtNjumpProc, &top);
         }
         return;

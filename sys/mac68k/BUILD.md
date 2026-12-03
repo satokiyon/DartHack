@@ -1,4 +1,4 @@
-<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. -->
+<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. -->
 # $NHDT-Header: NetHack 5.0 BUILD.md 2026/10/01_11:32:39 NetHack-5.0:1.7 $
 # Copyright (c) Ingo Paschke 2026.
 # NetHack may be freely redistributed.  See license for details.
@@ -130,3 +130,7 @@ addressing enabled (Memory control panel).
 | `decode_hqx.py` | Decode BinHex 4.0 (`.hqx`) to data + resource forks |
 | `dump_rsrc.py` | Dump resource fork contents (types, IDs, sizes) |
 | `make_info.py` | Write a macutils `.info` sidecar for StuffIt staging |
+| `wav2snd.py` | Convert the uuencoded WAVs in `sound/wav` into named `'snd '` resources |
+| `encode_hqx.py` | Encode a resource fork as BinHex 4.0 (inverse of `decode_hqx.py`) |
+| `rsrc_to_rez.py` | Transcribe `MENU`, `STR#` and `MNU#` resources into Rez source |
+| `strip_rsrc.py` | Remove all resources of the given type(s) from a resource fork |

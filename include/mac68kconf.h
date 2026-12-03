@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-08. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 mac68kconf.h 2026/10/01_11:01:04 NetHack-5.0:1.28 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Kevin Hugo, 2004. */
@@ -132,7 +132,7 @@ extern int macunlink(const char *);
 
 /*
  * Define PORT_HELP to be the name of the port-specfic help file.
- * This file is included into the resource fork of the application.
+ * The packaging rules ship it next to nhdat, where dlb_fopen() finds it.
  */
 #define PORT_HELP "MacHelp"
 

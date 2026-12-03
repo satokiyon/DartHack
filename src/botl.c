@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-21. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 botl.c 2026/06/20_16:30:42 NetHack-5.0:1.289 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2006. */
@@ -4942,7 +4942,7 @@ status_hilite_menu_fld(int fld)
         any = cg.zeroany;
         any.a_int = -1;
         add_menu(tmpwin, &nul_glyphinfo, &any, 'X', 0, ATR_NONE, clr,
-                 "選択したハイライトを削除", MENU_ITEMFLAGS_NONE);
+                 "選択したハイライトを削除", MENU_ITEMFLAGS_SKIPINVERT);
     }
 
 #ifndef SCORE_ON_BOTL
@@ -4958,7 +4958,7 @@ status_hilite_menu_fld(int fld)
         any = cg.zeroany;
         any.a_int = -2;
         add_menu(tmpwin, &nul_glyphinfo, &any, 'Z', 0, ATR_NONE,
-                 clr, "新しいハイライトを追加", MENU_ITEMFLAGS_NONE);
+                 clr, "新しいハイライトを追加", MENU_ITEMFLAGS_SKIPINVERT);
     }
 
     Sprintf(buf, "現在の%sハイライト:",

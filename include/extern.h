@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-27. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 extern.h 2026/10/17_14:49:13 NetHack-5.0:1.1583 $ */
 /* Copyright (c) Steve Creps, 1988.                               */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -2383,9 +2383,10 @@ extern void next_opt(winid, const char *) NONNULLARG2;
 extern int fruitadd(char *, struct fruit *) NONNULLARG1;
 extern boolean parsebindings(char *) NONNULLARG1;
 extern void oc_to_str(char *, char *) NONNULLARG12;
-extern void add_menu_cmd_alias(char, char);
-extern char get_menu_cmd_key(char);
-extern char map_menu_cmd(char);
+extern void add_menu_cmd_alias(char, int);
+extern char get_menu_cmd_key(int);
+extern int get_menu_key_cmd(char);
+extern void init_default_menu_keys(void);
 extern char *collect_menu_keys(char *, unsigned, boolean) NONNULLARG1;
 extern void show_menu_controls(winid, boolean);
 extern void assign_warnings(uchar *) NONNULLARG1;

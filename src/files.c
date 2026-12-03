@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 files.c 2026/11/03_16:37:53 NetHack-5.0:1.459 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -3202,6 +3202,9 @@ reveal_paths(int code)
 #ifdef UNIX
     char *endp, *envp, cwdbuf[PATH_MAX];
 #endif
+    if (nomakedefs.git_sha) {
+        raw_printf("NetHack Git Secure Hash: %s", nomakedefs.git_sha);
+    }
 #ifdef PREFIXES_IN_USE
     int i, maxlen = 0;
 

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 mhmain.c 2026/06/20_22:26:43 NetHack-5.0:1.103 $ */
 /* Copyright (C) 2001 by Alex Kompel  */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -919,20 +919,18 @@ onWMCommand(HWND hWnd, WPARAM wParam, LPARAM lParam)
         HANDLE hglbCopy;
 
 #ifdef ENHANCED_SYMBOLS
-        if (SYMHANDLING(H_UTF8)) {
-            wp = nh_compose_unicode_screenshot();
-            if (!wp)
-                return 0;
-            len = wcslen(wp);
-            chr_size = sizeof(WCHAR);
-        } else
+        /* NetHackJP: UTF-8 の日本語と CP437/UTF-8 マップを常に CF_UNICODETEXT でコピーする */
+        wp = nh_compose_unicode_screenshot();
+        if (!wp)
+            return 0;
+        len = wcslen(wp);
+        chr_size = sizeof(WCHAR);
+#else
+        p = nh_compose_ascii_screenshot();
+        if (!p)
+            return 0;
+        len = strlen(p);
 #endif
-        {
-            p = nh_compose_ascii_screenshot();
-            if (!p)
-                return 0;
-            len = strlen(p);
-        }
 
         if (!OpenClipboard(hWnd)) {
             NHMessageBox(hWnd, TEXT("クリップボードを開けません"),
@@ -957,32 +955,31 @@ onWMCommand(HWND hWnd, WPARAM wParam, LPARAM lParam)
         }
 
 #ifdef ENHANCED_SYMBOLS
-        if (SYMHANDLING(H_UTF8)) {
+        {
             WCHAR *p_copy;
 
             if ((p_copy = (WCHAR *) GlobalLock(hglbCopy)) != 0) {
                 wcsncpy(p_copy, wp, len);
                 p_copy[len] = 0; // null character
             }
-        } else {
-#endif
+        }
+#else
+        {
             char *p_copy;
 
             if ((p_copy = (char *) GlobalLock(hglbCopy)) != 0) {
                 strncpy(p_copy, p, len);
                 p_copy[len] = 0; // null character
             }
-#ifdef ENHANCED_SYMBOLS
         }
 #endif
         GlobalUnlock(hglbCopy);
 
 #ifdef ENHANCED_SYMBOLS
-        if (SYMHANDLING(H_UTF8))
-            SetClipboardData(CF_UNICODETEXT, hglbCopy);
-        else
+        SetClipboardData(CF_UNICODETEXT, hglbCopy);
+#else
+        SetClipboardData(SYMHANDLING(H_IBM) ? CF_OEMTEXT : CF_TEXT, hglbCopy);
 #endif
-            SetClipboardData(SYMHANDLING(H_IBM) ? CF_OEMTEXT : CF_TEXT, hglbCopy);
 
         CloseClipboard();
 
@@ -1032,27 +1029,29 @@ onWMCommand(HWND hWnd, WPARAM wParam, LPARAM lParam)
             return FALSE;
 
 #ifdef ENHANCED_SYMBOLS
-        if (SYMHANDLING(H_UTF8)) {
-            text = NULL;
-            wtext = nh_compose_unicode_screenshot();
-            if (!wtext)
-                return FALSE;
-            tlen = wcslen(wtext);
-        } else
-#endif
-        {
-            text = nh_compose_ascii_screenshot();
-            if (!text)
-                return FALSE;
-            tlen = strlen(text);
-            wtext = (wchar_t *) malloc(tlen * sizeof(wchar_t));
-            if (wtext) {
-                MultiByteToWideChar(NH_CODEPAGE, 0, text, -1, wtext, tlen);
-            }
+        /* NetHackJP: 常に Unicode 変換（UTF-8 日本語 + CP437/UTF-8 マップ）を使用する */
+        text = NULL;
+        wtext = nh_compose_unicode_screenshot();
+        if (!wtext)
+            return FALSE;
+        tlen = (int) wcslen(wtext);
+#else
+        text = nh_compose_ascii_screenshot();
+        if (!text)
+            return FALSE;
+        tlen = (int) strlen(text);
+        wtext = (wchar_t *) malloc((tlen + 1) * sizeof(wchar_t));
+        if (wtext) {
+            int wlen = MultiByteToWideChar(NH_CODEPAGE, 0, text, -1, wtext,
+                                           tlen + 1);
+            tlen = (wlen > 0) ? (wlen - 1) : 0;
         }
+#endif
 
         filename[SIZE(filename) - 1] = '\0';
-        pFile = _tfopen(filename, TEXT("wt+,ccs=UTF-8"));
+        /* NetHackJP: wtext (UTF-16) を明示的に UTF-8 バイト列へ変換して
+         * バイナリモードで書き出す（ccs=UTF-8 + fwrite の不整合と \r\r\n を防止） */
+        pFile = _tfopen(filename, TEXT("wb"));
         if (!pFile) {
             TCHAR buf[4096];
             nh_stprintf(buf, sizeof buf,
@@ -1066,9 +1065,24 @@ onWMCommand(HWND hWnd, WPARAM wParam, LPARAM lParam)
         }
 
         if (wtext) {
-            fwrite(wtext, tlen * sizeof(wchar_t), 1, pFile);
+            if (tlen > 0) {
+                int u8len = WideCharToMultiByte(CP_UTF8, 0, wtext, tlen, NULL,
+                                                0, NULL, NULL);
+                if (u8len > 0) {
+                    char *u8buf = (char *) malloc((size_t) u8len);
+                    if (u8buf) {
+                        int written = WideCharToMultiByte(
+                            CP_UTF8, 0, wtext, tlen, u8buf, u8len, NULL, NULL);
+                        if (written > 0)
+                            fwrite(u8buf, 1, (size_t) written, pFile);
+                        free(u8buf);
+                    }
+                }
+            }
             fclose(pFile);
             free(wtext);
+        } else {
+            fclose(pFile);
         }
         if (text)
             free(text);
@@ -1439,9 +1453,10 @@ nh_compose_unicode_screenshot(void)
             ZeroMemory(text->buffer, TEXT_BUFFER_SIZE);
             SendMessage(mswin_hwnd_from_winid(WIN_MESSAGE), WM_MSNH_COMMAND,
                         (WPARAM) MSNH_MSG_GETTEXT, (LPARAM) text);
+            /* NetHackJP: メッセージは UTF-8 のため NH_CODEPAGE を使用する */
             retsize += MultiByteToWideChar(
-                CP_ACP, 0, text->buffer, strlen(text->buffer),
-                retval + retsize, max_size - retsize);
+                NH_CODEPAGE, 0, text->buffer, (int) strlen(text->buffer),
+                retval + retsize, (int) (max_size - retsize - 1));
 
             ZeroMemory(wtext->buffer, TEXT_BUFFER_SIZE * sizeof(WCHAR));
             SendMessage(mswin_hwnd_from_winid(WIN_MAP), WM_MSNH_COMMAND,
@@ -1452,9 +1467,10 @@ nh_compose_unicode_screenshot(void)
             ZeroMemory(text->buffer, TEXT_BUFFER_SIZE);
             SendMessage(mswin_hwnd_from_winid(WIN_STATUS), WM_MSNH_COMMAND,
                         (WPARAM) MSNH_MSG_GETTEXT, (LPARAM) text);
+            /* NetHackJP: ステータスは UTF-8 のため NH_CODEPAGE を使用する */
             retsize += MultiByteToWideChar(
-                CP_ACP, 0, text->buffer, strlen(text->buffer),
-                retval + retsize, max_size - retsize);
+                NH_CODEPAGE, 0, text->buffer, (int) strlen(text->buffer),
+                retval + retsize, (int) (max_size - retsize - 1));
             retval[retsize] = L'\0';
             free(wtext);
         }

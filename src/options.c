@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-21. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 options.c 2026/09/30_14:47:34 NetHack-5.0:1.799 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2008. */
@@ -311,34 +311,39 @@ static const struct objsymopt objsymvals[] = {
  */
 typedef struct {
     const char *name;
-    char cmd;
+    int cmd;
     const char *desc;
+    char key;
 } menu_cmd_t;
 
-static const menu_cmd_t default_menu_cmd_info[] = {
-    { "menu_next_page",     MENU_NEXT_PAGE,     "次ページへ移動" },
-    { "menu_previous_page", MENU_PREVIOUS_PAGE, "前ページへ移動" },
-    { "menu_first_page",    MENU_FIRST_PAGE,    "最初のページへ移動" },
-    { "menu_last_page",     MENU_LAST_PAGE,     "最後のページへ移動" },
-    { "menu_select_all",    MENU_SELECT_ALL,
-                            "メニュー全体を選択" },
-    { "menu_invert_all",    MENU_INVERT_ALL,
-                            "メニュー全体を反転選択" },
-    { "menu_deselect_all",  MENU_UNSELECT_ALL,
-                            "メニュー全体の選択解除" },
-    { "menu_select_page",   MENU_SELECT_PAGE,
-                            "現在ページを選択" },
-    { "menu_invert_page",   MENU_INVERT_PAGE,
-                            "現在ページを反転選択" },
-    { "menu_deselect_page", MENU_UNSELECT_PAGE,
-                            "現在ページの選択解除" },
-    { "menu_search",        MENU_SEARCH,
-                            "検索一致項目を反転選択" },
-    { "menu_shift_right",   MENU_SHIFT_RIGHT,
-                            "現在ページを右へ移動 (perm_inventのみ)" },
-    { "menu_shift_left",    MENU_SHIFT_LEFT,
-                            "現在ページを左へ移動 (perm_inventのみ)" },
-    { (char *) 0, '\0', (char *) 0 }
+static const menu_cmd_t default_menu_cmd_info[NUM_MENUCMDS] = {
+    { (char *) 0, '\0', (char *) 0, '\0' },
+    { "menu_next_page",     MENUCMD_NEXT_PAGE,
+      "次ページへ移動", DEF_MENUCH_NEXT_PAGE },
+    { "menu_previous_page", MENUCMD_PREVIOUS_PAGE,
+      "前ページへ移動", DEF_MENUCH_PREVIOUS_PAGE },
+    { "menu_first_page",    MENUCMD_FIRST_PAGE,
+      "最初のページへ移動", DEF_MENUCH_FIRST_PAGE },
+    { "menu_last_page",     MENUCMD_LAST_PAGE,
+      "最後のページへ移動", DEF_MENUCH_LAST_PAGE },
+    { "menu_select_all",    MENUCMD_SELECT_ALL,
+      "メニュー全体を選択", DEF_MENUCH_SELECT_ALL },
+    { "menu_invert_all",    MENUCMD_INVERT_ALL,
+      "メニュー全体を反転選択", DEF_MENUCH_INVERT_ALL },
+    { "menu_deselect_all",  MENUCMD_UNSELECT_ALL,
+      "メニュー全体の選択解除", DEF_MENUCH_UNSELECT_ALL },
+    { "menu_select_page",   MENUCMD_SELECT_PAGE,
+      "現在ページを選択", DEF_MENUCH_SELECT_PAGE },
+    { "menu_invert_page",   MENUCMD_INVERT_PAGE,
+      "現在ページを反転選択", DEF_MENUCH_INVERT_PAGE },
+    { "menu_deselect_page", MENUCMD_UNSELECT_PAGE,
+      "現在ページの選択解除", DEF_MENUCH_UNSELECT_PAGE },
+    { "menu_search",        MENUCMD_SEARCH,
+      "検索一致項目を反転選択", DEF_MENUCH_SEARCH },
+    { "menu_shift_right",   MENUCMD_SHIFT_RIGHT,
+      "現在ページを右へ移動 (perm_inventのみ)", DEF_MENUCH_SHIFT_RIGHT },
+    { "menu_shift_left",    MENUCMD_SHIFT_LEFT,
+      "現在ページを左へ移動 (perm_inventのみ)", DEF_MENUCH_SHIFT_LEFT }
 };
 
 static const char n_currently_set[] = "(%d currently set)";
@@ -702,7 +707,7 @@ check_misc_menu_command(char *opts, char *op UNUSED)
     const char *name_to_check;
 
     /* check for menu command mapping */
-    for (i = 0; default_menu_cmd_info[i].name; i++) {
+    for (i = MENUCMD_NONE+1; i < NUM_MENUCMDS; i++) {
         name_to_check = default_menu_cmd_info[i].name;
         if (match_optname(opts, name_to_check,
                           (int) strlen(name_to_check), TRUE))
@@ -7850,7 +7855,7 @@ parsebindings(char *bindings)
         return ret;
 
     /* is it a menu command? */
-    for (i = 0; default_menu_cmd_info[i].name; i++) {
+    for (i = MENUCMD_NONE+1; i < NUM_MENUCMDS; i++) {
         if (!strcmp(default_menu_cmd_info[i].name, bind)) {
             if (illegal_menu_cmd_key(key)) {
                 config_error_add("不正なメニューキー %s:%s", visctrl(key), bind);
@@ -8274,47 +8279,56 @@ oc_to_str(char *src, char *dest)
  * maps valid C strings.
  */
 void
-add_menu_cmd_alias(char from_ch, char to_ch)
+add_menu_cmd_alias(char from_ch, int to_cmd)
 {
-    if (gn.n_menu_mapped >= MAX_MENU_MAPPED_CMDS) {
-        pline("メニューマップの空き容量がありません。");
-    } else {
-        gm.mapped_menu_cmds[gn.n_menu_mapped] = from_ch;
-        gm.mapped_menu_op[gn.n_menu_mapped] = to_ch;
-        gn.n_menu_mapped++;
-        gm.mapped_menu_cmds[gn.n_menu_mapped] = '\0';
-        gm.mapped_menu_op[gn.n_menu_mapped] = '\0';
-    }
+    int i;
+
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].cmd == MENUCMD_NONE
+            || (int)gm.mapped_menu_cmds[i].cmd == to_cmd) {
+            gm.mapped_menu_cmds[i].cmd = to_cmd;
+            gm.mapped_menu_cmds[i].key = from_ch;
+            return;
+        }
+    impossible("out of menu map space.");
 }
 
+/* return menu command that corresponds to key ch.
+   returns MENUCMD_NONE if no matching key-cmd pair. */
 char
-get_menu_cmd_key(char ch)
+get_menu_cmd_key(int cmd)
 {
-    char *found = strchr(gm.mapped_menu_op, ch);
+    int i;
 
-    if (found) {
-        int idx = (int) (found - gm.mapped_menu_op);
-
-        ch = gm.mapped_menu_cmds[idx];
-    }
-    return ch;
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if ((int)gm.mapped_menu_cmds[i].cmd == cmd)
+            return gm.mapped_menu_cmds[i].key;
+    return '\0';
 }
 
-/*
- * Map the given character to its corresponding menu command.  If it
- * doesn't match anything, just return the original.
- */
-char
-map_menu_cmd(char ch)
+/* return MENUCMD_foo bound to key ch,
+   or MENUCMD_NONE if the key is not bound to any menu command */
+int
+get_menu_key_cmd(char ch)
 {
-    char *found = strchr(gm.mapped_menu_cmds, ch);
+    int i;
 
-    if (found) {
-        int idx = (int) (found - gm.mapped_menu_cmds);
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].key == ch)
+            return gm.mapped_menu_cmds[i].cmd;
+    return MENUCMD_NONE;
+}
 
-        ch = gm.mapped_menu_op[idx];
-    }
-    return ch;
+/* initialize the default menu command keys */
+void
+init_default_menu_keys(void)
+{
+    int i;
+
+    for (i = MENUCMD_NONE+1; i < NUM_MENUCMDS; i++)
+        if (default_menu_cmd_info[i].key)
+            add_menu_cmd_alias(default_menu_cmd_info[i].key,
+                               default_menu_cmd_info[i].cmd);
 }
 
 /* get keystrokes that are used for menu scrolling operations which apply;
@@ -8334,12 +8348,12 @@ collect_menu_keys(
         uchar maskindx;
     };
     static const struct menuscrollinfo scroll_keys[] = {
-        { MENU_FIRST_PAGE,    1 },
-        { MENU_PREVIOUS_PAGE, 1 },
-        { MENU_NEXT_PAGE,     2 },
-        { MENU_LAST_PAGE,     2 },
-        { MENU_SHIFT_LEFT,    4 },
-        { MENU_SHIFT_RIGHT,   8 },
+        { MENUCMD_FIRST_PAGE,    1 },
+        { MENUCMD_PREVIOUS_PAGE, 1 },
+        { MENUCMD_NEXT_PAGE,     2 },
+        { MENUCMD_LAST_PAGE,     2 },
+        { MENUCMD_SHIFT_LEFT,    4 },
+        { MENUCMD_SHIFT_RIGHT,   8 },
     };
     int i;
 
@@ -9311,16 +9325,16 @@ show_menu_controls(winid win, boolean dolist)
     putstr(win, 0, "メニュー操作キー:");
     if (dolist) { /* key bindings help: '?i' */
         int i;
-        char ch;
+        int cmd;
 
         fmt = "%-7s %s";
-        for (i = 0; default_menu_cmd_info[i].desc; i++) {
-            ch = default_menu_cmd_info[i].cmd;
-            if ((ch == MENU_SHIFT_RIGHT
-                 || ch == MENU_SHIFT_LEFT) && !has_menu_shift)
+        for (i = MENUCMD_NONE+1; i < NUM_MENUCMDS; i++) {
+            cmd = default_menu_cmd_info[i].cmd;
+            if ((cmd == MENUCMD_SHIFT_RIGHT
+                 || cmd == MENUCMD_SHIFT_LEFT) && !has_menu_shift)
                 continue;
             Sprintf(buf, fmt,
-                    visctrl(get_menu_cmd_key(ch)),
+                    visctrl(get_menu_cmd_key(cmd)),
                     default_menu_cmd_info[i].desc);
             putstr(win, 0, buf);
         }
@@ -9334,47 +9348,47 @@ show_menu_controls(winid win, boolean dolist)
         Sprintf(buf, mc_altfmt, "", "メニュー", "ページ");
         putstr(win, 0, buf);
         Sprintf(buf, mc_fmt, "選択",
-                visctrl(get_menu_cmd_key(MENU_SELECT_ALL)),
-                visctrl(get_menu_cmd_key(MENU_SELECT_PAGE)));
+                visctrl(get_menu_cmd_key(MENUCMD_SELECT_ALL)),
+                visctrl(get_menu_cmd_key(MENUCMD_SELECT_PAGE)));
         putstr(win, 0, buf);
         Sprintf(buf, mc_fmt, "反転",
-                visctrl(get_menu_cmd_key(MENU_INVERT_ALL)),
-                visctrl(get_menu_cmd_key(MENU_INVERT_PAGE)));
+                visctrl(get_menu_cmd_key(MENUCMD_INVERT_ALL)),
+                visctrl(get_menu_cmd_key(MENUCMD_INVERT_PAGE)));
         putstr(win, 0, buf);
         Sprintf(buf, mc_fmt, "解除",
-                visctrl(get_menu_cmd_key(MENU_UNSELECT_ALL)),
-                visctrl(get_menu_cmd_key(MENU_UNSELECT_PAGE)));
+                visctrl(get_menu_cmd_key(MENUCMD_UNSELECT_ALL)),
+                visctrl(get_menu_cmd_key(MENUCMD_UNSELECT_PAGE)));
         putstr(win, 0, buf);
         putstr(win, 0, "");
         Sprintf(buf, mc_fmt, "移動先",
-                visctrl(get_menu_cmd_key(MENU_NEXT_PAGE)),
+                visctrl(get_menu_cmd_key(MENUCMD_NEXT_PAGE)),
             "次ページ");
         putstr(win, 0, buf);
         Sprintf(buf, mc_fmt, "",
-                visctrl(get_menu_cmd_key(MENU_PREVIOUS_PAGE)),
+                visctrl(get_menu_cmd_key(MENUCMD_PREVIOUS_PAGE)),
             "前ページ");
         putstr(win, 0, buf);
         Sprintf(buf, mc_fmt, "",
-                visctrl(get_menu_cmd_key(MENU_FIRST_PAGE)),
+                visctrl(get_menu_cmd_key(MENUCMD_FIRST_PAGE)),
             "最初のページ");
         putstr(win, 0, buf);
         Sprintf(buf, mc_fmt, "",
-                visctrl(get_menu_cmd_key(MENU_LAST_PAGE)),
+                visctrl(get_menu_cmd_key(MENUCMD_LAST_PAGE)),
             "最後のページ");
         putstr(win, 0, buf);
         if (has_menu_shift) {
             Sprintf(buf, mc_fmt, "画面移動",
-                    visctrl(get_menu_cmd_key(MENU_SHIFT_RIGHT)),
+                    visctrl(get_menu_cmd_key(MENUCMD_SHIFT_RIGHT)),
                 "右 (perm_inventのみ)");
             putstr(win, 0, buf);
             Sprintf(buf, mc_fmt, "",
-                    visctrl(get_menu_cmd_key(MENU_SHIFT_LEFT)),
+                    visctrl(get_menu_cmd_key(MENUCMD_SHIFT_LEFT)),
                 "左");
             putstr(win, 0, buf);
         }
         putstr(win, 0, "");
         Sprintf(buf, mc_fmt, "検索",
-                visctrl(get_menu_cmd_key(MENU_SEARCH)),
+                visctrl(get_menu_cmd_key(MENUCMD_SEARCH)),
             "対象文字列を入力して一致項目を反転");
         putstr(win, 0, buf);
         /* separator before hardcoded */

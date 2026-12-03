@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-01. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 decl.h 2026/10/18_12:54:26 NetHack-5.0:1.415 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2007. */
@@ -641,8 +641,7 @@ struct instance_globals_m {
 
     /* options.c */
     /* Allow the user to map incoming characters to various menu commands. */
-    char mapped_menu_cmds[MAX_MENU_MAPPED_CMDS + 1]; /* exported */
-    char mapped_menu_op[MAX_MENU_MAPPED_CMDS + 1];
+    struct menucmd_map mapped_menu_cmds[MAX_MENU_MAPPED_CMDS + 1]; /* exported */
 
     /* region.c */
     int max_regions;
@@ -679,9 +678,6 @@ struct instance_globals_n {
     /* mkmap.c */
     char *new_locations;
     int n_loc_filled;
-
-    /* options.c */
-    short n_menu_mapped;
 
     /* potion.c */
     boolean notonhead; /* for long worms */

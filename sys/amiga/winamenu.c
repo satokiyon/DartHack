@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
 /* $NHDT-Header: NetHack 5.0 winamenu.c 2026/09/30_14:47:34 NetHack-5.0:1.31 $ */
 /* Copyright (c) Gregg Wonderly, Naperville, Illinois,  1991,1992,1993,1996.
  */
@@ -250,6 +250,7 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
     int x1, x2, y1, y2;
     long counting = FALSE, count = 0, reset_counting = FALSE;
     char countString[32];
+    int mcmd;
 
     if (win == WIN_ERR || (cw = amii_wins[win]) == NULL)
         panic(winpanicstr, win, "DoMenuScroll");
@@ -574,8 +575,9 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
 
             case VANILLAKEY:
 #define CTRL(x) ((x) - '@')
-                morc = code = map_menu_cmd(code);
-                if (code == MENU_SELECT_ALL) {
+                mcmd = get_menu_key_cmd((char) code);
+                morc = code;
+                if (mcmd == MENUCMD_SELECT_ALL) {
                     if (how == PICK_ANY) {
                         amip = cw->menu.items;
                         while (amip) {
@@ -607,7 +609,7 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                         }
                         DisplayData(win, topidx);
                     }
-                } else if (code == MENU_UNSELECT_ALL) {
+                } else if (mcmd == MENUCMD_UNSELECT_ALL) {
                     if (how == PICK_ANY) {
                         amip = cw->menu.items;
                         while (amip) {
@@ -621,7 +623,7 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                         }
                         DisplayData(win, topidx);
                     }
-                } else if (code == MENU_INVERT_ALL) {
+                } else if (mcmd == MENUCMD_INVERT_ALL) {
                     if (how == PICK_ANY) {
                         amip = cw->menu.items;
                         while (amip) {
@@ -640,7 +642,7 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                         }
                         DisplayData(win, topidx);
                     }
-                } else if (code == MENU_SELECT_PAGE) {
+                } else if (mcmd == MENUCMD_SELECT_PAGE) {
                     if (how == PICK_ANY) {
                         int i = 0;
                         amip = cw->menu.items;
@@ -664,7 +666,7 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                         }
                         DisplayData(win, topidx);
                     }
-                } else if (code == MENU_UNSELECT_PAGE) {
+                } else if (mcmd == MENUCMD_UNSELECT_PAGE) {
                     if (how == PICK_ANY) {
                         int i = 0;
                         amip = cw->menu.items;
@@ -680,7 +682,7 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                         }
                         DisplayData(win, topidx);
                     }
-                } else if (code == MENU_INVERT_PAGE) {
+                } else if (mcmd == MENUCMD_INVERT_PAGE) {
                     if (how == PICK_ANY) {
                         int i = 0;
                         amip = cw->menu.items;
@@ -702,7 +704,7 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                         }
                         DisplayData(win, topidx);
                     }
-                } else if (code == MENU_SEARCH && cw->type == NHW_MENU) {
+                } else if (mcmd == MENUCMD_SEARCH && cw->type == NHW_MENU) {
                     if (how == PICK_ONE || how == PICK_ANY) {
                         char buf[BUFSZ];
                         amip = cw->menu.items;
@@ -749,10 +751,10 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                         pline("%s", countString);
                     }
                 } else if (code == CTRL('D') || code == CTRL('U')
-                           || code == MENU_NEXT_PAGE
-                           || code == MENU_PREVIOUS_PAGE
-                           || code == MENU_FIRST_PAGE
-                           || code == MENU_LAST_PAGE) {
+                           || mcmd == MENUCMD_NEXT_PAGE
+                           || mcmd == MENUCMD_PREVIOUS_PAGE
+                           || mcmd == MENUCMD_FIRST_PAGE
+                           || mcmd == MENUCMD_LAST_PAGE) {
                     int endcnt, i;
 
                     for (gd = w->FirstGadget; gd && gd->GadgetID != 1;)
@@ -765,19 +767,20 @@ DoMenuScroll(int win, int blocking, int how, menu_item **retmip)
                     if (endcnt == 0)
                         endcnt = 1;
 
-                    if (code == MENU_FIRST_PAGE) {
+                    if (mcmd == MENUCMD_FIRST_PAGE) {
                         topidx = 0;
-                    } else if (code == MENU_LAST_PAGE) {
+                    } else if (mcmd == MENUCMD_LAST_PAGE) {
                         topidx = max(0, cw->maxrow - wheight);
                     } else
                         for (i = 0; i < endcnt; ++i) {
-                            if (code == CTRL('D') || code == MENU_NEXT_PAGE) {
+                            if (code == CTRL('D')
+                                || mcmd == MENUCMD_NEXT_PAGE) {
                                 if (topidx + wheight < cw->maxrow)
                                     ++topidx;
                                 else
                                     break;
                             } else if (code == CTRL('U')
-                                              || code == MENU_PREVIOUS_PAGE) {
+                                       || mcmd == MENUCMD_PREVIOUS_PAGE) {
                                 if (topidx > 0)
                                     --topidx;
                                 else
