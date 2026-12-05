@@ -206,7 +206,7 @@ class SoundManager {
   /// 各音量のデフォルト値
   static const double defaultBgmVolume = 0.8;
   static const double defaultSeVolume = 0.6;
-  static const double defaultAmbienceVolume = 0.3;
+  static const double defaultAmbienceVolume = 0.6;
 
   double _seVolume = defaultSeVolume;
   double _bgmVolume = defaultBgmVolume;

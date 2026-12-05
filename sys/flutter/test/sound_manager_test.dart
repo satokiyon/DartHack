@@ -479,7 +479,7 @@ void main() {
 
       expect(manager.bgmVolume, 0.8);
       expect(manager.seVolume, 0.6);
-      expect(manager.ambienceVolume, SoundManager.defaultAmbienceVolume);
+      expect(manager.ambienceVolume, 0.6);
     });
 
     test('SoundManager debounces rapid same SE events within 60ms', () async {
@@ -1258,7 +1258,7 @@ void main() {
         manager.handleSoundEvent({
           'category': 6,
           'filename': 'amb_water.ogg',
-          'volume': 2, // 距離2マス: 0.3 * (1 - 0.36) = 0.192
+          'volume': 2, // 距離2マス: 0.6 * (1 - 0.36) = 0.384
           'loopOrFlag': 1,
         });
         await Future.delayed(const Duration(milliseconds: 20));
