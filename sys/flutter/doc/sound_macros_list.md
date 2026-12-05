@@ -273,15 +273,15 @@ Cコアの `include/seffects.h` に定義されている 244 種の効果音 ID 
 | 254 | `se_cash_register.ogg` | `se_cash_register` | 商店のレジがチーンと鳴る音（環境音メッセージ） | sounds.c |
 | 255 | `se_oracle_gibberish.ogg` | `se_oracle_gibberish` | 取りつかれたようなたわごと・神託のうわごと（神託所の環境音メッセージ） | sounds.c |
 | 256 | `se_snake_snoring.ogg` | `se_snake_snoring` | 蛇のいびき（神託所の環境音メッセージ） | sounds.c |
-| 257 | `se_pickup_coin.ogg` | `se_pickup_coin` | お金・金貨を拾う音（チャリンという硬貨音） | pickup.c |
-| 258 | `se_pickup_potion.ogg` | `se_pickup_potion` | 薬・ガラス瓶を拾う音（瓶の触れ合う音・液体の揺れる音） | pickup.c |
-| 259 | `se_pickup_wand.ogg` | `se_pickup_wand` | 杖・ワンドを拾う音（木や金属の杖を手に取る音・かすかな魔力の響き） | pickup.c |
-| 260 | `se_pickup_book.ogg` | `se_pickup_book` | 魔道書・巻物を拾う音（紙や革表紙の擦れる音） | pickup.c |
-| 261 | `se_pickup_weapon.ogg` | `se_pickup_weapon` | 武器を拾う音（剣や槍など金属武器を手に取る音） | pickup.c |
-| 262 | `se_pickup_armor.ogg` | `se_pickup_armor` | 防具を拾う音（鎧・兜・革防具を持ち上げる重い音） | pickup.c |
-| 263 | `se_pickup_jewelry.ogg` | `se_pickup_jewelry` | 指輪・首飾り・宝石を拾う音（きらめく小さな金属・宝石音） | pickup.c |
-| 264 | `se_pickup_corpse.ogg` | `se_pickup_corpse` | 死体を拾う音（重く湿った生体を持ち上げる音） | pickup.c |
-| 265 | `se_pickup_other.ogg` | `se_pickup_other` | その他のアイテムを拾う音（食料・道具・石・像などの汎用取得音） | pickup.c |
+| 257 | `se_pickup_coin.ogg` | `se_pickup_coin` | お金・金貨を拾う音（チャリンという硬貨音） | pickup.c, do.c |
+| 258 | `se_pickup_potion.ogg` | `se_pickup_potion` | 薬・ガラス瓶を拾う音（瓶の触れ合う音・液体の揺れる音） | pickup.c, do.c |
+| 259 | `se_pickup_wand.ogg` | `se_pickup_wand` | 杖・ワンドを拾う音（木や金属の杖を手に取る音・かすかな魔力の響き） | pickup.c, do.c |
+| 260 | `se_pickup_book.ogg` | `se_pickup_book` | 魔道書・巻物を拾う音（紙や革表紙の擦れる音） | pickup.c, do.c |
+| 261 | `se_pickup_weapon.ogg` | `se_pickup_weapon` | 武器を拾う音（剣や槍など金属武器を手に取る音） | pickup.c, do.c |
+| 262 | `se_pickup_armor.ogg` | `se_pickup_armor` | 防具を拾う音（鎧・兜・革防具を持ち上げる重い音） | pickup.c, do.c |
+| 263 | `se_pickup_jewelry.ogg` | `se_pickup_jewelry` | 指輪・首飾り・宝石を拾う音（きらめく小さな金属・宝石音） | pickup.c, do.c |
+| 264 | `se_pickup_corpse.ogg` | `se_pickup_corpse` | 死体を拾う音（重く湿った生体を持ち上げる音） | pickup.c, do.c |
+| 265 | `se_pickup_other.ogg` | `se_pickup_other` | その他のアイテムを拾う音（食料・道具・石・像などの汎用取得音） | pickup.c, do.c |
 
 > **詳細仕様**: 各戦闘アクション効果音の詳細な判定ロジック、音量制御（不可視40%気配察知）、および素材制作指針は [combat_sound_specification.md](combat_sound_specification.md) を参照してください。
 

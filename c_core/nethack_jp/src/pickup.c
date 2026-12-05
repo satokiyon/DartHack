@@ -2794,6 +2794,8 @@ in_container(struct obj *obj)
         /* gold in container always needs to be added to credit */
         if (floor_container && obj->oclass == COIN_CLASS)
             sellobj(obj, gc.current_container->ox, gc.current_container->oy);
+        /* DartHack: コンテナへの格納成功時のカテゴリ別効果音を記録 */
+        nh_sound_pickup_record(obj);
         (void) add_to_container(gc.current_container, obj);
         gc.current_container->owt = weight(gc.current_container);
     }
@@ -3353,14 +3355,12 @@ traditional_loot(boolean put_in)
                      gc.current_container, doname, ansimpleoname, "それ");
     if (query_classes(selection, &one_by_one, &allflag, actbuf, *objlist,
                       FALSE, &menu_on_request)) {
-        /* DartHack: コンテナ取り出し時の取得音バッチ制御 */
-        if (!put_in)
-            nh_sound_pickup_begin();
+        /* DartHack: コンテナ取り出し・格納時のカテゴリ別効果音バッチ制御 */
+        nh_sound_pickup_begin();
         if (askchain(objlist, (one_by_one ? (char *) 0 : selection), allflag,
                      actionfunc, checkfunc, 0, action))
             used = ECMD_TIME;
-        if (!put_in)
-            nh_sound_pickup_flush();
+        nh_sound_pickup_flush();
     } else if (menu_on_request < 0) {
         used = (menu_loot(menu_on_request, put_in) > 0);
     }
@@ -3441,9 +3441,8 @@ menu_loot(int retry, boolean put_in)
          * than menu display order ('sortpack') or 'sortloot' order;
          * for put_in that should be item->invlet order so reasonable.
          */
-        /* DartHack: コンテナ一括取り出し時の取得音バッチ開始 */
-        if (!put_in)
-            nh_sound_pickup_begin();
+        /* DartHack: コンテナ一括取り出し・格納時のカテゴリ別効果音バッチ開始 */
+        nh_sound_pickup_begin();
         for (otmp = firstobj; otmp && gc.current_container; otmp = otmp2) {
             otmp2 = otmp->nobj;
             if (loot_everything || all_categories || allow_category(otmp)) {
@@ -3453,8 +3452,7 @@ menu_loot(int retry, boolean put_in)
                 n_looted += res;
             }
         }
-        if (!put_in)
-            nh_sound_pickup_flush();
+        nh_sound_pickup_flush();
     } else if (put_in && loot_justpicked
                && count_justpicked(gi.invent) == 1) {
         otmp = find_justpicked(gi.invent);
@@ -3485,9 +3483,8 @@ menu_loot(int retry, boolean put_in)
                           all_categories ? allow_all : allow_category);
         if (n) {
             n_looted = n;
-            /* DartHack: コンテナメニュー取り出し時の取得音バッチ開始 */
-            if (!put_in)
-                nh_sound_pickup_begin();
+            /* DartHack: コンテナメニュー取り出し・格納時のカテゴリ別効果音バッチ開始 */
+            nh_sound_pickup_begin();
             for (i = 0; i < n; i++) {
                 otmp = pick_list[i].item.a_obj;
                 assert(otmp != 0);
@@ -3510,8 +3507,7 @@ menu_loot(int retry, boolean put_in)
                         break;
                 }
             }
-            if (!put_in)
-                nh_sound_pickup_flush();
+            nh_sound_pickup_flush();
             free((genericptr_t) pick_list);
         }
     }

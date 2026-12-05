@@ -768,6 +768,7 @@ drop(struct obj *obj)
                 ELevitation = W_ART; /* other than W_ARTI */
             if (flags.verbose)
                 You("drop %s.", doname(obj));
+            obj->how_lost = LOST_DROPPED;
             freeinv(obj);
             hitfloor(obj, TRUE);
             if (levhack)
@@ -823,12 +824,19 @@ dropz(struct obj *obj, boolean with_impact)
             if (is_unpaid(obj))
                 (void) stolen_value(obj, u.ux, u.uy, TRUE, FALSE);
             /* add to engulfer's inventory if not immediately eaten */
-            if (!engulfer_digests_food(obj))
+            if (!engulfer_digests_food(obj)) {
+                /* DartHack: 飲み込まれ中のアイテム落下音 */
+                if (!svc.context.mon_moving && obj->how_lost == LOST_DROPPED)
+                    nh_sound_pickup_record(obj);
                 (void) mpickobj(u.ustuck, obj);
+            }
         }
     } else {
         if (flooreffects(obj, u.ux, u.uy, "drop"))
             return;
+        /* DartHack: 床への通常落下成功時のカテゴリ別効果音を記録（stackobj前の安全な位置） */
+        if (!svc.context.mon_moving && obj->how_lost == LOST_DROPPED)
+            nh_sound_pickup_record(obj);
         place_object(obj, u.ux, u.uy);
         if (with_impact)
             container_impact_dmg(obj, u.ux, u.uy);
@@ -935,9 +943,12 @@ doddrop(void)
     add_valid_menu_class(0); /* clear any classes already there */
     if (*u.ushops)
         sellobj_state(SELL_DELIBERATE);
+    /* DartHack: 複数ドロップ操作を1操作1回の代表効果音にまとめるバッチ開始 */
+    nh_sound_pickup_begin();
     if (flags.menu_style != MENU_TRADITIONAL
         || (result = ggetobj("drop", drop, 0, FALSE, (unsigned *) 0)) < -1)
         result = menu_drop(result);
+    nh_sound_pickup_flush();
     if (*u.ushops)
         sellobj_state(SELL_NORMAL);
     if (result)
