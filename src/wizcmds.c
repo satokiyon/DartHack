@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 wizcmds.c 2026/06/20_16:31:14 NetHack-5.0:1.41 $ */
 /*-Copyright (c) Robert Patrick Rankin, 2024. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -332,7 +332,7 @@ wiz_kill(void)
     coord cc;
     int ans;
     char c, qbuf[QBUFSZ];
-    const char *prompt = "Pick first monster to slay";
+    const char *prompt = "最初に倒すモンスターを選択してください";
     boolean save_verbose = flags.verbose,
             save_autodescribe = iflags.autodescribe;
     d_level uarehere = u.uz;
@@ -340,11 +340,11 @@ wiz_kill(void)
     cc.x = u.ux, cc.y = u.uy;
     for (;;) {
         pline("%s:", prompt);
-        prompt = "Next monster";
+        prompt = "次のモンスター";
 
         flags.verbose = FALSE;
         iflags.autodescribe = TRUE;
-        ans = getpos(&cc, TRUE, "a monster");
+        ans = getpos(&cc, TRUE, "モンスター");
         flags.verbose = save_verbose;
         iflags.autodescribe = save_autodescribe;
         if (ans < 0 || cc.x < 1)
@@ -353,15 +353,15 @@ wiz_kill(void)
         mtmp = 0;
         if (u_at(cc.x, cc.y)) {
             if (u.usteed) {
-                Sprintf(qbuf, "Kill %.110s?", mon_nam(u.usteed));
+                Sprintf(qbuf, "%.110sを倒しますか?", l_monnam(u.usteed));
                 if ((c = ynq(qbuf)) == 'q')
                     break;
                 if (c == 'y')
                     mtmp = u.usteed;
             }
             if (!mtmp) {
-                Sprintf(qbuf, "%s?", Role_if(PM_SAMURAI) ? "Perform seppuku"
-                                                         : "Commit suicide");
+                Sprintf(qbuf, "%s?", Role_if(PM_SAMURAI) ? "切腹しますか"
+                                                         : "自害しますか");
                 if (paranoid_query(TRUE, qbuf)) {
                     Sprintf(svk.killer.name, "%s own player", uhis());
                     svk.killer.format = KILLED_BY;
@@ -1056,7 +1056,7 @@ wiz_intrinsic(void)
         if (iflags.cmdassist) {
             /* start menu with a subtitle */
             Sprintf(buf,
-        "[Precede any selection with a count to increment by other than %d.]",
+        "[選択の前に数値を指定すると、%d 以外の値で加算できます。]",
                     DEFAULT_TIMEOUT_INCR);
             add_menu_str(win, buf);
         }
@@ -1083,7 +1083,7 @@ wiz_intrinsic(void)
             add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, clr, buf,
                      MENU_ITEMFLAGS_NONE);
         }
-        end_menu(win, "Which intrinsics?");
+        end_menu(win, "どの固有能力を設定しますか?");
         n = select_menu(win, PICK_ANY, &pick_list);
         destroy_nhwindow(win);
 

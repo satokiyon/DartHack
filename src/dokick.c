@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 dokick.c 2026/06/20_22:26:43 NetHack-5.0:1.239 $ */
 /* Copyright (c) Izchak Miller, Mike Stephenson, Steve Linhart, 1989. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -626,7 +626,7 @@ really_kick_object(coordxy x, coordxy y)
         if (Blind)
             pline("それは外れた.");
         else
-            pline("%sは外れた.", The(distant_name(gk.kickedobj, xname)));
+            pline("%sは外れた.", distant_name(gk.kickedobj, xname));
         obj_extract_self(gk.kickedobj);
         newsym(x, y);
         if (costly && (!costly_spot(u.ux, u.uy)

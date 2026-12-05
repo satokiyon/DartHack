@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-12. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 optlist.h 2026/08/19_11:16:57 NetHack-5.0:1.122 $ */
 /* Copyright (c) Michael Allison 2024. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -433,7 +433,7 @@ static int optfn_##a(int, int, boolean, char *, char *);
            On, Yes, No, No, NoAlias, &flags.biff, Term_False,
            "メールデーモンを有効にする")
     NHOPTC(map_mode, Advanced, 20, opt_in, set_gameview,
-                Yes, Yes, Yes, No, NoAlias, "map display mode under Windows")
+                Yes, Yes, Yes, No, NoAlias, "Windows 版でのマップ表示モード")
     NHOPTB(mention_decor, Advanced, 0, opt_in, set_in_game,
            Off, Yes, No, No, NoAlias, &flags.mention_decor, Term_False,
            "興味深い特徴の上を歩いたときにフィードバックを与える")

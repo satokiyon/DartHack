@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 coloratt.c 2026/06/20_22:26:43 NetHack-5.0:1.22 $ */
 /* Copyright (c) Pasi Kallinen, 2024 */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -415,7 +415,7 @@ query_attr(const char *prompt, int dflt_attr)
                  (attrnames[i].attr == dflt_attr) ? MENU_ITEMFLAGS_SELECTED
                                                   : MENU_ITEMFLAGS_NONE);
     }
-    end_menu(tmpwin, (prompt && *prompt) ? prompt : "Pick an attribute");
+    end_menu(tmpwin, (prompt && *prompt) ? prompt : "表示属性を選択してください");
     pick_cnt = select_menu(tmpwin, allow_many ? PICK_ANY : PICK_ONE, &picks);
     destroy_nhwindow(tmpwin);
     if (pick_cnt > 0) {
@@ -495,7 +495,7 @@ query_color(const char *prompt, int dflt_color)
                  (colornames[i].color == dflt_color) ? MENU_ITEMFLAGS_SELECTED
                                                      : MENU_ITEMFLAGS_NONE);
     }
-    end_menu(tmpwin, (prompt && *prompt) ? prompt : "Pick a color");
+    end_menu(tmpwin, (prompt && *prompt) ? prompt : "色を選択してください");
     pick_cnt = select_menu(tmpwin, PICK_ONE, &picks);
     destroy_nhwindow(tmpwin);
 

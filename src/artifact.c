@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 artifact.c 2026/06/20_22:26:43 NetHack-5.0:1.266 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -1738,7 +1738,7 @@ artifact_hit(
                     pline_The("%sの刃が%sを吸い取った!",
                               hcolor(NH_BLACK), life);
                 else
-                    pline("%sは%sを吸い取った!", The(otmpname), life);
+                    pline("%sは%sを吸い取った!", otmpname, life);
             }
             losexp("life drainage");
             if (magr && magr->mhp < magr->mhpmax) {

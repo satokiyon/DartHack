@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 winmenu.c 2026/06/20_16:31:49 NetHack-5.0:1.81 $ */
 /* Copyright (c) Dean Luick, 1992                                 */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -492,7 +492,7 @@ search_menu(struct xwindow *wp)
     buf[0] = buf[1] = '\0';
     pat = &buf[1]; /* leave room to maybe insert '*' at front */
     if (menu_info->how != PICK_NONE) {
-        X11_getlin("Search for:", pat);
+        X11_getlin("検索:", pat);
         if (!*pat || *pat == '\033')
             return;
         /* convert "string" into "*string*" for use with pmatch() */
@@ -746,7 +746,7 @@ x11_scroll_perminv(int arg UNUSED) /* arg is always 1 */
            player closes the menu via mouse */
         save_is_active = wp->menu_information->is_active;
         wp->menu_information->is_active = TRUE;
-        ch = X11_yn_function_core("Inventory scroll:", menukeys,
+        ch = X11_yn_function_core("持ち物スクロール:", menukeys,
                                   0, (YN_NO_LOGMESG | YN_NO_DEFAULT));
         if (wp->menu_information->is_up)
             wp->menu_information->is_active = save_is_active;

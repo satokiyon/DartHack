@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-08. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 sfstruct.c 2026/06/20_16:31:06 NetHack-5.0:1.33 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2025. */
@@ -599,7 +599,7 @@ mread(int fd, genericptr_t buf, unsigned len)
             if (program_state.restoring) {
                 (void) nhclose(fd);
                 (void) delete_savefile();
-                error("Error restoring old game.");
+                error("以前のゲームの復元に失敗した。");
             }
             panic("Error reading level file.");
 #else

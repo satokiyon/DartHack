@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 cmd.c 2026/09/30_14:47:34 NetHack-5.0:1.788 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -3301,7 +3301,7 @@ parseautocomplete(char *autocomplete, boolean condition)
     }
 
     /* not a real extended command */
-    raw_printf("Bad autocomplete: invalid extended command '%s'.",
+    raw_printf("不正な autocomplete 指定: 無効な拡張コマンド '%s' です。",
                autocomplete);
     wait_synch();
 }
@@ -4120,7 +4120,7 @@ getdir(const char *s)
                 did_help = help_dir((s && *s == '^') ? dirsym : '\0',
                                     gc.Cmd.spkeys[NHKF_ESC],
                                     help_requested ? (const char *) 0
-                                    : "Invalid direction key!");
+                                    : "無効な方向キーです!");
                 if (help_requested)
                     goto retry;
             }

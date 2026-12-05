@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 NetHackW.c 2026/07/06_14:59:53 NetHack-5.0:1.99 $ */
 /* Copyright (C) 2001 by Alex Kompel      */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -161,18 +161,18 @@ WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine,
     // init controls
     if (FAILED(GetComCtlVersion(&major, &minor))) {
         char buf2[TBUFSZ];
-        Sprintf(buf2, "Cannot load common control library.\n%s\n%s",
-                "For further information, refer to the installation notes at",
+        Sprintf(buf2, "コモンコントロールライブラリを読み込めません。\n%s\n%s",
+                "詳細については、以下のインストール手順を参照してください:",
                 INSTALL_NOTES);
         panic("%s", buf2);
     }
     if (major < MIN_COMCTLMAJOR
         || (major == MIN_COMCTLMAJOR && minor < MIN_COMCTLMINOR)) {
         char buf2[TBUFSZ];
-        Sprintf(buf2, "Common control library is outdated.\n%s %d.%d\n%s\n%s",
-                "NetHack requires at least version ", MIN_COMCTLMAJOR,
+        Sprintf(buf2, "コモンコントロールライブラリが古すぎます。\n%s %d.%d\n%s\n%s",
+                "NetHack には次のバージョン以降が必要です:", MIN_COMCTLMAJOR,
                 MIN_COMCTLMINOR,
-                "For further information, refer to the installation notes at",
+                "詳細については、以下のインストール手順を参照してください:",
                 INSTALL_NOTES);
         panic("%s", buf2);
     }

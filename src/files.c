@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 files.c 2026/11/03_16:37:53 NetHack-5.0:1.459 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1739,8 +1739,8 @@ docompress_file(const char *filename, boolean uncomp)
             Sprintf(numbuf, "(%d)", errno);
             details = numbuf;
         }
-        raw_printf("Wait when %scompressing %s failed; %s.",
-                   uncomp ? "un" : "", filename, details);
+        raw_printf("%s の%s処理の待機に失敗しました: %s。",
+                   filename, uncomp ? "解凍" : "圧縮", details);
     }
     (void) signal(SIGINT, (SIG_RET_TYPE) done1);
     if (wizard)
@@ -3203,15 +3203,15 @@ reveal_paths(int code)
     char *endp, *envp, cwdbuf[PATH_MAX];
 #endif
     if (nomakedefs.git_sha) {
-        raw_printf("NetHack Git Secure Hash: %s", nomakedefs.git_sha);
+        raw_printf("NetHack Git コミットハッシュ: %s", nomakedefs.git_sha);
     }
 #ifdef PREFIXES_IN_USE
     int i, maxlen = 0;
 
-    raw_print("Variable playground locations:");
+    raw_print("可変プレイグラウンドのパス:");
     for (i = 0; i < PREFIX_COUNT; i++)
         raw_printf("    [%-10s]=\"%s\"", fqn_prefix_names[i],
-                   gf.fqn_prefix[i] ? gf.fqn_prefix[i] : "not set");
+                   gf.fqn_prefix[i] ? gf.fqn_prefix[i] : "未設定");
 #endif
 
     /* sysconf file */
@@ -3221,11 +3221,11 @@ reveal_paths(int code)
     cstrp = fqn_prefix_names[SYSCONFPREFIX];
     maxlen = BUFSZ - sizeof " (in )";
     if (cstrp && (int) strlen(cstrp) < maxlen)
-        Sprintf(buf, " (in %s)", cstrp);
+        Sprintf(buf, " (%s 内)", cstrp);
 #else
     buf[0] = '\0';
 #endif
-    raw_printf("%s %s%s:", s_suffix(gamename),
+    raw_printf("%s の %s%s:", gamename,
                SYSCONFFILE, buf);
 #ifdef SYSCF_FILE
     filep = SYSCF_FILE;
@@ -3267,7 +3267,7 @@ reveal_paths(int code)
 #ifdef UNIX
     envp = getcwd(cwdbuf, PATH_MAX);
     if (envp) {
-        raw_print("The loadable symbols file:");
+        raw_print("読み込み可能な記号ファイル:");
         raw_printf("    \"%s/%s\"", envp, SYMBOLS);
     }
 #else /* UNIX */
@@ -3317,16 +3317,16 @@ reveal_paths(int code)
 
     fqn = (char *) 0;
 #ifndef DUMPLOG
-    nodumpreason = "not supported";
+    nodumpreason = "未サポート";
 #else
-    nodumpreason = "disabled";
+    nodumpreason = "無効";
 #ifdef SYSCF
     if (!skip_sysopt) {
         fqn = sysopt.dumplogfile;
         if (!fqn)
-            nodumpreason = "DUMPLOGFILE is not set in " SYSCONFFILE;
+            nodumpreason = SYSCONFFILE " に DUMPLOGFILE が未設定";
     } else {
-        nodumpreason = SYSCONFFILE " is missing; no DUMPLOGFILE setting";
+        nodumpreason = SYSCONFFILE " が見つからず DUMPLOGFILE 設定なし";
     }
 #else  /* !SYSCF */
 #ifdef DUMPLOG_FILE
@@ -3334,7 +3334,7 @@ reveal_paths(int code)
 #endif
 #endif /* ?SYSCF */
     if (fqn && *fqn) {
-        raw_print("Your end-of-game disclosure file:");
+        raw_print("ゲーム終了時の詳細情報ファイル:");
         (void) dump_fmtstr(fqn, buf, FALSE);
         buf[sizeof buf - sizeof "    \"\""] = '\0';
         raw_printf("    \"%s\"", buf);
@@ -3353,7 +3353,7 @@ reveal_paths(int code)
                got set TRUE in a sysconf file other than the one containing
                the executable; disregard it */
             if (strlen(pd) > 0) {
-                raw_printf("portable_device_paths (set in sysconf):");
+                raw_printf("portable_device_paths（sysconf で設定）:");
                 raw_printf("    \"%s\"", pd);
             }
         }

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 read.c 2026/07/04_18:17:43 NetHack-5.0:1.337 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -3483,9 +3483,9 @@ create_particular_creation(
             /* wizard mode can override handling of special monsters */
             char buf[BUFSZ];
 
-            Sprintf(buf, "Creating %s instead; force %s?",
-                    mons[d->which].pmnames[NEUTRAL],
-                    mons[firstchoice].pmnames[NEUTRAL]);
+            Sprintf(buf, "代わりに%sを生成します。強制的に%sにしますか?",
+                    jp_pmname_from_idx(d->which, NEUTRAL),
+                    jp_pmname_from_idx(firstchoice, NEUTRAL));
             if (y_n(buf) == 'y')
                 d->which = firstchoice;
         }

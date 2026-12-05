@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 earlyarg.c 2026/07/20_20:11:01 NetHack-5.0:1.15 $ */
 /* Copyright (c) Robert Patrick Rankin, 2012. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -247,7 +247,7 @@ early_options(int *argc_p, char ***argv_p, char **hackdir_p)
                            (ArgValRequired | ArgNamOneLetter | ArgErrSilent),
                            "-directory", origarg, &argc, &argv);
                 if (!arg)
-                    error("Flag -d must be followed by a directory name.");
+                    error("-d フラグの後にはディレクトリ名を指定してください。");
                 if (*arg != 'e') { /* avoid matching -decgraphics or -debug */
                     *hackdir_p = arg;
                     if (oldargc == argc)
@@ -324,7 +324,7 @@ early_options(int *argc_p, char ***argv_p, char **hackdir_p)
                 if (nextarg[0] != '-') {
                     (void) strncpy(svp.plname, nextarg, sizeof(svp.plname) - 1);
                 } else {
-                    raw_print("Player name expected after -u\n");
+                    raw_print("-u の後にはプレイヤー名を指定してください。\n");
                 }
             }
 #endif
@@ -592,8 +592,8 @@ argcheck(int argc, char *argv[], enum earlyarg e_arg)
                     dump_version_info();
                     return 2; /* done */
                 } else if (!match_optname(extended_opt, "show", 4, FALSE)) {
-                    raw_printf("-%sversion can only be extended with"
-                               " -%sversion:copy or :dump or :show.\n",
+                    raw_printf("-%sversion に指定できる拡張は"
+                               " -%sversion:copy、:dump、:show のみです。\n",
                                dashdash, dashdash);
                     /* exit after we've reported bad command line argument */
                     return 2;

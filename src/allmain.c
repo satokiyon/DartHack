@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 allmain.c 2026/08/23_22:51:13 NetHack-5.0:1.309 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -856,7 +856,7 @@ newgame(void)
                 rerolls_this_second = 1;
             } else {
                 if (rerolls_this_second >= sysopt.maxrerollrate) {
-                    if (!paranoid_query(TRUE, "Continue rerolling?"))
+                    if (!paranoid_query(TRUE, "振り直しを続けますか?"))
                         break;
                     goto check_reroll_time;
                 }

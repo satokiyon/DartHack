@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 winX.c 2026/06/20_16:31:50 NetHack-5.0:1.174 $ */
 /* Copyright (c) Dean Luick, 1992                                 */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -2227,7 +2227,7 @@ X11_display_file(const char *str, boolean complain)
     fp = dlb_fopen(str, RDTMODE);
     if (!fp) {
         if (complain)
-            pline("Cannot open %s.  Sorry.", str);
+            pline("%s を開けません。", str);
         return; /* it doesn't exist, ignore */
     }
 

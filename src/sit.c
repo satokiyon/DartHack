@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 sit.c 2026/06/20_22:26:43 NetHack-5.0:1.114 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -220,7 +220,7 @@ throne_sit_effect(void)
        started from.]  "Analyzing a throne" doesn't really make any sense
        but if the answer is yes than it will vanish in a puff of logic. */
     if (!special_throne &&
-        !rn2(3) && (!wizard || y_n("Analyze throne?") == 'y')) {
+        !rn2(3) && (!wizard || y_n("玉座を解析しますか?") == 'y')) {
         levl[tx][ty].typ = ROOM, levl[tx][ty].flags = 0;
         map_background(tx, ty, FALSE);
         newsym_force(tx, ty);
@@ -446,9 +446,9 @@ dosit(void)
             pline("今はピクニックをするのに良い時ではない...");
         } else {
             if (slithy(gy.youmonst.data))
-                You("%sを囲んで巻きついた.", the(xname(obj)));
+                You("%sを囲んで巻きついた.", xname(obj));
             else
-                You("%sの上に座った.", the(xname(obj)));
+                You("%sの上に座った.", xname(obj));
             if (obj->otyp == CORPSE && amorphous(&mons[obj->corpsenm]))
                 pline("たとうやぐら。");
             else if (obj->otyp == CREAM_PIE) {

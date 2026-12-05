@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 // $NHDT-Header: NetHack 5.0 qt_set.cpp 2024/02/29_04:15:56 NetHack-5.0:1.17 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -181,7 +181,7 @@ NetHackQtSettings::NetHackQtSettings() :
     grid->addWidget(settings_label, row, 0, 2, 3), row += 2; // uses extra row
     settings_label->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
 
-    QLabel *map_label = new QLabel("&Map:", this);
+    QLabel *map_label = new QLabel("マップ(&M):", this);
     map_label->setBuddy(&whichsize);
     grid->addWidget(map_label, row, 0), // "Map: [ ]Zoomed"
         grid->addWidget(&whichsize, row, 1), ++row;
@@ -192,7 +192,7 @@ NetHackQtSettings::NetHackQtSettings() :
 
 #ifdef ENHANCED_PAPERDOLL
     dollshown.QAbstractButton::setChecked(doll_is_shown);
-    QLabel *doll_label = new QLabel("&Invent:", this);
+    QLabel *doll_label = new QLabel("持ち物(&I):", this);
     doll_label->setBuddy(&dollshown);
     grid->addWidget(doll_label, row, 0), // "Invent: [ ]Shown"
         grid->addWidget(&dollshown, row, 1), ++row;
@@ -202,7 +202,7 @@ NetHackQtSettings::NetHackQtSettings() :
         grid->addWidget(&dollheight, row, 2), ++row;
 #endif
 
-    QLabel *flabel = new QLabel("&Font:", this);
+    QLabel *flabel = new QLabel("フォント(&F):", this);
     flabel->setBuddy(&fontsize);
     grid->addWidget(flabel, row, 0),
         grid->addWidget(&fontsize, row, 1), ++row;

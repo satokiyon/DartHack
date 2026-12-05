@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 o_init.c 2026/06/20_22:26:43 NetHack-5.0:1.108 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -636,11 +636,9 @@ choose_disco_sort(
            chosen sort will stick and also apply to '\' usage */
         add_menu_str(tmpwin, "");
         add_menu_str(tmpwin,
-                     "Note: full alphabetical and alphabetical within class");
+                     "注: 単一種別の発見済み一覧では「全体の名前順」と「種別内の名前順」は");
         add_menu_str(tmpwin,
-                     "      are equivalent for single class discovery, but");
-        add_menu_str(tmpwin,
-                    "      will matter for future use of total discoveries.");
+                     "    同じ結果になりますが、今後の全発見済み一覧の表示順に影響します。");
     }
     end_menu(tmpwin, "発見済みの並び順");
 

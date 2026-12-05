@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 options.c 2026/09/30_14:47:34 NetHack-5.0:1.799 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2008. */
@@ -912,7 +912,7 @@ optfn_alignment(
 
         if (*op != '!') {
             if ((flags.initalign = str2align(op)) == ROLE_NONE) {
-                config_error_add("Unknown %s '%s'", allopt[optidx].name, op);
+                config_error_add("不明な %s です: '%s'", allopt[optidx].name, op);
                 return optn_err;
             }
             saveoptstr(optidx, rolestring(flags.initalign, aligns, adj));
@@ -1802,7 +1802,7 @@ optfn_gender(
 
         if (*op != '!') {
             if ((flags.initgend = str2gend(op)) == ROLE_NONE) {
-                config_error_add("Unknown %s '%s'", allopt[optidx].name, op);
+                config_error_add("不明な %s です: '%s'", allopt[optidx].name, op);
                 return optn_err;
             }
             flags.female = flags.initgend;
@@ -3421,7 +3421,7 @@ optfn_pickup_types(
             if (use_menu) {
                 if (wizard && !strchr(ocl, VENOM_SYM))
                     strkitten(ocl, VENOM_SYM);
-                (void) choose_classes_menu("Autopickup what?",
+                (void) choose_classes_menu("何を自動的に拾いますか?",
                                            1, TRUE, ocl, tbuf);
                 op = tbuf;
             }
@@ -3585,7 +3585,7 @@ optfn_race(
 
         if (*op != '!') {
             if ((flags.initrace = str2race(op)) == ROLE_NONE) {
-                config_error_add("Unknown %s '%s'", allopt[optidx].name, op);
+                config_error_add("不明な %s です: '%s'", allopt[optidx].name, op);
                 return optn_err;
             }
             gp.pl_race = *op; /* Backwards compatibility */
@@ -3667,7 +3667,7 @@ optfn_role(
 
         if (*op != '!') {
             if ((flags.initrole = str2role(op)) == ROLE_NONE) {
-                config_error_add("Unknown %s '%s'", allopt[optidx].name, op);
+                config_error_add("不明な %s です: '%s'", allopt[optidx].name, op);
                 return optn_err;
             }
             nmcpy(svp.pl_character, op, PL_NSIZ); /* Backwards compat */
@@ -4324,7 +4324,7 @@ optfn_msw_term_size(
         if ((op = string_for_opt(opts, negated)) != empty_optstr) {
             ltmp = atol(op);
             if (ltmp <= 0L || ltmp >= (long) LARGEST_INT) {
-                config_error_add("Invalid %s: %ld", allopt[optidx].name, ltmp);
+                config_error_add("%s の値が不正です: %ld", allopt[optidx].name, ltmp);
                 retval = optn_err;
             } else {
                 *addr = (int) ltmp;
@@ -4373,7 +4373,7 @@ optfn_term_cols(
             /* just checks atol() sanity, not logical window size sanity
              */
             if (ltmp <= 0L || ltmp >= (long) LARGEST_INT) {
-                config_error_add("Invalid %s: %ld", allopt[optidx].name,
+                config_error_add("%s の値が不正です: %ld", allopt[optidx].name,
                                  ltmp);
                 retval = optn_err;
             } else {
@@ -4414,7 +4414,7 @@ optfn_term_rows(
             /* just checks atol() sanity, not logical window size sanity
              */
             if (ltmp <= 0L || ltmp >= (long) LARGEST_INT) {
-                config_error_add("Invalid %s: %ld", allopt[optidx].name,
+                config_error_add("%s の値が不正です: %ld", allopt[optidx].name,
                                  ltmp);
                 retval = optn_err;
             } else {
@@ -8180,7 +8180,7 @@ parse_role_opt(
                 if (!preval || *preval != '!')
                     clearrolefilter(which);
                 if (!setrolefilter(op)) {
-                    config_error_add("Invalid %s '%s'", fullname, op);
+                    config_error_add("不正な %s です: '%s'", fullname, op);
                     return FALSE;
                 }
                 saveoptstr(optidx, rolefilterstring(negbuf, which));

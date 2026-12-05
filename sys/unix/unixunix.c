@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 unixunix.c 2026/05/15_20:40:34 NetHack-5.0:1.52 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Kenneth Lorber, Kensington, Maryland, 2015. */
@@ -105,7 +105,7 @@ getlock(void)
 {
 #ifndef SELF_RECOVER
     static const char destroy_old_game_prompt[] =
-    "There is already a game in progress under your name.  Destroy old game?";
+    "あなたの名前で進行中のゲームがすでにあります。古いゲームを破棄しますか?";
 #endif
     int i = 0, fd, c, too_old;
     const char *fq_lock;
@@ -120,7 +120,7 @@ getlock(void)
     /* added check for window-system type -dlc */
     if (!strcmp(windowprocs.name, "tty"))
         if (!isatty(0))
-            error("You must play from a terminal.");
+            error("端末からプレイする必要があります。");
 #endif
 
     /* we ignore QUIT and INT at this point */
@@ -151,7 +151,7 @@ getlock(void)
                     goto gotlock; /* no such file */
                 perror(fq_lock);
                 unlock_file(HLOCK);
-                error("Cannot open %s", fq_lock);
+                error("%s を開けません", fq_lock);
             }
 
             /* veryold() no longer conditionally closes fd */
@@ -162,7 +162,7 @@ getlock(void)
         } while (i < gl.locknum);
 
         unlock_file(HLOCK);
-        error("Too many hacks running now.");
+        error("現在実行中の NetHack が多すぎます。");
     } else {
         fq_lock = fqname(gl.lock, LEVELPREFIX, 0);
         if ((fd = open(fq_lock, 0)) == -1) {
@@ -170,7 +170,7 @@ getlock(void)
                 goto gotlock; /* no such file */
             perror(fq_lock);
             unlock_file(HLOCK);
-            error("Cannot open %s", fq_lock);
+            error("%s を開けません", fq_lock);
         }
 
         /* veryold() no longer conditionally closes fd */
@@ -184,7 +184,7 @@ getlock(void)
         if (iflags.window_inited) {
 #ifdef SELF_RECOVER
             c = yn_function(
-             "Old game in progress. Destroy [y], Recover [r], or Cancel [n]?",
+             "進行中の古いゲームがあります。破棄[y]、復旧[r]、キャンセル[n]?",
                             "ynr", 'n', FALSE);
 #else
             /* this is a candidate for paranoid_confirmation */
@@ -193,10 +193,10 @@ getlock(void)
         } else {
 #ifdef SELF_RECOVER
             (void) raw_printf(
-        "\nThere is already a game in progress under your name.  Do what?\n");
-            (void) raw_printf("\n  y - Destroy old game");
-            (void) raw_printf("\n  r - Try to recover it");
-            (void) raw_printf("\n  n - Cancel");
+        "\nあなたの名前で進行中のゲームがすでにあります。どうしますか?\n");
+            (void) raw_printf("\n  y - 古いゲームを破棄する");
+            (void) raw_printf("\n  r - 復旧を試みる");
+            (void) raw_printf("\n  n - キャンセル");
             (void) raw_printf("\n\n  => ");
             (void) fflush(stdout);
             do {
@@ -223,7 +223,7 @@ getlock(void)
                 goto gotlock;
             } else {
                 unlock_file(HLOCK);
-                error("Couldn't recover old game.");
+                error("古いゲームを復旧できませんでした。");
             }
         } else
 #endif
@@ -232,7 +232,7 @@ getlock(void)
                 goto gotlock;
             } else {
                 unlock_file(HLOCK);
-                error("Couldn't destroy old game.");
+                error("古いゲームを破棄できませんでした。");
             }
         } else {
             unlock_file(HLOCK);
@@ -244,16 +244,16 @@ getlock(void)
     fd = creat(fq_lock, FCMASK);
     unlock_file(HLOCK);
     if (fd == -1) {
-        error("cannot creat lock file (%s).", fq_lock);
+        error("ロックファイル (%s) を作成できません。", fq_lock);
         /*NOTREACHED*/
     } else {
         if (write(fd, (genericptr_t) &svh.hackpid, sizeof svh.hackpid)
             != sizeof svh.hackpid) {
-            error("cannot write lock (%s)", fq_lock);
+            error("ロック (%s) に書き込めません", fq_lock);
             /*NOTREACHED*/
         }
         if (close(fd) == -1) {
-            error("cannot close lock (%s)", fq_lock);
+            error("ロック (%s) を閉じられません", fq_lock);
             /*NOTREACHED*/
         }
     }
@@ -264,11 +264,11 @@ void
 ask_about_panic_save(void)
 {
 #ifdef CHECK_PANIC_SAVE
-    static const char Instead_prompt[] = "Start a new game instead?";
+    static const char Instead_prompt[] = "代わりに新しいゲームを始めますか?";
     int c = '\0';
 
-    pline("There is no regular save file but there is a panic one.");
-    pline("It might be recoverable with demi-divine intervention.");
+    pline("通常のセーブファイルはありませんが、緊急保存ファイルが見つかりました。");
+    pline("管理者の手助けがあれば復旧できるかもしれません。");
     if (iflags.window_inited) {
         c = yn_function(Instead_prompt, "yn\033q", 'n', FALSE);
     } else {
@@ -350,7 +350,7 @@ dosh(void)
     if (!sysopt.shellers || !sysopt.shellers[0]
         || !check_user_string(sysopt.shellers)) {
         /* FIXME: should no longer assume a particular command keystroke */
-        Norep("Unavailable command '!'.");
+        Norep("'!' コマンドは利用できません。");
         return 0;
     }
 #endif
@@ -359,7 +359,7 @@ dosh(void)
             (void) execl(str, str, (char *) 0);
         else
             (void) execl("/bin/sh", "sh", (char *) 0);
-        raw_print("sh: cannot execute.");
+        raw_print("sh: 実行できません。");
         exit(EXIT_FAILURE);
     }
     return 0;
@@ -392,7 +392,7 @@ child(int wt)
         return 1;
     }
     if (f == -1) { /* cannot fork */
-        pline("Fork failed.  Try again.");
+        pline("fork に失敗しました。もう一度試してください。");
         return 0;
     }
     /* fork succeeded; wait for child to exit */

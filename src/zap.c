@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 zap.c 2026/06/20_16:31:15 NetHack-5.0:1.601 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -2640,7 +2640,7 @@ backfire(struct obj *otmp)
     int dmg;
 
     otmp->in_use = TRUE; /* in case losehp() is fatal */
-    pline("%sが突然爆発した!", The(xname(otmp)));
+    pline("%sが突然爆発した!", xname(otmp));
     dmg = d(otmp->spe + 2, 6);
     losehp(Maybe_Adjust_Phys(dmg, STRANGE_OBJECT), "exploding wand",
            KILLED_BY_AN);
@@ -2686,7 +2686,7 @@ dozap(void)
         return ECMD_TIME;
     } else if (need_dir && !getdir((char *) 0)) {
         if (!Blind)
-            pline("%sは光って消えた.", The(xname(obj)));
+            pline("%sは光って消えた.", xname(obj));
         /* make him pay for knowing !NODIR */
     } else if (need_dir && !u.dx && !u.dy && !u.dz) {
         char buf[BUFSZ];
@@ -3618,14 +3618,14 @@ hit(
                              && (cansee(gb.bhitpos.x, gb.bhitpos.y)
                                  || canspotmon(mtmp) || engulfing_u(mtmp))));
 
-    pline("%sは%sに当たった%s", The(str),
+    pline("%sは%sに当たった%s", str,
           verbosely ? mon_nam(mtmp) : "何か", force);
 }
 
 void
 miss(const char *str, struct monst *mtmp)
 {
-    pline("%sは%sに当たらなかった.", The(str),
+    pline("%sは%sに当たらなかった.", str,
           ((cansee(gb.bhitpos.x, gb.bhitpos.y) || canspotmon(mtmp))
            && flags.verbose) ? ((mtmp->mtame) ? noit_mon_nam(mtmp) : mon_nam(mtmp)) : "何か");
 }
@@ -4164,8 +4164,8 @@ bhit(
 
             if ((bobj = sobj_at(BOULDER, x, y)) != 0) {
                 if (cansee(x, y))
-                    pline("%sは%sに当たった.", The(distant_name(obj, xname)),
-                          an(xname(bobj)));
+                    pline("%sは%sに当たった.", distant_name(obj, xname),
+                          xname(bobj));
                 range = 0;
             } else if (obj == uball) {
                 if (!test_move(x - ddx, y - ddy, ddx, ddy, TEST_MOVE)) {
@@ -4875,7 +4875,7 @@ dobuzz(
         if (!u.ustuck) {
             u.uswallow = 0;
         } else {
-            pline("%sは%sに食い込んだ%s", The(flash_str(fltyp, FALSE)),
+            pline("%sは%sに食い込んだ%s", flash_str(fltyp, FALSE),
                   mon_nam(u.ustuck), exclam(tmp));
             /* Using disintegration from the inside only makes a hole... */
             if (tmp == MAGIC_COOKIE)
@@ -5048,7 +5048,7 @@ dobuzz(
                     monstunseesu(M_SEEN_REFL);
                 }
             } else if (!Blind) {
-                pline("%sがすぐそばを通り過ぎた!", The(flash_str(fltyp, FALSE)));
+                pline("%sがすぐそばを通り過ぎた!", flash_str(fltyp, FALSE));
             } else if (damgtype == ZT_LIGHTNING) {
                 Your("%sがしびれた.", jp_body_part(ARM));
             }

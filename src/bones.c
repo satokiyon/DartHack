@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 bones.c 2026/06/20_22:26:43 NetHack-5.0:1.161 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985,1993. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -440,7 +440,7 @@ savebones(int how, time_t when, struct obj *corpse)
     if (nhfp) {
         close_nhfile(nhfp);
         if (wizard) {
-            if (y_n("Bones file already exists.  Replace it?") == 'y') {
+            if (y_n("bones ファイルがすでに存在します。置き換えますか?") == 'y') {
                 if (delete_bonesfile(&u.uz))
                     goto make_bones;
                 else
@@ -691,7 +691,7 @@ getbones(void)
     } else {
         ok = TRUE;
         if (wizard) {
-            if (y_n("bonesを読み込みますか? (Get bones?)") == 'n') {
+            if (y_n("bones ファイルを読み込みますか?") == 'n') {
                 close_nhfile(nhfp);
                 compress_bonesfile();
                 program_state.reading_bonesfile = 0;
@@ -716,7 +716,7 @@ getbones(void)
         if (strcmp(bonesid, oldbonesid) != 0) {
             char errbuf[BUFSZ];
 
-            Sprintf(errbuf, "This is bones level '%s', not '%s'!",
+            Sprintf(errbuf, "これは bones 階層 '%s' であり、'%s' ではない!",
                     oldbonesid, bonesid);
             if (wizard) {
                 pline1(errbuf);
@@ -760,7 +760,7 @@ getbones(void)
     u.uroleplay.numbones++;
 
     if (wizard) {
-        if (y_n("bonesファイルを削除しますか? (Unlink bones?)") == 'n') {
+        if (y_n("bones ファイルを削除しますか?") == 'n') {
             compress_bonesfile();
             return ok;
         }

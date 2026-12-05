@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 // $NHDT-Header: NetHack 5.0 qt_xcmd.cpp 2026/10/09_18:20:57 NetHack-5.0:1.29 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -205,15 +205,15 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
 
     // grid title rather than overall popup title
     const char *ctitle = ((set == all_cmds) // implies wizard mode
-                          ? "All commands"
+                          ? "すべてのコマンド"
                           : (set == normal_cmds)
-                            ? (WizardMode ? "Normal mode commands"
-                                          : "Available commands")
+                            ? (WizardMode ? "通常モードのコマンド"
+                                          : "利用可能なコマンド")
                             : (set == autocomplete_cmds)
-                              ? "Traditional extended commands"
+                              ? "従来の拡張コマンド"
                               : (set == wizard_cmds)
-                                ? "Debug mode commands"
-                                : "(unknown)"); // won't happen
+                                ? "デバッグモードのコマンド"
+                                : "(不明)"); // won't happen
     const QString &qtitle = QString(ctitle);
     // rectangular grid to hold a button for each extended command name
     QGroupBox *grid = new QGroupBox(); /* new QGroupBox(title, this); */
