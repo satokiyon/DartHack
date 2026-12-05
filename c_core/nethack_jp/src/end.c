@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 end.c 2026/06/20_22:26:43 NetHack-5.0:1.353 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -445,12 +445,12 @@ panic VA_DECL(const char *, str)
         raw_printf("次のエラーを \"%s\" または \"%s\" へ報告してください。",
                    DEVTEAM_EMAIL, DEVTEAM_URL);
     else if (program_state.something_worth_saving)
-        raw_print("\nError save file being written.\n");
+        raw_print("\nエラー: セーブファイルの書き込み中です。\n");
 #else /* !NOTIFY_NETHACK_BUGS */
     if (!wizard) {
         const char *maybe_rebuild = !program_state.something_worth_saving
-                                     ? "."
-                                     : "\nand it may be possible to rebuild.";
+                                     ? "。"
+                                     : "\nセーブデータを復旧できる可能性があります。";
 
 // XXX this may need an update if defined(CRASHREPORT) TBD
         if (sysopt.support)

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 unixmain.c 2026/08/21_13:36:17 NetHack-5.0:1.153 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -365,7 +365,7 @@ process_options(int argc, char *argv[])
                 load_symset("DECGraphics", PRIMARYSET);
                 switch_symbols(TRUE);
             } else {
-                config_error_add("Unknown option: %.60s", origarg);
+                config_error_add("不明なオプション: %.60s", origarg);
             }
             break;
         case 'X':
@@ -395,7 +395,7 @@ process_options(int argc, char *argv[])
                 gp.plnamelen = 0;
                 iflags.plname_from_os = FALSE;
             } else {
-                config_error_add("Character name expected after -u");
+                config_error_add("-u の後にはキャラクター名を指定してください");
             }
             break;
         case 'I':
@@ -405,7 +405,7 @@ process_options(int argc, char *argv[])
                 load_symset("RogueIBM", ROGUESET);
                 switch_symbols(TRUE);
             } else {
-                config_error_add("Unknown option: %.60s", origarg);
+                config_error_add("不明なオプション: %.60s", origarg);
             }
             break;
         case 'l':
@@ -414,7 +414,7 @@ process_options(int argc, char *argv[])
                 gl.loglua = 1;
             } else
 #endif
-                config_error_add("Unknown option: %.60s", origarg);
+                config_error_add("不明なオプション: %.60s", origarg);
             break;
         case 'p': /* profession (role) */
             if (arg[2]) {
@@ -445,7 +445,7 @@ process_options(int argc, char *argv[])
             /* "--" or "--x" or "--x=y"; need at least 2 chars after the
                dashes in order to accept "--x" as an alternative to "-x";
                don't just silently ignore it */
-            config_error_add("Unknown option: %.60s", origarg);
+            config_error_add("不明なオプション: %.60s", origarg);
             break;
         default:
             /* default for "-x" is to play as the role that starts with "x" */
@@ -453,12 +453,12 @@ process_options(int argc, char *argv[])
                 flags.initrole = i;
                 break;
             }
-            /* else config_error_add("Unknown option: %.60s", origarg); */
+            /* else config_error_add("不明なオプション: %.60s", origarg); */
         }
     }
 
     if (argc > 1 && origarg)
-        config_error_add("Unknown option: %.60s", origarg);
+        config_error_add("不明なオプション: %.60s", origarg);
 #ifdef MAX_NR_OF_PLAYERS
     /* limit to compile-time limit */
     if (!gl.locknum || gl.locknum > MAX_NR_OF_PLAYERS)
@@ -513,7 +513,7 @@ chdirx(const char *dir, boolean wr)
 
     if (dir && chdir(dir) < 0) {
         perror(dir);
-        error("Cannot chdir to %s.", dir);
+        error("%s へ移動 (chdir) できません。", dir);
         /*NOTREACHED*/
     }
 

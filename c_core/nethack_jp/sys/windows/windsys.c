@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-12. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 windsys.c 2026/05/16_16:15:20 NetHack-5.0:1.121 $ */
 /* Copyright (c) Michael Allison, 2026 */
 /* Copyright (c) NetHack PC Development Team 1993, 1994 */
@@ -302,7 +302,7 @@ win32_abort(void)
         iflags.window_inited = FALSE;
     }
     if (wizard) {
-        raw_print("Execute debug breakpoint wizard?");
+        raw_print("ウィザード用デバッグブレークポイントを実行しますか?");
         if ((c = nhgetch()) == 'y' || c == 'Y')
             DebugBreak();
     }
@@ -432,7 +432,7 @@ void port_insert_pastebuf(char *buf)
         /* put it on the clipboard */
         hresult = SetClipboardData(CF_UNICODETEXT, hglbCopy);
         if (!hresult) {
-            raw_printf("Error copying to clipboard.\n");
+            raw_printf("クリップボードへのコピーに失敗しました。\n");
             GlobalFree(
                 hglbCopy); /* only needed if clipboard didn't accept data */
         }
@@ -592,7 +592,10 @@ getreturn(const char *str)
     if (in_getreturn || !getreturn_enabled)
         return;
     in_getreturn = TRUE;
-    Sprintf(buf,"Hit <Enter> %s.", str);
+    if (str && !strcmp(str, "to continue"))
+        Strcpy(buf, "続けるには <Enter> を押してください。");
+    else
+        Sprintf(buf, "<Enter> を押してください (%s)。", str ? str : "");
     raw_print(buf);
     if (WINDOWPORT(tty))
         windows_console_custom_nhgetch();
@@ -747,7 +750,7 @@ windows_early_options(const char *window_opt)
         return 1;
     } else {
         raw_printf(
-            "-%s windows:cursorblink is the only supported option.\n",
+            "-%s は無効です。サポートされているオプションは windows:cursorblink のみです。\n",
             window_opt);
     }
     return 0;
@@ -933,7 +936,7 @@ get_known_folder_path(const KNOWNFOLDERID *folder_id, char *path,
 {
     PWSTR wide_path;
     if (FAILED(SHGetKnownFolderPath(folder_id, 0, NULL, &wide_path))) {
-        error("Unable to get known folder path");
+        error("システムフォルダのパスを取得できません");
         return FALSE;
     }
 
@@ -960,7 +963,7 @@ create_directory(const char *path)
         DWORD dw = GetLastError();
 
         if (dw != ERROR_ALREADY_EXISTS)
-            error("Unable to create directory '%s'", path);
+            error("ディレクトリ '%s' を作成できません", path);
     }
 }
 

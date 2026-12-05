@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 // $NHDT-Header: NetHack 5.0 qt_map.cpp 2026/11/06_21:44:16 NetHack-5.0:1.38 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -522,7 +522,7 @@ void NetHackQtMapViewport::Display(bool block)
     change.clear();
 
     if (block) {
-	yn_function("Press a key when done viewing", NULL, '\0', TRUE);
+	yn_function("確認が終わったら何かキーを押してください", NULL, '\0', TRUE);
     }
 }
 

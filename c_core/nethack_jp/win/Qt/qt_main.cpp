@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 // $NHDT-Header: NetHack 5.0 qt_main.cpp 2026/11/06_21:44:16 NetHack-5.0:1.69 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -708,7 +708,7 @@ NetHackQtMainWindow::NetHackQtMainWindow(NetHackQtKeyBuffer& ks) :
 #else
     /* on OSX, put this in the application menu instead of the game menu;
        Qt would change the action name behind our backs; do it explicitly */
-    actn = game->addAction("Preferences...", this, SLOT(doQtSettings(bool)));
+    actn = game->addAction("設定...", this, SLOT(doQtSettings(bool)));
     actn->setMenuRole(QWidgetAction::PreferencesRole);
     /* we also want a "Quit NetHack" entry in the application menu;
        when "_Quit-without-saving" was called "Quit" it got intercepted
@@ -718,7 +718,7 @@ NetHackQtMainWindow::NetHackQtMainWindow(NetHackQtKeyBuffer& ks) :
        nethack's #quit command with "really quit?" prompt, this quit--with
        Command+q as shortcut--pops up a dialog to choose between quit or
        cancel-and-resume-playing */
-    actn = game->addAction("Quit NetHack-Qt", this, SLOT(doQuit(bool)));
+    actn = game->addAction("NetHack-Qt を終了", this, SLOT(doQuit(bool)));
     actn->setMenuRole(QWidgetAction::QuitRole);
 #endif
 
@@ -1065,18 +1065,18 @@ void NetHackQtMainWindow::doQuit(bool)
     // nethack's #quit command itself) but this routine is unconditional
     // in case someone wants to change that
 #ifdef MACOS
-    QString info = nh_qsprintf("This will end your NetHack session.%s",
+    QString info = nh_qsprintf("NetHack のセッションを終了します。%s",
                  !program_state.something_worth_saving ? ""
-                 : "\n(Cancel quitting and use the Save command"
-                   "\nto save your current game.)");
+                 : "\n（終了をキャンセルして保存コマンドで"
+                   "\n現在のゲームを保存できます。）");
     /* this is similar to closeEvent but the details are different;
        first choice (Cancel) is the default action for most arbitrary keys;
        the second choice (Quit) is the action for <return> or <space>;
        <escape> leaves the popup waiting for some other response;
        the &<char> settings for Alt+<char> shortcuts don't work on OSX */
     int act = QMessageBox::information(this, "NetHack", info,
-                                       "&Cancel and return to game",
-                                       "&Quit without saving",
+                                       "キャンセルしてゲームに戻る(&C)",
+                                       "保存せずに終了(&Q)",
                                        0, 1);
     switch (act) {
     case 0:

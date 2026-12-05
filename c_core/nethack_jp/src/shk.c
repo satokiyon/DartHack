@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 shk.c 2026/10/18_12:54:26 NetHack-5.0:1.329 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -3603,7 +3603,7 @@ addtobill(
            add_one_tobill above */
 
         if (!ltmp) {
-            pline("%sは%sに関心がない。", jp_shkname_for_display(shkp), the(xname(obj)));
+            pline("%sは%sに関心がない。", jp_shkname_for_display(shkp), xname(obj));
             return;
         }
         if (!ininv) {
@@ -4427,7 +4427,7 @@ shkcatch(
             verbalize("邪魔だ邪魔！このクズ！");
         }
         if (cansee(x, y)) {
-            pline("%sは見事に%s%sをキャッチした。", jp_shkname_for_display(shkp), (x == shkp->mx && y == shkp->my) ? "" : "身を乗り出して", the(xname(obj)));
+            pline("%sは見事に%s%sをキャッチした。", jp_shkname_for_display(shkp), (x == shkp->mx && y == shkp->my) ? "" : "身を乗り出して", xname(obj));
             if (!canspotmon(shkp))
                 map_invisible(x, y);
             nh_delay_output();

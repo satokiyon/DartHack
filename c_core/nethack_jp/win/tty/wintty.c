@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 wintty.c 2026/11/02_21:05:17 NetHack-5.0:1.444 $ */
 /* Copyright (c) David Cohrs, 1991                                */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -483,7 +483,7 @@ resize_tty(void)
                 /* cop-out */
                 oldtoplin = TOPLINE_EMPTY; /* don't restore it below */
                 ttyDisplay->toplin = TOPLINE_NON_EMPTY;
-                addtopl("Press a key to continue: ");
+                addtopl("続けるには何かキーを押してください: ");
                 resize_mesg++;
                 break;
             }
@@ -3637,9 +3637,9 @@ ttyinv_render(winid window, struct WinDesc *cw)
            continue;
         if (slot == 0 && !filled_count) {
             Sprintf(invbuf, "%-4s[%s]", "",
-                    inuse_only ? "no items are in use"
-                    : (!show_gold && money_cnt(gi.invent)) ? "only gold"
-                      : "empty");
+                    inuse_only ? "装備中のアイテムなし"
+                    : (!show_gold && money_cnt(gi.invent)) ? "所持金のみ"
+                      : "空");
         } else if (sparse && filled_count) {
             Sprintf(invbuf, "%c", slot_to_invlet(slot, show_gold));
         } else {

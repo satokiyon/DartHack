@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 insight.c 2026/06/20_22:26:43 NetHack-5.0:1.141 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /* Copyright (c) Michael Allison, 2024.                           */
@@ -270,7 +270,7 @@ trap_predicament(char *outbuf, int final, boolean wizxtra)
         Sprintf(outbuf, "%sに沈みつつある", final ? "溶岩" : hliquid("lava"));
         break;
     case TT_INFLOOR:
-        Sprintf(outbuf, "%sに埋まっている", the(surface(u.ux, u.uy)));
+        Sprintf(outbuf, "%sに埋まっている", surface(u.ux, u.uy));
         break;
     default: /* TT_BEARTRAP, TT_PIT, or TT_WEB */
         Strcpy(outbuf, "罠にかかっている");
@@ -1667,8 +1667,8 @@ attributes_enlightenment(
                     terrain = (save_BLev & FROMOUTSIDE) != 0L;
 
             Sprintf(buf, "%s%s%s",
-                    trapped ? " if not trapped" : "",
-                    (trapped && terrain) ? " and" : "",
+                    trapped ? "（拘束されていなければ）" : "",
+                    (trapped && terrain) ? "かつ" : "",
                     terrain ? if_surroundings_permitted : "");
             enl_msg(You_, "", "", "浮遊できる", buf);
         }
@@ -1737,12 +1737,12 @@ attributes_enlightenment(
     if (u.uhitinc) {
         (void) enlght_combatinc("to hit", u.uhitinc, final, buf);
         if (iflags.tux_penalty && !Upolyd)
-            Sprintf(eos(buf), " %s your suit's penalty",
-                    (u.uhitinc < 0) ? "increasing"
+            Sprintf(eos(buf), "（鎧のペナルティを%s）",
+                    (u.uhitinc < 0) ? "増加させている"
                     : (u.uhitinc < 4 * gu.urole.spelarmr / 5)
-                      ? "partly offsetting"
-                      : (u.uhitinc < gu.urole.spelarmr) ? "nearly offsetting"
-                        : "overcoming");
+                      ? "部分的に相殺している"
+                      : (u.uhitinc < gu.urole.spelarmr) ? "ほぼ相殺している"
+                        : "完全に打ち消している");
         you_have(buf, "");
     }
     if (u.udaminc)

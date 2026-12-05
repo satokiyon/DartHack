@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 do.c 2026/10/17_14:49:13 NetHack-5.0:1.416 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1729,7 +1729,7 @@ goto_level(
         nhfp = open_levelfile(new_ledger, whynot);
         if (tricked_fileremoved(nhfp, whynot)) {
             /* we'll reach here if running in wizard mode */
-            error("Cannot continue this game.");
+            error("このゲームを続行できない。");
         }
         reseed_random(rn2);
         reseed_random(rn2_on_display_rng);
@@ -2202,7 +2202,7 @@ revive_corpse(struct obj *corpse)
                                  : Monnam(mtmp),
                           effect);
                 } else {
-                    pline("%sは煙の中に%s消えた!", The(cname), effect);
+                    pline("%sは煙の中に%s消えた!", cname, effect);
                 }
             }
             (void) maybe_set_terrain_effects(mtmp, 0);

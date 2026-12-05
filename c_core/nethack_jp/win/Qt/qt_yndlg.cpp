@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 // $NHDT-Header: NetHack 5.0 qt_yndlg.cpp 2026/11/06_21:44:16 NetHack-5.0:1.28 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -43,7 +43,7 @@ NetHackQtYnDialog::NetHackQtYnDialog(QWidget *parent, const QString &q,
     le((QLineEdit *) NULL),
     y_btn((QPushButton *) NULL)
 {
-    setWindowTitle("NetHack: Question");
+    setWindowTitle("NetHack: 確認");
 
     // plain prompt doesn't show any room for an answer (answer won't be
     // echoed but the fact that a prompt is pending and accepts typed

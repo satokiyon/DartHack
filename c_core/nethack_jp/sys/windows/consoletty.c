@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 consoletty.c 2026/10/17_14:49:13 NetHack-5.0:1.210 $ */
 /* Copyright (c) Michael Allison, 2026 */
 /* Copyright (c) NetHack PC Development Team 1993    */
@@ -3602,7 +3602,7 @@ void set_altkeyhandling(const char *inName)
             return;
         }
     }
-    config_error_add("invalid altkeyhandling '%s'", inName);
+    config_error_add("altkeyhandling の指定が不正です: '%s'", inName);
     return;
 }
 
@@ -3623,7 +3623,7 @@ set_keyhandling_via_option(void)
                  0, ATR_NONE, clr,
                  legal_key_handling[i], MENU_ITEMFLAGS_NONE);
     }
-    end_menu(tmpwin, "Select windows console key handling:");
+    end_menu(tmpwin, "Windows コンソールのキー処理方式を選択してください:");
     if (select_menu(tmpwin, PICK_ONE, &console_key_handling_pick) > 0) {
         iflags.key_handling = keyh[console_key_handling_pick->item.a_int - 1];
         free((genericptr_t) console_key_handling_pick);

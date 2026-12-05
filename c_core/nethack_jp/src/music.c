@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 music.c 2026/06/20_22:26:43 NetHack-5.0:1.128 $ */
 /*      Copyright (c) 1989 by Jean-Christophe Collet */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -806,7 +806,7 @@ do_play_instrument(struct obj *instr)
     }
 
     You(!Deaf ? "%sから奇妙な音を引き出した!"
-              : "%sが震えているのを感じた.", the(xname(instr)));
+              : "%sが震えているのを感じた.", xname(instr));
     Hero_playnotes(obj_to_instr(instr), buf, 50);
 
 

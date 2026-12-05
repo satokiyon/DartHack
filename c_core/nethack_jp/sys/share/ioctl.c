@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 ioctl.c 2026/04/26_14:47:48 NetHack-5.0:1.20 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Kenneth Lorber, Kensington, Maryland, 2015. */
@@ -165,7 +165,7 @@ dosuspend(void)
     /* NB: check_user_string() is port-specific. */
     if (!sysopt.shellers || !sysopt.shellers[0]
         || !check_user_string(sysopt.shellers)) {
-        Norep("Suspend command not available.");
+        Norep("サスペンドコマンドは利用できません。");
         return 0;
     }
 #endif
@@ -192,10 +192,10 @@ dosuspend(void)
 #endif
         resume_nhwindows();
     } else {
-        pline("I don't think your shell has job control.");
+        pline("お使いのシェルはジョブ制御に対応していないようです。");
     }
 #else
-    pline("Sorry, it seems we have no SIGTSTP here.  Try ! or S.");
+    pline("この環境では SIGTSTP が利用できません。! または S をお試しください。");
 #endif
     return (0);
 }

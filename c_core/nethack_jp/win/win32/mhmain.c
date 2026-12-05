@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 mhmain.c 2026/06/20_22:26:43 NetHack-5.0:1.103 $ */
 /* Copyright (C) 2001 by Alex Kompel  */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1006,8 +1006,8 @@ onWMCommand(HWND hWnd, WPARAM wParam, LPARAM lParam)
         ofn.lStructSize = sizeof(OPENFILENAME);
         ofn.hwndOwner = hWnd;
         ofn.hInstance = GetNHApp()->hApp;
-        ofn.lpstrFilter = TEXT("Text Files (*.txt)\x0*.txt\x0")
-            TEXT("All Files (*.*)\x0*.*\x0") TEXT("\x0\x0");
+        ofn.lpstrFilter = TEXT("テキストファイル (*.txt)\x0*.txt\x0")
+            TEXT("すべてのファイル (*.*)\x0*.*\x0") TEXT("\x0\x0");
         ofn.lpstrCustomFilter = NULL;
         ofn.nMaxCustFilter = 0;
         ofn.nFilterIndex = 1;

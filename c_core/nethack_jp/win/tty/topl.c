@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 topl.c 2026/06/20_22:26:43 NetHack-5.0:1.96 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2009. */
@@ -119,7 +119,7 @@ tty_doprev_message(void)
         && !ttyDisplay->inread) {           /* not single */
         if (iflags.prevmsg_window == 'f') { /* full */
             prevmsg_win = create_nhwindow(NHW_MENU);
-            putstr(prevmsg_win, 0, "Message History");
+            putstr(prevmsg_win, 0, "メッセージ履歴");
             putstr(prevmsg_win, 0, "");
             cw->maxcol = cw->maxrow;
             i = cw->maxcol;
@@ -152,7 +152,7 @@ tty_doprev_message(void)
                         cw->maxcol = cw->maxrow;
                 } else {
                     prevmsg_win = create_nhwindow(NHW_MENU);
-                    putstr(prevmsg_win, 0, "Message History");
+                    putstr(prevmsg_win, 0, "メッセージ履歴");
                     putstr(prevmsg_win, 0, "");
                     cw->maxcol = cw->maxrow;
                     i = cw->maxcol;
@@ -171,7 +171,7 @@ tty_doprev_message(void)
         } else { /* reversed */
             morc = 0;
             prevmsg_win = create_nhwindow(NHW_MENU);
-            putstr(prevmsg_win, 0, "Message History");
+            putstr(prevmsg_win, 0, "メッセージ履歴");
             putstr(prevmsg_win, 0, "");
             putstr(prevmsg_win, 0, gt.toplines);
             cw->maxcol = cw->maxrow - 1;

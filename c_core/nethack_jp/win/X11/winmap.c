@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-08. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 winmap.c 2026/06/20_16:31:49 NetHack-5.0:1.86 $ */
 /* Copyright (c) Dean Luick, 1992                                 */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -613,11 +613,11 @@ read_xpm_tiles(const char *tile_file)
                                    0, &attributes);
 
     if (errorcode == XpmColorFailed) {
-        Snprintf(buf, sizeof buf, "Insufficient colors available to load %s.",
+        Snprintf(buf, sizeof buf, "%s を読み込むための色数が不足しています。",
                  actual_tile_file);
         X11_raw_print(buf);
-        X11_raw_print("Try closing other colorful applications and restart.");
-        X11_raw_print("Attempting to load with inferior colors.");
+        X11_raw_print("他のアプリケーションを閉じて再起動してみてください。");
+        X11_raw_print("近似色での読み込みを試みます。");
         attributes.closeness = 50000;
         errorcode = XpmReadFileToImage(dpy, (char *) actual_tile_file,
                                        &tile_image, 0, &attributes);
@@ -827,7 +827,7 @@ ntiles %ld\n",
 
     if (!tile_image) {
         impossible("init_tiles: insufficient memory to create image");
-        X11_raw_print("Resorting to text map.");
+        X11_raw_print("テキストマップ表示に切り替えます。");
         goto tiledone;
     }
 
@@ -1331,7 +1331,7 @@ get_char_info(struct xwindow *wp)
 #endif
 
     if (fs->min_bounds.width != fs->max_bounds.width)
-        X11_raw_print("Warning:  map font is not monospaced!");
+        X11_raw_print("警告: マップフォントが等幅フォントではありません!");
 #endif /* ?USE_XFT */
 }
 

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 potion.c 2026/06/20_22:26:43 NetHack-5.0:1.290 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -2647,7 +2647,7 @@ potion_dip(struct obj *obj, struct obj *potion)
 
     if (potion->otyp == POT_ACID && obj->otyp == CORPSE
         && obj->corpsenm == PM_LICHEN) {
-          pline("%sの縁が%sになった.", The(cxname(obj)),
+          pline("%sの縁が%sになった.", cxname(obj),
               Blind ? "しわしわ"
                   : potion->odiluted ? hcolor(NH_ORANGE)
                               : hcolor(NH_RED));
@@ -2669,10 +2669,10 @@ potion_dip(struct obj *obj, struct obj *potion)
             char buf[BUFSZ];
 
             if (potion->quan > 1L)
-                Sprintf(buf, "%sのうちの1つ", the(xname(potion)));
+                Sprintf(buf, "%sのうちの1つ", xname(potion));
             else
-                Strcpy(buf, The(xname(potion)));
-            pline("%sが%sに膜を作った.", buf, the(xname(obj)));
+                Strcpy(buf, xname(potion));
+            pline("%sが%sに膜を作った.", buf, xname(obj));
             obj->opoisoned = TRUE;
             poof(potion);
             return ECMD_TIME;
@@ -2680,7 +2680,7 @@ potion_dip(struct obj *obj, struct obj *potion)
                    && (potion->otyp == POT_HEALING
                        || potion->otyp == POT_EXTRA_HEALING
                        || potion->otyp == POT_FULL_HEALING)) {
-            pline("%sの膜がはがれ落ちた.", the(xname(obj)));
+            pline("%sの膜がはがれ落ちた.", xname(obj));
             obj->opoisoned = 0;
             poof(potion);
             return ECMD_TIME;

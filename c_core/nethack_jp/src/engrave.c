@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 engrave.c 2026/06/20_22:26:43 NetHack-5.0:1.181 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1225,7 +1225,7 @@ doengrave(void)
         de->ptext = FALSE;
     }
     if (de->zapwand && (de->otmp->spe < 0)) {
-          pline("%sは%s塵になった.", The(xname(de->otmp)),
+          pline("%sは%s塵になった.", xname(de->otmp),
               Blind ? "" : "激しく光ったのち");
         if (!IS_GRAVE(levl[u.ux][u.uy].typ))
             You(
@@ -1340,7 +1340,7 @@ doengrave(void)
     if (de->len == 0 || strchr(de->ebuf, '\033')) {
         if (de->zapwand) {
             if (!Blind)
-                pline("%sは光り、やがて光が消えた.", The(xname(de->otmp)));
+                pline("%sは光り、やがて光が消えた.", xname(de->otmp));
             de->ret = ECMD_TIME;
             goto doengr_exit;
         } else {
