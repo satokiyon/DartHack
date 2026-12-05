@@ -2510,7 +2510,9 @@ update_terrain_ambience(void)
 {
     const int scan_radius = 4;
     int min_lava_dist = scan_radius + 1;
+    int min_lava_dist2 = (scan_radius + 1) * (scan_radius + 1) * 2;
     int min_water_dist = scan_radius + 1;
+    int min_water_dist2 = (scan_radius + 1) * (scan_radius + 1) * 2;
     int target_amb = amb_noambience;
     int target_prox = 0;
     int x, y;
@@ -2521,28 +2523,41 @@ update_terrain_ambience(void)
     /* 1. 周囲 4 マス以内の溶岩・水辺・噴水をスキャン */
     for (x = u.ux - scan_radius; x <= u.ux + scan_radius; x++) {
         for (y = u.uy - scan_radius; y <= u.uy + scan_radius; y++) {
-            int d;
+            int d, d2;
             if (!isok(x, y))
                 continue;
             d = distmin(u.ux, u.uy, x, y);
             if (d > scan_radius)
                 continue;
+            d2 = distu(x, y);
             if (is_lava(x, y)) {
-                if (d < min_lava_dist)
+                if (d < min_lava_dist
+                    || (d == min_lava_dist && d2 < min_lava_dist2)) {
                     min_lava_dist = d;
+                    min_lava_dist2 = d2;
+                }
             } else if (is_pool(x, y) || IS_FOUNTAIN(levl[x][y].typ)) {
-                if (d < min_water_dist)
+                if (d < min_water_dist
+                    || (d == min_water_dist && d2 < min_water_dist2)) {
                     min_water_dist = d;
+                    min_water_dist2 = d2;
+                }
             }
         }
     }
 
-    if (min_lava_dist <= scan_radius) {
-        target_amb = amb_lava;
-        target_prox = min_lava_dist;
-    } else if (min_water_dist <= scan_radius) {
-        target_amb = amb_water;
-        target_prox = min_water_dist;
+    /* DartHack: より近い地形を優先し、歩数距離が同じ場合はユークリッド距離で比較、
+     * 完全同距離のときのみ従来の優先度（溶岩 > 水辺）を採用 */
+    if (min_lava_dist <= scan_radius || min_water_dist <= scan_radius) {
+        if (min_lava_dist < min_water_dist
+            || (min_lava_dist == min_water_dist
+                && min_lava_dist2 <= min_water_dist2)) {
+            target_amb = amb_lava;
+            target_prox = min_lava_dist;
+        } else {
+            target_amb = amb_water;
+            target_prox = min_water_dist;
+        }
     } else if (Is_airlevel(&u.uz)) {
         target_amb = amb_wind;
         target_prox = 0;
