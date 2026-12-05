@@ -196,13 +196,14 @@ void main() {
   });
 
   group('TextOverlay レスポンシブ横幅・中央配置', () {
-    testWidgets('横長画面の折り返し長文は読みやすい上限幅に収まり、フォント拡大で広がる', (tester) async {
+    const questLine1 = '古き神殿の奥深くに眠る魔法の護符を取り戻すため、';
+    const questLine2 = 'そなたは過酷な試練へと旅立たねばならぬ。';
+    const questLines = [questLine1, questLine2];
+
+    testWidgets('横長画面では原本の改行をそのまま維持してコンパクト幅で中央配置し、フォント拡大で広がる',
+        (tester) async {
       await tester.binding.setSurfaceSize(const Size(1280, 720));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-
-      final longQuestLines = [
-        'これは非常に長いクエストの案内文章であり、横長画面で画面いっぱいに広がると視線移動が大きくなり読みにくくなるため、適切な読み幅に収める必要があります。' * 2,
-      ];
 
       Future<double> pumpAndMeasure() async {
         await tester.pumpWidget(
@@ -211,9 +212,9 @@ void main() {
             child: Stack(
               children: [
                 TextOverlay(
-                  textLines: longQuestLines,
-                  textAttrs: const [0],
-                  textTiles: const [-1],
+                  textLines: questLines,
+                  textAttrs: const [0, 0],
+                  textTiles: const [-1, -1],
                   isPlainDialog: true,
                   plainType: 2, // PLAIN_TEXT_QUEST
                   tombstoneDisplayMode: 0,
@@ -230,6 +231,11 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        // 改行結合されず、原本の各行が個別の Text として表示されていること
+        expect(find.text(questLine1), findsOneWidget);
+        expect(find.text(questLine2), findsOneWidget);
+        expect(find.text('$questLine1$questLine2'), findsNothing);
+
         final cardRect = tester.getRect(find.byType(Card).first);
         expect(cardRect.center.dx, closeTo(640.0, 1.5));
         return cardRect.width;
@@ -237,12 +243,49 @@ void main() {
 
       await FontManager.instance.setMenuFontSize(14.0);
       final wStd = await pumpAndMeasure();
-      expect(wStd, closeTo(740.0, 2.0));
+      expect(wStd, lessThan(700.0));
+      expect(wStd, greaterThanOrEqualTo(380.0));
 
-      await FontManager.instance.setMenuFontSize(20.0);
+      await FontManager.instance.setMenuFontSize(22.0);
       final wLarge = await pumpAndMeasure();
       expect(wLarge, greaterThan(wStd));
       expect(wLarge, lessThanOrEqualTo(1280.0 - 32.0));
+    });
+
+    testWidgets('縦長スマホ画面 (390x844) では従来どおり改行結合 (TextFormatter) が適用される',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(
+        _wrapWithApp(
+          size: const Size(390, 844),
+          child: Stack(
+            children: [
+              TextOverlay(
+                textLines: questLines,
+                textAttrs: const [0, 0],
+                textTiles: const [-1, -1],
+                isPlainDialog: true,
+                plainType: 2, // PLAIN_TEXT_QUEST
+                tombstoneDisplayMode: 0,
+                onDismiss: () {},
+                onShowMsgHistory: () {},
+                bottomInset: 16,
+                useTiles: false,
+                tileImage: null,
+                tileWidth: 32,
+                tileHeight: 32,
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // 縦長スマホでは 1 段落に結合されて表示されること
+      expect(find.text('$questLine1$questLine2'), findsOneWidget);
+      expect(find.text(questLine1), findsNothing);
     });
   });
 

@@ -415,8 +415,10 @@ class TextOverlayState extends State<TextOverlay> {
         widget.tileImage != null &&
         widget.textTiles.any((t) => t >= 0);
 
+    // 横長画面・大画面（shouldConstrain == true）では原本の約80桁改行をそのまま維持し、
+    // 縦長スマホ画面でのみスマートフォン向け改行結合（TextFormatter.reformatLines）を適用する。
     bool shouldReformat = false;
-    if (!isTombstone && !_cachedIsTopTen) {
+    if (!isTombstone && !_cachedIsTopTen && !shouldConstrain) {
       // 1. Cコアからの明示的なプレーンテキスト種別フラグ判定
       // PLAIN_TEXT_QUEST = 2 (クエスト文章), PLAIN_TEXT_DATABASE = 3 (データベース検索結果)
       if (widget.plainType == 2 || widget.plainType == 3) {
@@ -540,26 +542,13 @@ class TextOverlayState extends State<TextOverlay> {
           hasTitleHeader ? 88.0 : 0.0,
         );
         final horizontalChrome = actualChrome + safetyMargin;
-        if (shouldReformat) {
-          constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
-            screenSize: screenSize,
-            preferredWidth: maxLineWidth + horizontalChrome,
-            minWidth: ResponsiveWindowLayout.scaleWidthForFont(
-              420.0,
-              math.max(menuScale, uiScale),
-            ),
-            maxWidth: ResponsiveWindowLayout.scaleWidthForFont(740.0, menuScale),
-            outerHorizontalMargin: 32.0,
-          );
-        } else {
-          constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
-            screenSize: screenSize,
-            preferredWidth: maxLineWidth + horizontalChrome,
-            minWidth: ResponsiveWindowLayout.scaleWidthForFont(380.0, uiScale),
-            maxWidth: screenSize.width * 0.92,
-            outerHorizontalMargin: 32.0,
-          );
-        }
+        constrainedCardWidth = ResponsiveWindowLayout.computeConstrainedWidth(
+          screenSize: screenSize,
+          preferredWidth: maxLineWidth + horizontalChrome,
+          minWidth: ResponsiveWindowLayout.scaleWidthForFont(380.0, uiScale),
+          maxWidth: screenSize.width * 0.92,
+          outerHorizontalMargin: 32.0,
+        );
       }
     }
 
