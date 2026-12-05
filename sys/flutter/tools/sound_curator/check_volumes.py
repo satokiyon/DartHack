@@ -140,13 +140,19 @@ def fix_volume(ogg_path: Path, target_peak: float = TARGET_PEAK_FIX) -> bool:
         subprocess.run(cmd_conv, check=True, capture_output=True)
 
         import shutil
+        from process_audio import convert_ogg_to_mp3
         shutil.move(str(temp_out), str(ogg_path))
+        # Windows版用の同名 .mp3 も最新音量で再生成して同期する
+        convert_ogg_to_mp3(ogg_path)
 
         pub = get_public_sounds_dir()
         if pub and pub != ogg_path.parent:
             pub_target = pub / ogg_path.name
             if pub_target.parent.exists():
                 shutil.copy2(str(ogg_path), str(pub_target))
+                mp3_path = ogg_path.with_suffix(".mp3")
+                if mp3_path.exists():
+                    shutil.copy2(str(mp3_path), str(pub / mp3_path.name))
 
         return True
     except Exception as e:

@@ -34,6 +34,35 @@ def get_audio_info(file_path: Path) -> Dict[str, Any]:
     except Exception as e:
         return {"error": str(e), "duration": 0.0, "channels": 2, "sample_rate": 48000}
 
+def convert_ogg_to_mp3(
+    ogg_path: Path,
+    mp3_path: Optional[Path] = None,
+    bitrate: str = "192k",
+    sample_rate: int = 44100
+) -> bool:
+    """
+    正規化済みの .ogg ファイルから Windows 版用の .mp3 ファイルを生成する。
+    """
+    target_mp3 = mp3_path if mp3_path is not None else ogg_path.with_suffix(".mp3")
+    target_mp3.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "ffmpeg", "-y",
+        "-i", str(ogg_path),
+        "-vn",
+        "-c:a", "libmp3lame",
+        "-ar", str(sample_rate),
+        "-b:a", bitrate,
+        str(target_mp3)
+    ]
+    try:
+        subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
+        return True
+    except subprocess.CalledProcessError as e:
+        err_msg = e.stderr or ""
+        print(f"MP3変換エラー ({ogg_path.name}): {err_msg}")
+        return False
+
+
 def normalize_and_convert(
     input_path: Path,
     output_path: Path,
@@ -44,7 +73,8 @@ def normalize_and_convert(
     start_offset: Optional[float] = None,
     duration: Optional[float] = None,
     highpass_cutoff: Optional[int] = None,
-    mode: str = "auto"  # "auto", "sfx" (peak norm + comp), "bgm" (loudnorm)
+    mode: str = "auto",  # "auto", "sfx" (peak norm + comp), "bgm" (loudnorm)
+    also_export_mp3: bool = True
 ) -> bool:
     """
     音源を正規化・Opus変換して出力する。
@@ -141,6 +171,10 @@ def normalize_and_convert(
 
     try:
         res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True)
+        # Windows版用 .mp3 も同時に生成してペアを維持する
+        if also_export_mp3 and output_path.suffix.lower() == ".ogg":
+            if not convert_ogg_to_mp3(output_path):
+                return False
         return True
     except subprocess.CalledProcessError as e:
         err_msg = e.stderr or ""

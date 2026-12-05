@@ -368,6 +368,10 @@ class CuratorHTTPRequestHandler(BaseHTTPRequestHandler):
         target_ogg = SOUNDS_DIR / target_item["filename"]
         if target_ogg.exists():
             target_ogg.unlink()
+        # Windows版用の同名 .mp3 もあわせて削除する
+        target_mp3 = target_ogg.with_suffix(".mp3")
+        if target_mp3.exists():
+            target_mp3.unlink()
 
         target_item["status"] = "pending"
         target_item["source_site"] = ""
