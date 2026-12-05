@@ -1050,6 +1050,174 @@ void main() {
         SoundManager.debugOverrideIsWindows = null;
       }
     });
+
+    test('Pending room BGM before game start is held and restored with floor fallback', () async {
+      final manager = SoundManager.instance;
+      manager.resetForNewGameSession();
+      manager.setInitializedForTest(true, isMainGameStarted: false);
+      manager.registerAvailableSound('amb_title.ogg');
+      manager.registerAvailableSound('amb_dungeon.ogg');
+      manager.registerAvailableSound('amb_theme_ice_room.ogg');
+
+      // タイトルBGM再生中
+      manager.handleSoundEvent({
+        'category': 4,
+        'filename': 'amb_title.ogg',
+        'volume': 100,
+        'loopOrFlag': 1,
+      });
+      await Future.delayed(const Duration(milliseconds: 20));
+
+      // ロード直後（本編開始前）にフロアBGMとテーマ部屋BGMが連続到着
+      manager.handleSoundEvent({
+        'category': 4,
+        'filename': 'amb_dungeon.ogg',
+        'volume': 100,
+        'loopOrFlag': 1,
+      });
+      manager.handleSoundEvent({
+        'category': 6,
+        'filename': 'amb_theme_ice_room.ogg',
+        'volume': 0,
+        'loopOrFlag': 1,
+      });
+
+      // 本編開始前は両方保留され、タイトルBGMが維持されること
+      expect(manager.pendingFloorBgmForTest, 'amb_dungeon.ogg');
+      expect(manager.pendingRoomBgmForTest, 'amb_theme_ice_room.ogg');
+      expect(manager.currentRoomBgm, isNull);
+
+      // 本編開始通知でテーマ部屋BGMが優先開始され、フロアBGMは復帰用に保持されること
+      await manager.notifyMainGameStarted();
+      await Future.delayed(const Duration(milliseconds: 50));
+      expect(manager.pendingFloorBgmForTest, isNull);
+      expect(manager.pendingRoomBgmForTest, isNull);
+      expect(manager.currentFloorBgm, 'amb_dungeon.ogg');
+      expect(manager.currentRoomBgm, 'amb_theme_ice_room.ogg');
+      expect(manager.currentBgm, 'amb_theme_ice_room.ogg');
+
+      // 部屋退出でフロアBGMに復帰すること
+      manager.handleSoundEvent({
+        'category': 6,
+        'filename': 'amb_theme_ice_room.ogg',
+        'volume': 0,
+        'loopOrFlag': 2,
+      });
+      await Future.delayed(const Duration(milliseconds: 50));
+      expect(manager.currentRoomBgm, isNull);
+      expect(manager.currentBgm, 'amb_dungeon.ogg');
+    });
+
+    test('Direct room BGM switch from room A to room B updates currentRoomBgm cleanly', () async {
+      final manager = SoundManager.instance;
+      manager.setInitializedForTest(true, isMainGameStarted: true);
+      manager.registerAvailableSound('amb_dungeon.ogg');
+      manager.registerAvailableSound('amb_in_a_shop.ogg');
+      manager.registerAvailableSound('amb_theme_nymph_garden.ogg');
+
+      manager.handleSoundEvent({
+        'category': 4,
+        'filename': 'amb_dungeon.ogg',
+        'volume': 100,
+        'loopOrFlag': 1,
+      });
+      await Future.delayed(const Duration(milliseconds: 20));
+
+      manager.handleSoundEvent({
+        'category': 6,
+        'filename': 'amb_in_a_shop.ogg',
+        'volume': 0,
+        'loopOrFlag': 1,
+      });
+      await Future.delayed(const Duration(milliseconds: 30));
+      expect(manager.currentRoomBgm, 'amb_in_a_shop.ogg');
+
+      // 別ルームBGMへ直接切替
+      manager.handleSoundEvent({
+        'category': 6,
+        'filename': 'amb_theme_nymph_garden.ogg',
+        'volume': 0,
+        'loopOrFlag': 1,
+      });
+      await Future.delayed(const Duration(milliseconds: 30));
+      expect(manager.currentRoomBgm, 'amb_theme_nymph_garden.ogg');
+      expect(manager.currentBgm, 'amb_theme_nymph_garden.ogg');
+    });
+
+    test('Terrain ambience (amb_water) plays concurrently without stopping floor BGM', () async {
+      final manager = SoundManager.instance;
+      await manager.stopAll();
+      manager.setInitializedForTest(true, isMainGameStarted: true);
+      manager.registerAvailableSound('amb_dungeon.ogg');
+      manager.registerAvailableSound('amb_water.ogg');
+
+      // フロアBGM再生
+      manager.handleSoundEvent({
+        'category': 4,
+        'filename': 'amb_dungeon.ogg',
+        'volume': 100,
+        'loopOrFlag': 1,
+      });
+      await Future.delayed(const Duration(milliseconds: 20));
+
+      // 水辺環境音開始（距離3）
+      manager.handleSoundEvent({
+        'category': 6,
+        'filename': 'amb_water.ogg',
+        'volume': 3,
+        'loopOrFlag': 1,
+      });
+      // 距離更新（距離1）
+      manager.handleSoundEvent({
+        'category': 6,
+        'filename': 'amb_water.ogg',
+        'volume': 1,
+        'loopOrFlag': 3,
+      });
+      // 停止
+      manager.handleSoundEvent({
+        'category': 6,
+        'filename': 'amb_water.ogg',
+        'volume': 0,
+        'loopOrFlag': 2,
+      });
+      await Future.delayed(const Duration(milliseconds: 20));
+
+      // 地形環境音の開始・更新・停止を通じてフロアBGMが継続していること
+      expect(manager.currentFloorBgm, 'amb_dungeon.ogg');
+      expect(manager.currentRoomBgm, isNull);
+    });
+
+    test('Category-specific pickup sound effects (9 types) dispatch cleanly', () async {
+      final manager = SoundManager.instance;
+      await manager.stopAll();
+      manager.setInitializedForTest(true, isMainGameStarted: true);
+
+      const pickupSounds = [
+        'se_pickup_coin.ogg',
+        'se_pickup_potion.ogg',
+        'se_pickup_wand.ogg',
+        'se_pickup_book.ogg',
+        'se_pickup_weapon.ogg',
+        'se_pickup_armor.ogg',
+        'se_pickup_jewelry.ogg',
+        'se_pickup_corpse.ogg',
+        'se_pickup_other.ogg',
+      ];
+
+      for (final sound in pickupSounds) {
+        manager.registerAvailableSound(sound);
+        expect(manager.hasSound(sound), isTrue);
+
+        manager.handleSoundEvent({
+          'category': 1, // SoundCategory.se
+          'filename': sound,
+          'text': '',
+          'volume': 70,
+          'loopOrFlag': 0,
+        });
+      }
+    });
   });
 }
 

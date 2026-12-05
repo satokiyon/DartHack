@@ -255,6 +255,29 @@
     seffect(debuff),
     seffect(hunger),
     seffect(force_lock),
+    /* DartHack: dosounds() 環境音メッセージ用の専用効果音（sound_curator 管理対象） */
+    seffect(water_dripping),
+    seffect(dishes_washing),
+    seffect(fountain_coin_splash),
+    seffect(soda_fizz),
+    seffect(counting_coins),
+    seffect(sharpening_blade),
+    seffect(loud_snoring),
+    seffect(dice_rolling),
+    seffect(sea_lion_bark),
+    seffect(cash_register),
+    seffect(oracle_gibberish),
+    seffect(snake_snoring),
+    /* DartHack: アイテム取得時のカテゴリ別効果音（sound_curator 管理対象） */
+    seffect(pickup_coin),
+    seffect(pickup_potion),
+    seffect(pickup_wand),
+    seffect(pickup_book),
+    seffect(pickup_weapon),
+    seffect(pickup_armor),
+    seffect(pickup_jewelry),
+    seffect(pickup_corpse),
+    seffect(pickup_other),
 #undef seffect
 #endif   /* SEFFECTS_ENUM || SEFFECTS_AUTOMAP */
 

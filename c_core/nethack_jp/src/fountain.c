@@ -757,6 +757,8 @@ dipsink(struct obj *obj)
         if (!Blind) {
             pline_The("排水口の詰まりが少し取れたようだ.");
         } else if (!Deaf) {
+            /* DartHack: 排水口が詰まりが取れる音 */
+            Soundeffect(se_slurping_sound, 50);
             You_hear("ずずっという音が聞こえた.");
         } else {
             pline1(nothing_seems_to_happen);

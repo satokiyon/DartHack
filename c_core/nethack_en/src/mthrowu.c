@@ -934,6 +934,8 @@ return_from_mtoss(
         /* it didn't make it back to thrower's location */
         if (tethered_weapon)
             tmp_at(DISP_END, 0);
+        /* DartHack: 大きな破裂音 */
+        Soundeffect(se_loud_pop, 70);
         You_hear("a loud snap!");
         notcaught = TRUE;
     }

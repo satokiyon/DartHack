@@ -160,6 +160,9 @@ int lspo_room(lua_State *);
 int lspo_stair(lua_State *);
 int lspo_teleport_region(lua_State *);
 int lspo_gas_cloud(lua_State *);
+/* DartHack: テーマ部屋 BGM 識別用 Lua API */
+int lspo_set_room_theme(lua_State *);
+static schar pending_room_theme = 0;
 int lspo_terrain(lua_State *);
 int lspo_trap(lua_State *);
 int lspo_wall_property(lua_State *);
@@ -2832,7 +2835,11 @@ build_room(room *r, struct mkroom *mkr)
 #endif
         aroom->needfill = r->needfill;
         aroom->needjoining = r->joined;
-        aroom->orig_rtype = aroom->rtype;
+        /* DartHack: テーマ部屋識別子があれば orig_rtype に記録して保護 */
+        if (pending_room_theme && !mkr)
+            aroom->orig_rtype = pending_room_theme;
+        else if (!aroom->orig_rtype)
+            aroom->orig_rtype = aroom->rtype;
         return aroom;
     }
     return (struct mkroom *) 0;
@@ -6425,6 +6432,61 @@ sp_level_coder_init(void)
 }
 
 
+/* DartHack: themerms.lua からテーマ部屋種別を orig_rtype へ記録する Lua API */
+staticfn schar
+theme_name_to_rtype(const char *name)
+{
+    static const struct {
+        const char *name;
+        schar rtype;
+    } theme_map[] = {
+        { "Ice room",               THEME_ICE_ROOM },
+        { "Cloud room",             THEME_CLOUD_ROOM },
+        { "Boulder room",           THEME_BOULDER_ROOM },
+        { "Spider nest",            THEME_SPIDER_NEST },
+        { "Trap room",              THEME_TRAP_ROOM },
+        { "Garden",                 THEME_NYMPH_GARDEN },
+        { "Buried treasure",        THEME_BURIED_TREASURE },
+        { "Buried zombies",         THEME_BURIED_ZOMBIES },
+        { "Massacre",               THEME_MASSACRE },
+        { "Statuary",               THEME_STATUARY },
+        { "Light source",           THEME_LIGHT_SOURCE },
+        { "Temple of the gods",     THEME_TEMPLE_OF_THE_GODS },
+        { "Ghost of an Adventurer", THEME_GHOST_ADVENTURER },
+        { "Storeroom",              THEME_STOREROOM },
+        { "Teleportation hub",      THEME_TELEPORT_HUB },
+        { "Fake Delphi",            THEME_FAKE_DELPHI },
+        { "Pillars",                THEME_PILLARS },
+        { "Mausoleum",              THEME_MAUSOLEUM },
+        { NULL,                     0 }
+    };
+    int i;
+    if (!name || !*name)
+        return 0;
+    for (i = 0; theme_map[i].name; i++) {
+        if (!strcmpi(name, theme_map[i].name))
+            return theme_map[i].rtype;
+    }
+    return 0;
+}
+
+int
+lspo_set_room_theme(lua_State *L)
+{
+    const char *name = (lua_gettop(L) >= 1 && lua_isstring(L, 1))
+                           ? lua_tostring(L, 1)
+                           : (const char *) 0;
+    schar theme_code = theme_name_to_rtype(name);
+
+    if (gc.coder && gc.coder->croom) {
+        if (theme_code)
+            gc.coder->croom->orig_rtype = theme_code;
+    } else {
+        pending_room_theme = theme_code;
+    }
+    return 0;
+}
+
 static const struct luaL_Reg nhl_functions[] = {
     { "message", lspo_message },
     { "monster", lspo_monster },
@@ -6460,6 +6522,8 @@ static const struct luaL_Reg nhl_functions[] = {
     { "reset_level", lspo_reset_level },
     { "finalize_level", lspo_finalize_level },
     { "gas_cloud", lspo_gas_cloud },
+    /* DartHack: テーマ部屋 BGM 識別用 Lua API */
+    { "set_room_theme", lspo_set_room_theme },
     /* TODO: { "branch", lspo_branch }, */
     /* TODO: { "portal", lspo_portal }, */
     { NULL, NULL }

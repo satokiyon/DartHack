@@ -46,9 +46,14 @@ throne_mon_sound(struct monst *mtmp)
                 Soundeffect(se_courtly_conversation, 30);
             } else if (which == 1) {
                 Soundeffect(se_sceptor_pounding, 100);
+            } else if (which == 3) {
+                /* DartHack: 幻覚時の猫の声 */
+                Soundeffect(se_feline_meow, 40);
             }
             You_hear1(throne_msg[which]);
         } else {
+            /* DartHack: 叫び声の効果音 */
+            Soundeffect(se_someone_yells, 40);
             DISABLE_WARNING_FORMAT_NONLITERAL
             pline1(throne_msg[2]);
             RESTORE_WARNING_FORMAT_NONLITERAL
@@ -122,6 +127,11 @@ zoo_mon_sound(struct monst *mtmp)
             "象がピーナッツを踏みつけたような音が聞こえる.",
             "アシカが吠えるような音が聞こえる.", "ドリトル先生の声が聞こえる!",
         };
+        /* DartHack: 動物園の環境音効果音 */
+        if (selection == 0)
+            Soundeffect(se_elephant_trumpet, 40);
+        else if (selection == 1)
+            Soundeffect(se_sea_lion_bark, 40);
         You_hear1(zoo_msg[selection]);
         return TRUE;
     }
@@ -167,6 +177,9 @@ temple_priest_sound(struct monst *mtmp)
         } while (++trycount < 50);
         while (*msg == '*' || *msg == '#')
             ++msg; /* skip control flags */
+        /* DartHack: 寺院の詠唱環境音（発話可能な司祭のメッセージ時） */
+        if (strchr(msg, '%') || !strcmp(msg, "寄進を求める鋭い声が聞こえる."))
+            Soundeffect(se_chant, 35);
         if (strchr(msg, '%')) {
             DISABLE_WARNING_FORMAT_NONLITERAL
             You_hear(msg, jp_gname_for_display(halu_gname(EPRI(mtmp)->shralign)));
@@ -194,7 +207,27 @@ oracle_sound(struct monst *mtmp)
             "誰かが「ウッドチャックはもうたくさんだ!」と言う声が聞こえる.",
             "大きなZOT!の音が聞こえる." /* both rec.humor.oracle */
         };
-        You_hear1(ora_msg[rn2(3) + hallu * 2]);
+        /* DartHack: 神託所の環境音効果音 */
+        {
+            int ora_idx = rn2(3) + hallu * 2;
+            switch (ora_idx) {
+            case 0:
+                Soundeffect(se_rushing_wind_noise, 35);
+                break;
+            case 1:
+                Soundeffect(se_oracle_gibberish, 35);
+                break;
+            case 2:
+                Soundeffect(se_snake_snoring, 35);
+                break;
+            case 4:
+                Soundeffect(se_zap, 50);
+                break;
+            default:
+                break;
+            }
+            You_hear1(ora_msg[ora_idx]);
+        }
     }
     return TRUE;
 }
@@ -216,13 +249,28 @@ dosounds(void)
             "ゴボゴボという水音が聞こえる.", "コインに水が落ちる音が聞こえる.",
             "水の精の水はね音が聞こえる.", "炭酸飲料のシューという音が聞こえる!",
         };
-        You_hear1(fountain_msg[rn2(3) + hallu]);
+        /* DartHack: 噴水の環境音効果音 */
+        int fidx = rn2(3) + hallu;
+        switch (fidx) {
+        case 0: Soundeffect(se_gurgle, 35); break;
+        case 1: Soundeffect(se_fountain_coin_splash, 35); break;
+        case 2: Soundeffect(se_faint_splashing, 35); break;
+        case 3: Soundeffect(se_soda_fizz, 35); break;
+        }
+        You_hear1(fountain_msg[fidx]);
     }
     if (svl.level.flags.nsinks && !rn2(300)) {
         static const char *const sink_msg[3] = {
             "水がぽたぽたと落ちる音が聞こえる.", "ゴボゴボという音が聞こえる.", "皿を洗う音が聞こえる!",
         };
-        You_hear1(sink_msg[rn2(2) + hallu]);
+        /* DartHack: 流し台の環境音効果音 */
+        int sidx = rn2(2) + hallu;
+        switch (sidx) {
+        case 0: Soundeffect(se_water_dripping, 35); break;
+        case 1: Soundeffect(se_gurgle, 35); break;
+        case 2: Soundeffect(se_dishes_washing, 35); break;
+        }
+        You_hear1(sink_msg[sidx]);
     }
     if (svl.level.flags.has_court && !rn2(200)) {
         if (get_iter_mons(throne_mon_sound))
@@ -233,7 +281,11 @@ dosounds(void)
             "蚊の羽音を聞いた.", "腐った匂いを嗅いだ!", /* so it's a smell...*/
             "ドナルドダックの声を聞いた!",
         };
-        You1(swamp_msg[rn2(2) + hallu]);
+        /* DartHack: 沼地の環境音効果音（匂いは無音） */
+        int swidx = rn2(2) + hallu;
+        if (swidx == 0)
+            Soundeffect(se_buzz, 35);
+        You1(swamp_msg[swidx]);
         return;
     }
     if (svl.level.flags.has_vault && !rn2(200)) {
@@ -254,6 +306,9 @@ dosounds(void)
                 if (vault_occupied(u.urooms)
                     != (ROOM_INDEX(sroom) + ROOMOFFSET)) {
                     if (gold_in_vault) {
+                        /* DartHack: 金貨を数える音 */
+                        if (!hallu)
+                            Soundeffect(se_counting_coins, 35);
                         You_hear(!hallu
                                      ? "誰かが金貨を数える音が聞こえる."
                                      : "クォーターバックがプレーを指示する声が聞こえる.");
@@ -271,6 +326,8 @@ dosounds(void)
                 You_hear("巡回中の衛兵の足音が聞こえる.");
                 break;
             case 2:
+                /* DartHack: 叫び声の効果音 */
+                Soundeffect(se_someone_yells, 40);
                 You_hear("誰かが「エベネーザ・スクルージ!」と叫ぶ声が聞こえる!");
                 break;
             }
@@ -302,7 +359,17 @@ dosounds(void)
                 && mon_in_room(mtmp, BARRACKS)
                 /* sleeping implies not-yet-disturbed (usually) */
                 && (mtmp->msleeping || ++count > 5)) {
-                You_hear1(barracks_msg[rn2(3) + hallu]);
+                /* DartHack: 兵舎の環境音効果音 */
+                {
+                    int bidx = rn2(3) + hallu;
+                    switch (bidx) {
+                    case 0: Soundeffect(se_sharpening_blade, 35); break;
+                    case 1: Soundeffect(se_loud_snoring, 35); break;
+                    case 2: Soundeffect(se_dice_rolling, 35); break;
+                    default: break;
+                    }
+                    You_hear1(barracks_msg[bidx]);
+                }
                 return;
             }
         }
@@ -323,7 +390,15 @@ dosounds(void)
                 "誰かが万引き犯をののしる声が聞こえる.",
                 "レジのチーンという音が聞こえる.", "ニーマンとマーカスが言い争う声が聞こえる!",
             };
-            You_hear1(shop_msg[rn2(2) + hallu]);
+            /* DartHack: 商店の環境音効果音 */
+            {
+                int shidx = rn2(2) + hallu;
+                if (shidx == 0)
+                    Soundeffect(se_angry_voice, 35);
+                else if (shidx == 1)
+                    Soundeffect(se_cash_register, 35);
+                You_hear1(shop_msg[shidx]);
+            }
             noisy_shop(sroom);
         }
         return;
@@ -2487,16 +2562,16 @@ update_level_ambience(void)
     SoundAmbience(ambience_begin, amb_id, 0);
 }
 
-/* 特別な部屋タイプ（rtype / orig_rtype）に対応する環境音IDを返す。該当なしは 0 */
+/* DartHack: 特別な部屋・テーマ部屋タイプ（rtype / orig_rtype）に対応するルームBGM IDを返す。該当なしは 0 */
 int
 room_type_to_ambience(int rtype)
 {
     switch (rtype) {
     case ZOO: return amb_in_a_zoo;
-    case SWAMP: return amb_swamp;
+    case SWAMP: return amb_in_swamp_room;
     case COURT: return amb_in_a_court;
     case LEPREHALL: return amb_inside_leprehall;
-    case MORGUE: return amb_in_cemetery;
+    case MORGUE: return Is_valley(&u.uz) ? amb_in_cemetery : amb_in_a_morgue;
     case BEEHIVE: return amb_in_a_beehive;
     case COCKNEST: return amb_in_a_cockatrice_nest;
     case ANTHOLE: return amb_inside_anthole;
@@ -2504,7 +2579,115 @@ room_type_to_ambience(int rtype)
     case DELPHI: return amb_approaching_oracle;
     case TEMPLE: return amb_inside_temple;
     case VAULT: return amb_inside_vault;
+    /* テーマ部屋 18 種 */
+    case THEME_ICE_ROOM: return amb_theme_ice_room;
+    case THEME_CLOUD_ROOM: return amb_theme_cloud_room;
+    case THEME_BOULDER_ROOM: return amb_theme_boulder_room;
+    case THEME_SPIDER_NEST: return amb_theme_spider_nest;
+    case THEME_TRAP_ROOM: return amb_theme_trap_room;
+    case THEME_NYMPH_GARDEN: return amb_theme_nymph_garden;
+    case THEME_BURIED_TREASURE: return amb_theme_buried_treasure;
+    case THEME_BURIED_ZOMBIES: return amb_theme_buried_zombies;
+    case THEME_MASSACRE: return amb_theme_massacre;
+    case THEME_STATUARY: return amb_theme_statuary;
+    case THEME_LIGHT_SOURCE: return amb_theme_light_source;
+    case THEME_TEMPLE_OF_THE_GODS: return amb_theme_temple_of_the_gods;
+    case THEME_GHOST_ADVENTURER: return amb_theme_ghost_adventurer;
+    case THEME_STOREROOM: return amb_theme_storeroom;
+    case THEME_TELEPORT_HUB: return amb_theme_teleport_hub;
+    case THEME_FAKE_DELPHI: return amb_theme_fake_delphi;
+    case THEME_PILLARS: return amb_theme_pillars;
+    case THEME_MAUSOLEUM: return amb_theme_mausoleum;
     default: return 0;
+    }
+}
+
+/* DartHack: 周囲地形（水・溶岩・風・沼地）に基づく地形環境音レイヤーの更新 */
+static int current_terrain_amb = amb_noambience;
+static int current_terrain_prox = -1;
+
+staticfn boolean
+hero_in_swamp_room(void)
+{
+    const char *ptr;
+    for (ptr = u.urooms; *ptr; ptr++) {
+        int rno = *ptr - ROOMOFFSET;
+        if (rno >= 0 && rno < SIZE(svr.rooms)) {
+            int rt = svr.rooms[rno].orig_rtype ? svr.rooms[rno].orig_rtype : svr.rooms[rno].rtype;
+            if (rt == SWAMP)
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void
+reset_terrain_ambience(void)
+{
+    if (current_terrain_amb != amb_noambience) {
+        SoundAmbience(ambience_end, current_terrain_amb, 0);
+        current_terrain_amb = amb_noambience;
+        current_terrain_prox = -1;
+    }
+}
+
+void
+update_terrain_ambience(void)
+{
+    const int scan_radius = 8;
+    int min_lava_dist = scan_radius + 1;
+    int min_water_dist = scan_radius + 1;
+    int target_amb = amb_noambience;
+    int target_prox = 0;
+    int x, y;
+
+    if (!isok(u.ux, u.uy))
+        return;
+
+    /* 1. 周囲 8 マス以内の溶岩・水辺・噴水をスキャン */
+    for (x = u.ux - scan_radius; x <= u.ux + scan_radius; x++) {
+        for (y = u.uy - scan_radius; y <= u.uy + scan_radius; y++) {
+            int d;
+            if (!isok(x, y))
+                continue;
+            d = distmin(u.ux, u.uy, x, y);
+            if (d > scan_radius)
+                continue;
+            if (is_lava(x, y)) {
+                if (d < min_lava_dist)
+                    min_lava_dist = d;
+            } else if (is_pool(x, y) || IS_FOUNTAIN(levl[x][y].typ)) {
+                if (d < min_water_dist)
+                    min_water_dist = d;
+            }
+        }
+    }
+
+    if (min_lava_dist <= scan_radius) {
+        target_amb = amb_lava;
+        target_prox = min_lava_dist;
+    } else if (min_water_dist <= scan_radius) {
+        target_amb = amb_water;
+        target_prox = min_water_dist;
+    } else if (Is_airlevel(&u.uz)) {
+        target_amb = amb_wind;
+        target_prox = 0;
+    } else if (Is_juiblex_level(&u.uz) || hero_in_swamp_room()) {
+        target_amb = amb_swamp;
+        target_prox = 0;
+    }
+
+    /* 2. 変化がある場合のみ FFI イベントを発行 */
+    if (target_amb != current_terrain_amb) {
+        if (current_terrain_amb != amb_noambience)
+            SoundAmbience(ambience_end, current_terrain_amb, 0);
+        current_terrain_amb = target_amb;
+        current_terrain_prox = (target_amb != amb_noambience) ? target_prox : -1;
+        if (target_amb != amb_noambience)
+            SoundAmbience(ambience_begin, target_amb, target_prox);
+    } else if (target_amb != amb_noambience && target_prox != current_terrain_prox) {
+        current_terrain_prox = target_prox;
+        SoundAmbience(ambience_update, target_amb, target_prox);
     }
 }
 
@@ -2778,6 +2961,108 @@ nh_sound_wand_zap(struct monst *magr, struct obj *wand)
         return;
 
     Soundeffect(se_combat_wand_zap, vol);
+}
+
+/* DartHack: アイテム取得時のカテゴリ別効果音（9種）とバッチ制御 */
+static int pickup_batch_depth = 0;
+static int pickup_best_seid = 0;
+static int pickup_best_prio = -1;
+
+staticfn int
+nh_sound_pickup_classify(struct obj *obj, int *prio_out)
+{
+    int seid = se_pickup_other;
+    int prio = 1;
+
+    if (obj) {
+        if (obj->otyp == CORPSE) {
+            seid = se_pickup_corpse;
+            prio = 2;
+        } else {
+            switch (obj->oclass) {
+            case COIN_CLASS:
+                seid = se_pickup_coin;
+                prio = 9;
+                break;
+            case RING_CLASS:
+            case AMULET_CLASS:
+                seid = se_pickup_jewelry;
+                prio = 8;
+                break;
+            case GEM_CLASS:
+                if (objects[obj->otyp].oc_material == GEMSTONE
+                    || objects[obj->otyp].oc_material == GLASS) {
+                    seid = se_pickup_jewelry;
+                    prio = 8;
+                }
+                break;
+            case WEAPON_CLASS:
+                seid = se_pickup_weapon;
+                prio = 7;
+                break;
+            case ARMOR_CLASS:
+                seid = se_pickup_armor;
+                prio = 6;
+                break;
+            case POTION_CLASS:
+                seid = se_pickup_potion;
+                prio = 5;
+                break;
+            case WAND_CLASS:
+                seid = se_pickup_wand;
+                prio = 4;
+                break;
+            case SPBOOK_CLASS:
+            case SCROLL_CLASS:
+                seid = se_pickup_book;
+                prio = 3;
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    if (prio_out)
+        *prio_out = prio;
+    return seid;
+}
+
+void
+nh_sound_pickup_begin(void)
+{
+    if (pickup_batch_depth == 0) {
+        pickup_best_seid = 0;
+        pickup_best_prio = -1;
+    }
+    pickup_batch_depth++;
+}
+
+void
+nh_sound_pickup_record(struct obj *obj)
+{
+    int prio = 0;
+    int seid = nh_sound_pickup_classify(obj, &prio);
+
+    if (pickup_batch_depth > 0) {
+        if (prio > pickup_best_prio) {
+            pickup_best_prio = prio;
+            pickup_best_seid = seid;
+        }
+    } else {
+        Soundeffect(seid, 70);
+    }
+}
+
+void
+nh_sound_pickup_flush(void)
+{
+    if (pickup_batch_depth > 0)
+        pickup_batch_depth--;
+    if (pickup_batch_depth == 0 && pickup_best_seid != 0) {
+        Soundeffect(pickup_best_seid, 70);
+        pickup_best_seid = 0;
+        pickup_best_prio = -1;
+    }
 }
 
 /*sounds.c*/

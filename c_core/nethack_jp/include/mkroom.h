@@ -81,6 +81,27 @@ enum roomtype_types {
 #define MAXRTYPE (CANDLESHOP) /* maximum valid room type */
 #define UNIQUESHOP (CANDLESHOP) /* shops here & above not randomly gen'd. */
 
+/* DartHack: テーマ部屋 BGM 識別用 orig_rtype 定数（struct mkroom サイズ非変更） */
+#define THEME_ROOM_BASE            64
+#define THEME_ICE_ROOM             (THEME_ROOM_BASE + 0)
+#define THEME_CLOUD_ROOM           (THEME_ROOM_BASE + 1)
+#define THEME_BOULDER_ROOM         (THEME_ROOM_BASE + 2)
+#define THEME_SPIDER_NEST          (THEME_ROOM_BASE + 3)
+#define THEME_TRAP_ROOM            (THEME_ROOM_BASE + 4)
+#define THEME_NYMPH_GARDEN         (THEME_ROOM_BASE + 5)
+#define THEME_BURIED_TREASURE      (THEME_ROOM_BASE + 6)
+#define THEME_BURIED_ZOMBIES       (THEME_ROOM_BASE + 7)
+#define THEME_MASSACRE             (THEME_ROOM_BASE + 8)
+#define THEME_STATUARY             (THEME_ROOM_BASE + 9)
+#define THEME_LIGHT_SOURCE         (THEME_ROOM_BASE + 10)
+#define THEME_TEMPLE_OF_THE_GODS   (THEME_ROOM_BASE + 11)
+#define THEME_GHOST_ADVENTURER     (THEME_ROOM_BASE + 12)
+#define THEME_STOREROOM            (THEME_ROOM_BASE + 13)
+#define THEME_TELEPORT_HUB         (THEME_ROOM_BASE + 14)
+#define THEME_FAKE_DELPHI          (THEME_ROOM_BASE + 15)
+#define THEME_PILLARS              (THEME_ROOM_BASE + 16)
+#define THEME_MAUSOLEUM            (THEME_ROOM_BASE + 17)
+
 /* Special type for search_special() */
 #define ANY_TYPE (-1)
 #define ANY_SHOP (-2)

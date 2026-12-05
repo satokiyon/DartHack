@@ -548,6 +548,13 @@ static void androidsound_ambience(int32_t ambience_action, int32_t ambienceid, i
     case amb_theme_mausoleum: fname = "amb_theme_mausoleum.ogg"; category = SOUND_CAT_AMBIENCE; break;
     case amb_theme_pillars: fname = "amb_theme_pillars.ogg"; category = SOUND_CAT_AMBIENCE; break;
     case amb_theme_fake_delphi: fname = "amb_theme_fake_delphi.ogg"; category = SOUND_CAT_AMBIENCE; break;
+    /* DartHack: 不足していた特別部屋・テーマ部屋BGMマッピングを追加 */
+    case amb_in_swamp_room: fname = "amb_in_swamp_room.ogg"; category = SOUND_CAT_AMBIENCE; break;
+    case amb_in_a_morgue: fname = "amb_in_a_morgue.ogg"; category = SOUND_CAT_AMBIENCE; break;
+    case amb_theme_nymph_garden: fname = "amb_theme_nymph_garden.ogg"; category = SOUND_CAT_AMBIENCE; break;
+    case amb_theme_spider_nest: fname = "amb_theme_spider_nest.ogg"; category = SOUND_CAT_AMBIENCE; break;
+    case amb_theme_ice_room: fname = "amb_theme_ice_room.ogg"; category = SOUND_CAT_AMBIENCE; break;
+    case amb_theme_cloud_room: fname = "amb_theme_cloud_room.ogg"; category = SOUND_CAT_AMBIENCE; break;
 
     default:
         fname = "";

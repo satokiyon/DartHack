@@ -56,9 +56,12 @@ mb_trapped(struct monst *mtmp, boolean canseeit)
     if (flags.verbose) {
         if (canseeit && !Unaware)
             pline_mon(mtmp, "KABOOM!!  You see a door explode.");
-        else if (!Deaf)
+        else if (!Deaf) {
+            /* DartHack: 扉爆発音 */
+            Soundeffect(se_explosion, (mdistu(mtmp) > 7 * 7) ? 45 : 80);
             You_hear("a %s explosion.",
                      (mdistu(mtmp) > 7 * 7) ? "distant" : "nearby");
+        }
     }
     wake_nearto(mtmp->mx, mtmp->my, 7 * 7);
     mtmp->mstun = 1;

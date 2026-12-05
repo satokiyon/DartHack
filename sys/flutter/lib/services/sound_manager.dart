@@ -144,6 +144,7 @@ class SoundManager {
   String? _currentFloorBgm;
   String? _lastFloorBgm;
   String? _pendingFloorBgm;
+  String? _pendingRoomBgm;
   bool _isMainGameStarted = false;
   final List<Map<dynamic, dynamic>> _pendingEvents = [];
 
@@ -388,13 +389,26 @@ class SoundManager {
 
   /// ゲーム本編開始（マップ画面初回表示）通知
   Future<void> notifyMainGameStarted() async {
-    debugPrint('[SoundMgr] notifyMainGameStarted called (pending: $_pendingFloorBgm, current: $_currentFloorBgm)');
+    debugPrint('[SoundMgr] notifyMainGameStarted called (pendingFloor: $_pendingFloorBgm, pendingRoom: $_pendingRoomBgm, current: $_currentFloorBgm)');
     _isMainGameStarted = true;
     final targetBgm = _pendingFloorBgm ?? 'amb_dungeon.ogg';
+    final targetRoomBgm = _pendingRoomBgm;
     _pendingFloorBgm = null;
+    _pendingRoomBgm = null;
 
-    if (_bgmEnabled && !_muted && hasSound(targetBgm)) {
-      if (_currentFloorBgm != targetBgm) {
+    if (_bgmEnabled && !_muted) {
+      // 特別部屋・テーマ部屋内でロード再開した場合はルームBGMを優先し、フロアBGMは退出復帰用に保持
+      if (targetRoomBgm != null && hasSound(targetRoomBgm)) {
+        if (hasSound(targetBgm)) {
+          _currentFloorBgm = targetBgm;
+          _lastFloorBgm = targetBgm;
+        }
+        debugPrint('[SoundMgr] Starting pending room BGM on game start: $targetRoomBgm (floor fallback: $_currentFloorBgm)');
+        unawaited(_playBgm(targetRoomBgm, 0, 1));
+        return;
+      }
+
+      if (hasSound(targetBgm) && _currentFloorBgm != targetBgm) {
         debugPrint('[SoundMgr] Crossfading to floor BGM on game start: $targetBgm');
         unawaited(_crossfadeFloorBgm(targetBgm));
       }
@@ -406,6 +420,7 @@ class SoundManager {
     debugPrint('[SoundMgr] resetForNewGameSession called');
     _isMainGameStarted = false;
     _pendingFloorBgm = null;
+    _pendingRoomBgm = null;
   }
 
   /// テスト用プラットフォームオーバーライド
@@ -790,6 +805,19 @@ class SoundManager {
       }
     } else {
       // --- 2.3 特別な部屋・テーマ部屋（ルームBGM） ---
+      // ゲーム本編開始前（ロード直後など）に届いたルームBGMは保留し、タイトルBGMとの競合を防止
+      if (!_isMainGameStarted) {
+        if (action == 1) {
+          if (hasSound(filename)) {
+            debugPrint('[SoundMgr] Main game not started yet. Holding pending room BGM: $filename');
+            _pendingRoomBgm = filename;
+          }
+        } else if (action == 2 && _pendingRoomBgm == filename) {
+          _pendingRoomBgm = null;
+        }
+        return;
+      }
+
       if (action == 1) {
         // 部屋進入時
         if (!hasSound(filename)) {
@@ -802,6 +830,11 @@ class SoundManager {
         }
 
         try {
+          // 別のルームBGMが再生中であれば先にフェードアウト停止
+          if (_roomBgmPlayer?.state == PlayerState.playing && _currentRoomBgm != filename) {
+            await _fadeOut(_roomBgmPlayer, _bgmVolume, isRoomPlayer: true);
+          }
+
           // フロアBGMをフェードアウト停止（resume依存を排除するため安全にstop）
           if (_activeFloorPlayer?.state == PlayerState.playing) {
             await _fadeOut(_activeFloorPlayer, _bgmVolume, pauseInsteadOfStop: false, isRoomPlayer: false);
@@ -847,6 +880,7 @@ class SoundManager {
     _currentRoomBgm = null;
     _currentFloorBgm = null;
     _pendingFloorBgm = null;
+    _pendingRoomBgm = null;
     _floorFadeGen++;
     try {
       if (_roomBgmPlayer != null && _roomBgmPlayer!.state == PlayerState.playing) {
@@ -1140,6 +1174,8 @@ class SoundManager {
     if (_muted || !_seEnabled || _seVolume <= 0.0) return;
     // 存在する代表的なSEをプレビュー再生（優先順位順）
     final candidateFiles = [
+      'se_pickup_coin.ogg',
+      'se_pickup_other.ogg',
       'se_pickup.ogg',
       'se_bell.ogg',
       'click.ogg',
@@ -1334,6 +1370,10 @@ class SoundManager {
   /// テスト用: 保留中のフロアBGMの取得
   @visibleForTesting
   String? get pendingFloorBgmForTest => _pendingFloorBgm;
+
+  /// テスト用: 保留中のルームBGMの取得
+  @visibleForTesting
+  String? get pendingRoomBgmForTest => _pendingRoomBgm;
 
   /// テスト用: プレイヤープール情報の取得
   @visibleForTesting

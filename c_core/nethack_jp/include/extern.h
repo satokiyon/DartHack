@@ -3173,6 +3173,13 @@ extern void set_voice(struct monst *, int32_t, int32_t, int32_t) NO_NNARGS;
 extern void sound_speak(const char *) NO_NNARGS;
 extern void update_level_ambience(void);
 extern int room_type_to_ambience(int);
+/* DartHack: 地形環境音の更新・リセット関数宣言 */
+extern void update_terrain_ambience(void);
+extern void reset_terrain_ambience(void);
+/* DartHack: アイテム取得時のカテゴリ別効果音バッチ制御 */
+extern void nh_sound_pickup_begin(void);
+extern void nh_sound_pickup_record(struct obj *);
+extern void nh_sound_pickup_flush(void);
 extern enum soundlib_ids soundlib_id_from_opt(char *);
 /* Combat sound helper functions */
 extern int nh_sound_combat_vol(struct monst *, struct monst *);

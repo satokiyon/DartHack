@@ -1276,8 +1276,11 @@ mon_break_armor(struct monst *mon, boolean polyspot)
             if (vis)
                 pline_mon(mon, "%sはもはや盾を持っていられなくなった!",
                           Monnam(mon));
-            else
+            else {
+                /* DartHack: 金属防具の落下音 */
+                Soundeffect(se_clank, 70);
                 You_hear("がちゃんという音が聞こえた.");
+            }
             m_lose_armor(mon, otmp, polyspot);
         }
     }
@@ -1288,8 +1291,11 @@ mon_break_armor(struct monst *mon, boolean polyspot)
             if (vis)
                 pline_mon(mon, "%sの兜が%sに落ちた!",
                           Monnam(mon), surface(mon->mx, mon->my));
-            else
+            else {
+                /* DartHack: 金属防具の落下音 */
+                Soundeffect(se_clank, 70);
                 You_hear("がちゃんという音が聞こえた.");
+            }
             m_lose_armor(mon, otmp, polyspot);
         }
     }

@@ -445,6 +445,8 @@ invault(void)
                 otmp = sobj_at(BOULDER, guard->mx, guard->my);
             } while (otmp);
             /* You_hear() will handle Deaf/!Deaf */
+            /* DartHack: 巨石・岩が砕ける音 */
+            Soundeffect(se_stone_breaking, 60);
             func = !Blind ? You_see : You_hear;
             (*func)("%s shatter.",
                     (bcnt == 1) ? an(bname) : makeplural(bname));
@@ -730,8 +732,11 @@ wallify_vault(struct monst *grd)
     if (movedgold || fixed) {
         if (in_fcorridor(grd, grd->mx, grd->my) || cansee(grd->mx, grd->my))
             pline("%s whispers an incantation.", noit_Monnam(grd));
-        else
+        else {
+            /* DartHack: 遠くの詠唱音 */
+            Soundeffect(se_chant, 40);
             You_hear("a distant chant.");
+        }
         if (movedgold)
             pline("A mysterious force moves the gold into the vault.");
         if (fixed)

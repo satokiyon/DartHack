@@ -1575,8 +1575,10 @@ level_finalize_topology(void)
     set_wall_state();
     /* for many room types, svr.rooms[].rtype is zeroed once the room has been
        entered; svr.rooms[].orig_rtype always retains original rtype value */
+    /* DartHack: テーマ部屋種別が既に orig_rtype に記録済みの場合は上書きしない */
     for (ridx = 0; ridx < SIZE(svr.rooms); ridx++)
-        svr.rooms[ridx].orig_rtype = svr.rooms[ridx].rtype;
+        if (!svr.rooms[ridx].orig_rtype)
+            svr.rooms[ridx].orig_rtype = svr.rooms[ridx].rtype;
 }
 
 void

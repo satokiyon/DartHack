@@ -348,6 +348,8 @@ flooreffects(
                 pline("%s from the heat!",
                       is_plural(obj) ? "They shatter" : "It shatters");
             } else {
+                /* DartHack: ガラス破損音 */
+                Soundeffect(se_glass_shattering, 60);
                 You_hear("a shattering noise.");
             }
             breakobj(obj, x, y, FALSE, FALSE);
@@ -1999,6 +2001,9 @@ goto_level(
 
     print_level_annotation();
     update_level_ambience();
+    /* DartHack: 階層遷移時に地形環境音をリセット＆再評価 */
+    reset_terrain_ambience();
+    update_terrain_ambience();
     /* give room entrance message, if any */
     check_special_room(FALSE);
     /* deliver objects traveling with player */

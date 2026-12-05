@@ -2156,6 +2156,8 @@ seffect_earth(struct obj **sobjp)
 
         /* Identify the scroll */
         if (u.uswallow) {
+            /* DartHack: 地鳴り音 */
+            Soundeffect(se_rumbling, 70);
             You_hear("地鳴りが聞こえる.");
         } else {
             if (!avoid_ceiling(&u.uz)) {
@@ -2593,8 +2595,11 @@ drop_boulder_on_monster(coordxy x, coordxy y, boolean confused, boolean byu)
                 if (canspotmon(mtmp))
                     pline("幸い、%sは頑丈な兜をかぶっていた.",
                           l_monnam(mtmp));
-                else if (!Deaf)
+                else if (!Deaf) {
+                    /* DartHack: 金属衝突音 */
+                    Soundeffect(se_clash, 60);
                     You_hear("金属がぶつかる甲高い音が聞こえる.");
+                }
                 if (mdmg > 2)
                     mdmg = 2;
             } else {

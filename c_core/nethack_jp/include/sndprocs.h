@@ -232,6 +232,13 @@ enum ambiences {
     amb_theme_mausoleum,
     amb_theme_pillars,
     amb_theme_fake_delphi,
+    /* DartHack: 不足していた特別部屋・テーマ部屋BGM定数を追加 */
+    amb_in_swamp_room,
+    amb_in_a_morgue,
+    amb_theme_nymph_garden,
+    amb_theme_spider_nest,
+    amb_theme_ice_room,
+    amb_theme_cloud_room,
     /* タイトル・ゲームオーバー */
     amb_title,
     amb_gameover,
@@ -297,9 +304,10 @@ SoundAchievement(0, sa2_xpleveldown, level);
     } while(0)
 
 /* プレイヤー視点であり、ヒーロー視点ではない; Deaf 抑制なし */
+/* DartHack: soundprocs.sound_soundeffect の NULL チェック反転バグを修正 */
 #define SoundeffectEvenIfDeaf(seid, vol) \
     do {                                                                      \
-        if (iflags.sounds && !soundprocs.sound_soundeffect                    \
+        if (iflags.sounds && soundprocs.sound_soundeffect                     \
           && ((soundprocs.sound_triggers & SOUND_TRIGGER_SOUNDEFFECTS) != 0)) \
             (*soundprocs.sound_soundeffect)(emptystr, (seid), (vol));         \
     } while(0)

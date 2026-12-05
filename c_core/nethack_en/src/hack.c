@@ -3734,6 +3734,9 @@ check_special_room(boolean newlev)
         svc.context.achieveo.minetn_reached = TRUE;
     }
 
+    /* DartHack: 移動・位置更新に伴う地形環境音（水・溶岩・風・沼地）の更新 */
+    update_terrain_ambience();
+
     if (!*u.uentered && !*u.ushops_entered) /* implied by newlev */
         return; /* no entrance messages necessary */
 

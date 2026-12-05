@@ -1173,8 +1173,11 @@ kick_nondoor(coordxy x, coordxy y, int avrg_attrib)
         if (rn2(3)) {
             if (!rn2(6)
                 && !(svm.mvitals[PM_KILLER_BEE].mvflags & G_GONE)
-                && !(gm.maploc->looted & TREE_SWARM))
+                && !(gm.maploc->looted & TREE_SWARM)) {
+                /* DartHack: 蜂の巣警告の低い羽音 */
+                Soundeffect(se_low_buzzing, 50);
                 You_hear("a low buzzing."); /* a warning */
+            }
             kick_ouch(x, y, "");
             return ECMD_TIME;
         }
@@ -1656,8 +1659,11 @@ impact_drop(
                     pline("%s is infuriated!", Shknam(shkp));
                 else
                     pline("\"%s, you are a thief!\"", svp.plname);
-            } else
+            } else {
+                /* DartHack: 店主の叫び声 */
+                Soundeffect(se_someone_yells, 80);
                 You_hear("a scream, \"Thief!\"");
+            }
             hot_pursuit(shkp);
             (void) angry_guards(FALSE);
             return;

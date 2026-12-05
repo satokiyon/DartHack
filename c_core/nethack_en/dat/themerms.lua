@@ -957,7 +957,9 @@ function themerooms_generate()
                   .."' is ineligible")
          end
       end
+      des.set_room_theme(themerooms[actualrm].name);
       themerooms[actualrm].contents();
+      des.set_room_theme(nil);
       return
    elseif debug_fill_idx ~= nil then
       -- when a fill is requested but not a room, still create the "default"
@@ -965,7 +967,9 @@ function themerooms_generate()
       -- (themeroom_fill will take care of guaranteeing the fill in it)
       local actualrm = lookup_by_name(percent(50) and "Default room with themed fill"
                                                   or "default")
+      des.set_room_theme(themerooms[actualrm].name);
       themerooms[actualrm].contents();
+      des.set_room_theme(nil);
       return
    end
    local pick = nil;
@@ -993,7 +997,9 @@ function themerooms_generate()
       nh.impossible('no eligible themed rooms?')
       return
    end
+   des.set_room_theme(themerooms[pick].name);
    themerooms[pick].contents();
+   des.set_room_theme(nil);
 end
 
 -- called before any rooms are generated
@@ -1027,6 +1033,7 @@ end
 function themeroom_fill(rm)
    if debug_fill_idx ~= nil then
       if is_eligible(themeroom_fills[debug_fill_idx], rm) then
+         des.set_room_theme(themeroom_fills[debug_fill_idx].name);
          themeroom_fills[debug_fill_idx].contents(rm);
       else
          -- ideally this would be a debugpline, not a full pline, and offer
@@ -1063,6 +1070,7 @@ function themeroom_fill(rm)
       nh.impossible('no eligible themed room fills?')
       return
    end
+   des.set_room_theme(themeroom_fills[pick].name);
    themeroom_fills[pick].contents(rm);
 end
 

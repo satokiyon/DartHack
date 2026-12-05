@@ -54,7 +54,7 @@ Cコアの `include/seffects.h` に定義されている 244 種の効果音 ID 
 | 35 | `se_canine_yowl.ogg` | `se_canine_yowl` | 犬の長く引き伸ばした吠え声 | 予備（直接呼び出しなし） |
 | 36 | `se_chain_shatters.ogg` | `se_chain_shatters` | 鎖がバキッと砕け散る音（魔法爆発等で） | explode.c |
 | 37 | `se_chains_rattling_gears_turning.ogg` | `se_chains_rattling_gears_turning` | 鎖がジャラジャラ鳴りながらギアが回る音（跳ね橋の可動） | dbridge.c |
-| 38 | `se_chant.ogg` | `se_chant` | 呪文の詠唱・宗教的な賛歌の声 | 予備（直接呼び出しなし） |
+| 38 | `se_chant.ogg` | `se_chant` | 呪文の詠唱・宗教的な賛歌の声 | sounds.c, vault.c |
 | 39 | `se_chirp.ogg` | `se_chirp` | 小鳥・小動物のちゅんちゅんという鳴き声 | sounds.c |
 | 40 | `se_clanging_sound.ogg` | `se_clanging_sound` | 金属がカンカンと大きく鳴り響く音 | 予備（直接呼び出しなし） |
 | 41 | `se_clank.ogg` | `se_clank` | カンという短い金属衝突音 | worn.c |
@@ -261,6 +261,27 @@ Cコアの `include/seffects.h` に定義されている 244 種の効果音 ID 
 | 242 | `se_debuff.ogg` | `se_debuff` | 状態異常（デバフ）を受けた時のトーンダウン下降音 | potion.c, do.c |
 | 243 | `se_hunger.ogg` | `se_hunger` | 空腹状態（Hungry, Weak, Fainting）悪化時のお腹の音 | eat.c |
 | 244 | `se_force_lock.ogg` | `se_force_lock` | 箱の鍵を無理やりこじ開けた時の力強い破断音 | lock.c |
+| 245 | `se_water_dripping.ogg` | `se_water_dripping` | 流し台から水がぽたぽたと落ちる音（環境音メッセージ） | sounds.c |
+| 246 | `se_dishes_washing.ogg` | `se_dishes_washing` | 皿を洗う音（流し台の幻覚環境音メッセージ） | sounds.c |
+| 247 | `se_fountain_coin_splash.ogg` | `se_fountain_coin_splash` | 噴水でコインに水が落ちる音（環境音メッセージ） | sounds.c |
+| 248 | `se_soda_fizz.ogg` | `se_soda_fizz` | 炭酸飲料のシューという泡立ち音（噴水の幻覚環境音メッセージ） | sounds.c |
+| 249 | `se_counting_coins.ogg` | `se_counting_coins` | 誰かが金貨を数えるジャラジャラ音（金庫室の環境音メッセージ） | sounds.c |
+| 250 | `se_sharpening_blade.ogg` | `se_sharpening_blade` | 兵舎で刃物を研ぐシャリシャリという音（環境音メッセージ） | sounds.c |
+| 251 | `se_loud_snoring.ogg` | `se_loud_snoring` | 兵舎から聞こえる大きないびき（環境音メッセージ） | sounds.c |
+| 252 | `se_dice_rolling.ogg` | `se_dice_rolling` | 兵舎でダイスが振られて転がる音（環境音メッセージ） | sounds.c |
+| 253 | `se_sea_lion_bark.ogg` | `se_sea_lion_bark` | アシカ・アザラシが吠えるような鳴き声（動物園の環境音メッセージ） | sounds.c |
+| 254 | `se_cash_register.ogg` | `se_cash_register` | 商店のレジがチーンと鳴る音（環境音メッセージ） | sounds.c |
+| 255 | `se_oracle_gibberish.ogg` | `se_oracle_gibberish` | 取りつかれたようなたわごと・神託のうわごと（神託所の環境音メッセージ） | sounds.c |
+| 256 | `se_snake_snoring.ogg` | `se_snake_snoring` | 蛇のいびき（神託所の環境音メッセージ） | sounds.c |
+| 257 | `se_pickup_coin.ogg` | `se_pickup_coin` | お金・金貨を拾う音（チャリンという硬貨音） | pickup.c |
+| 258 | `se_pickup_potion.ogg` | `se_pickup_potion` | 薬・ガラス瓶を拾う音（瓶の触れ合う音・液体の揺れる音） | pickup.c |
+| 259 | `se_pickup_wand.ogg` | `se_pickup_wand` | 杖・ワンドを拾う音（木や金属の杖を手に取る音・かすかな魔力の響き） | pickup.c |
+| 260 | `se_pickup_book.ogg` | `se_pickup_book` | 魔道書・巻物を拾う音（紙や革表紙の擦れる音） | pickup.c |
+| 261 | `se_pickup_weapon.ogg` | `se_pickup_weapon` | 武器を拾う音（剣や槍など金属武器を手に取る音） | pickup.c |
+| 262 | `se_pickup_armor.ogg` | `se_pickup_armor` | 防具を拾う音（鎧・兜・革防具を持ち上げる重い音） | pickup.c |
+| 263 | `se_pickup_jewelry.ogg` | `se_pickup_jewelry` | 指輪・首飾り・宝石を拾う音（きらめく小さな金属・宝石音） | pickup.c |
+| 264 | `se_pickup_corpse.ogg` | `se_pickup_corpse` | 死体を拾う音（重く湿った生体を持ち上げる音） | pickup.c |
+| 265 | `se_pickup_other.ogg` | `se_pickup_other` | その他のアイテムを拾う音（食料・道具・石・像などの汎用取得音） | pickup.c |
 
 > **詳細仕様**: 各戦闘アクション効果音の詳細な判定ロジック、音量制御（不可視40%気配察知）、および素材制作指針は [combat_sound_specification.md](combat_sound_specification.md) を参照してください。
 

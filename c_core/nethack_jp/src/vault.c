@@ -448,6 +448,8 @@ invault(void)
             if (!Blind) {
                 You_see("%sが砕けるのを見た.", bname);
             } else {
+                /* DartHack: 巨石・岩が砕ける音 */
+                Soundeffect(se_stone_breaking, 60);
                 You_hear("%sが砕ける音が聞こえた.", bname);
             }
         }
@@ -733,8 +735,11 @@ wallify_vault(struct monst *grd)
     if (movedgold || fixed) {
         if (in_fcorridor(grd, grd->mx, grd->my) || cansee(grd->mx, grd->my))
             pline("%sは呪文をささやいた.", noit_Monnam(grd));
-        else
+        else {
+            /* DartHack: 遠くの詠唱音 */
+            Soundeffect(se_chant, 40);
             You_hear("遠くで詠唱が聞こえる.");
+        }
         if (movedgold)
             pline("謎の力が金を宝物庫へ運んだ.");
         if (fixed)

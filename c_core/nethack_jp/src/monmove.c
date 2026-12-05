@@ -56,9 +56,12 @@ mb_trapped(struct monst *mtmp, boolean canseeit)
     if (flags.verbose) {
         if (canseeit && !Unaware)
             pline_mon(mtmp, "ドカーン!! 扉が爆発するのが見えた.");
-        else if (!Deaf)
+        else if (!Deaf) {
+            /* DartHack: 扉爆発音 */
+            Soundeffect(se_explosion, (mdistu(mtmp) > 7 * 7) ? 45 : 80);
             You_hear("%s爆発音が聞こえる.",
                      (mdistu(mtmp) > 7 * 7) ? "遠くで" : "近くで");
+        }
     }
     wake_nearto(mtmp->mx, mtmp->my, 7 * 7);
     mtmp->mstun = 1;

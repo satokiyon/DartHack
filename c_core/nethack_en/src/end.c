@@ -1145,6 +1145,8 @@ really_done(int how)
      *  The game is now over...
      */
     program_state.gameover = 1;
+    /* DartHack: ゲームオーバー時に地形環境音を停止 */
+    reset_terrain_ambience();
     SoundAmbience(ambience_begin, amb_gameover, 0);
     /* in case of a subsequent panic(), there's no point trying to save */
     program_state.something_worth_saving = 0;

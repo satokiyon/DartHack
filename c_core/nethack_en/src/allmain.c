@@ -974,19 +974,24 @@ welcome(boolean new_game) /* false => restoring an old game */
         print_level_annotation();
     }
     update_level_ambience();
+    reset_terrain_ambience();
+    update_terrain_ambience();
     if (!new_game) {
-        /* Restore room BGM immediately if hero is inside a special room upon game restore */
-        int roomno;
-        int rt;
+        /* DartHack: ロード時、主人公が特別部屋・テーマ部屋の中にいる場合は部屋BGMも即時復元 */
         if (*u.ushops) {
             SoundAmbience(ambience_begin, amb_in_a_shop, 0);
         } else if (*u.urooms) {
-            roomno = *u.urooms - ROOMOFFSET;
-            if (roomno >= 0 && roomno < SIZE(svr.rooms)) {
-                rt = svr.rooms[roomno].orig_rtype ? svr.rooms[roomno].orig_rtype : svr.rooms[roomno].rtype;
-                int amb = room_type_to_ambience(rt);
-                if (amb)
-                    SoundAmbience(ambience_begin, amb, 0);
+            const char *ptr;
+            for (ptr = u.urooms; *ptr; ptr++) {
+                int roomno = *ptr - ROOMOFFSET;
+                if (roomno >= 0 && roomno < SIZE(svr.rooms)) {
+                    int rt = svr.rooms[roomno].orig_rtype ? svr.rooms[roomno].orig_rtype : svr.rooms[roomno].rtype;
+                    int amb = room_type_to_ambience(rt);
+                    if (amb) {
+                        SoundAmbience(ambience_begin, amb, 0);
+                        break;
+                    }
+                }
             }
         }
     }

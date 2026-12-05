@@ -3116,8 +3116,11 @@ mhitm_ad_curs(
                 return;
             }
             if (!Deaf) {
-                if (!gv.vis)
+                if (!gv.vis) {
+                    /* DartHack: 笑い声 */
+                    Soundeffect(se_laughter, 60);
                     You_hear("laughter.");
+                }
                 else if (canseemon(magr))
                     pline_mon(magr, "%s chuckles.", Monnam(magr));
             }

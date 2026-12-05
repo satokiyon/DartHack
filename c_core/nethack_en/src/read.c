@@ -1944,6 +1944,8 @@ seffect_earth(struct obj **sobjp)
 
         /* Identify the scroll */
         if (u.uswallow) {
+            /* DartHack: 地鳴り音 */
+            Soundeffect(se_rumbling, 70);
             You_hear("rumbling.");
         } else {
             if (!avoid_ceiling(&u.uz)) {
@@ -2386,8 +2388,11 @@ drop_boulder_on_monster(coordxy x, coordxy y, boolean confused, boolean byu)
                 if (canspotmon(mtmp))
                     pline("Fortunately, %s is wearing a hard helmet.",
                           mon_nam(mtmp));
-                else if (!Deaf)
+                else if (!Deaf) {
+                    /* DartHack: 金属衝突音 */
+                    Soundeffect(se_clash, 60);
                     You_hear("a clanging sound.");
+                }
                 if (mdmg > 2)
                     mdmg = 2;
             } else {

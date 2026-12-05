@@ -2313,8 +2313,11 @@ bhito(struct obj *obj, struct obj *otmp)
                             pline_The("%s shatters.", rndmonnam(NULL));
                         else
                             pline_The("statue shatters.");
-                    } else
+                    } else {
+                        /* DartHack: 石像の崩れる音 */
+                        Soundeffect(se_crumbling_sound, 70);
                         You_hear("a crumbling sound.");
+                    }
                 }
             } else {
                 int oox = obj->ox, ooy = obj->oy;
@@ -4003,8 +4006,11 @@ bhit(
                 if (!Blind)
                     pline("%s %s%s.", Yname2(obj), otense(obj, "skip"),
                           skipcount ? " again" : "");
-                else
+                else {
+                    /* DartHack: 水切り・水しぶき音 */
+                    Soundeffect(se_splash, 60);
                     You_hear("%s skip.", yname(obj));
+                }
                 skipcount++;
             } else if (skiprange_start > skiprange_end + 1) {
                 --skiprange_start;

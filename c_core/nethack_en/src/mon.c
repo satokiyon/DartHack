@@ -1654,9 +1654,12 @@ meatobj(struct monst *mtmp) /* for gelatinous cubes */
     if (ecount > 0) {
         if (cansee(mtmp->mx, mtmp->my) && flags.verbose && buf[0])
             pline1(buf);
-        else if (flags.verbose)
+        else if (flags.verbose) {
+            /* DartHack: 捕食・すする音 */
+            Soundeffect(se_slurping_sound, 40);
             You_hear("%s slurping sound%s.",
                      (ecount == 1) ? "a" : "several", plur(ecount));
+        }
     }
     return (count > 0 || ecount > 0) ? 1 : 0;
 }
@@ -2968,8 +2971,11 @@ vamprises(struct monst *mtmp)
                     seeit = cansee(x, y);
 
             set_msg_xy(x, y); /* You()/pline() will reset this */
-            if (!seeit)
+            if (!seeit) {
+                /* DartHack: 扉の爆発または破壊音 */
+                Soundeffect(trapped ? se_explosion : se_door_crash_open, 70);
                 You_hear("%s.", trapped ? "an explosion" : door_smashed);
+            }
             else if (!canspotmon(mtmp))
                 You_see("%s.", trapped ? door_go_boom : door_smashed);
             else if (!Unaware)
@@ -3251,6 +3257,8 @@ corpse_chance(
                            svk.killer.name,
                            KILLED_BY_AN);
                 } else {
+                    /* DartHack: 爆発音 */
+                    Soundeffect(se_explosion, 70);
                     You_hear("an explosion.");
                     deduct_monster_hp(magr, tmp); /* DartHack */
                     if (DEADMONSTER(magr))

@@ -758,6 +758,8 @@ dipsink(struct obj *obj)
         if (!Blind) {
             pline_The("drain seems less clogged.");
         } else if (!Deaf) {
+            /* DartHack: 排水口の詰まりが取れる音 */
+            Soundeffect(se_slurping_sound, 50);
             You_hear("a sucking sound.");
         } else {
             pline1(nothing_seems_to_happen);
