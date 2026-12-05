@@ -479,7 +479,7 @@ void main() {
 
       expect(manager.bgmVolume, 0.8);
       expect(manager.seVolume, 0.6);
-      expect(manager.ambienceVolume, 0.6);
+      expect(manager.ambienceVolume, SoundManager.defaultAmbienceVolume);
     });
 
     test('SoundManager debounces rapid same SE events within 60ms', () async {
@@ -1216,6 +1216,70 @@ void main() {
           'volume': 70,
           'loopOrFlag': 0,
         });
+      }
+    });
+
+    test('Terrain ambience rolls immediately on enter, plays one-shot on hit, and waits on miss/complete', () async {
+      final manager = SoundManager.instance;
+      await manager.stopAll();
+      manager.setInitializedForTest(true, isMainGameStarted: true);
+      await manager.setAmbienceVolume(SoundManager.defaultAmbienceVolume);
+      manager.registerAvailableSound('amb_water.ogg');
+
+      final fakeAmbPlayer = FakeAudioPlayer();
+      manager.initAmbiencePlayerForTest(fakeAmbPlayer);
+
+      try {
+        // 1. 初回進入時に確率外れ（roll >= 0.35）→ 即再生せず再抽選タイマー待機
+        manager.debugAmbienceRandomRoll = () => 0.9;
+        manager.handleSoundEvent({
+          'category': 6,
+          'filename': 'amb_water.ogg',
+          'volume': 2, // 距離2マス
+          'loopOrFlag': 1,
+        });
+        await Future.delayed(const Duration(milliseconds: 20));
+        expect(fakeAmbPlayer.playCount, 0);
+        expect(manager.isAmbiencePlayingClipForTest, isFalse);
+        expect(manager.isAmbienceTimerActiveForTest, isTrue);
+
+        // 退出でタイマーキャンセル
+        manager.handleSoundEvent({
+          'category': 6,
+          'filename': 'amb_water.ogg',
+          'volume': 0,
+          'loopOrFlag': 2,
+        });
+        await Future.delayed(const Duration(milliseconds: 20));
+        expect(manager.isAmbienceTimerActiveForTest, isFalse);
+
+        // 2. 再進入時に確率当選（roll < 0.35）→ 待機スキップで即1回再生＆距離減衰適用
+        manager.debugAmbienceRandomRoll = () => 0.1;
+        manager.handleSoundEvent({
+          'category': 6,
+          'filename': 'amb_water.ogg',
+          'volume': 2, // 距離2マス: 0.3 * (1 - 0.36) = 0.192
+          'loopOrFlag': 1,
+        });
+        await Future.delayed(const Duration(milliseconds: 20));
+        expect(fakeAmbPlayer.playCount, 1);
+        expect(manager.isAmbiencePlayingClipForTest, isTrue);
+
+        // 3. 再生完了後 → 無音待機タイマーへ移行
+        manager.notifyAmbienceCompletedForTest();
+        expect(manager.isAmbiencePlayingClipForTest, isFalse);
+        expect(manager.isAmbienceTimerActiveForTest, isTrue);
+
+        // 4. バックグラウンド移行でタイマー停止
+        await manager.pauseForBackground();
+        expect(manager.isAmbienceTimerActiveForTest, isFalse);
+        await manager.resumeFromBackground();
+        expect(manager.isAmbienceTimerActiveForTest, isTrue);
+
+        await manager.stopAmbience();
+        expect(manager.isAmbienceTimerActiveForTest, isFalse);
+      } finally {
+        manager.debugAmbienceRandomRoll = null;
       }
     });
   });

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -151,8 +152,22 @@ class SoundManager {
   AudioPlayer? _roomBgmPlayer;
   String? _currentRoomBgm;
   AudioPlayer? _ambiencePlayer;
+  StreamSubscription<void>? _ambienceCompleteSub;
   String? _currentAmbience;
   String? _lastAmbience;
+  int _currentAmbienceProximity = 0;
+  Timer? _ambienceTimer;
+  bool _isAmbiencePlayingClip = false;
+  final Random _ambienceRandom = Random();
+
+  static const int _ambienceSilenceMinSec = 15;
+  static const int _ambienceSilenceMaxSec = 30;
+  static const int _ambienceRetryIntervalSec = 5;
+  static const double _ambiencePlayProbability = 0.35;
+
+  /// テスト用: 環境音の確率判定ロール（0.0〜1.0）差し替えフック
+  @visibleForTesting
+  double Function()? debugAmbienceRandomRoll;
 
   AudioPlayer? _previewPlayer;
   String? _currentPreviewBgm;
@@ -191,7 +206,7 @@ class SoundManager {
   /// 各音量のデフォルト値
   static const double defaultBgmVolume = 0.8;
   static const double defaultSeVolume = 0.6;
-  static const double defaultAmbienceVolume = 0.6;
+  static const double defaultAmbienceVolume = 0.3;
 
   double _seVolume = defaultSeVolume;
   double _bgmVolume = defaultBgmVolume;
@@ -344,10 +359,13 @@ class SoundManager {
         debugPrint('[SoundMgr] Room BGM Player state changed: $state (current: $_currentRoomBgm)');
       });
 
-      // 環境音（アンビエンス）プレイヤー
+      // 環境音（アンビエンス）プレイヤー（1回再生＋無音待機＋確率判定サイクル）
       _ambiencePlayer = AudioPlayer();
       _ambiencePlayer!.audioCache = AudioCache.instance;
-      await _ambiencePlayer!.setReleaseMode(ReleaseMode.loop);
+      await _ambiencePlayer!.setReleaseMode(ReleaseMode.stop);
+      _ambienceCompleteSub = _ambiencePlayer!.onPlayerComplete.listen((_) {
+        _onAmbiencePlaybackCompleted();
+      });
       try {
         await _ambiencePlayer!.setAudioContext(_defaultAudioContext);
       } catch (e, st) {
@@ -985,7 +1003,67 @@ class SoundManager {
     }
   }
 
-  /// 環境音（アンビエンス）の再生制御
+  /// 4マス以内の距離に応じた環境音の実効音量を算出
+  double _calculateAmbienceVolume(int proximity) {
+    double distanceFactor = 1.0;
+    if (proximity > 0) {
+      distanceFactor = (1.0 - (proximity * 0.18)).clamp(0.15, 1.0);
+    }
+    return (_ambienceVolume * distanceFactor).clamp(0.0, 1.0);
+  }
+
+  /// 環境音の確率判定をスケジュール
+  void _scheduleAmbienceRoll(Duration delay) {
+    _ambienceTimer?.cancel();
+    _ambienceTimer = Timer(delay, () {
+      _ambienceTimer = null;
+      unawaited(_tryPlayAmbienceClip());
+    });
+  }
+
+  /// 環境音の確率判定を行い、当選時に1回だけ再生する（外れたら再抽選を待機）
+  Future<void> _tryPlayAmbienceClip() async {
+    final filename = _currentAmbience;
+    if (filename == null ||
+        _muted ||
+        !_ambienceEnabled ||
+        _isPausedForBackground ||
+        _isAmbiencePlayingClip ||
+        !hasSound(filename)) {
+      return;
+    }
+
+    final roll = debugAmbienceRandomRoll?.call() ?? _ambienceRandom.nextDouble();
+    if (roll < _ambiencePlayProbability) {
+      final finalVolume = _calculateAmbienceVolume(_currentAmbienceProximity);
+      _isAmbiencePlayingClip = true;
+      try {
+        await _ambiencePlayer?.setReleaseMode(ReleaseMode.stop);
+        await _ambiencePlayer?.setVolume(finalVolume);
+        await _ambiencePlayer?.play(AssetSource('sounds/${resolveSoundPath(filename)}'));
+      } catch (e, st) {
+        _isAmbiencePlayingClip = false;
+        debugPrint('[SoundMgr] Error playing ambience \'$filename\': $e\n$st');
+        _scheduleAmbienceRoll(const Duration(seconds: _ambienceRetryIntervalSec));
+      }
+    } else {
+      // 外れた場合は一定間隔後に再抽選
+      _scheduleAmbienceRoll(const Duration(seconds: _ambienceRetryIntervalSec));
+    }
+  }
+
+  /// 環境音の1回再生完了ハンドラ: 15〜30秒の無音期間を挟んで次の確率判定へ
+  void _onAmbiencePlaybackCompleted() {
+    _isAmbiencePlayingClip = false;
+    if (_currentAmbience == null || _muted || !_ambienceEnabled || _isPausedForBackground) {
+      return;
+    }
+    final silenceSec = _ambienceSilenceMinSec +
+        _ambienceRandom.nextInt(_ambienceSilenceMaxSec - _ambienceSilenceMinSec + 1);
+    _scheduleAmbienceRoll(Duration(seconds: silenceSec));
+  }
+
+  /// 環境音（アンビエンス）の再生制御（確率判定 → 1回再生 → 無音待機 → 確率判定）
   Future<void> _playAmbience(String filename, int proximity, int action) async {
     if (action == 2 || filename.isEmpty) {
       await stopAmbience();
@@ -999,41 +1077,54 @@ class SoundManager {
       return;
     }
 
-    // 距離に応じた音量スケーリング (proximity == 0 は減衰なし)
-    double distanceFactor = 1.0;
-    if (proximity > 0) {
-      distanceFactor = (1.0 - (proximity * 0.08)).clamp(0.1, 1.0);
-    }
-    final finalVolume = (_ambienceVolume * distanceFactor).clamp(0.0, 1.0);
+    _currentAmbienceProximity = proximity;
+    final finalVolume = _calculateAmbienceVolume(proximity);
 
     if (action == 3) {
-      // ambience_update: 音量更新
-      try {
-        await _ambiencePlayer?.setVolume(finalVolume);
-      } catch (e, st) {
-        debugPrint('[SoundMgr] Error updating ambience volume: $e\n$st');
+      // ambience_update: 再生中の場合のみリアルタイム音量更新
+      if (_isAmbiencePlayingClip || _ambiencePlayer?.state == PlayerState.playing) {
+        try {
+          await _ambiencePlayer?.setVolume(finalVolume);
+        } catch (e, st) {
+          debugPrint('[SoundMgr] Error updating ambience volume: $e\n$st');
+        }
       }
       return;
     }
 
-    // ambience_begin: 同一環境音が既に再生中の場合は音量更新のみ
-    if (_currentAmbience == filename && _ambiencePlayer?.state == PlayerState.playing) {
-      await _ambiencePlayer?.setVolume(finalVolume);
+    // ambience_begin: 同一環境音に既に滞在中の場合は距離・音量更新のみ（進行中サイクルを維持）
+    if (_currentAmbience == filename) {
+      if (_isAmbiencePlayingClip || _ambiencePlayer?.state == PlayerState.playing) {
+        try {
+          await _ambiencePlayer?.setVolume(finalVolume);
+        } catch (e, st) {
+          debugPrint('[SoundMgr] Error updating ambience volume: $e\n$st');
+        }
+      }
       return;
     }
 
-    try {
-      _currentAmbience = filename;
-      _lastAmbience = filename;
-      await _ambiencePlayer?.setVolume(finalVolume);
-      await _ambiencePlayer?.setReleaseMode(ReleaseMode.loop);
-      await _ambiencePlayer?.play(AssetSource('sounds/${resolveSoundPath(filename)}'));
-    } catch (e, st) {
-      debugPrint('[SoundMgr] Error playing ambience \'$filename\': $e\n$st');
+    // 新規環境音エリア進入: 旧タイマー・再生を停止し、待機をスキップして即座に確率判定から開始
+    _ambienceTimer?.cancel();
+    _ambienceTimer = null;
+    if (_isAmbiencePlayingClip || _ambiencePlayer?.state == PlayerState.playing) {
+      try {
+        await _ambiencePlayer?.stop();
+      } catch (e, st) {
+        debugPrint('[SoundMgr] Error stopping previous ambience: $e\n$st');
+      }
+      _isAmbiencePlayingClip = false;
     }
+
+    _currentAmbience = filename;
+    _lastAmbience = filename;
+    await _tryPlayAmbienceClip();
   }
 
   Future<void> stopAmbience() async {
+    _ambienceTimer?.cancel();
+    _ambienceTimer = null;
+    _isAmbiencePlayingClip = false;
     try {
       await _ambiencePlayer?.stop();
       _currentAmbience = null;
@@ -1107,8 +1198,9 @@ class SoundManager {
   /// スライダー操作中のリアルタイム音量反映（ディスクI/Oなし）
   void updateAmbienceVolume(double vol) {
     _ambienceVolume = vol.clamp(0.0, 1.0);
-    if (_ambiencePlayer != null && _ambiencePlayer!.state == PlayerState.playing) {
-      _ambiencePlayer!.setVolume(_ambienceVolume);
+    if (_ambiencePlayer != null &&
+        (_isAmbiencePlayingClip || _ambiencePlayer!.state == PlayerState.playing)) {
+      _ambiencePlayer!.setVolume(_calculateAmbienceVolume(_currentAmbienceProximity));
     }
   }
 
@@ -1229,11 +1321,14 @@ class SoundManager {
         }
       }
 
+      _ambienceTimer?.cancel();
+      _ambienceTimer = null;
       _ambienceWasPlayingBeforeBackground =
-          (_ambiencePlayer?.state == PlayerState.playing) ||
+          (_isAmbiencePlayingClip || _ambiencePlayer?.state == PlayerState.playing) ||
               (_currentAmbience != null && hasSound(_currentAmbience!));
-      if (_ambiencePlayer?.state == PlayerState.playing) {
-        await _ambiencePlayer?.pause();
+      if (_isAmbiencePlayingClip || _ambiencePlayer?.state == PlayerState.playing) {
+        await _ambiencePlayer?.stop();
+        _isAmbiencePlayingClip = false;
       }
 
       debugPrint(
@@ -1289,12 +1384,7 @@ class SoundManager {
         if (_ambienceWasPlayingBeforeBackground &&
             _currentAmbience != null &&
             hasSound(_currentAmbience!)) {
-          final player = _ambiencePlayer;
-          if (player != null) {
-            await player.setReleaseMode(ReleaseMode.loop);
-            await player.setVolume(_ambienceVolume);
-            await player.play(AssetSource('sounds/${resolveSoundPath(_currentAmbience!)}'));
-          }
+          _scheduleAmbienceRoll(const Duration(seconds: _ambienceRetryIntervalSec));
         }
       }
     } catch (e, st) {
@@ -1335,6 +1425,11 @@ class SoundManager {
     _bgmPlayerB = null;
     _roomBgmPlayer?.dispose();
     _roomBgmPlayer = null;
+    _ambienceTimer?.cancel();
+    _ambienceTimer = null;
+    _isAmbiencePlayingClip = false;
+    _ambienceCompleteSub?.cancel();
+    _ambienceCompleteSub = null;
     _ambiencePlayer?.dispose();
     _ambiencePlayer = null;
     _previewPlayer?.dispose();
@@ -1353,6 +1448,29 @@ class SoundManager {
     _previewPlayer?.dispose();
     _previewPlayer = player;
   }
+
+  /// テスト用: 環境音プレイヤーのモック設定
+  @visibleForTesting
+  void initAmbiencePlayerForTest(AudioPlayer player) {
+    _ambienceCompleteSub?.cancel();
+    _ambiencePlayer?.dispose();
+    _ambiencePlayer = player;
+    _ambienceCompleteSub = player.onPlayerComplete.listen((_) {
+      _onAmbiencePlaybackCompleted();
+    });
+  }
+
+  /// テスト用: 環境音タイマーの稼働状態
+  @visibleForTesting
+  bool get isAmbienceTimerActiveForTest => _ambienceTimer != null && _ambienceTimer!.isActive;
+
+  /// テスト用: 環境音クリップ再生中フラグ
+  @visibleForTesting
+  bool get isAmbiencePlayingClipForTest => _isAmbiencePlayingClip;
+
+  /// テスト用: 環境音の再生完了イベントを手動発火
+  @visibleForTesting
+  void notifyAmbienceCompletedForTest() => _onAmbiencePlaybackCompleted();
 
   /// テスト用: サウンド利用可能状態の登録
   @visibleForTesting

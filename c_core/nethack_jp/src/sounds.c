@@ -2634,7 +2634,7 @@ reset_terrain_ambience(void)
 void
 update_terrain_ambience(void)
 {
-    const int scan_radius = 8;
+    const int scan_radius = 4;
     int min_lava_dist = scan_radius + 1;
     int min_water_dist = scan_radius + 1;
     int target_amb = amb_noambience;
@@ -2644,7 +2644,7 @@ update_terrain_ambience(void)
     if (!isok(u.ux, u.uy))
         return;
 
-    /* 1. 周囲 8 マス以内の溶岩・水辺・噴水をスキャン */
+    /* 1. 周囲 4 マス以内の溶岩・水辺・噴水をスキャン */
     for (x = u.ux - scan_radius; x <= u.ux + scan_radius; x++) {
         for (y = u.uy - scan_radius; y <= u.uy + scan_radius; y++) {
             int d;
