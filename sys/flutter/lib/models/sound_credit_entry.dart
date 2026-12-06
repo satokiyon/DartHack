@@ -228,6 +228,7 @@ class SoundCreditParser {
     'amb_theme_spider_nest.ogg': ('蜘蛛の巣窟', 'Spider Nest'),
     'amb_theme_ice_room.ogg': ('氷の部屋', 'Ice Room'),
     'amb_theme_cloud_room.ogg': ('雲・霧の部屋', 'Cloud Room'),
+    'amb_theme_meat_room.ogg': ('肉の部屋', 'Meat Room'),
   };
 
   /// ライセンス表記を言語設定（日本語 / 英語）に合わせてフォーマットする

@@ -1032,6 +1032,17 @@ BGM_DEFINITIONS = [
         "keywords_ja": "偽神託所 偽物 歪み 偽チャイム 偽預言 違和感 不穏",
         "keywords_en": "fake delphi false oracle distorted eerie discordant mystery",
     },
+    {
+        "filename": "amb_theme_meat_room.ogg",
+        "id": "amb_theme_meat_room",
+        "description": "肉の部屋（Meat）。なぜか床一面に散らばる肉団子や肉の棒のシュールな光景、どこか奇妙でユーモラスな雰囲気。",
+        "caller": "check_special_room (src/hack.c)",
+        "category": "bgm",
+        "sub_category": "room",
+        "sub_category_ja": "ルームBGM",
+        "keywords_ja": "肉 肉の部屋 肉団子 シュール 奇妙 コミカル ユーモラス 不思議",
+        "keywords_en": "meat room meatball surreal quirky whimsical comical strange funny",
+    },
 ]
 
 def parse_sound_macros(md_path: Path) -> list:

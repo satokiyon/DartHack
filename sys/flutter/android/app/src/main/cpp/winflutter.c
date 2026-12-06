@@ -555,6 +555,7 @@ static void androidsound_ambience(int32_t ambience_action, int32_t ambienceid, i
     case amb_theme_spider_nest: fname = "amb_theme_spider_nest.ogg"; category = SOUND_CAT_AMBIENCE; break;
     case amb_theme_ice_room: fname = "amb_theme_ice_room.ogg"; category = SOUND_CAT_AMBIENCE; break;
     case amb_theme_cloud_room: fname = "amb_theme_cloud_room.ogg"; category = SOUND_CAT_AMBIENCE; break;
+    case amb_theme_meat_room: fname = "amb_theme_meat_room.ogg"; category = SOUND_CAT_AMBIENCE; break;
 
     default:
         fname = "";

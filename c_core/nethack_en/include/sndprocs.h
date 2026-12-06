@@ -241,6 +241,7 @@ enum ambiences {
     amb_theme_spider_nest,
     amb_theme_ice_room,
     amb_theme_cloud_room,
+    amb_theme_meat_room,
     /* タイトル・ゲームオーバー */
     amb_title,
     amb_gameover,

@@ -2453,7 +2453,7 @@ room_type_to_ambience(int rtype)
     case DELPHI: return amb_approaching_oracle;
     case TEMPLE: return amb_inside_temple;
     case VAULT: return amb_inside_vault;
-    /* テーマ部屋 18 種 */
+    /* テーマ部屋 19 種 */
     case THEME_ICE_ROOM: return amb_theme_ice_room;
     case THEME_CLOUD_ROOM: return amb_theme_cloud_room;
     case THEME_BOULDER_ROOM: return amb_theme_boulder_room;
@@ -2472,6 +2472,7 @@ room_type_to_ambience(int rtype)
     case THEME_FAKE_DELPHI: return amb_theme_fake_delphi;
     case THEME_PILLARS: return amb_theme_pillars;
     case THEME_MAUSOLEUM: return amb_theme_mausoleum;
+    case THEME_MEAT_ROOM: return amb_theme_meat_room;
     default: return 0;
     }
 }

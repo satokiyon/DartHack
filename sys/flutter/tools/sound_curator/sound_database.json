@@ -7450,5 +7450,23 @@
     "source_url": "https://pixabay.com/sound-effects/",
     "license": "Pixabay Content License（商用可・ゲーム組込可・クレジット不要）",
     "notes": ""
+  },
+  {
+    "no": 415,
+    "filename": "amb_theme_meat_room.ogg",
+    "id": "amb_theme_meat_room",
+    "description": "肉の部屋（Meat）。なぜか床一面に散らばる肉団子や肉の棒のシュールな光景、どこか奇妙でユーモラスな雰囲気。",
+    "caller": "check_special_room (src/hack.c)",
+    "category": "bgm",
+    "sub_category": "room",
+    "sub_category_ja": "ルームBGM",
+    "keywords_ja": "肉 肉の部屋 肉団子 シュール 奇妙 コミカル ユーモラス 不思議",
+    "keywords_en": "meat room meatball surreal quirky whimsical comical strange funny",
+    "status": "pending",
+    "source_site": "",
+    "author": "",
+    "source_url": "",
+    "license": "",
+    "notes": ""
   }
 ]

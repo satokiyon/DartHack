@@ -6458,6 +6458,7 @@ theme_name_to_rtype(const char *name)
         { "Fake Delphi",            THEME_FAKE_DELPHI },
         { "Pillars",                THEME_PILLARS },
         { "Mausoleum",              THEME_MAUSOLEUM },
+        { "Meat",                   THEME_MEAT_ROOM },
         { NULL,                     0 }
     };
     int i;

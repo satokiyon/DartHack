@@ -101,6 +101,7 @@ enum roomtype_types {
 #define THEME_FAKE_DELPHI          (THEME_ROOM_BASE + 15)
 #define THEME_PILLARS              (THEME_ROOM_BASE + 16)
 #define THEME_MAUSOLEUM            (THEME_ROOM_BASE + 17)
+#define THEME_MEAT_ROOM            (THEME_ROOM_BASE + 18)
 
 /* Special type for search_special() */
 #define ANY_TYPE (-1)

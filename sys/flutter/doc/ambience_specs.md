@@ -214,6 +214,7 @@ NetHack 5.0 で追加されたテーマ部屋（Themed Rooms）。部屋進入�
 | `amb_theme_mausoleum` | `amb_theme_mausoleum.ogg` | 霊廟（Mausoleum）。重い石棺の隙間から漏れる冷たい隙間風、アンデッドの不穏な気配。 | ループ (ルームBGM / クロスフェード) | なし (部屋内均一) |
 | `amb_theme_pillars` | `amb_theme_pillars.ogg` | 列柱の間（Pillars）。整然と立ち並ぶ巨大な柱の陰から反響する足音、厳粛な回廊の響き。 | ループ (ルームBGM / クロスフェード) | なし (部屋内均一) |
 | `amb_theme_fake_delphi` | `amb_theme_fake_delphi.ogg` | 偽神託所（Fake Delphi）。不自然に静まり返った室内、神託所のものとは微かに異なる歪んだチャイム音。 | ループ (ルームBGM / クロスフェード) | なし (部屋内均一) |
+| `amb_theme_meat_room` | `amb_theme_meat_room.ogg` | 肉の部屋（Meat）。なぜか床一面に散らばる肉団子や肉の棒のシュールな光景、どこか奇妙でユーモラスな雰囲気。 | ループ (ルームBGM / クロスフェード) | なし (部屋内均一) |
 
 ---
 

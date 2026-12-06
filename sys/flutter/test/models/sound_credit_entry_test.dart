@@ -111,6 +111,8 @@ License:     CC-BY 4.0
       expect(SoundCreditParser.getBgmTitle('amb_in_swamp_room.ogg', isEnglish: true), 'Swamp Room');
       expect(SoundCreditParser.getBgmTitle('amb_theme_spider_nest.ogg'), '蜘蛛の巣窟');
       expect(SoundCreditParser.getBgmTitle('amb_theme_spider_nest.ogg', isEnglish: true), 'Spider Nest');
+      expect(SoundCreditParser.getBgmTitle('amb_theme_meat_room.ogg'), '肉の部屋');
+      expect(SoundCreditParser.getBgmTitle('amb_theme_meat_room.ogg', isEnglish: true), 'Meat Room');
     });
 
     test('formatLicense による言語別ライセンス表記の変換が正しく動作する', () {
