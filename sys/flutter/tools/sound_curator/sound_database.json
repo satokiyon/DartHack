@@ -5969,9 +5969,9 @@
     "keywords_ja": "大部屋 広大 反響 虚無 不穏 風音",
     "keywords_en": "vast open chamber ominous echo dark ambient drone",
     "status": "ready",
-    "source_site": "Pixabay Music",
-    "author": " bearstockmusic",
-    "source_url": "https://pixabay.com/music/",
+    "source_site": "Pixabay SoundEffect",
+    "author": "bearstockmusic",
+    "source_url": "https://pixabay.com/sound-effects/",
     "license": "Pixabay Content License（商用可・ゲーム組込可・クレジット不要）",
     "notes": ""
   },
@@ -7462,11 +7462,11 @@
     "sub_category_ja": "ルームBGM",
     "keywords_ja": "肉 肉の部屋 肉団子 シュール 奇妙 コミカル ユーモラス 不思議",
     "keywords_en": "meat room meatball surreal quirky whimsical comical strange funny",
-    "status": "pending",
-    "source_site": "",
-    "author": "",
-    "source_url": "",
-    "license": "",
+    "status": "ready",
+    "source_site": "Google Gemini (AI生成)",
+    "author": "Gemini",
+    "source_url": "https://gemini.google.com/",
+    "license": "Gemini 利用規約",
     "notes": ""
   }
 ]
