@@ -48,9 +48,13 @@ NetHack Cコアの `src/display.c` に存在する内部関数 `back_to_glyph(in
 ### (1) 未探索マス (`MG_UNEXPL`) の保護
 - プレイヤーが一度も訪れていない部屋の床など、未探索マスでは背景タイル ID を無効値（`bktile = -1`）として扱い、黒背景（暗闇）を維持します。
 
-### (2) 視界外探知モンスター (`MG_DETECT`) の暗闇維持
-- テレパシーや超感覚、警告、薬品などで暗闇の中にいるモンスターの位置を探知した場合、そのマスはモンスターの存在のみが把握されている状態であり、視覚的には探索されていません（`levl[x][y].seenv == 0`）。
-- ここで部屋の床を描画してしまうと、部屋の壁の形状や構造がプレイヤーに見えてしまうため、必ず `bktile = -1` として暗闇を維持します。
+### (2) 視界外かつ未視認・未記憶マスの暗闇維持
+- 警告（`warning 0`〜`5`）、テレパシー、種族警告、赤外線、モンスター探知、アイテム探知、罠探知などで暗闇の中に何かを感知した場合、そのマスは視覚的に探索されておらず記憶もありません（`!cansee(x, y) && (levl[x][y].seenv == 0 || glyph_is_unexplored(levl[x][y].glyph))`）。
+- `MG_DETECT` フラグが付かない警告やアイテム/罠探知等も含めて一律 `bktile = -1` とすることで、未探索の部屋の床・階段・祭壇などのネタバレを防止します。
+- なお、魔法の地図（`do_mapping`）・千里眼（`clairvoyance`）・盲目時の手探り（`feel_location`）はいずれも `levl[x][y].seenv != 0` かつ `levl[x][y].glyph != GLYPH_UNEXPLORED` を設定するため、既知地形の背景描画は正常に維持されます。
+
+### (3) 飲み込まれ中 (`u.uswallow`) の背景抑止
+- モンスターに飲み込まれている間の 3x3 表示では、背後にダンジョンの床・壁・階段等が透けて見えないよう `bktile = -1` とします。
 
 ---
 
@@ -68,14 +72,14 @@ NetHack Cコアの `src/display.c` に存在する内部関数 `back_to_glyph(in
 int tile = glyph2tile[glyph];
 int bktile = -1;
 
-/* 透過タイルセットが有効な場合のみ背景タイルを算出 */
-if (is_transparent_tileset_enabled()) {
+/* 透過タイルセットが有効かつ飲み込まれ中でない場合のみ背景タイルを算出 */
+if (is_transparent_tileset_enabled() && !u.uswallow) {
     /* 未探索マスは暗闇を維持 */
     if (!(special & MG_UNEXPL)) {
-        /* 視界外の探知モンスター（テレパシー等）かつ未視認マスは暗闇を維持 */
-        if (!((special & MG_DETECT) && !cansee(x, y) && levl[x][y].seenv == 0)) {
+        /* 視界外かつ未視認・未記憶マス（警告・テレパシー・各種探知等）は暗闇を維持 */
+        if (cansee(x, y) || (levl[x][y].seenv != 0 && !glyph_is_unexplored(levl[x][y].glyph))) {
             int bkglyph = back_to_glyph(x, y);
-            if (bkglyph != NO_GLYPH) {
+            if (bkglyph != NO_GLYPH && bkglyph != GLYPH_UNEXPLORED) {
                 bktile = glyph2tile[bkglyph];
             }
         }

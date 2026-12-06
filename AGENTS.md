@@ -95,7 +95,7 @@
 
 ## 4. タイル・画像・マップ描画仕様
 
-- **透過タイルセット2層描画**: 背景地形の算出には `back_to_glyph(x, y)` を使用する（詳細は [transparent_tiles_architecture.md](docs/transparent_tiles_architecture.md)）。未探索マス（`MG_UNEXPL`）および視界外探知モンスター（`(special & MG_DETECT) && !cansee(x, y) && levl[x][y].seenv == 0`）は `bktile = -1` として暗闇を維持する。
+- **透過タイルセット2層描画**: 背景地形の算出には `back_to_glyph(x, y)` を使用する（詳細は [transparent_tiles_architecture.md](docs/transparent_tiles_architecture.md)）。未探索マス（`MG_UNEXPL`）、視界外かつ未視認・未記憶マス（`!cansee(x, y) && (levl[x][y].seenv == 0 || glyph_is_unexplored(levl[x][y].glyph))`：警告・テレパシー・各種探知等を含む）、および飲み込まれ中（`u.uswallow`）は `bktile = -1` として暗闇を維持する。
 - **マップアニメーション・VFX**: 非ブロッキング2層描画・独立フローティングテキスト・持続状態マイクロ演出の仕様は [map_animation_vfx_architecture.md](docs/map_animation_vfx_architecture.md) に準拠する。`MaskFilter.blur` は使用禁止とし、短期アニメ完了時（持続状態のみ表示中を含む）は必ず `Ticker` を完全停止させる（`pumpAndSettle()` 保護）。
 - **スプライトシート仕様と非正方形タイル**:
   - 標準スプライトシートは **横40列 (`width % 40 == 0`)**・20〜85行で検証する。

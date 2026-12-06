@@ -2642,13 +2642,16 @@ static void flutter_print_glyph(winid wid, coordxy x, coordxy y, const glyph_inf
 
     /* 
      * back_to_glyph(x, y) による純粋な背景地形タイル・背景文字の算出
-     * 暗闇/未探索（MG_UNEXPL または 視界外探知）でない場合、正確な背景地形グリフを取得する。
+     * 飲み込まれ中、未探索グリフ（MG_UNEXPL）、または視界外かつ未視認・未記憶マス
+     * （警告・テレパシー・アイテム/罠探知等を含む）では bktile = -1 として暗闇を維持し、
+     * 地形ネタバレおよび不自然な背景透過を防止する。
      */
-    if (isok(x, y)) {
+    if (isok(x, y) && !u.uswallow) {
         boolean is_unexplored = (glyphinfo->gm.glyphflags & MG_UNEXPL) != 0;
-        boolean is_detected_only = (glyphinfo->gm.glyphflags & MG_DETECT) != 0 && !cansee(x, y) && levl[x][y].seenv == 0;
+        boolean is_unseen_tile = !cansee(x, y)
+            && (levl[x][y].seenv == 0 || glyph_is_unexplored(levl[x][y].glyph));
 
-        if (!is_unexplored && !is_detected_only) {
+        if (!is_unexplored && !is_unseen_tile) {
             int bkglyph = back_to_glyph(x, y);
             if (bkglyph != NO_GLYPH && bkglyph != GLYPH_UNEXPLORED) {
                 glyph_info bk_gi;
