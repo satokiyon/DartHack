@@ -249,7 +249,11 @@ do_autosave(void)
     NHFILE *nhfp, *onhfp;
     int res = 0;
 
-    if (program_state.saving || program_state.gameover || u.uhp <= 0 || program_state.panicking || program_state.restoring)
+    /* DartHack: チュートリアル中はインメモリ状態 (nhcb_counts / gg.gmst_*) が
+       シリアライズされず復元後に不整合を起こすためオートセーブを抑止する */
+    if (program_state.saving || program_state.gameover || u.uhp <= 0
+        || program_state.panicking || program_state.restoring
+        || In_tutorial(&u.uz))
         return 0;
 
     iflags.autosaved = TRUE;

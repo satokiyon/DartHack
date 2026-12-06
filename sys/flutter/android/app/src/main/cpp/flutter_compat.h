@@ -55,7 +55,6 @@
 #ifndef X_OK
 #define X_OK 0
 #endif
-#define access _access
 
 #define NH_EXPORT __declspec(dllexport)
 
@@ -89,7 +88,17 @@ typedef long off_t;
 #define __sync_fetch_and_add(ptr, val) ((int)InterlockedExchangeAdd((volatile LONG *)(ptr), (LONG)(val)))
 #define __sync_synchronize() MemoryBarrier()
 
-/* 軽量 dirent / scandir 互換実装 (files.c: get_saved_games 用) */
+/* UTF-8 パスを UTF-16 (wchar_t*) へ変換するヘルパー（呼び出し元で free する） */
+static inline wchar_t* flutter_win32_utf8_to_w(const char* s) {
+    if (!s) return NULL;
+    int wlen = MultiByteToWideChar(CP_UTF8, 0, s, -1, NULL, 0);
+    if (wlen <= 0) return NULL;
+    wchar_t* wbuf = (wchar_t*)malloc((size_t)wlen * sizeof(wchar_t));
+    if (wbuf) MultiByteToWideChar(CP_UTF8, 0, s, -1, wbuf, wlen);
+    return wbuf;
+}
+
+/* 軽量 dirent / scandir 互換実装 (files.c: get_saved_games 用、UTF-8 対応) */
 struct dirent {
     char d_name[MAX_PATH];
 };
@@ -97,10 +106,16 @@ struct dirent {
 static inline int win32_scandir(const char *dirp, struct dirent ***namelist,
                                 int (*filter)(const struct dirent *),
                                 int (*compar)(const struct dirent **, const struct dirent **)) {
-    char search_path[MAX_PATH];
+    char search_path[MAX_PATH * 3];
     snprintf(search_path, sizeof(search_path), "%s\\*", dirp);
-    WIN32_FIND_DATAA fd;
-    HANDLE hFind = FindFirstFileA(search_path, &fd);
+    wchar_t *wsearch = flutter_win32_utf8_to_w(search_path);
+    if (!wsearch) {
+        *namelist = NULL;
+        return -1;
+    }
+    WIN32_FIND_DATAW fd;
+    HANDLE hFind = FindFirstFileW(wsearch, &fd);
+    free(wsearch);
     if (hFind == INVALID_HANDLE_VALUE) {
         *namelist = NULL;
         return -1;
@@ -114,9 +129,11 @@ static inline int win32_scandir(const char *dirp, struct dirent ***namelist,
         return -1;
     }
     do {
-        if (strcmp(fd.cFileName, ".") == 0 || strcmp(fd.cFileName, "..") == 0) continue;
+        if (wcscmp(fd.cFileName, L".") == 0 || wcscmp(fd.cFileName, L"..") == 0) continue;
         struct dirent ent;
-        strncpy(ent.d_name, fd.cFileName, sizeof(ent.d_name) - 1);
+        int nbytes = WideCharToMultiByte(CP_UTF8, 0, fd.cFileName, -1,
+                                         ent.d_name, (int)sizeof(ent.d_name), NULL, NULL);
+        if (nbytes <= 0) continue;
         ent.d_name[sizeof(ent.d_name) - 1] = '\0';
         if (filter && !filter(&ent)) continue;
         if (count >= capacity) {
@@ -132,7 +149,7 @@ static inline int win32_scandir(const char *dirp, struct dirent ***namelist,
             *d = ent;
             list[count++] = d;
         }
-    } while (FindNextFileA(hFind, &fd));
+    } while (FindNextFileW(hFind, &fd));
     FindClose(hFind);
     if (compar && count > 1) {
         qsort(list, count, sizeof(struct dirent *), (int (*)(const void *, const void *))compar);
@@ -145,17 +162,8 @@ static inline int win32_scandir(const char *dirp, struct dirent ***namelist,
 /* Windows UCRT (open.cpp:164) における pmode デバッグアサーションクラッシュの防止
  * (pmode & (~(_S_IREAD | _S_IWRITE))) == 0 の要件を満たすため、
  * Unix 権限（0666, 0660 等）から Windows で有効な _S_IREAD | _S_IWRITE (0600) のみにサニタイズする。
- * また UTF-8 パスを _wopen / _wcreat に変換して日本語 Windows パスにも対応。
+ * また UTF-8 パスをワイド文字 API に変換して日本語 Windows パスにも対応する。
  */
-static inline wchar_t* flutter_win32_utf8_to_w(const char* s) {
-    if (!s) return NULL;
-    int wlen = MultiByteToWideChar(CP_UTF8, 0, s, -1, NULL, 0);
-    if (wlen <= 0) return NULL;
-    wchar_t* wbuf = (wchar_t*)malloc(wlen * sizeof(wchar_t));
-    if (wbuf) MultiByteToWideChar(CP_UTF8, 0, s, -1, wbuf, wlen);
-    return wbuf;
-}
-
 static inline int flutter_win32_open(const char* path, int oflag, ...) {
     int pmode = 0;
     if (oflag & (_O_CREAT | O_CREAT)) {
@@ -198,8 +206,51 @@ static inline int flutter_win32_creat(const char* path, int pmode) {
     }
     return fd;
 }
+
+static inline int flutter_win32_access(const char* path, int mode) {
+    wchar_t* wpath = flutter_win32_utf8_to_w(path);
+    int res;
+    if (wpath) {
+        res = _waccess(wpath, mode);
+        free(wpath);
+    } else {
+        res = _access(path, mode);
+    }
+    return res;
+}
+
+static inline int flutter_win32_unlink(const char* path) {
+    wchar_t* wpath = flutter_win32_utf8_to_w(path);
+    int res;
+    if (wpath) {
+        res = _wunlink(wpath);
+        free(wpath);
+    } else {
+        res = _unlink(path);
+    }
+    return res;
+}
+
+static inline int flutter_win32_rename(const char* oldpath, const char* newpath) {
+    wchar_t* wold = flutter_win32_utf8_to_w(oldpath);
+    wchar_t* wnew = flutter_win32_utf8_to_w(newpath);
+    int res = -1;
+    if (wold && wnew) {
+        /* POSIX rename() と同等に既存ファイルを原子的に上書き置換する */
+        res = MoveFileExW(wold, wnew, MOVEFILE_REPLACE_EXISTING) ? 0 : -1;
+    } else {
+        res = rename(oldpath, newpath);
+    }
+    if (wold) free(wold);
+    if (wnew) free(wnew);
+    return res;
+}
+
 #define open flutter_win32_open
 #define creat flutter_win32_creat
+#define access flutter_win32_access
+#define unlink flutter_win32_unlink
+#define rename flutter_win32_rename
 
 #else /* FLUTTER_ANDROID or POSIX */
 
@@ -216,4 +267,3 @@ static inline int flutter_win32_creat(const char* path, int pmode) {
 #endif /* FLUTTER_WIN32 */
 
 #endif /* FLUTTER_COMPAT_H */
-
