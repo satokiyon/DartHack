@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 detect.c 2026/06/20_22:26:43 NetHack-5.0:1.199 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2018. */
@@ -1119,7 +1119,7 @@ furniture_detect(void)
         }
 
     if (!found)
-        There("この階層には気になるものが何もなさそうだった.");
+        pline("この階層には気になるものが何もなさそうだった.");
     else if (!revealed)
         /* [what about clipped map with points of interest outside of the
             currently shown area?] */

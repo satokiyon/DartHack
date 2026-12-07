@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 do.c 2026/10/17_14:49:13 NetHack-5.0:1.416 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -378,7 +378,7 @@ doaltarobj(struct obj *obj)
     }
 
     if (obj->blessed || obj->cursed) {
-        There("%sの閃光が走り、%sが祭壇に当たった.",
+        pline("%sの閃光が走り、%sが祭壇に当たった.",
               hcolor(obj->blessed ? NH_AMBER : NH_BLACK), doname(obj));
         if (!Hallucination)
             obj->bknown = 1; /* ok to bypass set_bknown() */

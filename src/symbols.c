@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 symbols.c 2026/11/04_00:49:44 NetHack-5.0:1.136 $ */
 /* Copyright (c) Michael Allison 2024. */
 /* Copyright (c) NetHack Development Team 2020.                   */
@@ -1142,7 +1142,7 @@ do_symset(boolean rogueflag)
         return TRUE;
     } else if (!gs.symset_list) {
         /* The symbols file was empty */
-        There("\"%s\"ファイル内にシンボルセットが見つからなかった.", SYMBOLS);
+        pline("\"%s\"ファイル内にシンボルセットが見つからなかった.", SYMBOLS);
         return TRUE;
     }
 

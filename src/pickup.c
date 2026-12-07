@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 pickup.c 2026/06/27_15:18:44 NetHack-5.0:1.405 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -291,7 +291,7 @@ query_classes(
                         where = !strcmp(action, "pick up") ? "ここに"
                                 : !strncmp(action, "take out", 8) ? "中に" : "";
                     if (*where)
-                        There("%cが%sない.", sym, where);
+                        pline("%s '%c' はない.", where, sym);
                     else
                         You("%cは持っていない.", sym);
                     not_everything = TRUE;
@@ -1759,9 +1759,9 @@ carry_count(struct obj *obj,            /* object to pick up... */
         suffx = "";
     }
     if (gi.invent || umoney) {
-        There("%sが%sにあるが、%s%s。", obj_nambuf, where, prefx1, suffx);
+        pline("%sが%sにあるが、%s%s.", obj_nambuf, where, prefx1, suffx);
     } else {
-        There("%sが%sにあるが、%s%sない。", obj_nambuf, where, prefx1, verb);
+        pline("%sが%sにあるが、%s%sない.", obj_nambuf, where, prefx1, verb);
     }
 
     /* *wt_after = iw; */
@@ -2388,7 +2388,7 @@ doloot_core(void)
         if (underfoot && container_at(cc.x, cc.y, FALSE))
             goto lootcont;
         if (u.dz < 0) {
-            You("%sにはあさるものが見つからない.", ceiling(cc.x, cc.y));
+            pline("%sにはあさるものが見つからない.", ceiling(cc.x, cc.y));
             return ECMD_TIME;
         }
         mtmp = m_at(cc.x, cc.y);
@@ -2410,20 +2410,20 @@ doloot_core(void)
         if (!looted_mon) {
             if (!underfoot && container_at(cc.x, cc.y, FALSE)) {
                 if (mtmp) {
-                    You_cant("%sが邪魔して、%sを奪うことはできなかった。",
-                             l_monnam(mtmp), prev_inquiry ? "他を" : "");
+                    You_cant("%sが邪魔で、%s何もあされなかった.",
+                             l_monnam(mtmp), prev_inquiry ? "他に" : "");
                     return (timepassed ? ECMD_TIME : ECMD_OK);
                 } else {
-                    You("略奪するには入れ物のそばにいる必要があった.");
+                    You("あさるには入れ物のそばにいる必要がある.");
                 }
             } else {
-                You("略奪できるものが%s見つからない.",
+                You("あされるものが%s見つからない.",
                     (prev_inquiry || prev_loot) ? "他に" : "");
                 return (timepassed ? ECMD_TIME : ECMD_OK);
             }
         }
     } else if (c != 'y' && c != 'n') {
-        You("%sにはあさるものが見つからない.", underfoot ? "ここ" : "そこ");
+        pline("%sにはあさるものが見つからない.", underfoot ? "ここ" : "そこ");
     }
     return (timepassed ? ECMD_TIME : ECMD_OK);
 }

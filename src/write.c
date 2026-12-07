@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 write.c 2026/10/31_22:59:35 NetHack-5.0:1.57 $ */
 /* Copyright (c) Michael Allison 2024. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -225,7 +225,7 @@ dowrite(struct obj *pen)
         goto found;
     }
 
-    There("はそのような%sはない!", typeword);
+    pline("そのような%sはない!", typeword);
     return ECMD_TIME;
  found:
 

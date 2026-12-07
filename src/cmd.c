@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 cmd.c 2026/09/30_14:47:34 NetHack-5.0:1.788 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -4129,7 +4129,7 @@ getdir(const char *s)
         }
         return 0;
     } else if (is_mov && !dxdy_moveok()) {
-        You_cant("その方向に向きを定めることはできなかった。");
+        You_cant("その方向には向けない.");
         return 0;
     }
     if (!u.dz)

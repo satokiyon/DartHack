@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 hack.c 2026/06/20_16:30:50 NetHack-5.0:1.512 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -3858,7 +3858,7 @@ pickup_checks(void)
         else if (lev->typ == STAIRS)
             pline_The("階段はしっかり固定されていた.");
         else
-            There("拾うものはない.");
+            pline("ここには拾うものはない.");
         return 0;
     }
     traphere = t_at(u.ux, u.uy);

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 sounds.c 2026/09/30_14:47:34 NetHack-5.0:1.179 $ */
 /*      Copyright (c) 1989 Janet Walz, Mike Threepoint */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1417,15 +1417,15 @@ dochat(void)
         return ECMD_OK;
     }
     if (Strangled) {
-        You_cant("話すことはできなかった。喉が詰まっている!");
+        You_cant("話せない.  喉が詰まっている!");
         return ECMD_OK;
     }
     if (u.uswallow) {
-        pline("外には聞こえないだろう.");
+        pline("外には声が届かないだろう.");
         return ECMD_OK;
     }
     if (Underwater) {
-        Your("言葉は水中では通じなかった.");
+        Your("水中では言葉が通じない.");
         return ECMD_OK;
     }
     if (!Deaf && !Blind && (otmp = shop_object(u.ux, u.uy)) != 0) {
@@ -1454,7 +1454,7 @@ dochat(void)
     }
 
     if (u.dz) {
-        pline("そこでは聞こえないだろう、%sの方には.",
+        pline("%sには声が届かないだろう.",
               u.dz < 0 ? "上" : "下");
         return ECMD_OK;
     }
@@ -1470,7 +1470,7 @@ dochat(void)
             return 1;
         }
          */
-        pline("自分自身と話すのはダンジョンを探索する者の醜い習慣だ.");
+        pline("独り言はダンジョン探索者の悪い癖だ.");
         return ECMD_OK;
     }
 
@@ -1538,7 +1538,7 @@ dochat(void)
                     : "聞こえなかった";
 
         if (canspotmon(mtmp))
-            pline("%sからの返事は%s.", mon_nam(mtmp), xresponse);
+            pline("%sからの返事は%s.", l_monnam(mtmp), xresponse);
         else
             pline("返事は%s.", xresponse);
         return ECMD_OK;
@@ -1593,7 +1593,7 @@ tiphat(void)
             else
                 (void) domonnoise(u.usteed);
         } else if (u.dz) {
-            pline("%sにはいないようだ.", (u.dz < 0) ? "上" : "下");
+            pline("%sには誰もいないようだ.", (u.dz < 0) ? "上" : "下");
         } else {
             pline_The("ここにいる無作法者はあなたを無視した...");
         }
@@ -1656,10 +1656,14 @@ tiphat(void)
             static const char *const reaction[3] = {
                 "悪態をついた", "無礼な身ぶりをした", "侮辱的な身ぶりをした",
             };
+            static const char *const reaction_cont[3] = {
+                "悪態をつき", "無礼な身ぶりをし", "侮辱的な身ぶりをし",
+            };
             int which = !Deaf ? rn2(3) : rn1(2, 1),
                 twice = (Deaf || which > 0 || rn2(3)) ? 0 : rn1(2, 1);
 
-            pline("%sはあなたに%s%s%s.", Monnam(mtmp), reaction[which],
+            pline("%sはあなたに%s%s%s.", Monnam(mtmp),
+                  twice ? reaction_cont[which] : reaction[which],
                   twice ? "、さらに" : "", twice ? reaction[twice] : "");
         } else if (next2u(x, y) && !Deaf && domonnoise(mtmp)) {
             if (!vismon)

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 lock.c 2026/11/02_21:05:17 NetHack-5.0:1.155 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -421,7 +421,7 @@ pick_lock(
         int count;
 
         if (u.dz < 0 && !autounlock) { /* beware stale u.dz value */
-            There("%sには鍵の類がなかった.", Levitation ? "ここ" : "そこ");
+            pline("%sには鍵の類がなかった.", Levitation ? "ここ" : "そこ");
             return PICKLOCK_LEARNED_SOMETHING;
         } else if (is_lava(u.ux, u.uy)) {
             pline("そんなことをすれば、おそらく%sは溶けてしまうだろう.",
@@ -829,7 +829,7 @@ doopen_indir(coordxy x, coordxy y)
     if (portcullis || !IS_DOOR(door->typ)) {
         /* closed portcullis or spot that opened bridge would span */
         if (is_db_wall(cc.x, cc.y) || door->typ == DRAWBRIDGE_UP)
-            There("跳ね橋を開ける明白な方法はなかった.");
+            pline("跳ね橋を開ける明白な方法はなかった.");
         else if (portcullis || door->typ == DRAWBRIDGE_DOWN)
             pline_The("跳ね橋は既に開いていた.");
         else if (container_at(cc.x, cc.y, TRUE))
@@ -1001,7 +1001,7 @@ doclose(void)
         if (is_db_wall(x, y) || door->typ == DRAWBRIDGE_UP)
             pline_The("跳ね橋は既に閉まっていた.");
         else if (portcullis || door->typ == DRAWBRIDGE_DOWN)
-            There("跳ね橋を閉める明白な方法はなかった.");
+            pline("跳ね橋を閉める明白な方法はなかった.");
         else {
  nodoor:
             if (Blind)
