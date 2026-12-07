@@ -2,21 +2,65 @@
 local tut_ctrl_key = nil;
 local tut_alt_key = nil;
 
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): コマンドパネル/ショートカットのボタンラベル対応表
+local tut_cmd_labels = {
+   jump = "Jump",
+   close = "Close",
+   kick = "Kick",
+   glance = "Glance",
+   search = "Search",
+   untrap = "Untrap",
+   pickup = "Pick",
+   wear = "Wear",
+   wield = "Wield",
+   takeoff = "Takeoff",
+   read = "Read",
+   drop = "Drop",
+   throw = "Throw",
+   fire = "Fire",
+   quiver = "Quiver",
+   wait = "Wait",
+   loot = "Loot",
+   tip = "Tip",
+   zap = "Zap",
+   run = "Run",
+   travel = "Travel",
+   eat = "Eat",
+   twoweapon = "TwoWep",
+   swap = "Swap",
+   puton = "Puton",
+   remove = "Remove",
+   down = "Down",
+   droptype = "DropT",
+   showspells = "Spells",
+   cast = "Cast",
+   quaff = "Quaff",
+   inventory = "Inv",
+   whatis = "WhatIs",
+};
+
 function tut_key(command)
    local s = nh.eckey(command);
+   local key_text = s;
    local m = s:match("^^([A-Z])$"); -- ^X is Ctrl-X
    if (m ~= nil) then
       tut_ctrl_key = m;
-      return "Ctrl-" .. m;
+      key_text = "Ctrl-" .. m;
+   else
+      m = s:match("^M%-([A-Z])$"); -- M-X is Alt-X
+      if (m ~= nil) then
+         tut_alt_key = m;
+         key_text = "Alt-" .. m;
+      end
    end
 
-   m = s:match("^M%-([A-Z])$"); -- M-X is Alt-X
-   if (m ~= nil) then
-      tut_alt_key = m;
-      return "Alt-" .. m;
+   -- DartHack (日本語コア NetHackJP に合わせた独自実装): キー文字にボタンラベルを併記する
+   local label = tut_cmd_labels[command];
+   if (label ~= nil) then
+      return key_text .. " [" .. label .. "]";
    end
 
-   return s;
+   return key_text;
 end
 
 function tut_key_help(x, y)
@@ -83,8 +127,11 @@ local diagmovekeys = tut_key("movesouthwest") .. " " ..
    tut_key("movesoutheast") .. " " ..
    tut_key("movenorthwest");
 
-des.engraving({ coord = { 9,3 }, type = "engrave", text = "Move around with " .. movekeys, degrade = false });
-des.engraving({ coord = { 5,2 }, type = "engrave", text = "Move diagonally with " .. diagmovekeys, degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): スマホ操作（方向パッド・タップ）の補足を併記
+des.engraving({ coord = { 9,3 }, type = "engrave", text = "Move around with " .. movekeys .. " (or D-Pad / tap)", degrade = false });
+des.engraving({ coord = { 5,2 }, type = "engrave", text = "Move diagonally with " .. diagmovekeys .. " (or diagonal D-Pad)", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): 斜め移動でしか抜けられない突き当たりマスに案内刻印を追加
+des.engraving({ coord = { 3,2 }, type = "engrave", text = "You can squeeze past this corner by moving diagonally", degrade = false });
 
 if (u.role == "Knight") then
    des.engraving({ coord = { 12,1 }, type = "engrave", text = "Knights can jump with '" .. tut_key("jump") .. "'", degrade = false });
@@ -97,6 +144,9 @@ des.engraving({ coord = { 2,5 }, type = "engrave", text = "Open the door by movi
 des.door({ coord = { 2,6 }, state = "closed" });
 
 des.engraving({ coord = { 2,7 }, type = "engrave", text = "Close the door with '" .. tut_key("close") .. "'", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): ショートカットの [Here] / [There] メニュー案内刻印を追加
+des.engraving({ coord = { 3,7 }, type = "engrave", text = "Tap [Here] for a context menu of actions at your feet", degrade = false });
+des.engraving({ coord = { 4,8 }, type = "engrave", text = "Tap [There] for a context menu for an adjacent or distant spot", degrade = false });
 
 
 --
@@ -106,6 +156,8 @@ des.trap({ type = "magic portal", coord = { 4,4 }, seen = true });
 
 --
 
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): パネル展開案内（別パネルの [Kick] を使う直前）
+des.engraving({ coord = { 5,8 }, type = "engrave", text = "Tap the top panel bar to expand Combat, Items, and other panels", degrade = false });
 des.engraving({ coord = { 5,9 }, type = "engrave", text = "This door is locked. Kick it with '" .. tut_key("kick") .. "'", degrade = false });
 des.door({ coord = { 5,10 }, state = "locked" });
 
@@ -113,11 +165,13 @@ des.door({ coord = { 5,10 }, state = "locked" });
 tut_key_help(6, 8);
 
 
-des.engraving({ coord = { 5,12 }, type = "engrave", text = "Look around the map with '" .. tut_key("glance") .. "', press ESC when you're done", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): [Esc] ボタン表記を明示
+des.engraving({ coord = { 5,12 }, type = "engrave", text = "Look around the map with '" .. tut_key("glance") .. "', press [Esc] when you're done", degrade = false });
 
 --
 
-des.engraving({ coord = { 10,13 }, type = "engrave", text = "Use '" .. tut_key("search") .. "' to search for secret doors", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): 標準パネルの [20Srch] ボタンを補足
+des.engraving({ coord = { 10,13 }, type = "engrave", text = "Use '" .. tut_key("search") .. "' (or [20Srch]) to search for secret doors", degrade = false });
 
 des.engraving({ coord = { 10,15 }, type = "engrave", text = "Wrong secret", degrade = false });
 
@@ -144,6 +198,8 @@ des.trap({ coord = { 15,16 }, type = "web", spider_on_web = false });
 
 --
 
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): # 拡張コマンド案内を追加
+des.engraving({ coord = { 17,13 }, type = "engrave", text = "Use '#' to search and run commands not shown on the panel", degrade = false });
 des.door({ coord = { 18,13 }, state = "closed" });
 
 des.engraving({ coord = { 19,13 }, type = "engrave", text = "Pick up items with '" .. tut_key("pickup") .. "'", degrade = false });
@@ -153,6 +209,8 @@ local armor = (u.role == "Monk") and "leather gloves" or "leather armor";
 des.object({ id = armor, spe = 0, buc = "cursed", coord = { 19,14} });
 
 des.engraving({ coord = { 19,15 }, type = "engrave", text = "Wear armor with '" .. tut_key("wear") .. "'", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): [Inv] 確認の案内を追加
+des.engraving({ coord = { 20,16 }, type = "engrave", text = "Check your items and equipment with '" .. tut_key("inventory") .. "'", degrade = false });
 
 des.object({ id = "dagger", spe = 0, buc = "not-cursed", coord = { 21,15} });
 
@@ -160,12 +218,16 @@ des.engraving({ coord = { 21,14 }, type = "engrave", text = "Wield weapons with 
 
 
 des.engraving({ coord = { 22,13 }, type = "engrave", text = "Hit monsters by walking into them.", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): [WhatIs] の案内を最初の怪物の手前に追加
+des.engraving({ coord = { 23,14 }, type = "engrave", text = "Use '" .. tut_key("whatis") .. "' to inspect monsters and symbols", degrade = false });
 
 des.monster({ id = "lichen", coord = { 23,15 }, waiting = true, countbirth = false });
 
 --
 
 des.engraving({ coord = { 24,16 }, type = "engrave", text = "Now you know the very basics. You can leave the tutorial via the magic portal.", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): ガイドブック・マニュアル・探索モード案内を出口手前に追加
+des.engraving({ coord = { 25,16 }, type = "engrave", text = "Check Guidebook & Manual in the menu. Explore mode is great for practice", degrade = false });
 
 des.engraving({ coord = { 26,16 }, type = "engrave", text = "Step into this portal to leave the tutorial", degrade = false });
 des.trap({ type = "magic portal", coord = { 27,16 }, seen = true });
@@ -204,7 +266,8 @@ des.door({ coord = { 20,3 }, state = percent(50) and "open" or "closed" });
 
 des.engraving({ coord = { 21,3 }, type = "engrave", text = "Avoid being burdened, it slows you down", degrade = false });
 des.engraving({ coord = { 22,3 }, type = "engrave", text = "Drop items with '" .. tut_key("drop") .. "'", degrade = false });
-des.engraving({ coord = { 22,4 }, type = "engrave", text = "You can drop partial stacks by prefixing the item slot letter with a number", degrade = false });
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): メニューの個数スライダーを補足
+des.engraving({ coord = { 22,4 }, type = "engrave", text = "You can drop partial stacks by prefixing a number (or using the menu slider)", degrade = false });
 
 --
 
@@ -245,13 +308,14 @@ des.engraving({ coord = { 45,6 }, type = "engrave", text = "Magic wands are used
 
 --
 
+-- DartHack (日本語コア NetHackJP に合わせた独自実装): 方向パッド長押し・マップタップの補足を併記
 des.door({ coord = { 35,9 }, state = "nodoor" });
-des.engraving({ coord = { 34,9 }, type = "engrave", text = "You can run by prefixing a movement key with '" .. tut_key("run") .. "'", degrade = false });
+des.engraving({ coord = { 34,9 }, type = "engrave", text = "You can run by prefixing a movement key with '" .. tut_key("run") .. "' (or long-press D-Pad)", degrade = false });
 
 --
 
 des.door({ coord = { 33,16 }, state = "nodoor" });
-des.engraving({ coord = { 35,15 }, type = "engrave", text = "Travel across the level with '" .. tut_key("travel") .. "'", degrade = false });
+des.engraving({ coord = { 35,15 }, type = "engrave", text = "Travel across the level with '" .. tut_key("travel") .. "' (or tap the map)", degrade = false });
 
 --
 

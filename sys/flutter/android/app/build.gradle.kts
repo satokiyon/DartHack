@@ -133,6 +133,12 @@ tasks.configureEach {
         dependsOn(copyDefaultsNh)
         dependsOn(copySysconf)
     }
+    // Windows 上で NDK リンカ (ld.lld) が soFolder 内に生成する一時ファイル (.tmp*) と
+    // Gradle 9 の出力 MD5 スナップショットが競合するエラーを防ぐ。
+    // ネイティブの差分ビルド自体は CMake / Ninja 側で管理される。
+    if (name.startsWith("buildCMake")) {
+        doNotTrackState("CMake/Ninja が差分ビルドを管理するため、Windows での .tmp ファイル競合回避として Gradle 状態追跡を無効化")
+    }
 }
 
 

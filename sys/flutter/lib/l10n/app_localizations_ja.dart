@@ -285,6 +285,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get optMenucolor => 'メニューカラー (menucolor)';
 
   @override
+  String get optCmdassist => '操作アシスト (cmdassist)';
+
+  @override
+  String get optSafeWait => '隣接敵がいる際の誤待機防止 (safe_wait)';
+
+  @override
+  String get optAutoquiver => '射撃時の矢弾自動装填 (autoquiver)';
+
+  @override
   String get optName => 'プレイヤー名 (name)';
 
   @override
@@ -393,7 +402,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get playModeWizard => 'ウィザード';
 
   @override
-  String get modeDescNormal => '🏆 通常のスコアアタック・標準プレイ用。死亡するとゲームオーバーになります。';
+  String get modeDescNormal =>
+      '🏆 通常のスコアアタック・標準プレイ用。死亡するとゲームオーバーになります。初めての方や練習には「探索」モードがおすすめです。';
 
   @override
   String get modeDescExplore => '🔍 死亡時に復活を選択できる練習用モード。スコアはハイスコア一覧に記録されません。';
@@ -978,6 +988,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get menucolorSub => 'インベントリやダイアログの各項目を色付き表示します';
+
+  @override
+  String get cmdassistSub => '方向入力ミスや無効操作時に操作ヒントを表示します';
+
+  @override
+  String get safeWaitSub => '敵が隣接しているとき、待機(.)や捜索(s)の誤操作を防ぎます';
+
+  @override
+  String get autoquiverSub => '矢筒が空で射撃(f)したとき、適切な飛び道具を自動で装填します';
 
   @override
   String get nameSub => '主人公のデフォルト名 (name)';

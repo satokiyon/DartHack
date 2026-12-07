@@ -37,9 +37,15 @@ void main() {
       final wipeIdx = items.indexOf('M-w');
       final closeIdx = items.indexOf('c');
       final downStairIdx = items.indexOf('_>.');
+      final upStairIdx = items.indexOf('_<.');
+      final downIdx = items.indexOf('>');
+      final upIdx = items.indexOf('<');
       expect(wipeIdx, greaterThanOrEqualTo(0));
       expect(closeIdx, wipeIdx + 1);
       expect(downStairIdx, closeIdx + 1);
+      // 下りる (>)・上る (<) が末尾（_<. の直後）に含まれていること
+      expect(downIdx, upStairIdx + 1);
+      expect(upIdx, downIdx + 1);
       // ユーザー指示で追加・配置されたコマンド（f はショートカットへ移動し、跡地に ^a を配置）
       expect(items.contains('t'), isTrue);
       expect(items.contains('^a'), isTrue);
@@ -67,10 +73,19 @@ void main() {
 
       expect(items.contains(r'\e'), isFalse);
       expect(items.contains('M-t'), isTrue);
+      expect(items.contains('M-j'), isTrue);
       expect(items.contains('t'), isTrue);
       expect(items.contains('f'), isTrue);
       expect(items.contains('z'), isTrue);
       expect(items.contains('Z'), isTrue);
+    });
+
+    test('道具パネルの内容に罠解除 (M-u) が含まれること', () {
+      final itemsCmds = NetHackCmdPanel.defaultPanels[2]['cmds']!;
+      final items = CmdItem.parseCmds(itemsCmds).map((e) => e.command).toList();
+
+      expect(items.contains('M-u'), isTrue);
+      expect(items.last, 'M-u');
     });
 
     test('デフォルトショートカットが新 9 枠（3x3）正しく定義されていること', () {
@@ -110,6 +125,34 @@ void main() {
       prefs = await AppPrefs.getInstance();
       await NetHackCmdPanel.migrateDefaultPanelsIfNeeded(prefs);
       expect(prefs.getString('pCmdString_0'), customCmds);
+    });
+
+    test('標準・戦闘・道具パネルへのチュートリアル主要コマンド自動マイグレーション検証', () async {
+      const legacyV2Panel0 =
+          r'[Kbd] # 20s . : ; d q t ^a x a E ^p ^t D p M-p M-o M-w c _>. _<.';
+      const legacyPanel1 =
+          r't f Q r z Z + ^d x X w a W P R T A M-e M-t M-m M-i';
+      const legacyPanel2 =
+          r'i a , d D M-l q r M-d C M-r M-T *';
+
+      await AppPrefs.setMockInitialValues({
+        'panel_count': 4,
+        '__cmd_panel_close_migrated_v1__': true,
+        'pCmdString_0': legacyV2Panel0,
+        'pCmdString_1': legacyPanel1,
+        'pCmdString_2': legacyPanel2,
+      });
+      var prefs = await AppPrefs.getInstance();
+      await NetHackCmdPanel.migrateDefaultPanelsIfNeeded(prefs);
+
+      expect(prefs.getString('pCmdString_0'), NetHackCmdPanel.defaultPanels[0]['cmds']);
+      expect(prefs.getString('pCmdString_1'), NetHackCmdPanel.defaultPanels[1]['cmds']);
+      expect(prefs.getString('pCmdString_2'), NetHackCmdPanel.defaultPanels[2]['cmds']);
+
+      // 移行後にユーザーが削除して旧文字列に戻しても再復活しない
+      await prefs.setString('pCmdString_1', legacyPanel1);
+      await NetHackCmdPanel.migrateDefaultPanelsIfNeeded(prefs);
+      expect(prefs.getString('pCmdString_1'), legacyPanel1);
     });
 
     test('CmdItem.getEffectiveLabel の日本語ラベル辞書引き検証', () {
@@ -508,6 +551,152 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
 
       expect(isExpandedState, isFalse);
+    });
+
+    testWidgets('コマンドパネルの「説明」モード ON 中はボタンに重ならない位置にインライン説明バーが表示されること（bottom 1段・全展開・top）',
+        (tester) async {
+      await AppPrefs.setMockInitialValues({});
+      final pressedKeys = <String>[];
+      double reportedHeight = 58.0;
+
+      // 1. bottom 配置（標準パネル1段 → 全パネル展開）
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) {
+                return Align(
+                  alignment: Alignment.bottomCenter,
+                  child: SizedBox(
+                    height: reportedHeight,
+                    child: NetHackCmdPanel(
+                      position: 'bottom',
+                      isVertical: false,
+                      extCmdList: const [
+                        {'command': '#wait', 'description': '1ターン待機する'},
+                      ],
+                      onPanelHeightChanged: (h) {
+                        if (reportedHeight != h) {
+                          setState(() => reportedHeight = h);
+                        }
+                      },
+                      onKeyPress: (k) => pressedKeys.add(k),
+                      onRawKeyCode: (_) {},
+                      onShortcut: (_) {},
+                      onToggleMode: () {},
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // 説明モード ON
+      await tester.tap(find.byKey(const ValueKey<String>('cmd_panel_inspect_toggle')));
+      await tester.pumpAndSettle();
+
+      // 標準1段で「20探索」をタップ → 実行されず、ボタンより上側にインラインバーが表示される
+      final searchBtn = find.text('20探索');
+      await tester.tap(searchBtn);
+      await tester.pumpAndSettle();
+
+      expect(pressedKeys, isEmpty);
+      final barFinder = find.byKey(const ValueKey<String>('cmd_panel_inspect_bar'));
+      expect(barFinder, findsOneWidget);
+      expect(find.textContaining('20s [20探索]'), findsOneWidget);
+
+      final barRectCollapsed = tester.getRect(barFinder);
+      final btnRectCollapsed = tester.getRect(searchBtn);
+      expect(
+        barRectCollapsed.bottom,
+        lessThanOrEqualTo(btnRectCollapsed.top),
+        reason: 'bottom配置(1段)では説明バーがボタン行より上に表示され重ならないこと',
+      );
+
+      // 続けて別ボタン「待機」をタップすると即座に内容が切り替わる
+      final waitBtn = find.text('待機');
+      await tester.tap(waitBtn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('. [待機]'), findsOneWidget);
+
+      // 全パネル展開状態でも、最上段ボタンより上に表示され重ならないこと
+      await tester.tap(find.text('説明モード: ボタンをタップで解説表示'));
+      await tester.pumpAndSettle();
+      final barRectExpanded = tester.getRect(barFinder);
+      final topBtnRectExpanded = tester.getRect(searchBtn);
+      expect(
+        barRectExpanded.bottom,
+        lessThanOrEqualTo(topBtnRectExpanded.top),
+        reason: 'bottom配置(全展開)でも説明バーが最上段ボタンより上に表示され重ならないこと',
+      );
+
+      // 長押し編集ダイアログにコマンド説明カードが表示されること
+      await tester.longPress(searchBtn);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey<String>('cmd_description_card')), findsOneWidget);
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+
+      // ×ボタンで説明バーだけ閉じられること
+      await tester.tap(find.byKey(const ValueKey<String>('cmd_panel_inspect_close')));
+      await tester.pumpAndSettle();
+      expect(barFinder, findsNothing);
+
+      // 2. top 配置では説明バーがボタン行より下側に表示され重ならないこと
+      reportedHeight = 58.0;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) {
+                return Align(
+                  alignment: Alignment.topCenter,
+                  child: SizedBox(
+                    height: reportedHeight,
+                    child: NetHackCmdPanel(
+                      key: const ValueKey<String>('top_panel_test'),
+                      position: 'top',
+                      isVertical: false,
+                      onPanelHeightChanged: (h) {
+                        if (reportedHeight != h) {
+                          setState(() => reportedHeight = h);
+                        }
+                      },
+                      onKeyPress: (_) {},
+                      onRawKeyCode: (_) {},
+                      onShortcut: (_) {},
+                      onToggleMode: () {},
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey<String>('cmd_panel_inspect_toggle')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('20探索'));
+      await tester.pumpAndSettle();
+
+      final barRectTop = tester.getRect(barFinder);
+      final btnRectTop = tester.getRect(find.text('20探索'));
+      expect(
+        barRectTop.top,
+        greaterThanOrEqualTo(btnRectTop.bottom),
+        reason: 'top配置では説明バーがボタン行より下に表示され重ならないこと',
+      );
     });
   });
 }

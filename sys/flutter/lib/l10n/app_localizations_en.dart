@@ -286,6 +286,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get optMenucolor => 'Menu Color (menucolor)';
 
   @override
+  String get optCmdassist => 'Command Assist (cmdassist)';
+
+  @override
+  String get optSafeWait => 'Safe Wait Near Enemies (safe_wait)';
+
+  @override
+  String get optAutoquiver => 'Auto Quiver Ammo (autoquiver)';
+
+  @override
   String get optName => 'Player Name (name)';
 
   @override
@@ -395,7 +404,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeDescNormal =>
-      '🏆 Standard gameplay. If you die, your game ends (perma-death).';
+      '🏆 Standard gameplay. If you die, your game ends (perma-death). For beginners or practice, \'Explore\' mode is recommended.';
 
   @override
   String get modeDescExplore =>
@@ -996,6 +1005,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menucolorSub => 'Colorize items in inventory and dialogs';
+
+  @override
+  String get cmdassistSub =>
+      'Show helpful hints on direction or command input errors';
+
+  @override
+  String get safeWaitSub =>
+      'Prevent accidental waiting (.) or searching (s) next to hostile monsters';
+
+  @override
+  String get autoquiverSub =>
+      'Automatically ready appropriate ammo when firing (f) with an empty quiver';
 
   @override
   String get nameSub => 'Default Player Name (name)';

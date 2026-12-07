@@ -299,6 +299,7 @@ class _MyHomePageState extends State<MyHomePage>
   double get _statusFontSize => FontManager.instance.statusFontSize;
   String _statusLineLayout = 'standard'; // 'standard', 'single_all', 'single_compact'
   int _tombstoneDisplayMode = 0; // 0: 画像+文字オーバーレイ, 1: Cコア出力そのまま(テキスト)
+  bool _showCommandLabels = true; // button_display_mode == 'label' 時のみヘルプ等にラベル表示
   ScreenMode _screenMode = ScreenMode.normal; // 0: 通常, 1: イマーシブ
   String _drawerPosition = 'left';
   String _menuButtonPosition = 'top_left';
@@ -488,6 +489,7 @@ class _MyHomePageState extends State<MyHomePage>
               ? rawStatusLayout
               : 'standard';
       _tombstoneDisplayMode = _loadTombstoneDisplayMode(prefs.getInt('tombstone_display_mode'));
+      _showCommandLabels = (prefs.getString('button_display_mode') ?? 'label') == 'label';
       _screenMode = _loadScreenMode(prefs.getInt('screen_mode'));
       _showPanelNames = prefs.getBool('show_panel_names') ?? true;
       _drawerPosition = prefs.getString('drawer_position') ?? 'left';
@@ -4963,6 +4965,7 @@ class _MyHomePageState extends State<MyHomePage>
       isPlainDialog: _screen.isPlainDialog,
       plainType: _screen.plainType,
       tombstoneDisplayMode: _tombstoneDisplayMode,
+      showCommandLabels: _showCommandLabels,
       onDismiss: () => _sendFfiKey(32, "Space"),
       onShowMsgHistory: _showMsgHistoryPanel,
       bottomInset: _dialogBottomInset(context),

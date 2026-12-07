@@ -650,6 +650,24 @@ abstract class AppLocalizations {
   /// **'メニューカラー (menucolor)'**
   String get optMenucolor;
 
+  /// No description provided for @optCmdassist.
+  ///
+  /// In ja, this message translates to:
+  /// **'操作アシスト (cmdassist)'**
+  String get optCmdassist;
+
+  /// No description provided for @optSafeWait.
+  ///
+  /// In ja, this message translates to:
+  /// **'隣接敵がいる際の誤待機防止 (safe_wait)'**
+  String get optSafeWait;
+
+  /// No description provided for @optAutoquiver.
+  ///
+  /// In ja, this message translates to:
+  /// **'射撃時の矢弾自動装填 (autoquiver)'**
+  String get optAutoquiver;
+
   /// No description provided for @optName.
   ///
   /// In ja, this message translates to:
@@ -869,7 +887,7 @@ abstract class AppLocalizations {
   /// No description provided for @modeDescNormal.
   ///
   /// In ja, this message translates to:
-  /// **'🏆 通常のスコアアタック・標準プレイ用。死亡するとゲームオーバーになります。'**
+  /// **'🏆 通常のスコアアタック・標準プレイ用。死亡するとゲームオーバーになります。初めての方や練習には「探索」モードがおすすめです。'**
   String get modeDescNormal;
 
   /// No description provided for @modeDescExplore.
@@ -1981,6 +1999,24 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'インベントリやダイアログの各項目を色付き表示します'**
   String get menucolorSub;
+
+  /// No description provided for @cmdassistSub.
+  ///
+  /// In ja, this message translates to:
+  /// **'方向入力ミスや無効操作時に操作ヒントを表示します'**
+  String get cmdassistSub;
+
+  /// No description provided for @safeWaitSub.
+  ///
+  /// In ja, this message translates to:
+  /// **'敵が隣接しているとき、待機(.)や捜索(s)の誤操作を防ぎます'**
+  String get safeWaitSub;
+
+  /// No description provided for @autoquiverSub.
+  ///
+  /// In ja, this message translates to:
+  /// **'矢筒が空で射撃(f)したとき、適切な飛び道具を自動で装填します'**
+  String get autoquiverSub;
 
   /// No description provided for @nameSub.
   ///

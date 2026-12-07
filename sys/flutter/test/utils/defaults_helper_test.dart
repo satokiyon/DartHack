@@ -496,4 +496,38 @@ OPTIONS=statuslines:3, weaponstatus, armorstatus, terrainstatus
     saved = await file.readAsString();
     expect(saved.contains('!perm_invent'), isTrue);
   });
+
+  test('cmdassist・safe_wait・autoquiver の既存デフォルト維持と個別 ON/OFF 保存の検証', () async {
+    final file = File(testFilePath);
+    await file.writeAsString('OPTIONS=!cmdassist\nOPTIONS=autopickup\n');
+    await AppPrefs.setMockInitialValues({});
+
+    final helper = DefaultsHelper();
+    await helper.syncFromFileToPrefs(testFilePath);
+    var prefs = await AppPrefs.getInstance();
+
+    // 既存デフォルト値が維持されること
+    expect(prefs.getBool('nh_opt_cmdassist'), isFalse);
+    expect(prefs.getBool('nh_opt_safe_wait'), isTrue);
+    expect(prefs.getBool('nh_opt_autoquiver'), isFalse);
+
+    // それぞれ反転させて defaults.nh へ保存
+    await prefs.setBool('nh_opt_cmdassist', true);
+    await prefs.setBool('nh_opt_safe_wait', false);
+    await prefs.setBool('nh_opt_autoquiver', true);
+    await helper.syncFromPrefsToFile(testFilePath);
+
+    final saved = await file.readAsString();
+    expect(saved.contains('cmdassist') && !saved.contains('!cmdassist'), isTrue);
+    expect(saved.contains('!safe_wait'), isTrue);
+    expect(saved.contains('autoquiver') && !saved.contains('!autoquiver'), isTrue);
+
+    // 再読込して設定が復元されること
+    await AppPrefs.setMockInitialValues({});
+    await helper.syncFromFileToPrefs(testFilePath);
+    prefs = await AppPrefs.getInstance();
+    expect(prefs.getBool('nh_opt_cmdassist'), isTrue);
+    expect(prefs.getBool('nh_opt_safe_wait'), isFalse);
+    expect(prefs.getBool('nh_opt_autoquiver'), isTrue);
+  });
 }

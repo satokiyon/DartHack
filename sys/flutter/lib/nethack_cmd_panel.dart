@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'utils/app_prefs.dart';
+import 'utils/command_label_helper.dart';
 import 'l10n/app_localizations.dart';
 
 class CmdItem {
@@ -133,23 +134,31 @@ class NetHackCmdPanel extends StatefulWidget {
 
   static const String _legacyDefaultPanel0Cmds =
       r'[Kbd] # 20s . : ; d q t f x a E ^p ^t D p M-p M-o M-w _>. _<.';
+  static const String _legacyDefaultPanel0CmdsV2 =
+      r'[Kbd] # 20s . : ; d q t ^a x a E ^p ^t D p M-p M-o M-w c _>. _<.';
+  static const String _legacyDefaultPanel1Cmds =
+      r't f Q r z Z + ^d x X w a W P R T A M-e M-t M-m M-i';
+  static const String _legacyDefaultPanel2Cmds =
+      r'i a , d D M-l q r M-d C M-r M-T *';
   static const String _closeMigrationKey = '__cmd_panel_close_migrated_v1__';
+  static const String _tutorialCmdsMigrationKey =
+      '__cmd_panel_tutorial_cmds_migrated_v1__';
 
   static const List<Map<String, String>> defaultPanels = [
     {
       'nameJp': '標準',
       'nameEn': 'Default',
-      'cmds': r'[Kbd] # 20s . : ; d q t ^a x a E ^p ^t D p M-p M-o M-w c _>. _<.',
+      'cmds': r'[Kbd] # 20s . : ; d q t ^a x a E ^p ^t D p M-p M-o M-w c _>. _<. > <',
     },
     {
       'nameJp': '戦闘',
       'nameEn': 'Combat',
-      'cmds': r't f Q r z Z + ^d x X w a W P R T A M-e M-t M-m M-i',
+      'cmds': r't f Q r z Z + ^d x X w a W P R T A M-e M-t M-m M-i M-j',
     },
     {
       'nameJp': '道具',
       'nameEn': 'Items',
-      'cmds': r'i a , d D M-l q r M-d C M-r M-T *',
+      'cmds': r'i a , d D M-l q r M-d C M-r M-T * M-u',
     },
     {
       'nameJp': '情報',
@@ -158,17 +167,36 @@ class NetHackCmdPanel extends StatefulWidget {
     },
   ];
 
-  /// 旧標準パネルのデフォルト値がそのまま保存されている既存ユーザーに対してのみ、
-  /// 「c（閉める）」を追加した新デフォルト値へ1回限り自動更新する。
+  /// 旧デフォルト値がそのまま保存されている既存ユーザーに対してのみ、
+  /// 新デフォルト値へ1回限り自動更新する（独自カスタマイズ済みのパネルは変更しない）。
   static Future<void> migrateDefaultPanelsIfNeeded(AppPrefs prefs) async {
-    if (prefs.getBool(_closeMigrationKey) ?? false) {
-      return;
+    if (!(prefs.getBool(_closeMigrationKey) ?? false)) {
+      final savedCmds = prefs.getString('pCmdString_0');
+      if (savedCmds == _legacyDefaultPanel0Cmds) {
+        await prefs.setString('pCmdString_0', defaultPanels[0]['cmds']!);
+      }
+      await prefs.setBool(_closeMigrationKey, true);
     }
-    final savedCmds = prefs.getString('pCmdString_0');
-    if (savedCmds == _legacyDefaultPanel0Cmds) {
-      await prefs.setString('pCmdString_0', defaultPanels[0]['cmds']!);
+
+    if (!(prefs.getBool(_tutorialCmdsMigrationKey) ?? false)) {
+      final saved0 = prefs.getString('pCmdString_0');
+      if (saved0 == _legacyDefaultPanel0Cmds ||
+          saved0 == _legacyDefaultPanel0CmdsV2) {
+        await prefs.setString('pCmdString_0', defaultPanels[0]['cmds']!);
+      }
+
+      final saved1 = prefs.getString('pCmdString_1');
+      if (saved1 == _legacyDefaultPanel1Cmds) {
+        await prefs.setString('pCmdString_1', defaultPanels[1]['cmds']!);
+      }
+
+      final saved2 = prefs.getString('pCmdString_2');
+      if (saved2 == _legacyDefaultPanel2Cmds) {
+        await prefs.setString('pCmdString_2', defaultPanels[2]['cmds']!);
+      }
+
+      await prefs.setBool(_tutorialCmdsMigrationKey, true);
     }
-    await prefs.setBool(_closeMigrationKey, true);
   }
 
   static const Map<String, Map<String, String>> commandLabelDictionary = {
@@ -375,11 +403,19 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
   final List<Map<String, dynamic>> _panels = [];
   bool _isLoading = true;
   bool _isExpanded = false;
+  bool _isInspectMode = false;
+  String? _inspectedCmdInfo;
   double _lastReportedHeight = -1;
 
   bool get _effectiveIsExpanded => widget.isExpanded ?? _isExpanded;
 
   void _setExpanded(bool value) {
+    if (!value && _isInspectMode) {
+      setState(() {
+        _isInspectMode = false;
+        _inspectedCmdInfo = null;
+      });
+    }
     if (widget.isExpanded != null) {
       widget.onExpandedChanged?.call(value);
     } else {
@@ -388,6 +424,137 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
       });
       widget.onExpandedChanged?.call(value);
     }
+  }
+
+  String _formatCommandDescription(BuildContext context, CmdItem item) {
+    final langCode = Localizations.localeOf(context).languageCode;
+    final isJp = langCode == 'ja';
+    final label = item.getEffectiveLabel(showLabel: true, langCode: langCode);
+    final desc = CommandLabelHelper.lookupDescription(
+      item.command,
+      langCode: langCode,
+      extCmdList: widget.extCmdList,
+    );
+    final cmdText = item.command;
+    final header = (label.isNotEmpty && label != cmdText)
+        ? '$cmdText [$label]'
+        : cmdText;
+    if (desc != null && desc.isNotEmpty) {
+      return '$header : $desc';
+    }
+    return isJp ? '$header : コマンドの説明はありません' : '$header : No description available';
+  }
+
+  void _showInspectInfo(BuildContext context, CmdItem item) {
+    setState(() {
+      _inspectedCmdInfo = _formatCommandDescription(context, item);
+    });
+  }
+
+  Widget _buildInspectInfoBar(bool isJp, {bool isVertical = false}) {
+    final info = _inspectedCmdInfo;
+    if (!_isInspectMode || info == null) {
+      return const SizedBox.shrink();
+    }
+    return Container(
+      key: const ValueKey<String>('cmd_panel_inspect_bar'),
+      height: isVertical ? null : 36.0,
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: const Color(0xFF103A35).withValues(alpha: 0.96),
+        border: Border(
+          top: BorderSide(color: Colors.tealAccent.withValues(alpha: 0.45), width: 0.8),
+          bottom: BorderSide(color: Colors.tealAccent.withValues(alpha: 0.45), width: 0.8),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const Icon(Icons.info_outline, size: 14, color: Color(0xFFA7FFEB)),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              info,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+                height: 1.2,
+              ),
+              maxLines: isVertical ? 4 : 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          InkWell(
+            key: const ValueKey<String>('cmd_panel_inspect_close'),
+            onTap: () {
+              setState(() {
+                _inspectedCmdInfo = null;
+              });
+            },
+            borderRadius: BorderRadius.circular(10),
+            child: const Padding(
+              padding: EdgeInsets.all(2),
+              child: Icon(Icons.close, size: 14, color: Colors.white70),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInspectToggleButton(bool isJp) {
+    return Tooltip(
+      message: isJp
+          ? (_isInspectMode ? '説明モードを終了' : 'ボタン説明モード（実行せず解説を表示）')
+          : (_isInspectMode ? 'Exit help mode' : 'Button info mode (tap to see description)'),
+      child: InkWell(
+        key: const ValueKey<String>('cmd_panel_inspect_toggle'),
+        onTap: () {
+          setState(() {
+            _isInspectMode = !_isInspectMode;
+            if (!_isInspectMode) {
+              _inspectedCmdInfo = null;
+            }
+          });
+        },
+        borderRadius: BorderRadius.circular(4),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+          margin: const EdgeInsets.only(right: 6),
+          decoration: BoxDecoration(
+            color: _isInspectMode
+                ? Colors.amber.withValues(alpha: 0.25)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(
+              color: _isInspectMode ? Colors.amberAccent : Colors.white24,
+              width: 0.8,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.help_outline,
+                size: 12,
+                color: _isInspectMode ? Colors.amberAccent : Colors.white70,
+              ),
+              const SizedBox(width: 2),
+              Text(
+                isJp ? '説明' : 'Info',
+                style: TextStyle(
+                  color: _isInspectMode ? Colors.amberAccent : Colors.white70,
+                  fontSize: 9,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   static const List<Map<String, String>> fallbackExtCmdsEn = [
@@ -620,29 +787,49 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
           child: Column(
             children: [
               Material(
-                color: (Colors.grey[900] ?? const Color(0xFF212121)).withValues(alpha: widget.opacity),
-                child: InkWell(
-                  onTap: _panels.length > 1 ? () => _setExpanded(!_effectiveIsExpanded) : null,
-                  mouseCursor: _panels.length > 1 ? SystemMouseCursors.click : MouseCursor.defer,
-                  child: Container(
-                    height: 20,
-                    width: double.infinity,
-                    alignment: Alignment.center,
-                    child: Text(
-                      _panels.length > 1
-                          ? (widget.position == 'left'
-                              ? (_effectiveIsExpanded
-                                  ? (isJp ? "← タップまたはスワイプで閉じる" : "← Tap or swipe to close")
-                                  : (isJp ? "タップまたはスワイプで展開" : "Tap or swipe to expand"))
-                              : (_effectiveIsExpanded
-                                  ? (isJp ? "タップまたはスワイプで閉じる →" : "Tap or swipe to close →")
-                                  : (isJp ? "タップまたはスワイプで展開" : "Tap or swipe to expand")))
-                          : _getPanelDisplayName(0, _panels.first['name'], l10n, isJp),
-                      style: const TextStyle(color: Colors.white60, fontSize: 9, fontWeight: FontWeight.bold),
-                    ),
+                color: _isInspectMode
+                    ? const Color(0xFF2B2414).withValues(alpha: widget.opacity)
+                    : (Colors.grey[900] ?? const Color(0xFF212121)).withValues(alpha: widget.opacity),
+                child: SizedBox(
+                  height: 22,
+                  width: double.infinity,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: InkWell(
+                          onTap: _panels.length > 1 ? () => _setExpanded(!_effectiveIsExpanded) : null,
+                          mouseCursor: _panels.length > 1 ? SystemMouseCursors.click : MouseCursor.defer,
+                          child: Container(
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Text(
+                              _isInspectMode
+                                  ? (isJp ? "説明モード" : "Info mode")
+                                  : (_panels.length > 1
+                                      ? (widget.position == 'left'
+                                          ? (_effectiveIsExpanded
+                                              ? (isJp ? "← タップまたはスワイプで閉じる" : "← Tap or swipe to close")
+                                              : (isJp ? "タップまたはスワイプで展開" : "Tap or swipe to expand"))
+                                          : (_effectiveIsExpanded
+                                              ? (isJp ? "タップまたはスワイプで閉じる →" : "Tap or swipe to close →")
+                                              : (isJp ? "タップまたはスワイプで展開" : "Tap or swipe to expand")))
+                                      : _getPanelDisplayName(0, _panels.first['name'], l10n, isJp)),
+                              style: TextStyle(
+                                color: _isInspectMode ? Colors.amberAccent : Colors.white60,
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                      ),
+                      _buildInspectToggleButton(isJp),
+                    ],
                   ),
                 ),
               ),
+              _buildInspectInfoBar(isJp, isVertical: true),
               Expanded(
                 child: ListView.builder(
                   scrollDirection: Axis.vertical,
@@ -693,7 +880,10 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
 
     const double headerHeight = 18;
     const double rowHeight = 40;
-    final double totalHeight = headerHeight + (visiblePanels.length * rowHeight);
+    final double inspectBarHeight =
+        (_isInspectMode && _inspectedCmdInfo != null) ? 36.0 : 0.0;
+    final double totalHeight =
+        headerHeight + (visiblePanels.length * rowHeight) + inspectBarHeight;
     _reportPanelHeight(totalHeight);
 
     return GestureDetector(
@@ -734,37 +924,56 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
         ),
         child: Column(
           children: [
+            if (widget.position != 'top') _buildInspectInfoBar(isJp),
             Material(
-              color: (Colors.grey[900] ?? const Color(0xFF212121)).withValues(alpha: widget.opacity),
-              child: InkWell(
-                onTap: _panels.length > 1 ? () => _setExpanded(!_effectiveIsExpanded) : null,
-                mouseCursor: _panels.length > 1 ? SystemMouseCursors.click : MouseCursor.defer,
-                child: SizedBox(
-                  height: headerHeight,
-                  width: double.infinity,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (_panels.length > 1) ...[
-                        Icon(
-                          widget.position == 'top'
-                              ? (_effectiveIsExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down)
-                              : (_effectiveIsExpanded ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up),
-                          color: Colors.white60,
-                          size: 14,
+              color: _isInspectMode
+                  ? const Color(0xFF2B2414).withValues(alpha: widget.opacity)
+                  : (Colors.grey[900] ?? const Color(0xFF212121)).withValues(alpha: widget.opacity),
+              child: SizedBox(
+                height: headerHeight,
+                width: double.infinity,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: _panels.length > 1 ? () => _setExpanded(!_effectiveIsExpanded) : null,
+                        mouseCursor: _panels.length > 1 ? SystemMouseCursors.click : MouseCursor.defer,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (_panels.length > 1) ...[
+                              Icon(
+                                widget.position == 'top'
+                                    ? (_effectiveIsExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down)
+                                    : (_effectiveIsExpanded ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up),
+                                color: _isInspectMode ? Colors.amberAccent : Colors.white60,
+                                size: 14,
+                              ),
+                              const SizedBox(width: 4),
+                            ],
+                            Flexible(
+                              child: Text(
+                                _isInspectMode
+                                    ? (isJp ? "説明モード: ボタンをタップで解説表示" : "Info mode: tap a button for description")
+                                    : (_effectiveIsExpanded
+                                        ? (isJp ? "タップまたはスワイプでパネルを閉じる" : "Tap or swipe to close panel")
+                                        : (_panels.length > 1
+                                            ? (isJp ? "タップまたはスワイプで全パネルを表示" : "Tap or swipe to show all panels")
+                                            : _getPanelDisplayName(0, _panels.first['name'], l10n, isJp))),
+                                style: TextStyle(
+                                  color: _isInspectMode ? Colors.amberAccent : Colors.white60,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(width: 4),
-                      ],
-                      Text(
-                        _effectiveIsExpanded
-                            ? (isJp ? "タップまたはスワイプでパネルを閉じる" : "Tap or swipe to close panel")
-                            : (_panels.length > 1
-                                ? (isJp ? "タップまたはスワイプで全パネルを表示" : "Tap or swipe to show all panels")
-                                : _getPanelDisplayName(0, _panels.first['name'], l10n, isJp)),
-                        style: const TextStyle(color: Colors.white60, fontSize: 9, fontWeight: FontWeight.bold),
                       ),
-                    ],
-                  ),
+                    ),
+                    _buildInspectToggleButton(isJp),
+                  ],
                 ),
               ),
             ),
@@ -819,6 +1028,7 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                 },
               ),
             ),
+            if (widget.position == 'top') _buildInspectInfoBar(isJp),
           ],
         ),
       ),
@@ -867,11 +1077,26 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 1.5, vertical: 3),
+      decoration: _isInspectMode
+          ? BoxDecoration(
+              borderRadius: BorderRadius.circular(4),
+              border: Border.all(
+                color: Colors.amberAccent.withValues(alpha: 0.55),
+                width: 0.9,
+              ),
+            )
+          : null,
       child: Material(
         color: buttonColor.withValues(alpha: widget.opacity),
         borderRadius: BorderRadius.circular(4),
         child: InkWell(
-          onTap: () => _handleCmdPress(item.command),
+          onTap: () {
+            if (_isInspectMode) {
+              _showInspectInfo(context, item);
+            } else {
+              _handleCmdPress(item.command);
+            }
+          },
           onLongPress: () => _showButtonCustomizeDialog(panelIndex, itemIndex, item),
           borderRadius: BorderRadius.circular(4),
           child: Container(
@@ -919,7 +1144,14 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
 
   void _showButtonCustomizeDialog(int panelIndex, int itemIndex, CmdItem item) {
     final l10n = AppLocalizations.of(context);
-    final isJp = Localizations.localeOf(context).languageCode == 'ja';
+    final langCode = Localizations.localeOf(context).languageCode;
+    final isJp = langCode == 'ja';
+    final effectiveLabel = item.getEffectiveLabel(showLabel: true, langCode: langCode);
+    final cmdDesc = CommandLabelHelper.lookupDescription(
+      item.command,
+      langCode: langCode,
+      extCmdList: widget.extCmdList,
+    );
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -929,6 +1161,39 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Container(
+                key: const ValueKey<String>('cmd_description_card'),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                margin: const EdgeInsets.only(bottom: 8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF103A35).withValues(alpha: 0.7),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: Colors.tealAccent.withValues(alpha: 0.4),
+                    width: 0.8,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isJp
+                          ? 'コマンド: ${item.command}（$effectiveLabel）'
+                          : 'Command: ${item.command} ($effectiveLabel)',
+                      style: const TextStyle(
+                        color: Color(0xFFA7FFEB),
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      cmdDesc ?? (isJp ? '説明なし' : 'No description available'),
+                      style: const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.3),
+                    ),
+                  ],
+                ),
+              ),
               ListTile(
                 leading: const Icon(Icons.edit, color: Colors.blueAccent),
                 title: Text(isJp ? "コマンドを変更" : "Change Command"),

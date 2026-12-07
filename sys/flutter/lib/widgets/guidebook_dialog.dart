@@ -9,6 +9,7 @@ import '../utils/app_prefs.dart';
 import '../l10n/app_localizations.dart';
 import '../services/font_manager.dart';
 import '../utils/responsive_window_layout.dart';
+import '../utils/command_label_helper.dart';
 import 'spoiler_dialog.dart';
 import 'keyboard_help_dialog.dart';
 
@@ -16,11 +17,13 @@ import 'keyboard_help_dialog.dart';
 class GuidebookDialog extends StatefulWidget {
   final String? initialContent;
   final bool? initialIsJp;
+  final bool? initialShowCommandLabels;
 
   const GuidebookDialog({
     super.key,
     this.initialContent,
     this.initialIsJp,
+    this.initialShowCommandLabels,
   });
 
   static int _savedScrollIndex = 0;
@@ -94,6 +97,8 @@ class _GuidebookBlock {
   final String imageCaption;
   final String detailsSummary;
   final String detailsContent;
+  final bool isCommandSection;
+  final List<String> commandLabels;
 
   _GuidebookBlock({
     required this.kind,
@@ -106,12 +111,15 @@ class _GuidebookBlock {
     this.imageCaption = '',
     this.detailsSummary = '',
     this.detailsContent = '',
+    this.isCommandSection = false,
+    this.commandLabels = const [],
   });
 }
 
 class _GuidebookDialogState extends State<GuidebookDialog> {
   bool _isLoading = true;
   bool _isJp = true;
+  bool _showCommandLabels = true;
   List<_GuidebookBlock> _blocks = [];
   List<_GuidebookSection> _sections = [];
   final Map<String, int> _anchorMap = {};
@@ -332,6 +340,15 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
     try {
       String content;
       bool targetIsJp;
+      bool showCommandLabels;
+
+      if (widget.initialShowCommandLabels != null) {
+        showCommandLabels = widget.initialShowCommandLabels!;
+      } else {
+        final prefs = await AppPrefs.getInstance();
+        showCommandLabels =
+            (prefs.getString('button_display_mode') ?? 'label') == 'label';
+      }
 
       if (widget.initialContent != null && isJp == null) {
         content = widget.initialContent!;
@@ -363,7 +380,11 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
         }
       }
 
-      _parseMarkdown(content, targetIsJp);
+      _parseMarkdown(
+        content,
+        targetIsJp,
+        showCommandLabels: showCommandLabels,
+      );
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -455,11 +476,17 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
     return cells;
   }
 
-  void _parseMarkdown(String content, bool isJp) {
+  void _parseMarkdown(
+    String content,
+    bool isJp, {
+    required bool showCommandLabels,
+  }) {
     final lines = content.split('\n');
     final blocks = <_GuidebookBlock>[];
     final sections = <_GuidebookSection>[];
     final anchorMap = <String, int>{};
+    final langCode = isJp ? 'ja' : 'en';
+    bool inCommandSection = false;
 
     int i = 0;
     while (i < lines.length) {
@@ -589,6 +616,12 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
         }
 
         final blockIndex = blocks.length;
+        if (level <= 2) {
+          inCommandSection = RegExp(
+            r'^4(?:\.|\s)\s*(?:コマンド|Commands)(?:\s|$|\()',
+            caseSensitive: false,
+          ).hasMatch(titleRaw);
+        }
         blocks.add(_GuidebookBlock(
           kind: _BlockKind.heading,
           rawText: titleRaw,
@@ -701,9 +734,24 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
           }
         }
 
+        final commandLabels = <String>[];
+        if (inCommandSection && showCommandLabels) {
+          for (final pLine in paragraphLines) {
+            final cmdMatch = CommandLabelHelper.extractGuidebookCommand(
+              pLine,
+              langCode: langCode,
+            );
+            if (cmdMatch != null) {
+              commandLabels.add(cmdMatch.label);
+            }
+          }
+        }
+
         blocks.add(_GuidebookBlock(
           kind: _BlockKind.paragraph,
           rawText: paragraphText,
+          isCommandSection: inCommandSection,
+          commandLabels: commandLabels,
         ));
       }
 
@@ -720,6 +768,7 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
     if (mounted) {
       setState(() {
         _isJp = isJp;
+        _showCommandLabels = showCommandLabels;
         _blocks = blocks;
         _sections = sections;
         _anchorMap.addAll(anchorMap);
@@ -1085,7 +1134,11 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
     final lower = query.toLowerCase();
     final results = <int>[];
     for (int i = 0; i < _blocks.length; i++) {
-      if (_blocks[i].rawText.toLowerCase().contains(lower)) {
+      final block = _blocks[i];
+      final rawHit = block.rawText.toLowerCase().contains(lower);
+      final labelHit = _showCommandLabels &&
+          block.commandLabels.any((label) => label.toLowerCase().contains(lower));
+      if (rawHit || labelHit) {
         results.add(i);
       }
     }
@@ -1603,10 +1656,49 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
     );
   }
 
+  WidgetSpan _buildCommandLabelBadge(String label, double fontSize) {
+    return WidgetSpan(
+      alignment: PlaceholderAlignment.middle,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+        margin: const EdgeInsets.symmetric(horizontal: 2),
+        decoration: BoxDecoration(
+          color: const Color(0xFF103A35),
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(
+            color: Colors.tealAccent.withValues(alpha: 0.45),
+            width: 0.8,
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: fontSize * 0.84,
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFFA7FFEB),
+            height: 1.15,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// コードスパンが「4 コマンド」章内の行頭コマンド定義（`- \`cmd\` :`）かどうかを判定する。
+  bool _isCommandEntryCodeToken(String text, int start, int end) {
+    final lineStart = text.lastIndexOf('\n', start > 0 ? start - 1 : 0);
+    final beforeOnLine = text.substring(lineStart == -1 ? 0 : lineStart + 1, start);
+    if (!RegExp(r'^\s*-\s+$').hasMatch(beforeOnLine)) {
+      return false;
+    }
+    final after = text.substring(end);
+    return RegExp(r'^\s*:').hasMatch(after);
+  }
+
   Widget _buildRichText(String text,
       {double fontSize = 13.5,
       Color? defaultColor,
-      FontWeight? fontWeight}) {
+      FontWeight? fontWeight,
+      bool injectCommandLabels = false}) {
     final spans = <InlineSpan>[];
     final color = defaultColor ?? Colors.white.withValues(alpha: 0.88);
 
@@ -1648,11 +1740,31 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
           inner = inner.substring(1, inner.length - 1);
         }
         spans.add(_buildCodeSpan(inner, fontSize));
+        if (injectCommandLabels &&
+            _isCommandEntryCodeToken(processed, match.start, match.end)) {
+          final label = CommandLabelHelper.lookupLabel(
+            inner,
+            langCode: _isJp ? 'ja' : 'en',
+          );
+          if (label != null) {
+            spans.add(_buildCommandLabelBadge(label, fontSize));
+          }
+        }
       } else if (token.startsWith('`') &&
           token.endsWith('`') &&
           token.length >= 2) {
         final inner = token.substring(1, token.length - 1);
         spans.add(_buildCodeSpan(inner, fontSize));
+        if (injectCommandLabels &&
+            _isCommandEntryCodeToken(processed, match.start, match.end)) {
+          final label = CommandLabelHelper.lookupLabel(
+            inner,
+            langCode: _isJp ? 'ja' : 'en',
+          );
+          if (label != null) {
+            spans.add(_buildCommandLabelBadge(label, fontSize));
+          }
+        }
       } else if (token.startsWith('**') && token.endsWith('**') && token.length >= 4) {
         spans.add(TextSpan(
           text: token.substring(2, token.length - 2),
@@ -1998,7 +2110,10 @@ class _GuidebookDialogState extends State<GuidebookDialog> {
       case _BlockKind.paragraph:
         content = Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
-          child: _buildRichText(block.rawText),
+          child: _buildRichText(
+            block.rawText,
+            injectCommandLabels: block.isCommandSection && _showCommandLabels,
+          ),
         );
         break;
     }

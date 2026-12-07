@@ -202,6 +202,9 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _optHitpointbar = true;
   bool _optHiliteStatus = true;
   bool _optMenucolor = true;
+  bool _optCmdassist = false;
+  bool _optSafeWait = true;
+  bool _optAutoquiver = false;
   int _optStatuslines = 2;
   bool _optWeaponstatus = false;
   bool _optArmorstatus = false;
@@ -509,6 +512,9 @@ class _SettingsPageState extends State<SettingsPage> {
       _optHitpointbar = prefs.getBool('nh_opt_hitpointbar') ?? true;
       _optHiliteStatus = prefs.getBool('nh_opt_hilite_status') ?? true;
       _optMenucolor = prefs.getBool('nh_opt_menucolor') ?? true;
+      _optCmdassist = prefs.getBool('nh_opt_cmdassist') ?? false;
+      _optSafeWait = prefs.getBool('nh_opt_safe_wait') ?? true;
+      _optAutoquiver = prefs.getBool('nh_opt_autoquiver') ?? false;
       _optStatuslines = (prefs.getInt('nh_opt_statuslines') ?? 2) == 3 ? 3 : 2;
       _optWeaponstatus = prefs.getBool('nh_opt_weaponstatus') ?? false;
       _optArmorstatus = prefs.getBool('nh_opt_armorstatus') ?? false;
@@ -3865,6 +3871,33 @@ class _SettingsPageState extends State<SettingsPage> {
             onChanged: (val) {
               setState(() => _optMenucolor = val);
               _saveGameOption('nh_opt_menucolor', val);
+            },
+          ),
+          SwitchListTile(
+            title: Text(l10n.optCmdassist),
+            subtitle: Text(l10n.cmdassistSub),
+            value: _optCmdassist,
+            onChanged: (val) {
+              setState(() => _optCmdassist = val);
+              _saveGameOption('nh_opt_cmdassist', val);
+            },
+          ),
+          SwitchListTile(
+            title: Text(l10n.optSafeWait),
+            subtitle: Text(l10n.safeWaitSub),
+            value: _optSafeWait,
+            onChanged: (val) {
+              setState(() => _optSafeWait = val);
+              _saveGameOption('nh_opt_safe_wait', val);
+            },
+          ),
+          SwitchListTile(
+            title: Text(l10n.optAutoquiver),
+            subtitle: Text(l10n.autoquiverSub),
+            value: _optAutoquiver,
+            onChanged: (val) {
+              setState(() => _optAutoquiver = val);
+              _saveGameOption('nh_opt_autoquiver', val);
             },
           ),
           ListTile(

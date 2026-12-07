@@ -22,6 +22,9 @@ class DefaultsHelper {
     'hitpointbar',
     'hilite_status',
     'menucolor',
+    'cmdassist',
+    'safe_wait',
+    'autoquiver',
     'number_pad',
     'blind',
     'nudist',
@@ -528,6 +531,30 @@ class DefaultsHelper {
       }
     }
 
+    // 操作アシスト (cmdassist): 既存 defaults.nh (!cmdassist) に合わせデフォルト OFF (false)
+    final cmdassistVal = getOption('cmdassist');
+    if (cmdassistVal != null) {
+      await prefs.setBool('nh_opt_cmdassist', cmdassistVal.toLowerCase() == 'true');
+    } else if (!prefs.containsKey('nh_opt_cmdassist')) {
+      await prefs.setBool('nh_opt_cmdassist', false);
+    }
+
+    // 隣接敵がいる際の誤待機防止 (safe_wait): C コア既定に合わせデフォルト ON (true)
+    final safeWaitVal = getOption('safe_wait');
+    if (safeWaitVal != null) {
+      await prefs.setBool('nh_opt_safe_wait', safeWaitVal.toLowerCase() == 'true');
+    } else if (!prefs.containsKey('nh_opt_safe_wait')) {
+      await prefs.setBool('nh_opt_safe_wait', true);
+    }
+
+    // 射撃時の矢弾自動装填 (autoquiver): C コア既定に合わせデフォルト OFF (false)
+    final autoquiverVal = getOption('autoquiver');
+    if (autoquiverVal != null) {
+      await prefs.setBool('nh_opt_autoquiver', autoquiverVal.toLowerCase() == 'true');
+    } else if (!prefs.containsKey('nh_opt_autoquiver')) {
+      await prefs.setBool('nh_opt_autoquiver', false);
+    }
+
     // 主人公名 & ペット名 & 果物名 (defaults.nh に指定がない場合は空文字＝設定なしに更新)
     final nameVal = getOption('name');
     await prefs.setString('nh_opt_name', nameVal ?? '');
@@ -665,6 +692,15 @@ class DefaultsHelper {
     }
     if (prefs.containsKey('nh_opt_menucolor')) {
       setBoolOption('menucolor', prefs.getBool('nh_opt_menucolor') ?? true);
+    }
+    if (prefs.containsKey('nh_opt_cmdassist')) {
+      setBoolOption('cmdassist', prefs.getBool('nh_opt_cmdassist') ?? false);
+    }
+    if (prefs.containsKey('nh_opt_safe_wait')) {
+      setBoolOption('safe_wait', prefs.getBool('nh_opt_safe_wait') ?? true);
+    }
+    if (prefs.containsKey('nh_opt_autoquiver')) {
+      setBoolOption('autoquiver', prefs.getBool('nh_opt_autoquiver') ?? false);
     }
     if (prefs.containsKey('nh_opt_name')) {
       setOption('name', prefs.getString('nh_opt_name') ?? '');

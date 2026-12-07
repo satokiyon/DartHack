@@ -20,7 +20,21 @@ des.region(selection.area(01,01, 73, 16), "lit");
 
 des.stair({ dir = "up", coord = { 2,2 } });
 
-des.engraving({ coord = { 1,1 }, type = "burn", text = "階段を上るには '" .. nh.eckey("up") .. "' を使う", degrade = false });
+-- DartHack: キー文字にボタンラベルを併記する
+local tut_cmd_labels = {
+   up = "上る",
+};
+
+local function tut_key(command)
+   local key_text = nh.eckey(command);
+   local label = tut_cmd_labels[command];
+   if (label ~= nil) then
+      return key_text .. " [" .. label .. "]";
+   end
+   return key_text;
+end
+
+des.engraving({ coord = { 1,1 }, type = "burn", text = "階段を上るには '" .. tut_key("up") .. "' を使う", degrade = false });
 
 
 des.trap({ type = "magic portal", coord = { 11,5 }, seen = true });

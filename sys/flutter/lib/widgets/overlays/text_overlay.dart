@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/text_formatter.dart';
 import '../../utils/dialog_header_helper.dart';
+import '../../utils/command_label_helper.dart';
 import '../../utils/responsive_window_layout.dart';
 import '../../models/tombstone_data.dart';
 import '../../models/topten_entry.dart';
@@ -38,6 +39,7 @@ class TextOverlay extends StatefulWidget {
   final VoidCallback? onRestoreGameFocus;
   final int windowRevision;
   final bool usePhysicalKeyboardNotation;
+  final bool showCommandLabels;
 
   const TextOverlay({
     super.key,
@@ -58,6 +60,7 @@ class TextOverlay extends StatefulWidget {
     this.onRestoreGameFocus,
     this.windowRevision = 0,
     this.usePhysicalKeyboardNotation = false,
+    this.showCommandLabels = false,
   });
 
   @override
@@ -349,6 +352,56 @@ class TextOverlayState extends State<TextOverlay> {
     );
   }
 
+  Widget _buildCommandLabelBadge(String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+      margin: const EdgeInsets.only(left: 4, right: 2),
+      decoration: BoxDecoration(
+        color: const Color(0xFF103A35),
+        borderRadius: BorderRadius.circular(4),
+        border: Border.all(
+          color: Colors.tealAccent.withValues(alpha: 0.45),
+          width: 0.8,
+        ),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Color(0xFFA7FFEB),
+          fontSize: 11,
+          fontWeight: FontWeight.w600,
+          height: 1.15,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHelpAnnotatedLine(
+    String displayLine,
+    HelpCommandLineMatch match,
+    TextStyle baseStyle,
+  ) {
+    final safeOffset = match.insertAfterOffset.clamp(0, displayLine.length);
+    final prefix = displayLine.substring(0, safeOffset);
+    final suffix = displayLine.substring(safeOffset);
+    return Text.rich(
+      TextSpan(
+        style: baseStyle,
+        children: [
+          TextSpan(
+            text: prefix,
+            style: baseStyle.copyWith(color: Colors.cyanAccent.shade100),
+          ),
+          WidgetSpan(
+            alignment: PlaceholderAlignment.middle,
+            child: _buildCommandLabelBadge(match.label),
+          ),
+          TextSpan(text: suffix),
+        ],
+      ),
+    );
+  }
+
   Widget _buildMenuItemTile(int tile) {
     if (!widget.useTiles || widget.tileImage == null || tile < 0) {
       return const SizedBox(width: 24, height: 24);
@@ -609,6 +662,19 @@ class TextOverlayState extends State<TextOverlay> {
                       );
                     }
 
+                    final adjustedDisplayLines = List<String>.generate(
+                      displayLines.length,
+                      (idx) => _adjustTextIndent(displayLines[idx], minLeadingSpaces),
+                    );
+                    final langCode =
+                        Localizations.maybeLocaleOf(context)?.languageCode ?? 'ja';
+                    final helpLabelMatches = widget.showCommandLabels
+                        ? CommandLabelHelper.matchHelpLines(
+                            adjustedDisplayLines,
+                            langCode: langCode,
+                          )
+                        : const <HelpCommandLineMatch?>[];
+
                     return Container(
                       width: double.infinity,
                       decoration: BoxDecoration(
@@ -640,10 +706,20 @@ class TextOverlayState extends State<TextOverlay> {
                             return DialogHeaderHelper.buildTitleHeaderBadge(line);
                           }
 
-                          final displayLine = _adjustTextIndent(line, minLeadingSpaces);
+                          final displayLine = adjustedDisplayLines[index];
                           final tile = (index < widget.textTiles.length)
                               ? widget.textTiles[index]
                               : -1;
+                          final helpMatch = (index < helpLabelMatches.length)
+                              ? helpLabelMatches[index]
+                              : null;
+                          final textStyle = FontManager.instance.getStyle(
+                            FontTarget.menu,
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            height: 1.35,
+                          );
 
                           return Padding(
                             padding: const EdgeInsets.symmetric(vertical: 3),
@@ -655,16 +731,16 @@ class TextOverlayState extends State<TextOverlay> {
                                   const SizedBox(width: 6),
                                 ],
                                 Expanded(
-                                  child: Text(
-                                    displayLine,
-                                    style: FontManager.instance.getStyle(
-                                      FontTarget.menu,
-                                      color: Colors.white,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      height: 1.35,
-                                    ),
-                                  ),
+                                  child: helpMatch != null
+                                      ? _buildHelpAnnotatedLine(
+                                          displayLine,
+                                          helpMatch,
+                                          textStyle,
+                                        )
+                                      : Text(
+                                          displayLine,
+                                          style: textStyle,
+                                        ),
                                 ),
                               ],
                             ),
