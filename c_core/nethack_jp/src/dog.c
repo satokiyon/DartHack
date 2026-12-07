@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 dog.c 2026/08/23_22:51:13 NetHack-5.0:1.200 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -130,7 +130,7 @@ pick_familiar_pm(struct obj *otmp, boolean quietly)
 
         pm = rndmonst_adj(0, max);
         if (!pm && !quietly)
-            There("使い魔にできるものがいないようだ.");
+            pline("使い魔にできるものがいないようだ.");
     }
     return pm;
 }

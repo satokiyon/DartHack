@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 polyself.c 2026/06/20_22:26:43 NetHack-5.0:1.235 $ */
 /*      Copyright (C) 1987, 1988, 1989 by Ken Arromdee */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1878,7 +1878,7 @@ dohide(void)
         if (IS_FOUNTAIN(levl[u.ux][u.uy].typ))
             pline_The("噴水は身を隠すには浅すぎた.");
         else
-            There("は身を隠せる%sがない.", hliquid("water"));
+            pline("ここには身を隠せる%sがない.", hliquid("water"));
         u.uundetected = 0;
         return ECMD_OK;
     }
@@ -1887,7 +1887,7 @@ dohide(void)
         struct obj *otmp, *otop = svl.level.objects[u.ux][u.uy];
 
         if (!otop) {
-            There("は下に隠れるものがない.");
+            pline("ここには下に隠れるものがない.");
             u.uundetected = 0;
             return ECMD_OK;
         }

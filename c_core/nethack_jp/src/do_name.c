@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-27. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 do_name.c 2026/08/16_14:31:31 NetHack-5.0:1.342 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Pasi Kallinen, 2018. */
@@ -748,8 +748,8 @@ namefloorobj(void)
     }
     if (!obj) {
         /* "under you" is safe here since there's no object to hide under */
-        There("はそのような物体が%sないようだ.",
-              u_at(cc.x, cc.y) ? "足元に" : "");
+        pline("%sにはそのような物体がないようだ.",
+              u_at(cc.x, cc.y) ? "足元" : "そこ");
         return;
     }
     /* note well: 'obj' might be an instance of STRANGE_OBJECT if target

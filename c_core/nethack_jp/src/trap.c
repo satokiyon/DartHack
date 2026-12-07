@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 trap.c 2026/11/02_21:05:17 NetHack-5.0:1.653 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -5567,7 +5567,7 @@ try_disarm(
     }
     /* We might be forced to move onto the trap's location. */
     if (sobj_at(BOULDER, ttmp->tx, ttmp->ty) && !Passes_walls && !under_u) {
-        There("進路に巨大な岩がある.");
+        pline("進路に巨大な岩がある.");
         return 0;
     }
     /* duplicate tight-space checks from test_move */
@@ -6037,10 +6037,10 @@ untrap(
         useplural = ((ttmp && boxcnt > 0) || boxcnt > 1);
         /* note: boxcnt and useplural will always be 0 for !here case */
         if (ttmp || boxcnt)
-            There("%s%s%sがあるが、%sには手が届かない%s.",
-                here ? "ここに" : "そこに", the_trap, useplural ? "" : "",
-                useplural ? "それら" : "それ",
-                u.usteed ? "（騎乗中）" : "");
+            pline("%s%sがあるが、%s%sには手が届かない.",
+                  here ? "ここには" : "そこには", the_trap,
+                  u.usteed ? "騎乗したままでは" : "",
+                  useplural ? "それら" : "それ");
         trap_skipped = (ttmp != 0);
     } else { /* deal_with_floor_trap */
 
@@ -6048,9 +6048,10 @@ untrap(
             Strcpy(the_trap, trapdescr);
             if (boxcnt) {
                 if (is_pit(ttmp->ttyp)) {
-                    You_cant("%s%sには手出ししにくい.", the_trap,
-                             u.utrap ? "（そこに捕まっている）"
-                                 : "（縁に立っている）");
+                    You_cant("%s、%sには手出ししにくい.",
+                             u.utrap ? "そこに捕まったままでは"
+                                 : "縁に立ったままでは",
+                             the_trap);
                     trap_skipped = TRUE;
                     deal_with_floor_trap = FALSE;
                 } else {

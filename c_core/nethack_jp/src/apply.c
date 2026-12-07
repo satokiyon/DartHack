@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 apply.c 2026/06/20_16:30:40 NetHack-5.0:1.486 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1343,7 +1343,7 @@ use_candelabrum(struct obj *obj)
         return;
     }
     if (obj->spe < 7) {
-          There("%sには%d本しか%sがなかった.", xname(obj), obj->spe, s);
+          pline("%sには%d本しか%sがなかった.", xname(obj), obj->spe, s);
         if (!Blind)
             pline("火が付いた.  それは淡く光った.");
     } else {
@@ -1708,7 +1708,7 @@ light_cocktail(struct obj **optr)
         }
         return;
     } else if (Underwater) {
-        There("火を保つだけの酸素がなかった.");
+        pline("火を保つだけの酸素がなかった.");
         return;
     }
 
@@ -1929,7 +1929,7 @@ is_valid_jump_pos(coordxy x, coordxy y, int magic, boolean showmsg)
         tc.x = x, tc.y = y; /* target */
         if (!walk_path(&uc, &tc, check_jump, (genericptr_t) &traj)) {
             if (showmsg)
-                There("その跳躍を阻む障害物があった.");
+                pline("その跳躍を阻む障害物があった.");
             return FALSE;
         }
     }
@@ -2999,10 +2999,10 @@ use_whip(struct obj *obj)
         proficient = 0;
 
     if (u.uswallow) {
-        There("むちを振る余地がなかった.");
+        pline("むちを振る余地がなかった.");
 
     } else if (Underwater) {
-        There("抵抗が強すぎてむちを振れなかった.");
+        pline("抵抗が強すぎてむちを振れなかった.");
 
     } else if (u.dz < 0) {
         You("%sから虫を追い払った.", ceiling(u.ux, u.uy));

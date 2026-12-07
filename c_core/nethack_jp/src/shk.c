@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 shk.c 2026/10/18_12:54:26 NetHack-5.0:1.329 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -3164,7 +3164,7 @@ special_stock(
                           (obj->spe < 7) ? "恐怖を感じているかの、関心を持っているかの" : "関心を持っているかの");
                 } else {
                     SetVoice(shkp, 0, 80, 0);
-                    verbalize("いや、俱だったらそれは手放さないね。");
+                    verbalize("いや、俺だったらそれは手放さないね.");
                     if (obj->spe < 7) {
                         SetVoice(shkp, 0, 80, 0);
                         verbalize(

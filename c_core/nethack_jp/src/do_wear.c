@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* $NHDT-Header: NetHack 5.0 do_wear.c 2026/06/20_22:26:43 NetHack-5.0:1.214 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -2266,9 +2266,9 @@ accessory_or_armor_on(struct obj *obj)
             }
             if (uleft && uright) {
                 if (humanoid(gy.youmonst.data))
-                    There("指輪をはめる指に空きがない.");
+                    pline("指輪をはめる指に空きがない.");
                 else
-                    There("%sの空きがない.", ring_slot_text());
+                    pline("%sの空きがない.", ring_slot_text());
                 return ECMD_OK;
             }
             if (uleft) {
@@ -3129,7 +3129,7 @@ menu_remarm(int retry)
             (void) select_off(pick_list[i].item.a_obj);
         free((genericptr_t) pick_list);
     } else if (n < 0 && flags.menu_style != MENU_COMBINATION) {
-        There("はずせるものも降ろせるものももうない.");
+        pline("はずせるものも降ろせるものももうない.");
     }
     return 0;
 }
