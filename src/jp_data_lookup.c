@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
 /* NetHack 5.0	jp_data_lookup.c */
 /* Japanese aliases for data.base lookup.
  * Keep data.base keys in English and only map player input for lookup.
@@ -2815,14 +2815,12 @@ static const struct jp_data_lookup_alias jp_data_lookup_aliases[] = {
     { "いぶくろ", "tripe" },
     { "とらいぷ", "tripe" },
     { "胃袋", "tripe" },
-    { "いぶくろのはいきゅう", "tripe ration" },
     { "とらいぷれーしょん", "tripe ration" },
-    { "とりっぱ", "tripe ration" },
+    { "もつ", "tripe" },
     { "もつのかたまり", "tripe ration" },
     { "もつの塊", "tripe ration" },
-    { "トリッパ", "tripe ration" },
+    { "モツ", "tripe" },
     { "モツの塊", "tripe ration" },
-    { "胃袋の配給", "tripe ration" },
     { "けっきょにん", "troglodyte" },
     { "とろぐろだいと", "troglodyte" },
     { "とろる", "troll" },
