@@ -66,15 +66,29 @@ void getlock(void)
 		goto gotlock;
 	}
 
-	if((fd = open(fq_lock, 0)) == -1)
 	{
-		if(errno == ENOENT)
+		int open_flags = O_RDONLY;
+#ifdef O_BINARY
+		open_flags |= O_BINARY;
+#endif
+		if ((fd = open(fq_lock, open_flags)) == -1)
+		{
+			if (errno == ENOENT)
+				goto gotlock;
+			perror(fq_lock);
+			unlock_file(HLOCK);
+			error("Cannot open %s", fq_lock);
+		}
+		/* DartHack: PID のみ書き込まれた未チェックポイント状態の .0 ファイルは
+		   チュートリアル中や開始直後の強制終了による残存のため、破損扱いせず
+		   ロックを掃除してそのまま新規開始へ進む（lseek エラー -1 は除外） */
+		off_t lock_size = lseek(fd, 0L, SEEK_END);
+		(void) close(fd);
+		if (lock_size >= 0 && lock_size <= (off_t) sizeof(svh.hackpid)) {
+			debuglog("getlock: lockfile '%s' has no checkpoint data (size=%ld). Starting fresh.", fq_lock, (long) lock_size);
 			goto gotlock;
-		perror(fq_lock);
-		unlock_file(HLOCK);
-		error("Cannot open %s", fq_lock);
+		}
 	}
-	(void) close(fd);
 
 	if(!recover_savefile())
 	{
@@ -109,9 +123,9 @@ gotlock:
 boolean
 file_exists(const char *path)
 {
-	struct stat stbuf;
-
-	return (boolean) (stat(path, &stbuf) == 0);
+	/* DartHack: Windows (FLUTTER_WIN32) の日本語 UTF-8 パスにも対応するため
+	   flutter_compat.h でラップ済みの access() を使用する */
+	return (boolean) (access(path, F_OK) == 0);
 }
 
 boolean

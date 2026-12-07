@@ -1928,7 +1928,7 @@ static void check_and_perform_autosave(void) {
     if (!g_autosave_enabled || !program_state.something_worth_saving)
         return;
 
-    if (program_state.gameover || u.uhp <= 0 || program_state.panicking)
+    if (program_state.gameover || u.uhp <= 0 || program_state.panicking || In_tutorial(&u.uz))
         return;
 
     if (program_state.input_state != commandInp)

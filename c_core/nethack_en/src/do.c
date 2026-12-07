@@ -1404,9 +1404,12 @@ save_currentstate(void)
 {
     NHFILE *nhfp;
 
+    /* DartHack: チュートリアル中はインメモリ状態 (nhcb_counts / gg.gmst_*) が
+       シリアライズされず復元後に不整合を起こすためチェックポイント保存を抑止する */
     if (!program_state.something_worth_saving
         || program_state.in_self_recover
-        || program_state.in_checkpoint)
+        || program_state.in_checkpoint
+        || In_tutorial(&u.uz))
         return;
 
     program_state.in_checkpoint++;
