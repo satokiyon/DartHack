@@ -6,17 +6,22 @@ import 'package:flutter/widgets.dart';
 ///
 /// [prependSpaceIfNeeded] が true の場合、挿入位置の直前に空白以外の文字があれば
 /// 先頭に半角スペースを1つ補う（スペース区切りの複数コマンド欄向け）。
+/// [focusNode] を指定すると、すでにフォーカスが当たっている場合のみフォーカスを維持する
+/// （未フォーカス状態から強制的にフォーカスを当てて IME を開くことはしない）。
 void insertTextAtCursor(
   TextEditingController controller,
   String textToInsert, {
   bool prependSpaceIfNeeded = false,
+  FocusNode? focusNode,
 }) {
   final text = controller.text;
   final selection = controller.selection;
 
   if (selection.isValid && selection.start >= 0 && selection.end >= 0) {
-    final before = text.substring(0, selection.start);
-    final after = text.substring(selection.end);
+    final start = selection.start.clamp(0, text.length);
+    final end = selection.end.clamp(0, text.length);
+    final before = text.substring(0, start);
+    final after = text.substring(end);
     final actualInsert =
         (prependSpaceIfNeeded && before.isNotEmpty && !before.endsWith(' '))
             ? ' $textToInsert'
@@ -25,7 +30,7 @@ void insertTextAtCursor(
     controller.value = TextEditingValue(
       text: newText,
       selection: TextSelection.collapsed(
-        offset: selection.start + actualInsert.length,
+        offset: start + actualInsert.length,
       ),
     );
   } else {
@@ -38,5 +43,9 @@ void insertTextAtCursor(
       text: newText,
       selection: TextSelection.collapsed(offset: newText.length),
     );
+  }
+
+  if (focusNode != null && focusNode.hasFocus) {
+    focusNode.requestFocus();
   }
 }

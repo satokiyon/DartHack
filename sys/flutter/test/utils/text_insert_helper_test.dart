@@ -94,5 +94,19 @@ void main() {
       expect(controller2.text, 'i d ^');
       expect(controller2.selection, const TextSelection.collapsed(offset: 5));
     });
+
+    test('選択範囲が文字列長を超えていても clamp により RangeError を起こさないこと', () {
+      final controller = TextEditingController.fromValue(
+        const TextEditingValue(
+          text: 'ab',
+          selection: TextSelection(baseOffset: 1, extentOffset: 10),
+        ),
+      );
+      addTearDown(controller.dispose);
+
+      insertTextAtCursor(controller, 'M-');
+      expect(controller.text, 'aM-');
+      expect(controller.selection, const TextSelection.collapsed(offset: 3));
+    });
   });
 }

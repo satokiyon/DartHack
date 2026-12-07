@@ -4764,6 +4764,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final l10n = AppLocalizations.of(context)!;
     final nameController = TextEditingController(text: _getPanelDisplayName(index, _panels[index]['name']));
     final cmdsController = TextEditingController(text: _panels[index]['cmds']);
+    final cmdsFocusNode = FocusNode();
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -4781,6 +4782,7 @@ class _SettingsPageState extends State<SettingsPage> {
             const SizedBox(height: 8),
             TextField(
               controller: cmdsController,
+              focusNode: cmdsFocusNode,
               maxLines: 3,
               decoration: InputDecoration(
                 labelText: l10n.cmdListLabel,
@@ -4805,19 +4807,21 @@ class _SettingsPageState extends State<SettingsPage> {
                   onPressed: () => _appendCmdToController(cmdsController, r'\e'),
                 ),
                 ActionChip(
-                  label: const Text('Ctrl'),
+                  label: const Text('Ctrl (^)'),
                   onPressed: () => insertTextAtCursor(
                     cmdsController,
                     '^',
                     prependSpaceIfNeeded: true,
+                    focusNode: cmdsFocusNode,
                   ),
                 ),
                 ActionChip(
-                  label: const Text('Meta'),
+                  label: const Text('Meta (M-)'),
                   onPressed: () => insertTextAtCursor(
                     cmdsController,
                     'M-',
                     prependSpaceIfNeeded: true,
+                    focusNode: cmdsFocusNode,
                   ),
                 ),
                 ActionChip(
@@ -4846,7 +4850,13 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
         ],
       ),
-    );
+    ).whenComplete(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        nameController.dispose();
+        cmdsController.dispose();
+        cmdsFocusNode.dispose();
+      });
+    });
   }
 
   Widget _buildCmdPanelSection() {

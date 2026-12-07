@@ -1155,12 +1155,7 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
             showLabel: _buttonDisplayMode == 'label',
             langCode: langCode,
           );
-    final effectiveLabel = item.getEffectiveLabel(showLabel: true, langCode: langCode);
-    final cmdDesc = CommandLabelHelper.lookupDescription(
-      item.command,
-      langCode: langCode,
-      extCmdList: widget.extCmdList,
-    );
+    final showLabelMode = _buttonDisplayMode == 'label';
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -1170,38 +1165,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                key: const ValueKey<String>('cmd_description_card'),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              CommandDescriptionCard(
+                cardKey: const ValueKey<String>('cmd_description_card'),
+                rawCmd: item.command,
+                isJp: isJp,
+                extCmdList: _effectiveExtCmds,
                 margin: const EdgeInsets.only(bottom: 8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF103A35).withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: Colors.tealAccent.withValues(alpha: 0.4),
-                    width: 0.8,
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isJp
-                          ? 'コマンド: ${item.command}（$effectiveLabel）'
-                          : 'Command: ${item.command} ($effectiveLabel)',
-                      style: const TextStyle(
-                        color: Color(0xFFA7FFEB),
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      cmdDesc ?? (isJp ? '説明なし' : 'No description available'),
-                      style: const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.3),
-                    ),
-                  ],
-                ),
               ),
               ListTile(
                 leading: const Icon(Icons.edit, color: Colors.blueAccent),
@@ -1216,8 +1185,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                 leading: const Icon(Icons.label, color: Colors.amberAccent),
                 title: Text(isJp ? "表示ラベルを変更" : "Change Display Label"),
                 subtitle: Text(isJp
-                    ? (item.hasLabel ? "現在: ${item.label}" : "未設定 (コマンド名を表示)")
-                    : (item.hasLabel ? "Current: ${item.label}" : "Not set (Show command name)")),
+                    ? (item.hasLabel
+                        ? "現在: ${item.label}"
+                        : (showLabelMode ? "未設定 (既定のラベルを表示)" : "未設定 (コマンド名を表示)"))
+                    : (item.hasLabel
+                        ? "Current: ${item.label}"
+                        : (showLabelMode ? "Not set (Show default label)" : "Not set (Show command name)"))),
                 onTap: () {
                   Navigator.pop(ctx);
                   _showLabelEditDialog(panelIndex, itemIndex, item);
@@ -1273,6 +1246,7 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
     final l10n = AppLocalizations.of(context);
     final isJp = Localizations.localeOf(context).languageCode == 'ja';
     final controller = TextEditingController(text: item.command);
+    final focusNode = FocusNode();
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -1291,11 +1265,11 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
               ),
               TextField(
                 controller: controller,
+                focusNode: focusNode,
                 decoration: InputDecoration(
                   hintText: isJp ? "例: e, d, #adjust, #terrain 等" : "e.g. e, d, #adjust, #terrain etc.",
                   helperText: isJp ? "#で始まるものは拡張コマンドとして実行されます" : "Commands starting with # are run as extended commands",
                 ),
-                autofocus: true,
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -1315,12 +1289,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                     onPressed: () => controller.text = r'\e',
                   ),
                   ActionChip(
-                    label: const Text('Ctrl'),
-                    onPressed: () => insertTextAtCursor(controller, '^'),
+                    label: const Text('Ctrl (^)'),
+                    onPressed: () => insertTextAtCursor(controller, '^', focusNode: focusNode),
                   ),
                   ActionChip(
-                    label: const Text('Meta'),
-                    onPressed: () => insertTextAtCursor(controller, 'M-'),
+                    label: const Text('Meta (M-)'),
+                    onPressed: () => insertTextAtCursor(controller, 'M-', focusNode: focusNode),
                   ),
                   ActionChip(
                     label: const Text('[kbd] / [pad]'),
@@ -1359,7 +1333,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
           ),
         ],
       ),
-    );
+    ).whenComplete(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.dispose();
+        focusNode.dispose();
+      });
+    });
   }
 
   void _showLabelEditDialog(int panelIndex, int itemIndex, CmdItem item) {
@@ -1385,7 +1364,6 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                   hintText: isJp ? "例: 食べる, 道具, #整理" : "e.g. Eat, Tools, #adjust",
                   helperText: helperText,
                 ),
-                autofocus: true,
               ),
             ],
         ),
@@ -1406,13 +1384,18 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
           ),
         ],
       ),
-    );
+    ).whenComplete(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.dispose();
+      });
+    });
   }
 
   void _showAddButtonDialog(int panelIndex, int insertIndex, {required bool isBefore}) {
     final l10n = AppLocalizations.of(context);
     final isJp = Localizations.localeOf(context).languageCode == 'ja';
     final controller = TextEditingController();
+    final focusNode = FocusNode();
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -1433,11 +1416,11 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
               ),
               TextField(
                 controller: controller,
+                focusNode: focusNode,
                 decoration: InputDecoration(
                   hintText: isJp ? "例: e, d, #adjust 等" : "e.g. e, d, #adjust etc.",
                   helperText: isJp ? "#で始まるものは拡張コマンドとして実行されます" : "Commands starting with # are run as extended commands",
                 ),
-                autofocus: true,
               ),
               const SizedBox(height: 8),
               Wrap(
@@ -1457,12 +1440,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                     onPressed: () => controller.text = r'\e',
                   ),
                   ActionChip(
-                    label: const Text('Ctrl'),
-                    onPressed: () => insertTextAtCursor(controller, '^'),
+                    label: const Text('Ctrl (^)'),
+                    onPressed: () => insertTextAtCursor(controller, '^', focusNode: focusNode),
                   ),
                   ActionChip(
-                    label: const Text('Meta'),
-                    onPressed: () => insertTextAtCursor(controller, 'M-'),
+                    label: const Text('Meta (M-)'),
+                    onPressed: () => insertTextAtCursor(controller, 'M-', focusNode: focusNode),
                   ),
                   ActionChip(
                     label: const Text('[kbd] / [pad]'),
@@ -1502,7 +1485,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
           ),
         ],
       ),
-    );
+    ).whenComplete(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.dispose();
+        focusNode.dispose();
+      });
+    });
   }
 
   void _removeButton(int panelIndex, int itemIndex) {

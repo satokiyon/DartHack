@@ -50,10 +50,11 @@ void showShortcutEditDialog({
     final parsed = CmdItem.parseCmds(currentVal);
     final currentCmdItem = parsed.isNotEmpty ? parsed.first : CmdItem(command: currentVal);
 
+    if (!context.mounted) return;
+
     final controller = TextEditingController(text: currentCmdItem.command);
     final labelController = TextEditingController(text: currentCmdItem.label);
-
-    if (!context.mounted) return;
+    final focusNode = FocusNode();
 
     showDialog(
       context: context,
@@ -73,11 +74,11 @@ void showShortcutEditDialog({
             ),
             TextField(
               controller: controller,
+              focusNode: focusNode,
               decoration: InputDecoration(
                 hintText: l10n.shortcutHint,
                 helperText: l10n.shortcutHelper,
               ),
-              autofocus: true,
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -97,12 +98,12 @@ void showShortcutEditDialog({
                   onPressed: () => controller.text = r'\e',
                 ),
                 ActionChip(
-                  label: const Text('Ctrl'),
-                  onPressed: () => insertTextAtCursor(controller, '^'),
+                  label: const Text('Ctrl (^)'),
+                  onPressed: () => insertTextAtCursor(controller, '^', focusNode: focusNode),
                 ),
                 ActionChip(
-                  label: const Text('Meta'),
-                  onPressed: () => insertTextAtCursor(controller, 'M-'),
+                  label: const Text('Meta (M-)'),
+                  onPressed: () => insertTextAtCursor(controller, 'M-', focusNode: focusNode),
                 ),
               ],
             ),
@@ -249,6 +250,12 @@ void showShortcutEditDialog({
           ),
         ],
       ),
-    );
+    ).whenComplete(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.dispose();
+        labelController.dispose();
+        focusNode.dispose();
+      });
+    });
   });
 }

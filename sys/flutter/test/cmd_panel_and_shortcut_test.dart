@@ -779,6 +779,7 @@ void main() {
       await tester.longPress(find.text('20探索'));
       await tester.pumpAndSettle();
       expect(find.text('ボタン編集: 20探索'), findsOneWidget);
+      expect(find.text('未設定 (既定のラベルを表示)'), findsOneWidget);
       await tester.tap(find.text('キャンセル'));
       await tester.pumpAndSettle();
 
@@ -804,14 +805,15 @@ void main() {
       await tester.longPress(find.text('20Srch'));
       await tester.pumpAndSettle();
       expect(find.text('Edit Button: 20Srch'), findsOneWidget);
+      expect(find.text('Not set (Show default label)'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
 
-      // 3. 日本語 + button_display_mode == 'cmd'（コマンドキー表示）
+      // 3. 日本語 + button_display_mode == 'cmd'（コマンドキー表示）＋未定義コマンド
       await AppPrefs.setMockInitialValues({
         'button_display_mode': 'cmd',
         'panel_count': 1,
-        'pCmdString_0': '20s i|マイ持ち物',
+        'pCmdString_0': '20s i|マイ持ち物 #wizwish',
       });
       await tester.pumpWidget(
         MaterialApp(
@@ -831,10 +833,11 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // カスタムラベルなし -> コマンドキー表示
+      // カスタムラベルなし -> コマンドキー表示 & サブタイトルもコマンド名表示
       await tester.longPress(find.text('20s'));
       await tester.pumpAndSettle();
       expect(find.text('ボタン編集: 20s'), findsOneWidget);
+      expect(find.text('未設定 (コマンド名を表示)'), findsOneWidget);
       await tester.tap(find.text('キャンセル'));
       await tester.pumpAndSettle();
 
@@ -842,6 +845,14 @@ void main() {
       await tester.longPress(find.text('マイ持ち物'));
       await tester.pumpAndSettle();
       expect(find.text('ボタン編集: マイ持ち物'), findsOneWidget);
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+
+      // 未定義コマンド '#wizwish' -> 説明カードの見出しが括弧重複しないこと
+      await tester.longPress(find.text('#wizwish'));
+      await tester.pumpAndSettle();
+      expect(find.text('コマンド: #wizwish'), findsOneWidget);
+      expect(find.text('コマンド: #wizwish（#wizwish）'), findsNothing);
       await tester.tap(find.text('キャンセル'));
       await tester.pumpAndSettle();
     });
@@ -880,24 +891,43 @@ void main() {
       expect(editFieldFinder, findsOneWidget);
       final editField = tester.widget<TextField>(editFieldFinder);
 
-      // 初期コマンド 'p' のリアルタイム説明カードが表示されていること
+      // 初期コマンド 'p' のリアルタイム説明カードが表示され、初期状態は未フォーカス・選択未確定であること
       expect(find.byKey(const ValueKey<String>('cmd_edit_description_card')), findsOneWidget);
       expect(find.text('コマンド: p（支払う）'), findsOneWidget);
+      expect(editField.focusNode!.hasFocus, isFalse);
+      expect(editField.controller!.selection.isValid, isFalse);
 
-      // 先頭にカーソルを移動して Meta チップをタップ -> 'M-p' に変わり、説明カードも即座に更新されること
-      editField.controller!.selection = const TextSelection.collapsed(offset: 0);
-      await tester.tap(find.widgetWithText(ActionChip, 'Meta'));
+      // 未フォーカス状態で Meta (M-) チップをタップ -> 末尾に追記され、未フォーカスのまま維持されること
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta (M-)'));
       await tester.pump();
-      expect(editField.controller!.text, 'M-p');
+      expect(editField.controller!.text, 'pM-');
+      expect(editField.controller!.selection, const TextSelection.collapsed(offset: 3));
+      expect(editField.focusNode!.hasFocus, isFalse);
+
+      // 入力欄をタップしてフォーカスを当て、全選択して Meta (M-) をタップ -> 'M-' に置き換わり入力ガイド表示＆フォーカス維持
+      await tester.tap(editFieldFinder);
+      await tester.pump();
+      expect(editField.focusNode!.hasFocus, isTrue);
+      editField.controller!.selection = const TextSelection(baseOffset: 0, extentOffset: 3);
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta (M-)'));
+      await tester.pump();
+      expect(editField.controller!.text, 'M-');
       expect(editField.controller!.selection, const TextSelection.collapsed(offset: 2));
+      expect(editField.focusNode!.hasFocus, isTrue);
+      expect(find.text('続けてキーを入力してください（例: M-p, M-e）'), findsOneWidget);
+
+      // 続けて 'p' を入力した状態にすると即座に 'M-p（祈る）' の説明へ更新されること
+      await tester.enterText(editFieldFinder, 'M-p');
+      await tester.pump();
       expect(find.text('コマンド: M-p（祈る）'), findsOneWidget);
 
-      // 全選択して Ctrl チップをタップ -> '^'
+      // 全選択して Ctrl (^) チップをタップ -> '^'
       editField.controller!.selection = const TextSelection(baseOffset: 0, extentOffset: 3);
-      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl'));
+      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl (^)'));
       await tester.pump();
       expect(editField.controller!.text, '^');
       expect(editField.controller!.selection, const TextSelection.collapsed(offset: 1));
+      expect(editField.focusNode!.hasFocus, isTrue);
       expect(find.text('コマンド: ^（罠確認）'), findsOneWidget);
 
       await tester.tap(find.text('キャンセル'));
@@ -909,22 +939,31 @@ void main() {
       await tester.tap(find.text('後にボタンを追加'));
       await tester.pumpAndSettle();
 
-      // 初期状態（空欄）では説明カードは非表示
+      // 初期状態（空欄）では説明カードは非表示・未フォーカス
       expect(find.byKey(const ValueKey<String>('cmd_add_description_card')), findsNothing);
       // 重複していた OutlinedButton「[kbd] / [pad] (キーボード切替) を追加」は削除され、ActionChip のみ存在すること
       expect(find.text('[kbd] / [pad] (キーボード切替) を追加'), findsNothing);
       expect(find.widgetWithText(ActionChip, '[kbd] / [pad]'), findsOneWidget);
 
       final addField = tester.widget<TextField>(find.byType(TextField));
-      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl'));
+      expect(addField.focusNode!.hasFocus, isFalse);
+
+      // 未フォーカス状態で Ctrl (^) をタップ -> '^' が追記され、未フォーカスのまま維持されること
+      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl (^)'));
       await tester.pump();
       expect(addField.controller!.text, '^');
+      expect(addField.focusNode!.hasFocus, isFalse);
       expect(find.byKey(const ValueKey<String>('cmd_add_description_card')), findsOneWidget);
       expect(find.text('コマンド: ^（罠確認）'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(ActionChip, 'Meta'));
+      // 入力欄にフォーカスを当てて Meta (M-) をタップ -> 末尾追記されフォーカス維持
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      expect(addField.focusNode!.hasFocus, isTrue);
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta (M-)'));
       await tester.pump();
       expect(addField.controller!.text, '^M-');
+      expect(addField.focusNode!.hasFocus, isTrue);
 
       // 直接入力で 'M-p' に変更すると即座に説明カードが更新されること
       await tester.enterText(find.byType(TextField), 'M-p');
@@ -932,6 +971,42 @@ void main() {
       expect(find.text('コマンド: M-p（祈る）'), findsOneWidget);
 
       await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+
+      // 3. 英語ロケールでの LiveCommandDescriptionCard 表示・入力ガイド・重複ボタン非存在検証
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: Scaffold(
+            body: NetHackCmdPanel(
+              key: const ValueKey<String>('en_edit_panel'),
+              onKeyPress: (_) {},
+              onRawKeyCode: (_) {},
+              onShortcut: (_) {},
+              onToggleMode: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('Pay'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add Button After'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Add [kbd] / [pad] (Toggle Keyboard)'), findsNothing);
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta (M-)'));
+      await tester.pump();
+      expect(find.text('Enter a key after M- (e.g. M-p, M-e)'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'M-p');
+      await tester.pump();
+      expect(find.text('Command: M-p (Pray)'), findsOneWidget);
+
+      await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
     });
 
@@ -971,23 +1046,42 @@ void main() {
 
       final cmdField = tester.widget<TextField>(find.byType(TextField).first);
       expect(cmdField.controller!.text, 'p');
+      expect(cmdField.focusNode!.hasFocus, isFalse);
+      expect(cmdField.controller!.selection.isValid, isFalse);
       expect(find.byKey(const ValueKey<String>('shortcut_description_card')), findsOneWidget);
       expect(find.text('コマンド: p（支払う）'), findsOneWidget);
 
-      // 先頭にカーソルを移動して Meta チップをタップ -> 'M-p'
-      cmdField.controller!.selection = const TextSelection.collapsed(offset: 0);
-      await tester.tap(find.widgetWithText(ActionChip, 'Meta'));
+      // 未フォーカス状態で Meta (M-) をタップ -> 末尾に追記され、未フォーカスのまま維持されること
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta (M-)'));
       await tester.pump();
-      expect(cmdField.controller!.text, 'M-p');
+      expect(cmdField.controller!.text, 'pM-');
+      expect(cmdField.controller!.selection, const TextSelection.collapsed(offset: 3));
+      expect(cmdField.focusNode!.hasFocus, isFalse);
+
+      // 入力欄にフォーカスを当て、全選択して Meta (M-) をタップ -> 'M-' に置き換わりガイド表示＆フォーカス維持
+      await tester.tap(find.byType(TextField).first);
+      await tester.pump();
+      expect(cmdField.focusNode!.hasFocus, isTrue);
+      cmdField.controller!.selection = const TextSelection(baseOffset: 0, extentOffset: 3);
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta (M-)'));
+      await tester.pump();
+      expect(cmdField.controller!.text, 'M-');
       expect(cmdField.controller!.selection, const TextSelection.collapsed(offset: 2));
+      expect(cmdField.focusNode!.hasFocus, isTrue);
+      expect(find.text('続けてキーを入力してください（例: M-p, M-e）'), findsOneWidget);
+
+      // 'M-p' を入力すると即座に説明カードが更新されること
+      await tester.enterText(find.byType(TextField).first, 'M-p');
+      await tester.pump();
       expect(find.text('コマンド: M-p（祈る）'), findsOneWidget);
 
-      // 全選択して Ctrl チップをタップ -> '^'
+      // 全選択して Ctrl (^) チップをタップ -> '^'
       cmdField.controller!.selection = const TextSelection(baseOffset: 0, extentOffset: 3);
-      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl'));
+      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl (^)'));
       await tester.pump();
       expect(cmdField.controller!.text, '^');
       expect(cmdField.controller!.selection, const TextSelection.collapsed(offset: 1));
+      expect(cmdField.focusNode!.hasFocus, isTrue);
 
       await tester.tap(find.text('キャンセル'));
       await tester.pumpAndSettle();
