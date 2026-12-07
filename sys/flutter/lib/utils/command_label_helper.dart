@@ -187,8 +187,9 @@ class CommandLabelHelper {
     },
   };
 
-  /// `extCmdList` が未提供（オフライン／テスト時）の場合のフォールバック 1 行解説。
-  /// C コア `extcmdlist[].ef_desc` の意味・文体と整合させている。
+  /// `extCmdList` が未提供（オフライン／テスト時専用）の場合のフォールバック 1 行解説。
+  /// 実機プレイ中は C コア `extcmdlist[].ef_desc`（`&` コマンド公式説明）が
+  /// `extCmdList` 経由で最優先参照されるため、この辞書はフォールバック用途に限定される。
   static const Map<String, Map<String, String>> _fallbackExtCmdDescriptions = {
     'inventory': {'ja': '持ち物を表示する', 'en': 'show your inventory'},
     'inventtype': {'ja': '特定の物品クラスの持ち物を表示する', 'en': 'inventory specific item types'},

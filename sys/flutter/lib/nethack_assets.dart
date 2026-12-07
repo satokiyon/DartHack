@@ -356,6 +356,16 @@ class NetHackAssets {
         // フルテンプレートをそのままベースとしてコピー
         await tmpAssetFile.copy(targetFile.path);
         debugPrint("NetHackAssets: Initialized/Repaired target defaults.nh with full asset template.");
+      } else {
+        // 旧デフォルトの OPTIONS=!cmdassist が未変更のまま残っている既存ユーザーのみ1回限り有効化
+        final prefs = await AppPrefs.getInstance();
+        final migrated = await DefaultsHelper.migrateLegacyCmdassistIfNeeded(
+          targetFile.path,
+          prefs,
+        );
+        if (migrated) {
+          debugPrint("NetHackAssets: Migrated legacy OPTIONS=!cmdassist to OPTIONS=cmdassist.");
+        }
       }
 
       final defaultsHelper = DefaultsHelper();

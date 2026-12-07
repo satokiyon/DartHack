@@ -497,28 +497,28 @@ OPTIONS=statuslines:3, weaponstatus, armorstatus, terrainstatus
     expect(saved.contains('!perm_invent'), isTrue);
   });
 
-  test('cmdassist・safe_wait・autoquiver の既存デフォルト維持と個別 ON/OFF 保存の検証', () async {
+  test('cmdassist・safe_wait・autoquiver のデフォルト値（cmdassist/safe_wait ON, autoquiver OFF）と個別 ON/OFF 保存の検証', () async {
     final file = File(testFilePath);
-    await file.writeAsString('OPTIONS=!cmdassist\nOPTIONS=autopickup\n');
+    await file.writeAsString('OPTIONS=autopickup\n');
     await AppPrefs.setMockInitialValues({});
 
     final helper = DefaultsHelper();
     await helper.syncFromFileToPrefs(testFilePath);
     var prefs = await AppPrefs.getInstance();
 
-    // 既存デフォルト値が維持されること
-    expect(prefs.getBool('nh_opt_cmdassist'), isFalse);
+    // 未記載時のデフォルト値が正しいこと
+    expect(prefs.getBool('nh_opt_cmdassist'), isTrue);
     expect(prefs.getBool('nh_opt_safe_wait'), isTrue);
     expect(prefs.getBool('nh_opt_autoquiver'), isFalse);
 
     // それぞれ反転させて defaults.nh へ保存
-    await prefs.setBool('nh_opt_cmdassist', true);
+    await prefs.setBool('nh_opt_cmdassist', false);
     await prefs.setBool('nh_opt_safe_wait', false);
     await prefs.setBool('nh_opt_autoquiver', true);
     await helper.syncFromPrefsToFile(testFilePath);
 
     final saved = await file.readAsString();
-    expect(saved.contains('cmdassist') && !saved.contains('!cmdassist'), isTrue);
+    expect(saved.contains('!cmdassist'), isTrue);
     expect(saved.contains('!safe_wait'), isTrue);
     expect(saved.contains('autoquiver') && !saved.contains('!autoquiver'), isTrue);
 
@@ -526,8 +526,53 @@ OPTIONS=statuslines:3, weaponstatus, armorstatus, terrainstatus
     await AppPrefs.setMockInitialValues({});
     await helper.syncFromFileToPrefs(testFilePath);
     prefs = await AppPrefs.getInstance();
-    expect(prefs.getBool('nh_opt_cmdassist'), isTrue);
+    expect(prefs.getBool('nh_opt_cmdassist'), isFalse);
     expect(prefs.getBool('nh_opt_safe_wait'), isFalse);
     expect(prefs.getBool('nh_opt_autoquiver'), isTrue);
+
+    // リセット相当（新テンプレート OPTIONS=cmdassist で上書き→同期）で再び ON に戻ること
+    await file.writeAsString('OPTIONS=cmdassist\nOPTIONS=autopickup\n');
+    await helper.syncFromFileToPrefs(testFilePath);
+    expect((await AppPrefs.getInstance()).getBool('nh_opt_cmdassist'), isTrue);
+  });
+
+  test('cmdassist の1回限り安全マイグレーション（未変更ユーザーのみ移行・変更済みユーザー保護・再復活防止）', () async {
+    final file = File(testFilePath);
+
+    // 1. 旧テンプレートそのままの OPTIONS=!cmdassist 単独行 & nh_opt_cmdassist 未保存 -> 有効化される
+    await file.writeAsString('OPTIONS=scores:10 top/2 around/own\nOPTIONS=!cmdassist\nOPTIONS=autopickup\n');
+    await AppPrefs.setMockInitialValues({});
+    var prefs = await AppPrefs.getInstance();
+    final migrated = await DefaultsHelper.migrateLegacyCmdassistIfNeeded(testFilePath, prefs);
+    expect(migrated, isTrue);
+    expect(prefs.getBool('nh_opt_cmdassist'), isTrue);
+    final migratedContent = await file.readAsString();
+    expect(migratedContent.contains('OPTIONS=cmdassist'), isTrue);
+    expect(migratedContent.contains('!cmdassist'), isFalse);
+
+    // 2. 移行後にユーザーが OFF へ戻しても再復活しないこと
+    await file.writeAsString('OPTIONS=!cmdassist\n');
+    await prefs.setBool('nh_opt_cmdassist', false);
+    final migratedAgain = await DefaultsHelper.migrateLegacyCmdassistIfNeeded(testFilePath, prefs);
+    expect(migratedAgain, isFalse);
+    expect(prefs.getBool('nh_opt_cmdassist'), isFalse);
+    expect((await file.readAsString()).contains('OPTIONS=!cmdassist'), isTrue);
+
+    // 3. 既に nh_opt_cmdassist=false が保存済みのユーザーは上書きしないこと
+    await file.writeAsString('OPTIONS=!cmdassist\n');
+    await AppPrefs.setMockInitialValues({'nh_opt_cmdassist': false});
+    prefs = await AppPrefs.getInstance();
+    final migratedPrefUser = await DefaultsHelper.migrateLegacyCmdassistIfNeeded(testFilePath, prefs);
+    expect(migratedPrefUser, isFalse);
+    expect(prefs.getBool('nh_opt_cmdassist'), isFalse);
+    expect((await file.readAsString()).contains('OPTIONS=!cmdassist'), isTrue);
+
+    // 4. 複合行で手動編集しているユーザー（OPTIONS=!cmdassist, autopickup）は上書きしないこと
+    await file.writeAsString('OPTIONS=!cmdassist, autopickup\n');
+    await AppPrefs.setMockInitialValues({});
+    prefs = await AppPrefs.getInstance();
+    final migratedCustomLine = await DefaultsHelper.migrateLegacyCmdassistIfNeeded(testFilePath, prefs);
+    expect(migratedCustomLine, isFalse);
+    expect((await file.readAsString()).contains('OPTIONS=!cmdassist, autopickup'), isTrue);
   });
 }

@@ -203,7 +203,7 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _optHitpointbar = true;
   bool _optHiliteStatus = true;
   bool _optMenucolor = true;
-  bool _optCmdassist = false;
+  bool _optCmdassist = true;
   bool _optSafeWait = true;
   bool _optAutoquiver = false;
   int _optStatuslines = 2;
@@ -513,7 +513,7 @@ class _SettingsPageState extends State<SettingsPage> {
       _optHitpointbar = prefs.getBool('nh_opt_hitpointbar') ?? true;
       _optHiliteStatus = prefs.getBool('nh_opt_hilite_status') ?? true;
       _optMenucolor = prefs.getBool('nh_opt_menucolor') ?? true;
-      _optCmdassist = prefs.getBool('nh_opt_cmdassist') ?? false;
+      _optCmdassist = prefs.getBool('nh_opt_cmdassist') ?? true;
       _optSafeWait = prefs.getBool('nh_opt_safe_wait') ?? true;
       _optAutoquiver = prefs.getBool('nh_opt_autoquiver') ?? false;
       _optStatuslines = (prefs.getInt('nh_opt_statuslines') ?? 2) == 3 ? 3 : 2;

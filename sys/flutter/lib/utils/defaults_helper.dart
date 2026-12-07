@@ -61,6 +61,41 @@ class DefaultsHelper {
   };
 
   static const String managedHeaderComment = '# *** Managed Options by Settings ***';
+  static const String cmdassistMigrationKey = '__cmdassist_default_migrated_v1__';
+
+  /// 旧デフォルトの `OPTIONS=!cmdassist`（単独行）が未変更のまま残っている既存ユーザーのみ、
+  /// 1 回限り `OPTIONS=cmdassist`（有効）へ安全に移行する。
+  /// 既に `nh_opt_cmdassist` が保存済み、または複合行等で独自編集されている場合は変更しない。
+  static Future<bool> migrateLegacyCmdassistIfNeeded(
+    String filePath,
+    AppPrefs prefs,
+  ) async {
+    if (prefs.getBool(cmdassistMigrationKey) ?? false) {
+      return false;
+    }
+
+    bool migrated = false;
+    if (!prefs.containsKey('nh_opt_cmdassist')) {
+      final file = File(filePath);
+      if (await file.exists()) {
+        final content = await file.readAsString();
+        final legacyLinePattern =
+            RegExp(r'^([ \t]*)OPTIONS\s*=\s*!cmdassist([ \t]*)$', multiLine: true);
+        if (legacyLinePattern.hasMatch(content)) {
+          final updated = content.replaceAllMapped(
+            legacyLinePattern,
+            (m) => '${m.group(1)}OPTIONS=cmdassist${m.group(2)}',
+          );
+          await file.writeAsString(updated, flush: true);
+          await prefs.setBool('nh_opt_cmdassist', true);
+          migrated = true;
+        }
+      }
+    }
+
+    await prefs.setBool(cmdassistMigrationKey, true);
+    return migrated;
+  }
 
   /// defaults.nh 内の管理対象オプション保持用マップ
   final Map<String, String> _options = {};
@@ -531,12 +566,12 @@ class DefaultsHelper {
       }
     }
 
-    // 操作アシスト (cmdassist): 既存 defaults.nh (!cmdassist) に合わせデフォルト OFF (false)
+    // 操作アシスト (cmdassist): デフォルト ON (true)
     final cmdassistVal = getOption('cmdassist');
     if (cmdassistVal != null) {
       await prefs.setBool('nh_opt_cmdassist', cmdassistVal.toLowerCase() == 'true');
     } else if (!prefs.containsKey('nh_opt_cmdassist')) {
-      await prefs.setBool('nh_opt_cmdassist', false);
+      await prefs.setBool('nh_opt_cmdassist', true);
     }
 
     // 隣接敵がいる際の誤待機防止 (safe_wait): C コア既定に合わせデフォルト ON (true)
@@ -694,7 +729,7 @@ class DefaultsHelper {
       setBoolOption('menucolor', prefs.getBool('nh_opt_menucolor') ?? true);
     }
     if (prefs.containsKey('nh_opt_cmdassist')) {
-      setBoolOption('cmdassist', prefs.getBool('nh_opt_cmdassist') ?? false);
+      setBoolOption('cmdassist', prefs.getBool('nh_opt_cmdassist') ?? true);
     }
     if (prefs.containsKey('nh_opt_safe_wait')) {
       setBoolOption('safe_wait', prefs.getBool('nh_opt_safe_wait') ?? true);

@@ -28,6 +28,7 @@ import 'models/vfx_tuning_config.dart';
 import 'widgets/nethack_animation_overlay_painter.dart';
 import 'amount_selector_dialog.dart';
 import 'utils/scale_clamp.dart';
+import 'utils/direction_prompt_helper.dart';
 import 'utils/item_count_parser.dart';
 import 'dart:ffi' hide Size;
 import 'dart:convert';
@@ -3626,13 +3627,8 @@ class _MyHomePageState extends State<MyHomePage>
     );
   }
 
-  bool _isDirectionPromptText(String text) {
-    final lower = text.toLowerCase();
-    return lower.contains('what direction') ||
-        lower.contains('which direction') ||
-        text.contains('どの方向') ||
-        text.contains('どちらの方向');
-  }
+  bool _isDirectionPromptText(String text) =>
+      DirectionPromptHelper.isDirectionPromptText(text);
 
   String _moveModeLabel(DPadMoveMode mode, {bool shortLabel = false}) {
     final isJp = (_selectedLanguage == 'ja');
@@ -4038,6 +4034,10 @@ class _MyHomePageState extends State<MyHomePage>
     _snapAllAnimations(advanceTurn: true);
     setState(() {
       _waitingForInput = false;
+      if (_isDirectionPromptActive &&
+          DirectionPromptHelper.shouldClearDirectionPromptOnKey(code)) {
+        _isDirectionPromptActive = false;
+      }
     });
     _addLog("> Send Key: '$label' ($code)");
     _workerSendPort?.send({
@@ -4053,6 +4053,10 @@ class _MyHomePageState extends State<MyHomePage>
     _snapAllAnimations(advanceTurn: true);
     setState(() {
       _waitingForInput = false;
+      if (_isDirectionPromptActive &&
+          codes.any(DirectionPromptHelper.shouldClearDirectionPromptOnKey)) {
+        _isDirectionPromptActive = false;
+      }
     });
     _addLog("> Send Keys: '$label' ($codes)");
     _workerSendPort?.send({
@@ -5265,6 +5269,9 @@ class _MyHomePageState extends State<MyHomePage>
           ),
         ],
         // 3. 移動パッド (DPad) (パッドモード時のみ)
+        // 方向入力プロンプト中は D-Pad の画面内側（ショートカットパッドとの間）に < / > ボタンを並べる。
+        // 同一の Positioned 内 Row で管理することで、D-Pad 非表示時は確実に同時非表示となり、
+        // 左右入れ替え時でも D-Pad 位置を動かさず常に画面内側へ配置される。
         if (_controllerMode != ControllerMode.keyboard) ...[
           Positioned(
             top: dpadTop,
@@ -5273,32 +5280,121 @@ class _MyHomePageState extends State<MyHomePage>
             right: dpadRight,
             child: Padding(
               padding: const EdgeInsets.only(top: padTopPadding),
-              child: SizedBox(
-                width: 150.0 * _dpadEffectiveScale,
-                height: 150.0 * _dpadEffectiveScale,
-                child: FittedBox(
-                  fit: BoxFit.fill,
-                  alignment: _getAlignment(_dpadPosition),
-                  child: SizedBox(
-                    width: 150.0,
-                    height: 150.0,
-                    child: NetHackDPad(
-                      opacity: _padOpacity,
-                      directionLabels: _buildDirectionLabels(),
-                      centerLabel: _isDirectionPromptActive ? '.' : _moveModeLabel(_dPadMoveMode, shortLabel: true),
-                      onDirectionPress: (viKey) {
-                        _sendModeAppliedDirection(viKey);
-                      },
-                      onDirectionLongPress: (viKey) {
-                        _sendModeAppliedDirection(viKey, modeOverride: _dPadLongPressMoveMode);
-                      },
-                      onCenterTap: _handleCenterTap,
-                      onCenterLongPress: () {
-                        _showMoveModeSelectDialog();
-                      },
+              child: Builder(
+                builder: (context) {
+                  final double dpadBoxSize = 150.0 * _dpadEffectiveScale;
+                  final double verticalPadGap = 4.0 * _dpadEffectiveScale;
+                  final double horizontalCmdOffset =
+                      (_cmdPanelPosition == 'left' ? cmdPanelLeftOffset : 0.0) +
+                      (_cmdPanelPosition == 'right' ? cmdPanelRightOffset : 0.0);
+                  final placement = DirectionPromptHelper.resolveVerticalDirPadPlacement(
+                    screenWidth: MediaQuery.of(context).size.width,
+                    statusLeftOffset: statusLeftOffset,
+                    statusRightOffset: statusRightOffset,
+                    sideMargin: sideMargin,
+                    horizontalCmdOffset: horizontalCmdOffset,
+                    dpadPosition: _dpadPosition,
+                    shortcutPosition: _shortcutPosition,
+                    dpadScale: _dpadEffectiveScale,
+                    shortcutScale: _shortcutPadEffectiveScale,
+                  );
+
+                  final Widget dpadWidget = SizedBox(
+                    width: dpadBoxSize,
+                    height: dpadBoxSize,
+                    child: FittedBox(
+                      fit: BoxFit.fill,
+                      alignment: _getAlignment(_dpadPosition),
+                      child: SizedBox(
+                        width: 150.0,
+                        height: 150.0,
+                        child: NetHackDPad(
+                          opacity: _padOpacity,
+                          directionLabels: _buildDirectionLabels(),
+                          centerLabel: _isDirectionPromptActive ? '.' : _moveModeLabel(_dPadMoveMode, shortLabel: true),
+                          onDirectionPress: (viKey) {
+                            _sendModeAppliedDirection(viKey);
+                          },
+                          onDirectionLongPress: (viKey) {
+                            _sendModeAppliedDirection(viKey, modeOverride: _dPadLongPressMoveMode);
+                          },
+                          onCenterTap: _handleCenterTap,
+                          onCenterLongPress: () {
+                            _showMoveModeSelectDialog();
+                          },
+                        ),
+                      ),
                     ),
-                  ),
-                ),
+                  );
+
+                  if (!_isDirectionPromptActive) {
+                    return dpadWidget;
+                  }
+
+                  final bool isHorizontalFallback =
+                      placement == VerticalDirPadPlacement.above ||
+                      placement == VerticalDirPadPlacement.below;
+                  final Widget verticalDirWidget = SizedBox(
+                    width: (isHorizontalFallback ? 150.0 : 50.0) * _dpadEffectiveScale,
+                    height: (isHorizontalFallback ? 50.0 : 150.0) * _dpadEffectiveScale,
+                    child: FittedBox(
+                      fit: BoxFit.fill,
+                      child: NetHackVerticalDirPad(
+                        opacity: _padOpacity,
+                        axis: isHorizontalFallback ? Axis.horizontal : Axis.vertical,
+                        onUpPress: () {
+                          _sendFfiKey('<'.codeUnitAt(0), '<');
+                        },
+                        onDownPress: () {
+                          _sendFfiKey('>'.codeUnitAt(0), '>');
+                        },
+                      ),
+                    ),
+                  );
+
+                  switch (placement) {
+                    case VerticalDirPadPlacement.sideRight:
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          dpadWidget,
+                          SizedBox(width: verticalPadGap),
+                          verticalDirWidget,
+                        ],
+                      );
+                    case VerticalDirPadPlacement.sideLeft:
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          verticalDirWidget,
+                          SizedBox(width: verticalPadGap),
+                          dpadWidget,
+                        ],
+                      );
+                    case VerticalDirPadPlacement.above:
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          verticalDirWidget,
+                          SizedBox(height: verticalPadGap),
+                          dpadWidget,
+                        ],
+                      );
+                    case VerticalDirPadPlacement.below:
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          dpadWidget,
+                          SizedBox(height: verticalPadGap),
+                          verticalDirWidget,
+                        ],
+                      );
+                  }
+                },
               ),
             ),
           ),

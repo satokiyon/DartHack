@@ -339,3 +339,147 @@ class ArrowPainter extends CustomPainter {
   }
 }
 
+/// 方向入力プロンプト中のみ D-Pad の画面内側に並べて表示する上下方向（< / >）ボタン。
+/// D-Pad の上向き・下向きボタンと完全に同一の形状・色・フォント・サイズ比率を使用する。
+/// - `Axis.vertical`: 50×150（上: `<`・中段空白・下: `>`）
+/// - `Axis.horizontal`: 150×50（左: `<`・中央空白・右: `>`）
+class NetHackVerticalDirPad extends StatefulWidget {
+  final VoidCallback onUpPress;
+  final VoidCallback onDownPress;
+  final double opacity;
+  final Axis axis;
+
+  const NetHackVerticalDirPad({
+    super.key,
+    required this.onUpPress,
+    required this.onDownPress,
+    this.opacity = 1.0,
+    this.axis = Axis.vertical,
+  });
+
+  @override
+  State<NetHackVerticalDirPad> createState() => _NetHackVerticalDirPadState();
+}
+
+class _NetHackVerticalDirPadState extends State<NetHackVerticalDirPad> {
+  String? _pressedKey;
+
+  void _onTapDown(String key) {
+    setState(() => _pressedKey = key);
+  }
+
+  void _onTapUp(String key) {
+    if (key == '<') {
+      widget.onUpPress();
+    } else {
+      widget.onDownPress();
+    }
+    setState(() => _pressedKey = null);
+  }
+
+  void _onTapCancel() {
+    setState(() => _pressedKey = null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isHorizontal = widget.axis == Axis.horizontal;
+    final double padWidth = isHorizontal ? 150.0 : 50.0;
+    final double padHeight = isHorizontal ? 50.0 : 150.0;
+    const double cellSize = 50.0;
+
+    return SizedBox(
+      width: padWidth,
+      height: padHeight,
+      child: Stack(
+        children: [
+          // 見た目レイヤー（D-Pad の上向き・下向きボタンと同等のパディング・間隔）
+          Positioned.fill(
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              child: isHorizontal
+                  ? Row(
+                      children: [
+                        Expanded(child: _buildArrowVisual('<', 0.0)),
+                        const SizedBox(width: 2),
+                        const Expanded(child: SizedBox.shrink()),
+                        const SizedBox(width: 2),
+                        Expanded(child: _buildArrowVisual('>', math.pi)),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        Expanded(child: _buildArrowVisual('<', 0.0)),
+                        const SizedBox(height: 2),
+                        const Expanded(child: SizedBox.shrink()),
+                        const SizedBox(height: 2),
+                        Expanded(child: _buildArrowVisual('>', math.pi)),
+                      ],
+                    ),
+            ),
+          ),
+          // タッチ判定レイヤー（'<', '>' のみ。中央/中段は空白でタッチ無効）
+          Positioned(
+            left: 0,
+            top: 0,
+            width: cellSize,
+            height: cellSize,
+            child: GestureDetector(
+              key: const ValueKey<String>('vertical_dir_pad_up'),
+              behavior: HitTestBehavior.opaque,
+              onTapDown: (_) => _onTapDown('<'),
+              onTapUp: (_) => _onTapUp('<'),
+              onTapCancel: _onTapCancel,
+            ),
+          ),
+          Positioned(
+            left: isHorizontal ? cellSize * 2 : 0,
+            top: isHorizontal ? 0 : cellSize * 2,
+            width: cellSize,
+            height: cellSize,
+            child: GestureDetector(
+              key: const ValueKey<String>('vertical_dir_pad_down'),
+              behavior: HitTestBehavior.opaque,
+              onTapDown: (_) => _onTapDown('>'),
+              onTapUp: (_) => _onTapUp('>'),
+              onTapCancel: _onTapCancel,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildArrowVisual(String label, double angle) {
+    final isPressed = _pressedKey == label;
+    final baseColor = isPressed
+        ? const Color(0xFF4E4E4E)
+        : const Color(0xFF1E1E1E);
+    return ClipPath(
+      clipper: ArrowClipper(angle),
+      child: CustomPaint(
+        painter: ArrowPainter(
+          angle: angle,
+          borderColor: const Color(0xFF3E3E3E).withValues(alpha: widget.opacity),
+          borderWidth: 3.0,
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            color: baseColor.withValues(alpha: widget.opacity),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white70,
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+

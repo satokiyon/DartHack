@@ -700,6 +700,59 @@ void main() {
       );
     });
 
+    testWidgets('垂直配置（left）でも説明モードのインライン説明バーが表示されボタンと重ならないこと',
+        (tester) async {
+      await AppPrefs.setMockInitialValues({});
+      final pressedKeys = <String>[];
+
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: SizedBox(
+              width: 130,
+              height: 500,
+              child: NetHackCmdPanel(
+                key: const ValueKey<String>('vertical_inspect_test'),
+                position: 'left',
+                isVertical: true,
+                onKeyPress: (k) => pressedKeys.add(k),
+                onRawKeyCode: (_) {},
+                onShortcut: (_) {},
+                onToggleMode: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey<String>('cmd_panel_inspect_toggle')));
+      await tester.pumpAndSettle();
+
+      final searchBtn = find.text('20探索');
+      await tester.tap(searchBtn);
+      await tester.pumpAndSettle();
+
+      expect(pressedKeys, isEmpty);
+      final barFinder = find.byKey(const ValueKey<String>('cmd_panel_inspect_bar'));
+      expect(barFinder, findsOneWidget);
+
+      final barRect = tester.getRect(barFinder);
+      final btnRect = tester.getRect(searchBtn);
+      expect(
+        barRect.bottom,
+        lessThanOrEqualTo(btnRect.top),
+        reason: '縦向き配置では説明バーがボタン領域より上に表示され重ならないこと',
+      );
+
+      await tester.tap(find.byKey(const ValueKey<String>('cmd_panel_inspect_close')));
+      await tester.pumpAndSettle();
+      expect(barFinder, findsNothing);
+    });
+
     testWidgets('コマンドパネル長押し時の編集タイトルが表示形式（label / cmd）とカスタムラベルに連動すること',
         (tester) async {
       // 1. 日本語 + button_display_mode == 'label'（デフォルト）

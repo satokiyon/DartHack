@@ -37,7 +37,7 @@ OPTIONS=autounlock:apply-key+kick+force, color, extmenu, force_invmenu, menucolo
 
 #OPTIONS=packorder:")[%?+/=!(*0_`
 OPTIONS=scores:10 top/2 around/own
-OPTIONS=!cmdassist
+OPTIONS=cmdassist
 #OPTIONS=nolegacy,noverbose
 
 OPTIONS=autopickup
