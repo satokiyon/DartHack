@@ -4,6 +4,7 @@ import 'package:darthack/l10n/app_localizations.dart';
 import 'package:darthack/nethack_cmd_panel.dart';
 import 'package:darthack/nethack_shortcut_pad.dart';
 import 'package:darthack/utils/app_prefs.dart';
+import 'package:darthack/widgets/shortcut_edit_dialog.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -697,6 +698,246 @@ void main() {
         greaterThanOrEqualTo(btnRectTop.bottom),
         reason: 'top配置では説明バーがボタン行より下に表示され重ならないこと',
       );
+    });
+
+    testWidgets('コマンドパネル長押し時の編集タイトルが表示形式（label / cmd）とカスタムラベルに連動すること',
+        (tester) async {
+      // 1. 日本語 + button_display_mode == 'label'（デフォルト）
+      await AppPrefs.setMockInitialValues({
+        'button_display_mode': 'label',
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: NetHackCmdPanel(
+              onKeyPress: (_) {},
+              onRawKeyCode: (_) {},
+              onShortcut: (_) {},
+              onToggleMode: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('20探索'));
+      await tester.pumpAndSettle();
+      expect(find.text('ボタン編集: 20探索'), findsOneWidget);
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+
+      // 2. 英語 + button_display_mode == 'label'
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: Scaffold(
+            body: NetHackCmdPanel(
+              key: const ValueKey<String>('en_label_panel'),
+              onKeyPress: (_) {},
+              onRawKeyCode: (_) {},
+              onShortcut: (_) {},
+              onToggleMode: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.longPress(find.text('20Srch'));
+      await tester.pumpAndSettle();
+      expect(find.text('Edit Button: 20Srch'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      // 3. 日本語 + button_display_mode == 'cmd'（コマンドキー表示）
+      await AppPrefs.setMockInitialValues({
+        'button_display_mode': 'cmd',
+        'panel_count': 1,
+        'pCmdString_0': '20s i|マイ持ち物',
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: NetHackCmdPanel(
+              key: const ValueKey<String>('ja_cmd_panel'),
+              onKeyPress: (_) {},
+              onRawKeyCode: (_) {},
+              onShortcut: (_) {},
+              onToggleMode: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // カスタムラベルなし -> コマンドキー表示
+      await tester.longPress(find.text('20s'));
+      await tester.pumpAndSettle();
+      expect(find.text('ボタン編集: 20s'), findsOneWidget);
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+
+      // カスタムラベルあり -> カスタムラベル表示
+      await tester.longPress(find.text('マイ持ち物'));
+      await tester.pumpAndSettle();
+      expect(find.text('ボタン編集: マイ持ち物'), findsOneWidget);
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('コマンドパネルのコマンド変更・追加ダイアログで Ctrl / Meta チップがカーソル位置に入力されること',
+        (tester) async {
+      await AppPrefs.setMockInitialValues({
+        'button_display_mode': 'label',
+        'panel_count': 1,
+        'pCmdString_0': 'p',
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: NetHackCmdPanel(
+              onKeyPress: (_) {},
+              onRawKeyCode: (_) {},
+              onShortcut: (_) {},
+              onToggleMode: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // 1. コマンドを変更ダイアログ
+      await tester.longPress(find.text('支払う'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('コマンドを変更'));
+      await tester.pumpAndSettle();
+
+      final editFieldFinder = find.byType(TextField);
+      expect(editFieldFinder, findsOneWidget);
+      final editField = tester.widget<TextField>(editFieldFinder);
+
+      // 初期コマンド 'p' のリアルタイム説明カードが表示されていること
+      expect(find.byKey(const ValueKey<String>('cmd_edit_description_card')), findsOneWidget);
+      expect(find.text('コマンド: p（支払う）'), findsOneWidget);
+
+      // 先頭にカーソルを移動して Meta チップをタップ -> 'M-p' に変わり、説明カードも即座に更新されること
+      editField.controller!.selection = const TextSelection.collapsed(offset: 0);
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta'));
+      await tester.pump();
+      expect(editField.controller!.text, 'M-p');
+      expect(editField.controller!.selection, const TextSelection.collapsed(offset: 2));
+      expect(find.text('コマンド: M-p（祈る）'), findsOneWidget);
+
+      // 全選択して Ctrl チップをタップ -> '^'
+      editField.controller!.selection = const TextSelection(baseOffset: 0, extentOffset: 3);
+      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl'));
+      await tester.pump();
+      expect(editField.controller!.text, '^');
+      expect(editField.controller!.selection, const TextSelection.collapsed(offset: 1));
+      expect(find.text('コマンド: ^（罠確認）'), findsOneWidget);
+
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+
+      // 2. 後にボタンを追加ダイアログ
+      await tester.longPress(find.text('支払う'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('後にボタンを追加'));
+      await tester.pumpAndSettle();
+
+      // 初期状態（空欄）では説明カードは非表示
+      expect(find.byKey(const ValueKey<String>('cmd_add_description_card')), findsNothing);
+      // 重複していた OutlinedButton「[kbd] / [pad] (キーボード切替) を追加」は削除され、ActionChip のみ存在すること
+      expect(find.text('[kbd] / [pad] (キーボード切替) を追加'), findsNothing);
+      expect(find.widgetWithText(ActionChip, '[kbd] / [pad]'), findsOneWidget);
+
+      final addField = tester.widget<TextField>(find.byType(TextField));
+      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl'));
+      await tester.pump();
+      expect(addField.controller!.text, '^');
+      expect(find.byKey(const ValueKey<String>('cmd_add_description_card')), findsOneWidget);
+      expect(find.text('コマンド: ^（罠確認）'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta'));
+      await tester.pump();
+      expect(addField.controller!.text, '^M-');
+
+      // 直接入力で 'M-p' に変更すると即座に説明カードが更新されること
+      await tester.enterText(find.byType(TextField), 'M-p');
+      await tester.pump();
+      expect(find.text('コマンド: M-p（祈る）'), findsOneWidget);
+
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('ショートカットボタン編集ダイアログで Ctrl / Meta チップがカーソル位置に入力されること',
+        (tester) async {
+      await AppPrefs.setMockInitialValues({
+        'button_display_mode': 'label',
+        'shortcut_btn_0': 'p',
+      });
+
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ja'),
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  showShortcutEditDialog(
+                    context: context,
+                    index: 0,
+                    extCmdList: const [],
+                    onSaved: () {},
+                  );
+                },
+                child: const Text('開く'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('開く'));
+      await tester.pumpAndSettle();
+
+      final cmdField = tester.widget<TextField>(find.byType(TextField).first);
+      expect(cmdField.controller!.text, 'p');
+      expect(find.byKey(const ValueKey<String>('shortcut_description_card')), findsOneWidget);
+      expect(find.text('コマンド: p（支払う）'), findsOneWidget);
+
+      // 先頭にカーソルを移動して Meta チップをタップ -> 'M-p'
+      cmdField.controller!.selection = const TextSelection.collapsed(offset: 0);
+      await tester.tap(find.widgetWithText(ActionChip, 'Meta'));
+      await tester.pump();
+      expect(cmdField.controller!.text, 'M-p');
+      expect(cmdField.controller!.selection, const TextSelection.collapsed(offset: 2));
+      expect(find.text('コマンド: M-p（祈る）'), findsOneWidget);
+
+      // 全選択して Ctrl チップをタップ -> '^'
+      cmdField.controller!.selection = const TextSelection(baseOffset: 0, extentOffset: 3);
+      await tester.tap(find.widgetWithText(ActionChip, 'Ctrl'));
+      await tester.pump();
+      expect(cmdField.controller!.text, '^');
+      expect(cmdField.controller!.selection, const TextSelection.collapsed(offset: 1));
+
+      await tester.tap(find.text('キャンセル'));
+      await tester.pumpAndSettle();
     });
   });
 }

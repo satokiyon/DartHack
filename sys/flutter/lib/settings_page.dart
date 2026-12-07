@@ -16,6 +16,7 @@ import 'utils/defaults_helper.dart';
 import 'utils/map_camera.dart';
 import 'utils/responsive_window_layout.dart';
 import 'utils/scale_clamp.dart';
+import 'utils/text_insert_helper.dart';
 import 'widgets/shortcut_edit_dialog.dart';
 import 'l10n/app_localizations.dart';
 import 'services/sound_manager.dart';
@@ -4802,6 +4803,22 @@ class _SettingsPageState extends State<SettingsPage> {
                 ActionChip(
                   label: const Text('Esc'),
                   onPressed: () => _appendCmdToController(cmdsController, r'\e'),
+                ),
+                ActionChip(
+                  label: const Text('Ctrl'),
+                  onPressed: () => insertTextAtCursor(
+                    cmdsController,
+                    '^',
+                    prependSpaceIfNeeded: true,
+                  ),
+                ),
+                ActionChip(
+                  label: const Text('Meta'),
+                  onPressed: () => insertTextAtCursor(
+                    cmdsController,
+                    'M-',
+                    prependSpaceIfNeeded: true,
+                  ),
                 ),
                 ActionChip(
                   label: const Text('[kbd] / [pad]'),

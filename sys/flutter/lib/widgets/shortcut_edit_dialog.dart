@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../utils/app_prefs.dart';
-import '../utils/command_label_helper.dart';
+import '../utils/text_insert_helper.dart';
+import 'command_description_card.dart';
 import '../l10n/app_localizations.dart';
 import '../models/ext_cmd_entry.dart';
 import '../nethack_cmd_panel.dart';
@@ -64,57 +65,11 @@ void showShortcutEditDialog({
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            ValueListenableBuilder<TextEditingValue>(
-              valueListenable: controller,
-              builder: (context, value, _) {
-                final langCode = isJp ? 'ja' : 'en';
-                final rawCmd = value.text.trim();
-                final desc = CommandLabelHelper.lookupDescription(
-                  rawCmd,
-                  langCode: langCode,
-                  extCmdList: extCommands,
-                );
-                final dictLabel = CommandLabelHelper.lookupLabel(
-                  rawCmd,
-                  langCode: langCode,
-                );
-                if (rawCmd.isEmpty && desc == null) {
-                  return const SizedBox.shrink();
-                }
-                return Container(
-                  key: const ValueKey<String>('shortcut_description_card'),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                  margin: const EdgeInsets.only(bottom: 10),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF103A35).withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: Colors.tealAccent.withValues(alpha: 0.4),
-                      width: 0.8,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        dictLabel != null && dictLabel != rawCmd
-                            ? (isJp ? 'コマンド: $rawCmd（$dictLabel）' : 'Command: $rawCmd ($dictLabel)')
-                            : (isJp ? 'コマンド: $rawCmd' : 'Command: $rawCmd'),
-                        style: const TextStyle(
-                          color: Color(0xFFA7FFEB),
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-                      Text(
-                        desc ?? (isJp ? '説明なし' : 'No description available'),
-                        style: const TextStyle(color: Colors.white, fontSize: 12.5, height: 1.3),
-                      ),
-                    ],
-                  ),
-                );
-              },
+            LiveCommandDescriptionCard(
+              cardKey: const ValueKey<String>('shortcut_description_card'),
+              controller: controller,
+              isJp: isJp,
+              extCmdList: extCommands,
             ),
             TextField(
               controller: controller,
@@ -127,6 +82,7 @@ void showShortcutEditDialog({
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
+              runSpacing: 4,
               children: [
                 ActionChip(
                   label: const Text('Enter'),
@@ -139,6 +95,14 @@ void showShortcutEditDialog({
                 ActionChip(
                   label: const Text('Esc'),
                   onPressed: () => controller.text = r'\e',
+                ),
+                ActionChip(
+                  label: const Text('Ctrl'),
+                  onPressed: () => insertTextAtCursor(controller, '^'),
+                ),
+                ActionChip(
+                  label: const Text('Meta'),
+                  onPressed: () => insertTextAtCursor(controller, 'M-'),
                 ),
               ],
             ),

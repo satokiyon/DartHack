@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'utils/app_prefs.dart';
 import 'utils/command_label_helper.dart';
+import 'utils/text_insert_helper.dart';
+import 'widgets/command_description_card.dart';
 import 'l10n/app_localizations.dart';
 
 class CmdItem {
@@ -1146,6 +1148,13 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
     final l10n = AppLocalizations.of(context);
     final langCode = Localizations.localeOf(context).languageCode;
     final isJp = langCode == 'ja';
+    final isKbdToggle = _isKbdToggleCmd(item.command);
+    final titleLabel = isKbdToggle
+        ? (widget.isKeyboardMode ? '[pad]' : '[kbd]')
+        : item.getEffectiveLabel(
+            showLabel: _buttonDisplayMode == 'label',
+            langCode: langCode,
+          );
     final effectiveLabel = item.getEffectiveLabel(showLabel: true, langCode: langCode);
     final cmdDesc = CommandLabelHelper.lookupDescription(
       item.command,
@@ -1155,7 +1164,7 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(isJp ? "ボタン編集: ${item.displayLabel}" : "Edit Button: ${item.displayLabel}"),
+        title: Text(isJp ? "ボタン編集: $titleLabel" : "Edit Button: $titleLabel"),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1274,6 +1283,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              LiveCommandDescriptionCard(
+                cardKey: const ValueKey<String>('cmd_edit_description_card'),
+                controller: controller,
+                isJp: isJp,
+                extCmdList: _effectiveExtCmds,
+              ),
               TextField(
                 controller: controller,
                 decoration: InputDecoration(
@@ -1298,6 +1313,14 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                   ActionChip(
                     label: const Text('Esc'),
                     onPressed: () => controller.text = r'\e',
+                  ),
+                  ActionChip(
+                    label: const Text('Ctrl'),
+                    onPressed: () => insertTextAtCursor(controller, '^'),
+                  ),
+                  ActionChip(
+                    label: const Text('Meta'),
+                    onPressed: () => insertTextAtCursor(controller, 'M-'),
                   ),
                   ActionChip(
                     label: const Text('[kbd] / [pad]'),
@@ -1402,6 +1425,12 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              LiveCommandDescriptionCard(
+                cardKey: const ValueKey<String>('cmd_add_description_card'),
+                controller: controller,
+                isJp: isJp,
+                extCmdList: _effectiveExtCmds,
+              ),
               TextField(
                 controller: controller,
                 decoration: InputDecoration(
@@ -1428,6 +1457,14 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                     onPressed: () => controller.text = r'\e',
                   ),
                   ActionChip(
+                    label: const Text('Ctrl'),
+                    onPressed: () => insertTextAtCursor(controller, '^'),
+                  ),
+                  ActionChip(
+                    label: const Text('Meta'),
+                    onPressed: () => insertTextAtCursor(controller, 'M-'),
+                  ),
+                  ActionChip(
                     label: const Text('[kbd] / [pad]'),
                     onPressed: () => controller.text = '[kbd]',
                   ),
@@ -1441,14 +1478,6 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                   _selectExtCmdDialog((selectedCmd) {
                     controller.text = selectedCmd;
                   });
-                },
-              ),
-              const SizedBox(height: 4),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.keyboard),
-                label: Text(isJp ? "[kbd] / [pad] (キーボード切替) を追加" : "Add [kbd] / [pad] (Toggle Keyboard)"),
-                onPressed: () {
-                  controller.text = '[kbd]';
                 },
               ),
             ],
