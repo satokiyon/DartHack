@@ -13,39 +13,19 @@ enum VerticalDirPadPlacement {
   below,
 }
 
-/// 方向入力プロンプトの判定・解除・`<` / `>` パッド配置計算を担う純関数ユーティリティ。
+/// 方向入力プロンプトの状態判定および `<` / `>` パッド配置計算を担う純関数ユーティリティ。
 class DirectionPromptHelper {
   const DirectionPromptHelper._();
 
-  static const Set<int> _directionClearKeyCodes = {
-    27, // Esc
-    60, // '<'
-    62, // '>'
-    46, // '.'
-    // vi 8方向キー (y, u, h, j, k, l, b, n)
-    121, 117, 104, 106, 107, 108, 98, 110,
-    // テンキー 8方向 + 中央 (1..9)
-    49, 50, 51, 52, 53, 54, 55, 56, 57,
-  };
+  /// C コア `enum InputState` (`include/hack.h`) に対応する定数
+  static const int inputStateOther = 0;
+  static const int inputStateCommand = 1;
+  static const int inputStateGetpos = 2;
+  static const int inputStateGetdir = 3;
 
-  /// C コアのメッセージ行が「方向入力プロンプト」または
-  /// `cmdassist` による無効方向ガイド文言であるかを判定する。
-  static bool isDirectionPromptText(String text) {
-    final lower = text.toLowerCase();
-    return lower.contains('what direction') ||
-        lower.contains('which direction') ||
-        lower.contains('valid direction keys') ||
-        lower.contains('strange direction') ||
-        text.contains('どの方向') ||
-        text.contains('どちらの方向') ||
-        text.contains('無効な方向キー') ||
-        text.contains('有効な方向キー');
-  }
-
-  /// 方向入力プロンプト中に送信されたキーコードにより、
-  /// プロンプト状態（`_isDirectionPromptActive`）を解除すべきかを判定する。
-  static bool shouldClearDirectionPromptOnKey(int keyCode) {
-    return _directionClearKeyCodes.contains(keyCode);
+  /// C コアの `program_state.input_state` が方向入力待ち (`getdirInp`) であるかを判定する。
+  static bool isDirectionInputState(int inputState) {
+    return inputState == inputStateGetdir;
   }
 
   /// 画面幅・D-Pad配置・ショートカット配置・拡大率から、

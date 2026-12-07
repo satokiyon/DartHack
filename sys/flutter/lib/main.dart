@@ -323,7 +323,6 @@ class _MyHomePageState extends State<MyHomePage>
   TitleScreenFocusTarget _titleFocus = TitleScreenFocusTarget.none;
   bool _isMainGameStarted = false;
   int? _mapWinId;
-  int? _messageWinId;
 
   // メッセージ領域設定
   int _msgLineCount = 5;         // 表示行数 (1〜15)
@@ -348,7 +347,14 @@ class _MyHomePageState extends State<MyHomePage>
     DPadMoveMode.normal,
     DPadMoveMode.fCmd,
   ];
-  bool _isDirectionPromptActive = false;
+  bool get _isDirectionPromptActive =>
+      DirectionPromptHelper.isDirectionInputState(_currentInputState) &&
+      !_isYnVisible &&
+      !_isAnyKeyVisible &&
+      !_isGetLineVisible &&
+      !_isAskNameVisible &&
+      !_screen.isMenuWindowVisible &&
+      !_screen.isTextWindowVisible;
   String _mapTapTravelMode = 'always';
   String _mouseRightClickAction = 'menu';
   String _mouseWheelAction = 'zoom';
@@ -3154,7 +3160,6 @@ class _MyHomePageState extends State<MyHomePage>
       _currentInputState = 0;
       _isMainGameStarted = false;
       _mapWinId = null;
-      _messageWinId = null;
       _isTopDrawerOpen = false;
       _isBottomDrawerOpen = false;
       _exitDialogShown = false;
@@ -3231,8 +3236,6 @@ class _MyHomePageState extends State<MyHomePage>
           _screen.createWindow(message['winId'], message['winType']);
           if (message['winType'] == 3) { // 3 == NHW_MAP
             _mapWinId = message['winId'];
-          } else if (message['winType'] == 1) { // 1 == NHW_MESSAGE
-            _messageWinId = message['winId'];
           }
         } else if (type == 'clearWindow') {
           final winId = message['winId'] as int;
@@ -3287,14 +3290,6 @@ class _MyHomePageState extends State<MyHomePage>
         } else if (type == 'putstr') {
           final text = (message['text'] as String?) ?? '';
           _screen.putString(message['winId'], message['attr'], text);
-          final winId = message['winId'] as int? ?? -1;
-          if (winId == _messageWinId || winId == 1) {
-            if (_isDirectionPromptText(text)) {
-              _isDirectionPromptActive = true;
-            } else if (text.trim().isNotEmpty) {
-              _isDirectionPromptActive = false;
-            }
-          }
           if (_isAnyKeyVisible && text.trim().isNotEmpty && !text.contains("Ask about") && !text.contains("説明を読める") && !text.contains("どのコマンド")) {
             setState(() {
               _anyKeyDescription = text;
@@ -3310,14 +3305,6 @@ class _MyHomePageState extends State<MyHomePage>
             message['tile'] ?? -1,
             text,
           );
-          final winId = message['winId'] as int? ?? -1;
-          if (winId == _messageWinId || winId == 1) {
-            if (_isDirectionPromptText(text)) {
-              _isDirectionPromptActive = true;
-            } else if (text.trim().isNotEmpty) {
-              _isDirectionPromptActive = false;
-            }
-          }
         } else if (type == 'printGlyph') {
           _screen.printGlyph(
             message['winId'],
@@ -3375,6 +3362,7 @@ class _MyHomePageState extends State<MyHomePage>
               _workerSendPort?.send({'type': 'yn_result', 'result': pending});
             }
             setState(() {
+              _currentInputState = 0;
               _ynQuestion = question;
               _ynChoices = choices;
               _ynDefault = def;
@@ -3383,6 +3371,7 @@ class _MyHomePageState extends State<MyHomePage>
             });
           } else {
             setState(() {
+              _currentInputState = 0;
               _ynQuestion = question;
               _ynChoices = choices;
               _ynDefault = def;
@@ -3627,9 +3616,6 @@ class _MyHomePageState extends State<MyHomePage>
     );
   }
 
-  bool _isDirectionPromptText(String text) =>
-      DirectionPromptHelper.isDirectionPromptText(text);
-
   String _moveModeLabel(DPadMoveMode mode, {bool shortLabel = false}) {
     final isJp = (_selectedLanguage == 'ja');
     switch (mode) {
@@ -3811,9 +3797,6 @@ class _MyHomePageState extends State<MyHomePage>
   void _handleCenterTap() {
     if (_isDirectionPromptActive) {
       _sendFfiKey('.'.codeUnitAt(0), '.');
-      setState(() {
-        _isDirectionPromptActive = false;
-      });
     } else {
       _cycleDPadMoveMode();
     }
@@ -3912,7 +3895,6 @@ class _MyHomePageState extends State<MyHomePage>
     if (_isTextOrPromptInputActive()) {
       final baseKey = _viToNumPad(viKey);
       _sendFfiKey(baseKey.codeUnitAt(0), baseKey);
-      _isDirectionPromptActive = false;
       return;
     }
 
@@ -4034,10 +4016,6 @@ class _MyHomePageState extends State<MyHomePage>
     _snapAllAnimations(advanceTurn: true);
     setState(() {
       _waitingForInput = false;
-      if (_isDirectionPromptActive &&
-          DirectionPromptHelper.shouldClearDirectionPromptOnKey(code)) {
-        _isDirectionPromptActive = false;
-      }
     });
     _addLog("> Send Key: '$label' ($code)");
     _workerSendPort?.send({
@@ -4053,10 +4031,6 @@ class _MyHomePageState extends State<MyHomePage>
     _snapAllAnimations(advanceTurn: true);
     setState(() {
       _waitingForInput = false;
-      if (_isDirectionPromptActive &&
-          codes.any(DirectionPromptHelper.shouldClearDirectionPromptOnKey)) {
-        _isDirectionPromptActive = false;
-      }
     });
     _addLog("> Send Keys: '$label' ($codes)");
     _workerSendPort?.send({

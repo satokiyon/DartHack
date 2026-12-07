@@ -2476,7 +2476,8 @@ static boolean flutter_is_direction_prompt(const char* question) {
 static char flutter_yn_function(const char* question, const char* choices, char def) {
     debuglog("flutter_yn_function: %s (%s) def=%c", question, choices, def);
 
-    if (flutter_is_direction_prompt(question)) {
+    /* DartHack: 文字列推測に加え C コアの getdirInp 状態を直接判定 */
+    if (program_state.input_state == getdirInp || flutter_is_direction_prompt(question)) {
         char message[BUFSZ];
 
         if (choices && *choices && !strchr(question, '[')) {

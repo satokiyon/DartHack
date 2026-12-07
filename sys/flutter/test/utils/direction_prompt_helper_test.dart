@@ -2,35 +2,32 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:darthack/utils/direction_prompt_helper.dart';
 
 void main() {
-  group('DirectionPromptHelper.isDirectionPromptText', () {
-    test('日英の方向プロンプトおよび cmdassist 無効方向ガイドを正しく判定すること', () {
-      expect(DirectionPromptHelper.isDirectionPromptText('どの方向ですか?'), isTrue);
-      expect(DirectionPromptHelper.isDirectionPromptText('どちらの方向?'), isTrue);
-      expect(DirectionPromptHelper.isDirectionPromptText('無効な方向キーです!'), isTrue);
-      expect(DirectionPromptHelper.isDirectionPromptText('有効な方向キーは:'), isTrue);
-      expect(DirectionPromptHelper.isDirectionPromptText('In what direction?'), isTrue);
-      expect(DirectionPromptHelper.isDirectionPromptText('Which direction?'), isTrue);
-      expect(DirectionPromptHelper.isDirectionPromptText('What a strange direction!'), isTrue);
-      expect(DirectionPromptHelper.isDirectionPromptText('Valid direction keys are:'), isTrue);
-
-      // 通常メッセージは false
-      expect(DirectionPromptHelper.isDirectionPromptText('扉を閉めた.'), isFalse);
-      expect(DirectionPromptHelper.isDirectionPromptText('You close the door.'), isFalse);
-    });
-  });
-
-  group('DirectionPromptHelper.shouldClearDirectionPromptOnKey', () {
-    test('Esc・上下・自分・方向キーで true、無関係な文字で false を返すこと', () {
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey(27), isTrue); // Esc
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey('<'.codeUnitAt(0)), isTrue);
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey('>'.codeUnitAt(0)), isTrue);
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey('.'.codeUnitAt(0)), isTrue);
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey('h'.codeUnitAt(0)), isTrue);
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey('5'.codeUnitAt(0)), isTrue);
-
-      // 無関係な文字は false
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey('a'.codeUnitAt(0)), isFalse);
-      expect(DirectionPromptHelper.shouldClearDirectionPromptOnKey('?'.codeUnitAt(0)), isFalse);
+  group('DirectionPromptHelper.isDirectionInputState', () {
+    test('C コア input_state が getdirInp (3) のときのみ true を返すこと', () {
+      expect(
+        DirectionPromptHelper.isDirectionInputState(
+          DirectionPromptHelper.inputStateGetdir,
+        ),
+        isTrue,
+      );
+      expect(
+        DirectionPromptHelper.isDirectionInputState(
+          DirectionPromptHelper.inputStateOther,
+        ),
+        isFalse,
+      );
+      expect(
+        DirectionPromptHelper.isDirectionInputState(
+          DirectionPromptHelper.inputStateCommand,
+        ),
+        isFalse,
+      );
+      expect(
+        DirectionPromptHelper.isDirectionInputState(
+          DirectionPromptHelper.inputStateGetpos,
+        ),
+        isFalse,
+      );
     });
   });
 
