@@ -1180,6 +1180,11 @@ NH_EXPORT const char* GetExtCmdsFlutter(void) {
 
 // Dart 側からキー入力を受け取る関数
 NH_EXPORT void SendKeyToFlutter(int key) {
+    /* DartHack: ブロッキング表示中は正規応答キー以外を Space (32) に正規化 */
+    if (g_in_display_blocking && key != 32 && key != 27 && key != 10 && key != 13) {
+        debuglog("SendKeyToFlutter: converting key %d to Space (32) during display blocking", key);
+        key = 32;
+    }
     g_last_received_key = key;
     g_anim_turn_id = g_input_request_id;
     g_key_available = 1;
@@ -1682,10 +1687,18 @@ static void flutter_display_nhwindow(winid window, boolean blocking) {
         if (program_state.savefile_completed > 0 && window == WIN_MESSAGE) {
             debuglog("flutter_display_nhwindow: auto-bypassing nhgetch for save completed display");
             g_in_display_blocking = 0;
+            /* DartHack: バイパス時も WIN_MESSAGE のブロッキング終了を Dart 側へ同期 */
+            if (g_display_window_cb) {
+                g_display_window_cb((int)window, 0, g_is_plain_text_dialog);
+            }
             return;
         }
         flutter_nhgetch();
         g_in_display_blocking = 0;
+        /* DartHack: WIN_MESSAGE のブロッキング終了を Dart 側へ必ず同期し --MORE-- 残存を防ぐ */
+        if (window == WIN_MESSAGE && g_display_window_cb) {
+            g_display_window_cb((int)window, 0, g_is_plain_text_dialog);
+        }
     }
 }
 
@@ -2199,6 +2212,18 @@ static int flutter_nhgetch(void) {
     }
 
     if (g_poscmd_count > 0) {
+        if (g_in_display_blocking) {
+            /* DartHack: ブロッキング表示中のマップタップは解除のみに消費しキューを全クリア */
+            g_poscmd_head = 0;
+            g_poscmd_tail = 0;
+            g_poscmd_count = 0;
+            g_pending_poscmd = 0;
+            g_key_available = 1;
+            g_last_received_key = 32;
+            g_anim_turn_id = g_input_request_id;
+            debuglog("flutter_nhgetch: consumed PosCmd queue as Space (32) during display blocking");
+            return 32;
+        }
         PosCmdEntry cmd = g_poscmd_queue[g_poscmd_head];
         g_poscmd_head = (g_poscmd_head + 1) % FLUTTER_MAX_POSCMD;
         g_poscmd_count--;
@@ -2217,15 +2242,18 @@ static int flutter_nhgetch(void) {
     if (g_in_display_blocking) {
         if (g_key_count > 0) {
             int key = g_key_queue[g_key_head];
-            if (key != 32 && key != 27 && key != 10 && key != 13) {
-                g_key_head = (g_key_head + 1) % FLUTTER_MAX_KEYS;
-                g_key_count--;
-                g_key_available = 1;
-                g_last_received_key = 32;
-                g_anim_turn_id = g_input_request_id;
-                debuglog("flutter_nhgetch: converting key %d to Space (32) during display blocking", key);
-                return 32;
-            }
+            int resolved = (key == 32 || key == 27 || key == 10 || key == 13) ? key : 32;
+            /* DartHack: ブロッキング表示中の複数キーは残余を全クリアして誤爆を防ぐ */
+            g_key_head = 0;
+            g_key_tail = 0;
+            g_key_count = 0;
+            g_pending_extcmd_mode = 0;
+            g_key_available = 1;
+            g_last_received_key = resolved;
+            g_anim_turn_id = g_input_request_id;
+            debuglog("flutter_nhgetch: resolved queued key %d -> %d and cleared queue during display blocking",
+                     key, resolved);
+            return resolved;
         }
     }
 
@@ -2277,6 +2305,18 @@ static int flutter_nhgetch(void) {
             }
         }
         if (g_poscmd_count > 0) {
+            if (g_in_display_blocking) {
+                /* DartHack: ブロッキング表示中のマップタップは解除のみに消費しキューを全クリア */
+                g_poscmd_head = 0;
+                g_poscmd_tail = 0;
+                g_poscmd_count = 0;
+                g_pending_poscmd = 0;
+                g_key_available = 1;
+                g_last_received_key = 32;
+                g_anim_turn_id = g_input_request_id;
+                debuglog("flutter_nhgetch (wait loop): consumed PosCmd queue as Space (32) during display blocking");
+                return 32;
+            }
             PosCmdEntry cmd = g_poscmd_queue[g_poscmd_head];
             g_poscmd_head = (g_poscmd_head + 1) % FLUTTER_MAX_POSCMD;
             g_poscmd_count--;
@@ -2293,6 +2333,26 @@ static int flutter_nhgetch(void) {
         }
         if (g_key_count > 0) {
             int key = g_key_queue[g_key_head];
+            if (g_in_display_blocking) {
+                int resolved = (key == 32 || key == 27 || key == 10 || key == 13) ? key : 32;
+                /* DartHack: ブロッキング表示中の複数キーは残余を全クリアして誤爆を防ぐ */
+                g_key_head = 0;
+                g_key_tail = 0;
+                g_key_count = 0;
+                g_pending_extcmd_mode = 0;
+                g_key_available = 1;
+                g_last_received_key = resolved;
+                g_anim_turn_id = g_input_request_id;
+                if (resolved == 27) {
+                    g_poscmd_count = 0;
+                    g_poscmd_head = 0;
+                    g_poscmd_tail = 0;
+                    g_pending_poscmd = 0;
+                }
+                debuglog("flutter_nhgetch (wait loop): resolved queued key %d -> %d and cleared queue during display blocking",
+                         key, resolved);
+                return resolved;
+            }
             if (program_state.input_state != commandInp && (key == '#' || g_pending_extcmd_mode)) {
                 debuglog("flutter_nhgetch (wait loop): converting extcmd key '%c' to Space (32) during prompt (input_state=%d)",
                          key, program_state.input_state);
@@ -2303,15 +2363,6 @@ static int flutter_nhgetch(void) {
                 g_key_available = 1;
                 g_last_received_key = 32;
                 g_anim_turn_id = g_input_request_id;
-                return 32;
-            }
-            if (g_in_display_blocking && key != 32 && key != 27 && key != 10 && key != 13) {
-                g_key_head = (g_key_head + 1) % FLUTTER_MAX_KEYS;
-                g_key_count--;
-                g_key_available = 1;
-                g_last_received_key = 32;
-                g_anim_turn_id = g_input_request_id;
-                debuglog("flutter_nhgetch (wait loop): converting key %d to Space (32) during display blocking", key);
                 return 32;
             }
             g_key_head = (g_key_head + 1) % FLUTTER_MAX_KEYS;

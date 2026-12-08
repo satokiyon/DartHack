@@ -39,6 +39,7 @@ import 'widgets/new_level_rest_dialog.dart';
 import 'utils/rewarded_ad_manager.dart';
 import 'utils/yn_choice_parser.dart';
 import 'utils/map_tap_resolver.dart';
+import 'utils/more_prompt_helper.dart';
 
 import 'models/game_enums.dart';
 import 'models/ext_cmd_entry.dart';
@@ -4012,10 +4013,28 @@ class _MyHomePageState extends State<MyHomePage>
   void _sendFfiKey(int code, String label) {
     if (!_waitingForInput) return;
 
-    if (_screen.isMoreActive) {
-      if (code == 32 || code == 10 || code == 13 || code == 27) {
-        _screen.setMoreActive(false);
-      }
+    if (MorePromptHelper.shouldDismissMoreOnSingleKey(
+      isMoreActive: _screen.isMoreActive,
+      isMenuWindowVisible: _screen.isMenuWindowVisible,
+      isTextWindowVisible: _screen.isTextWindowVisible,
+    )) {
+      final resolvedCode = MorePromptHelper.resolveSingleKeyForMore(
+        code: code,
+        isMoreActive: _screen.isMoreActive,
+        isMenuWindowVisible: _screen.isMenuWindowVisible,
+        isTextWindowVisible: _screen.isTextWindowVisible,
+      );
+      _screen.setMoreActive(false);
+      _snapAllAnimations(advanceTurn: true);
+      setState(() {
+        _waitingForInput = false;
+      });
+      _addLog("> Send Key (MORE Dismiss): '$label' ($code -> $resolvedCode)");
+      _workerSendPort?.send({
+        'type': 'key',
+        'key': resolvedCode,
+      });
+      return;
     }
 
     // メニュー表示中は、メニューショートカットキー判定を行う
@@ -4101,6 +4120,10 @@ class _MyHomePageState extends State<MyHomePage>
   void _sendFfiKeys(List<int> codes, String label) {
     if (!_waitingForInput) return;
     if (_screen.isMenuWindowVisible) return;
+    if (_screen.isMoreActive) {
+      _sendFfiKey(MorePromptHelper.keySpace, 'Space(more)');
+      return;
+    }
 
     _snapAllAnimations(advanceTurn: true);
     setState(() {
@@ -4126,6 +4149,10 @@ class _MyHomePageState extends State<MyHomePage>
     if (_isYnVisible) return;
     if (_isGetLineVisible) return;
     if (_isAskNameVisible) return;
+    if (_screen.isMoreActive) {
+      _sendFfiKey(MorePromptHelper.keySpace, 'Space(more)');
+      return;
+    }
 
     if (command.startsWith('#') && _isDirectionPromptActive) {
       _addLog("> Ignored extcmd '$command' during direction prompt");
@@ -4153,6 +4180,10 @@ class _MyHomePageState extends State<MyHomePage>
     if (_isYnVisible) return;
     if (_isGetLineVisible) return;
     if (_isAskNameVisible) return;
+    if (_screen.isMoreActive) {
+      _sendFfiKey(MorePromptHelper.keySpace, 'Space(more)');
+      return;
+    }
 
     if (command.startsWith('#') && _isDirectionPromptActive) {
       _addLog("> Ignored extcmd shortcut '$command' during direction prompt");
@@ -4264,6 +4295,10 @@ class _MyHomePageState extends State<MyHomePage>
   // PosCmd(x, y, mod) を C コアへ送信する。
   void _handleMapTap(TapDownDetails details) {
     if (!_isMainGameStarted) return;
+    if (_screen.isMoreActive) {
+      _sendFfiKey(MorePromptHelper.keySpace, 'Space(more)');
+      return;
+    }
     final px = _screen.playerX;
     final py = _screen.playerY;
     if (px < 0 || py < 0) return;
@@ -4380,6 +4415,10 @@ class _MyHomePageState extends State<MyHomePage>
   // C コアの flutter_nh_poskey が PosCmd キューを消費し、click_to_cmd 経由で
   // #therecmdmenu (および主人公タイル時は #herecmdmenu) を起動する。
   void sendPosCmd(int x, int y, int mod) {
+    if (_screen.isMoreActive) {
+      _sendFfiKey(MorePromptHelper.keySpace, 'Space(more)');
+      return;
+    }
     _snapAllAnimations(advanceTurn: true);
     _workerSendPort?.send({
       'type': 'pos_cmd',

@@ -263,6 +263,7 @@ class NetHackScreen extends ChangeNotifier {
     if (type == nhwMessage) {
       _messageHistory.clear();
       _topline = null;
+      _isMoreActive = false;
     }
     notifyListeners();
   }
@@ -274,6 +275,7 @@ class NetHackScreen extends ChangeNotifier {
     } else if (type == nhwMessage) {
       _messages.clear();
       _topline = null;
+      _isMoreActive = false;
     } else if (type == nhwStatus) {
       for (int i = 0; i < _statusLines.length; i++) {
         _statusLines[i] = "";
@@ -303,6 +305,9 @@ class NetHackScreen extends ChangeNotifier {
       _isMenuWindowVisible = false;
       _menuItems.clear();
       _menuPrompt = "";
+    }
+    if (type == nhwMessage) {
+      _isMoreActive = false;
     }
     notifyListeners();
   }
@@ -442,8 +447,8 @@ class NetHackScreen extends ChangeNotifier {
     _plainType = plainType > 0 ? plainType : (isPlain ? 1 : 0);
 
     if (type == nhwMessage || winId == 1 /* WIN_MESSAGE */) {
-      if (blocking) {
-        _isMoreActive = true;
+      if (_isMoreActive != blocking) {
+        _isMoreActive = blocking;
         notifyListeners();
       }
       return;
