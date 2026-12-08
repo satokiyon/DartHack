@@ -469,6 +469,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinchToZoom => 'Pinch to zoom in / out';
 
   @override
+  String get fullMapHint => 'Pinch to zoom • Long-press to jump camera';
+
+  @override
   String editShortcutTitle(Object name) {
     return 'Edit $name';
   }

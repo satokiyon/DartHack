@@ -467,6 +467,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinchToZoom => 'ピンチ操作でズームイン/ズームアウトが可能です';
 
   @override
+  String get fullMapHint => 'ピンチで拡大縮小・長押しでその地点へカメラ移動';
+
+  @override
   String editShortcutTitle(Object name) {
     return '$name を編集';
   }

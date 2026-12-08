@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:darthack/l10n/app_localizations.dart';
+import 'package:darthack/nethack_map_painter.dart';
 import 'package:darthack/nethack_screen.dart';
 import 'package:darthack/widgets/full_map_dialog.dart';
 import 'package:darthack/widgets/keyboard_help_dialog.dart';
@@ -438,6 +439,149 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.f1);
       await tester.pumpAndSettle();
       expect(find.byType(KeyboardHelpDialog), findsOneWidget);
+    });
+  });
+
+  group('FullMapDialog Viewport Frame, Player Marker & Long-Press Jump Tests', () {
+    testWidgets('現在表示エリア枠線と主人公マーカーが描画され、初回波紋が自動停止し、フッターに長押し案内が表示されること', (tester) async {
+      final screen = NetHackScreen();
+      screen.setPlayerPos(25, 10);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return ElevatedButton(
+                  onPressed: () {
+                    showFullMapDialog(
+                      context: context,
+                      screen: screen,
+                      useTiles: false,
+                      tileImage: null,
+                      tileWidth: 16,
+                      tileHeight: 16,
+                      visibleMapCellsRect: const Rect.fromLTRB(10, 4, 40, 16),
+                    );
+                  },
+                  child: const Text('Open'),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Open'));
+      // 初回ピン波紋（800ms）が自動停止して pumpAndSettle がタイムアウトせず完了すること
+      await tester.pumpAndSettle();
+
+      // FullMapOverlayPainter が配置され、渡した visibleMapCellsRect を保持していること
+      final overlayFinder = find.byWidgetPredicate(
+        (widget) => widget is CustomPaint && widget.painter is FullMapOverlayPainter,
+      );
+      expect(overlayFinder, findsOneWidget);
+      final overlayPainter =
+          tester.widget<CustomPaint>(overlayFinder).painter as FullMapOverlayPainter;
+      expect(overlayPainter.visibleMapCellsRect, const Rect.fromLTRB(10, 4, 40, 16));
+      expect(overlayPainter.introPulseAnimation.value, equals(1.0));
+
+      // フッターに長押しカメラ移動の案内文言が表示されていること
+      expect(find.textContaining('長押し'), findsOneWidget);
+    });
+
+    testWidgets('マップ領域の中央を長押しすると該当セル座標（約40, 10.5）を返してダイアログが閉じること', (tester) async {
+      final screen = NetHackScreen();
+      screen.setPlayerPos(10, 5);
+      Offset? jumpedCell;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return ElevatedButton(
+                  onPressed: () async {
+                    jumpedCell = await showFullMapDialog(
+                      context: context,
+                      screen: screen,
+                      useTiles: false,
+                      tileImage: null,
+                      tileWidth: 16,
+                      tileHeight: 16,
+                      visibleMapCellsRect: const Rect.fromLTRB(0, 0, 20, 10),
+                    );
+                  },
+                  child: const Text('Open'),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsOneWidget);
+
+      // マップ本体（NetHackMapPainter の中央）を長押し
+      final mapPaintFinder = find.byWidgetPredicate(
+        (widget) => widget is CustomPaint && widget.painter is NetHackMapPainter,
+      );
+      await tester.longPress(mapPaintFinder);
+      await tester.pumpAndSettle();
+
+      // ダイアログが閉じ、中央付近のセル座標が返っていること
+      expect(find.byType(Dialog), findsNothing);
+      expect(jumpedCell, isNotNull);
+      expect(jumpedCell!.dx, closeTo(40.0, 2.0));
+      expect(jumpedCell!.dy, closeTo(10.5, 1.5));
+    });
+
+    testWidgets('閉じるボタンで閉じた場合は null が返ること', (tester) async {
+      final screen = NetHackScreen();
+      Offset? result = const Offset(1, 1);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ja'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return ElevatedButton(
+                  onPressed: () async {
+                    result = await showFullMapDialog(
+                      context: context,
+                      screen: screen,
+                      useTiles: false,
+                      tileImage: null,
+                      tileWidth: 16,
+                      tileHeight: 16,
+                    );
+                  },
+                  child: const Text('Open'),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.close));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Dialog), findsNothing);
+      expect(result, isNull);
     });
   });
 }

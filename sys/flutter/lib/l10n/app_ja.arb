@@ -162,6 +162,7 @@
   "noMsgHistory": "メッセージ履歴はありません",
   "fullLevelMap": "階層の全体地図",
   "pinchToZoom": "ピンチ操作でズームイン/ズームアウトが可能です",
+  "fullMapHint": "ピンチで拡大縮小・長押しでその地点へカメラ移動",
   "editShortcutTitle": "{name} を編集",
   "shortcutHint": "例: i, d, #terrain, #herecmdmenu 等",
   "shortcutHelper": "#で始まるものは拡張コマンドとして入力送信されます",

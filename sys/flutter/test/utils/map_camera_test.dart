@@ -356,5 +356,172 @@ void main() {
       expect(MapCamera.defaultScrollAmount(isWindows: false), 3);
     });
   });
+
+  group('MapCamera computeVisibleMapCellsRect & computeJumpTranslation Tests', () {
+    const mapCols = 80;
+    const mapRows = 21;
+    const cellW = 32.0;
+    const cellH = 32.0;
+    const mapOffsetX = (4000.0 - mapCols * cellW) / 2.0; // 720.0
+    const mapOffsetY = (3000.0 - mapRows * cellH) / 2.0; // 1164.0
+
+    test('等倍でマップ左上が画面左上に一致しているとき、正確な可視セル矩形を算出する', () {
+      final matrix = MapCamera.buildTransform(
+        scale: 1.0,
+        tx: -mapOffsetX,
+        ty: -mapOffsetY,
+      );
+      final rect = MapCamera.computeVisibleMapCellsRect(
+        viewportSize: const Size(800, 320),
+        matrix: matrix,
+        mapOffsetX: mapOffsetX,
+        mapOffsetY: mapOffsetY,
+        cellWidth: cellW,
+        cellHeight: cellH,
+      );
+
+      expect(rect, isNotNull);
+      expect(rect!.left, closeTo(0.0, 0.001));
+      expect(rect.top, closeTo(0.0, 0.001));
+      expect(rect.right, closeTo(25.0, 0.001)); // 800 / 32
+      expect(rect.bottom, closeTo(10.0, 0.001)); // 320 / 32
+    });
+
+    test('ズームイン（2.0倍）時は表示セル幅・高さが半分になる', () {
+      final matrix = MapCamera.buildTransform(
+        scale: 2.0,
+        tx: -mapOffsetX * 2.0,
+        ty: -mapOffsetY * 2.0,
+      );
+      final rect = MapCamera.computeVisibleMapCellsRect(
+        viewportSize: const Size(800, 320),
+        matrix: matrix,
+        mapOffsetX: mapOffsetX,
+        mapOffsetY: mapOffsetY,
+        cellWidth: cellW,
+        cellHeight: cellH,
+      );
+
+      expect(rect, isNotNull);
+      expect(rect!.left, closeTo(0.0, 0.001));
+      expect(rect.top, closeTo(0.0, 0.001));
+      expect(rect.right, closeTo(12.5, 0.001));
+      expect(rect.bottom, closeTo(5.0, 0.001));
+    });
+
+    test('ズームアウトしてマップ全体が画面内に収まるとき、[0..80]×[0..21] にクランプされる', () {
+      final matrix = MapCamera.buildTransform(
+        scale: 0.25,
+        tx: 0.0,
+        ty: 0.0,
+      );
+      final rect = MapCamera.computeVisibleMapCellsRect(
+        viewportSize: const Size(1200, 900),
+        matrix: matrix,
+        mapOffsetX: mapOffsetX,
+        mapOffsetY: mapOffsetY,
+        cellWidth: cellW,
+        cellHeight: cellH,
+      );
+
+      expect(rect, isNotNull);
+      expect(rect!.left, closeTo(0.0, 0.001));
+      expect(rect.top, closeTo(0.0, 0.001));
+      expect(rect.right, closeTo(80.0, 0.001));
+      expect(rect.bottom, closeTo(21.0, 0.001));
+    });
+
+    test('マップが完全に画面外へパンされている場合や無効サイズでは null を返す', () {
+      final farMatrix = MapCamera.buildTransform(
+        scale: 1.0,
+        tx: 5000.0,
+        ty: 5000.0,
+      );
+      expect(
+        MapCamera.computeVisibleMapCellsRect(
+          viewportSize: const Size(800, 600),
+          matrix: farMatrix,
+          mapOffsetX: mapOffsetX,
+          mapOffsetY: mapOffsetY,
+          cellWidth: cellW,
+          cellHeight: cellH,
+        ),
+        isNull,
+      );
+
+      expect(
+        MapCamera.computeVisibleMapCellsRect(
+          viewportSize: Size.zero,
+          matrix: Matrix4.identity(),
+          mapOffsetX: mapOffsetX,
+          mapOffsetY: mapOffsetY,
+          cellWidth: cellW,
+          cellHeight: cellH,
+        ),
+        isNull,
+      );
+    });
+
+    test('非正方形セル（Geoduck 15x25 等）でも X/Y 独立に正確な可視セル範囲を算出する', () {
+      const gw = 15.0;
+      const gh = 25.0;
+      const gOffX = (4000.0 - mapCols * gw) / 2.0;
+      const gOffY = (3000.0 - mapRows * gh) / 2.0;
+      final matrix = MapCamera.buildTransform(
+        scale: 1.0,
+        tx: -(gOffX + 10.0 * gw),
+        ty: -(gOffY + 5.0 * gh),
+      );
+
+      final rect = MapCamera.computeVisibleMapCellsRect(
+        viewportSize: const Size(300, 250),
+        matrix: matrix,
+        mapOffsetX: gOffX,
+        mapOffsetY: gOffY,
+        cellWidth: gw,
+        cellHeight: gh,
+      );
+
+      expect(rect, isNotNull);
+      expect(rect!.left, closeTo(10.0, 0.001));
+      expect(rect.right, closeTo(30.0, 0.001)); // 10 + 300/15
+      expect(rect.top, closeTo(5.0, 0.001));
+      expect(rect.bottom, closeTo(15.0, 0.001)); // 5 + 250/25
+    });
+
+    test('computeJumpTranslation で移動後に computeVisibleMapCellsRect を再計算すると目標セルが中央に来る', () {
+      const viewport = Size(640, 320);
+      const scale = 1.5;
+      const targetCell = Offset(42.5, 11.25);
+
+      final t = MapCamera.computeJumpTranslation(
+        viewportSize: viewport,
+        scale: scale,
+        mapOffsetX: mapOffsetX,
+        mapOffsetY: mapOffsetY,
+        cellWidth: cellW,
+        cellHeight: cellH,
+        targetCell: targetCell,
+      );
+
+      final jumpedMatrix = MapCamera.buildTransform(
+        scale: scale,
+        tx: t.dx,
+        ty: t.dy,
+      );
+      final visible = MapCamera.computeVisibleMapCellsRect(
+        viewportSize: viewport,
+        matrix: jumpedMatrix,
+        mapOffsetX: mapOffsetX,
+        mapOffsetY: mapOffsetY,
+        cellWidth: cellW,
+        cellHeight: cellH,
+      );
+
+      expect(visible, isNotNull);
+      expect(visible!.center.dx, closeTo(targetCell.dx, 0.001));
+      expect(visible.center.dy, closeTo(targetCell.dy, 0.001));
+    });
+  });
 }
 

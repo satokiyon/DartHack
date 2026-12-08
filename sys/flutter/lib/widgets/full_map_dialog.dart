@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -8,7 +9,7 @@ import '../services/font_manager.dart';
 import '../utils/map_camera.dart';
 import 'keyboard_help_dialog.dart';
 
-Future<void> showFullMapDialog({
+Future<Offset?> showFullMapDialog({
   required BuildContext context,
   required NetHackScreen screen,
   required bool useTiles,
@@ -16,9 +17,10 @@ Future<void> showFullMapDialog({
   required int tileWidth,
   required int tileHeight,
   bool isTransparentTileset = false,
+  Rect? visibleMapCellsRect,
 }) {
   final l10n = AppLocalizations.of(context)!;
-  return showDialog(
+  return showDialog<Offset?>(
     context: context,
     barrierDismissible: true,
     builder: (context) {
@@ -37,6 +39,7 @@ Future<void> showFullMapDialog({
           tileWidth: tileWidth,
           tileHeight: tileHeight,
           isTransparentTileset: isTransparentTileset,
+          visibleMapCellsRect: visibleMapCellsRect,
           l10n: l10n,
         ),
       );
@@ -51,6 +54,7 @@ class _FullMapDialogContent extends StatefulWidget {
   final int tileWidth;
   final int tileHeight;
   final bool isTransparentTileset;
+  final Rect? visibleMapCellsRect;
   final AppLocalizations l10n;
 
   const _FullMapDialogContent({
@@ -60,6 +64,7 @@ class _FullMapDialogContent extends StatefulWidget {
     required this.tileWidth,
     required this.tileHeight,
     this.isTransparentTileset = false,
+    this.visibleMapCellsRect,
     required this.l10n,
   });
 
@@ -68,10 +73,11 @@ class _FullMapDialogContent extends StatefulWidget {
 }
 
 class _FullMapDialogContentState extends State<_FullMapDialogContent>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final GlobalKey _viewerKey = GlobalKey();
   late final TransformationController _transformationController;
   late final AnimationController _animationController;
+  late final AnimationController _introPulseController;
   late final FocusNode _focusNode;
   Animation<Matrix4>? _animation;
   TapDownDetails? _doubleTapDetails;
@@ -90,14 +96,30 @@ class _FullMapDialogContentState extends State<_FullMapDialogContent>
           _transformationController.value = _animation!.value;
         }
       });
+    // ダイアログ表示直後に主人公位置へ1回だけ収束するピン波紋（自動停止）
+    _introPulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    )..forward(from: 0.0);
   }
 
   @override
   void dispose() {
     _focusNode.dispose();
+    _introPulseController.dispose();
     _animationController.dispose();
     _transformationController.dispose();
     super.dispose();
+  }
+
+  void _onLongPressStart(LongPressStartDetails details, double cellW, double cellH) {
+    if (cellW <= 0.0 || cellH <= 0.0) return;
+    final cellX = (details.localPosition.dx / cellW)
+        .clamp(0.0, NetHackScreen.mapCols.toDouble());
+    final cellY = (details.localPosition.dy / cellH)
+        .clamp(0.0, NetHackScreen.mapRows.toDouble());
+    HapticFeedback.selectionClick();
+    Navigator.of(context).pop(Offset(cellX, cellY));
   }
 
   void _onDoubleTap() {
@@ -323,35 +345,70 @@ class _FullMapDialogContentState extends State<_FullMapDialogContent>
 
     final mapWidget = Padding(
       padding: const EdgeInsets.all(8.0),
-      child: GestureDetector(
-        onDoubleTapDown: (details) => _doubleTapDetails = details,
-        onDoubleTap: _onDoubleTap,
-        child: InteractiveViewer(
-          key: _viewerKey,
-          transformationController: _transformationController,
-          minScale: 0.8,
-          maxScale: 30.0,
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.contain,
-              child: SizedBox(
-                width: mapWidth,
-                height: mapHeight,
-                child: CustomPaint(
-                  painter: NetHackMapPainter(
-                    screen: widget.screen,
-                    tileImage: widget.tileImage,
-                    tileWidth: widget.tileWidth,
-                    tileHeight: widget.tileHeight,
-                    useTiles: widget.useTiles,
-                    isTransparentTileset: widget.isTransparentTileset,
-                    fontId: FontManager.instance.getSelectedFont(FontTarget.map).id,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final fitScale = MapCamera.fitScale(
+            viewportSize: Size(constraints.maxWidth, constraints.maxHeight),
+            mapWidth: mapWidth,
+            mapHeight: mapHeight,
+          );
+          return GestureDetector(
+            onDoubleTapDown: (details) => _doubleTapDetails = details,
+            onDoubleTap: _onDoubleTap,
+            child: InteractiveViewer(
+              key: _viewerKey,
+              transformationController: _transformationController,
+              minScale: 0.8,
+              maxScale: 30.0,
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.contain,
+                  child: SizedBox(
+                    width: mapWidth,
+                    height: mapHeight,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onLongPressStart: (details) =>
+                          _onLongPressStart(details, cellW, cellH),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          CustomPaint(
+                            painter: NetHackMapPainter(
+                              screen: widget.screen,
+                              tileImage: widget.tileImage,
+                              tileWidth: widget.tileWidth,
+                              tileHeight: widget.tileHeight,
+                              useTiles: widget.useTiles,
+                              isTransparentTileset: widget.isTransparentTileset,
+                              fontId: FontManager.instance
+                                  .getSelectedFont(FontTarget.map)
+                                  .id,
+                            ),
+                          ),
+                          IgnorePointer(
+                            child: CustomPaint(
+                              painter: FullMapOverlayPainter(
+                                screen: widget.screen,
+                                cellWidth: cellW,
+                                cellHeight: cellH,
+                                fitScale: fitScale,
+                                transformationController:
+                                    _transformationController,
+                                introPulseAnimation: _introPulseController,
+                                visibleMapCellsRect: widget.visibleMapCellsRect,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
 
@@ -405,9 +462,12 @@ class _FullMapDialogContentState extends State<_FullMapDialogContent>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                widget.l10n.pinchToZoom,
-                style: const TextStyle(color: Colors.white70, fontSize: 12),
+              Flexible(
+                child: Text(
+                  widget.l10n.fullMapHint,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                ),
               ),
             ],
           ),
@@ -429,5 +489,199 @@ class _FullMapDialogContentState extends State<_FullMapDialogContent>
       onKeyEvent: _onKeyEvent,
       child: dialogContent,
     );
+  }
+}
+
+/// 全体マップ上に「現在メイン画面に表示されている領域の枠線」と
+/// 「主人公（@）の強調マーカー」を描画する専用オーバーレイペインター。
+///
+/// どのステージ（通常迷宮・鉱山・ゲヘナ・城・精霊界等）や表示モード（タイル/ASCII）でも
+/// 背景色へ同化しないよう、黒ハロー＋高コントラスト色＋白ハイライトの多層構造で描画し、
+/// 実効表示倍率（fitScale × viewerScale）から画面ピクセル基準で線幅・半径を正規化する。
+class FullMapOverlayPainter extends CustomPainter {
+  final NetHackScreen screen;
+  final double cellWidth;
+  final double cellHeight;
+  final double fitScale;
+  final TransformationController transformationController;
+  final Animation<double> introPulseAnimation;
+  final Rect? visibleMapCellsRect;
+
+  FullMapOverlayPainter({
+    required this.screen,
+    required this.cellWidth,
+    required this.cellHeight,
+    required this.fitScale,
+    required this.transformationController,
+    required this.introPulseAnimation,
+    required this.visibleMapCellsRect,
+  }) : super(
+          repaint: Listenable.merge([
+            screen,
+            transformationController,
+            introPulseAnimation,
+          ]),
+        );
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final viewerScale = MapCamera.extractScale(transformationController.value);
+    final totalScale = (fitScale * viewerScale).clamp(0.02, 100.0);
+
+    // 画面上の論理ピクセル寸法をマップ座標系へ変換するヘルパー
+    double px(double screenPx) => screenPx / totalScale;
+
+    // 1. 現在表示エリアの枠線（黒ハロー＋白実線＋四隅L字コーナー強調）
+    final visibleRect = visibleMapCellsRect;
+    if (visibleRect != null && !visibleRect.isEmpty) {
+      _paintViewportFrame(canvas, visibleRect, px);
+    }
+
+    // 2. 主人公（@）位置の強調マーカー（黒ハロー＋アンバー単一円＋初回1回収束波紋）
+    _paintPlayerMarker(canvas, px);
+  }
+
+  void _paintViewportFrame(
+    Canvas canvas,
+    Rect cellsRect,
+    double Function(double) px,
+  ) {
+    final rect = Rect.fromLTRB(
+      cellsRect.left * cellWidth,
+      cellsRect.top * cellHeight,
+      cellsRect.right * cellWidth,
+      cellsRect.bottom * cellHeight,
+    );
+
+    // 太めの黒下地（ハロー）で暗背景・明背景どちらにも最大コントラストを確保
+    final haloPaint = Paint()
+      ..color = Colors.black.withValues(alpha: 0.90)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = px(4.6)
+      ..strokeJoin = StrokeJoin.miter;
+    canvas.drawRect(rect, haloPaint);
+
+    // 高輝度白実線
+    final framePaint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = px(2.0)
+      ..strokeJoin = StrokeJoin.miter;
+    canvas.drawRect(rect, framePaint);
+
+    // 四隅の L 字コーナー強調（ASCII の部屋壁 '-' / '|' と一目で区別する）
+    final maxArm = math.min(rect.width, rect.height) * 0.35;
+    final armLen = math.min(px(10.0), maxArm);
+    if (armLen > 0.0) {
+      final cornerPath = Path()
+        // 左上
+        ..moveTo(rect.left, rect.top + armLen)
+        ..lineTo(rect.left, rect.top)
+        ..lineTo(rect.left + armLen, rect.top)
+        // 右上
+        ..moveTo(rect.right - armLen, rect.top)
+        ..lineTo(rect.right, rect.top)
+        ..lineTo(rect.right, rect.top + armLen)
+        // 左下
+        ..moveTo(rect.left, rect.bottom - armLen)
+        ..lineTo(rect.left, rect.bottom)
+        ..lineTo(rect.left + armLen, rect.bottom)
+        // 右下
+        ..moveTo(rect.right - armLen, rect.bottom)
+        ..lineTo(rect.right, rect.bottom)
+        ..lineTo(rect.right, rect.bottom - armLen);
+
+      final cornerHaloPaint = Paint()
+        ..color = Colors.black.withValues(alpha: 0.92)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = px(6.6)
+        ..strokeCap = StrokeCap.square
+        ..strokeJoin = StrokeJoin.miter;
+      canvas.drawPath(cornerPath, cornerHaloPaint);
+
+      final cornerWhitePaint = Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = px(3.4)
+        ..strokeCap = StrokeCap.square
+        ..strokeJoin = StrokeJoin.miter;
+      canvas.drawPath(cornerPath, cornerWhitePaint);
+    }
+  }
+
+  void _paintPlayerMarker(Canvas canvas, double Function(double) px) {
+    final hasPlayer = screen.playerX >= 0 && screen.playerY >= 0;
+    final cellX = hasPlayer ? screen.playerX : screen.cursorX;
+    final cellY = hasPlayer ? screen.playerY : screen.cursorY;
+    if (cellX < 0 ||
+        cellX >= NetHackScreen.mapCols ||
+        cellY < 0 ||
+        cellY >= NetHackScreen.mapRows) {
+      return;
+    }
+
+    final center = Offset(
+      (cellX + 0.5) * cellWidth,
+      (cellY + 0.5) * cellHeight,
+    );
+
+    final cellUnit = math.max(cellWidth, cellHeight);
+    final ringRadius = math.max(px(6.5), cellUnit * 0.58);
+
+    // 1) ダイアログ表示直後の1回収束ピン波紋（完了後は描画しない）
+    final rawPulse = introPulseAnimation.value;
+    if (rawPulse > 0.0 && rawPulse < 1.0) {
+      final t = Curves.easeOutCubic.transform(rawPulse);
+      final pulseRadius = ui.lerpDouble(ringRadius * 2.6, ringRadius, t)!;
+      final pulseAlpha = rawPulse < 0.15
+          ? (rawPulse / 0.15)
+          : ((1.0 - rawPulse) / 0.85).clamp(0.0, 1.0);
+
+      canvas.drawCircle(
+        center,
+        pulseRadius,
+        Paint()
+          ..color = Colors.black.withValues(alpha: 0.75 * pulseAlpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = px(4.2),
+      );
+      canvas.drawCircle(
+        center,
+        pulseRadius,
+        Paint()
+          ..color = Colors.amberAccent.withValues(alpha: 0.95 * pulseAlpha)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = px(2.0),
+      );
+    }
+
+    // 2) シンプルな単一リング（黒ハロー＋アンバー）で地図の視認性を妨げずに現在地を示す
+    canvas.drawCircle(
+      center,
+      ringRadius,
+      Paint()
+        ..color = Colors.black.withValues(alpha: 0.92)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = px(4.2),
+    );
+    canvas.drawCircle(
+      center,
+      ringRadius,
+      Paint()
+        ..color = Colors.amberAccent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = px(2.0),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant FullMapOverlayPainter oldDelegate) {
+    return oldDelegate.screen != screen ||
+        oldDelegate.cellWidth != cellWidth ||
+        oldDelegate.cellHeight != cellHeight ||
+        oldDelegate.fitScale != fitScale ||
+        oldDelegate.transformationController != transformationController ||
+        oldDelegate.introPulseAnimation != introPulseAnimation ||
+        oldDelegate.visibleMapCellsRect != visibleMapCellsRect;
   }
 }

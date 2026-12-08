@@ -998,6 +998,12 @@ abstract class AppLocalizations {
   /// **'ピンチ操作でズームイン/ズームアウトが可能です'**
   String get pinchToZoom;
 
+  /// No description provided for @fullMapHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'ピンチで拡大縮小・長押しでその地点へカメラ移動'**
+  String get fullMapHint;
+
   /// No description provided for @editShortcutTitle.
   ///
   /// In ja, this message translates to:

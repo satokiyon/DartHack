@@ -181,5 +181,76 @@ class MapCamera {
       tx, ty, 0.0, 1.0,
     );
   }
+
+  /// メイン画面の `InteractiveViewer` 全体（0..viewportSize）に現在表示されている
+  /// マップ領域を、浮動小数セル座標系（0..mapCols, 0..mapRows）の矩形として算出する。
+  ///
+  /// マップ領域と一切重ならない場合や引数が無効な場合は `null` を返す。
+  static Rect? computeVisibleMapCellsRect({
+    required Size viewportSize,
+    required Matrix4 matrix,
+    required double mapOffsetX,
+    required double mapOffsetY,
+    required double cellWidth,
+    required double cellHeight,
+    int mapCols = 80,
+    int mapRows = 21,
+  }) {
+    if (viewportSize.width <= 0.0 ||
+        viewportSize.height <= 0.0 ||
+        cellWidth <= 0.0 ||
+        cellHeight <= 0.0 ||
+        mapCols <= 0 ||
+        mapRows <= 0) {
+      return null;
+    }
+
+    final scale = extractScale(matrix);
+    if (scale <= 0.0 || !scale.isFinite) {
+      return null;
+    }
+
+    final tx = matrix.storage[12];
+    final ty = matrix.storage[13];
+
+    // screen = (mapOffset + cell * cellSize) * scale + t
+    // => cell = ((screen - t) / scale - mapOffset) / cellSize
+    final rawLeft = ((0.0 - tx) / scale - mapOffsetX) / cellWidth;
+    final rawTop = ((0.0 - ty) / scale - mapOffsetY) / cellHeight;
+    final rawRight = ((viewportSize.width - tx) / scale - mapOffsetX) / cellWidth;
+    final rawBottom = ((viewportSize.height - ty) / scale - mapOffsetY) / cellHeight;
+
+    final maxCols = mapCols.toDouble();
+    final maxRows = mapRows.toDouble();
+
+    final clampedLeft = rawLeft.clamp(0.0, maxCols);
+    final clampedTop = rawTop.clamp(0.0, maxRows);
+    final clampedRight = rawRight.clamp(0.0, maxCols);
+    final clampedBottom = rawBottom.clamp(0.0, maxRows);
+
+    if (clampedRight <= clampedLeft || clampedBottom <= clampedTop) {
+      return null;
+    }
+
+    return Rect.fromLTRB(clampedLeft, clampedTop, clampedRight, clampedBottom);
+  }
+
+  /// 指定されたマップセル座標（浮動小数）がメイン画面ビューポートの中央に来る
+  /// カメラ平行移動量 `(tx, ty)` を算出する。
+  static Offset computeJumpTranslation({
+    required Size viewportSize,
+    required double scale,
+    required double mapOffsetX,
+    required double mapOffsetY,
+    required double cellWidth,
+    required double cellHeight,
+    required Offset targetCell,
+  }) {
+    final targetCanvasX = mapOffsetX + targetCell.dx * cellWidth;
+    final targetCanvasY = mapOffsetY + targetCell.dy * cellHeight;
+    final tx = (viewportSize.width / 2.0) - (targetCanvasX * scale);
+    final ty = (viewportSize.height / 2.0) - (targetCanvasY * scale);
+    return Offset(tx, ty);
+  }
 }
 

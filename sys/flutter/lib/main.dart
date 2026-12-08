@@ -1160,7 +1160,77 @@ class _MyHomePageState extends State<MyHomePage>
     );
   }
 
+  Size _resolveCurrentMapViewportSize() {
+    if (_lastMapViewportSize.width > 0 && _lastMapViewportSize.height > 0) {
+      return _lastMapViewportSize;
+    }
+    final box = _mapViewportKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box != null && box.hasSize) {
+      return box.size;
+    }
+    return Size.zero;
+  }
+
+  void _jumpCameraToMapCell(Offset targetCell) {
+    final viewportSize = _resolveCurrentMapViewportSize();
+    if (viewportSize.width <= 0 || viewportSize.height <= 0) return;
+
+    final cellSize = FontManager.instance.getMapCellSize(
+      useTiles: _useTiles,
+      tileWidth: _tileWidth,
+      tileHeight: _tileHeight,
+    );
+    final mapWidth = NetHackScreen.mapCols * cellSize.width;
+    final mapHeight = NetHackScreen.mapRows * cellSize.height;
+    final mapOffsetX = (4000.0 - mapWidth) / 2.0;
+    final mapOffsetY = (3000.0 - mapHeight) / 2.0;
+
+    final activeScale = MapCamera.extractScale(_transformationController.value);
+    final effectiveScale = activeScale > 0 ? activeScale : _currentScale;
+    if (effectiveScale <= 0) return;
+    _currentScale = effectiveScale;
+
+    final targetOffset = MapCamera.computeJumpTranslation(
+      viewportSize: viewportSize,
+      scale: effectiveScale,
+      mapOffsetX: mapOffsetX,
+      mapOffsetY: mapOffsetY,
+      cellWidth: cellSize.width,
+      cellHeight: cellSize.height,
+      targetCell: targetCell,
+    );
+
+    _applyCameraTranslation(targetOffset.dx, targetOffset.dy, animate: true);
+    if (!_isMapScrolledOrZoomed) {
+      setState(() {
+        _isMapScrolledOrZoomed = true;
+      });
+    }
+  }
+
   void _showFullMapDialog() {
+    final viewportSize = _resolveCurrentMapViewportSize();
+    final cellSize = FontManager.instance.getMapCellSize(
+      useTiles: _useTiles,
+      tileWidth: _tileWidth,
+      tileHeight: _tileHeight,
+    );
+    final mapWidth = NetHackScreen.mapCols * cellSize.width;
+    final mapHeight = NetHackScreen.mapRows * cellSize.height;
+    final mapOffsetX = (4000.0 - mapWidth) / 2.0;
+    final mapOffsetY = (3000.0 - mapHeight) / 2.0;
+
+    final visibleMapCellsRect = MapCamera.computeVisibleMapCellsRect(
+      viewportSize: viewportSize,
+      matrix: _transformationController.value,
+      mapOffsetX: mapOffsetX,
+      mapOffsetY: mapOffsetY,
+      cellWidth: cellSize.width,
+      cellHeight: cellSize.height,
+      mapCols: NetHackScreen.mapCols,
+      mapRows: NetHackScreen.mapRows,
+    );
+
     showFullMapDialog(
       context: context,
       screen: _screen,
@@ -1169,7 +1239,11 @@ class _MyHomePageState extends State<MyHomePage>
       tileWidth: _tileWidth,
       tileHeight: _tileHeight,
       isTransparentTileset: TilesetManager.instance.getTilesetById(_selectedTileset).isTransparent,
-    ).then((_) {
+      visibleMapCellsRect: visibleMapCellsRect,
+    ).then((targetCell) {
+      if (targetCell != null && mounted && _isGameRunning) {
+        _jumpCameraToMapCell(targetCell);
+      }
       _ensureGameFocus();
     });
   }

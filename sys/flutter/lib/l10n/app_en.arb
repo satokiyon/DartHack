@@ -161,6 +161,7 @@
   "noMsgHistory": "No message history.",
   "fullLevelMap": "Full level map",
   "pinchToZoom": "Pinch to zoom in / out",
+  "fullMapHint": "Pinch to zoom • Long-press to jump camera",
   "editShortcutTitle": "Edit {name}",
   "shortcutHint": "e.g. i, d, #terrain, #herecmdmenu, etc.",
   "shortcutHelper": "Commands starting with # are sent as extended commands.",
