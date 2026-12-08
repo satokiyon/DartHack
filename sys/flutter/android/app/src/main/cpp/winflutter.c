@@ -613,6 +613,7 @@ static void flutter_putstr(winid window, int attr, const char* str);
 void flutter_putmixed_with_tile(winid window, int attr, int tile, const char* str);
 static void flutter_status_update(int idx, genericptr_t ptr, int chg, int percent, int color, unsigned long *colormasks);
 static void flutter_exit_nhwindows(const char* str);
+static void reset_autosave_state(void);
 static int flutter_doprev_message(void);
 static void flutter_number_pad(int state);
 static void flutter_delay_output(void);
@@ -1371,6 +1372,7 @@ static void flutter_init_nhwindows(int* argc, char** argv) {
     sysopt.check_save_uid = 0;
     bind_mousebtn(2, "mouseaction");
     reset_status_trackers(0);
+    reset_autosave_state();
 }
 
 static void flutter_player_selection(void) {
@@ -1621,6 +1623,7 @@ static void flutter_askname(void) {
 static void flutter_exit_nhwindows(const char* str) {
     debuglog("flutter_exit_nhwindows: %s", str ? str : "NULL");
     reset_status_trackers(1);
+    reset_autosave_state();
     iflags.window_inited = FALSE;
     if (g_exit_cb && !g_exit_notified) {
         g_exit_notified = 1;
@@ -1923,6 +1926,12 @@ static int g_autosave_interval = 50;
 static long g_last_autosave_turn = -1;
 static volatile int g_autosave_requested = 0;
 static int g_last_autosave_level = -1;
+
+static void reset_autosave_state(void) {
+    g_last_autosave_turn = -1;
+    g_autosave_requested = 0;
+    g_last_autosave_level = -1;
+}
 
 static void check_and_perform_autosave(void) {
     if (!g_autosave_enabled || !program_state.something_worth_saving)

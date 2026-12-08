@@ -2040,7 +2040,8 @@ goto_level(
     }
 
     (void) pickup(1);
-    do_autosave();
+    /* DartHack: コマンド実行途中(in_use==TRUE等)での割り込みを防ぐため、
+       階層移動後のオートセーブは winflutter.c のターン境界(commandInp)に一元化する */
     return;
 }
 

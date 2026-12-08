@@ -252,6 +252,7 @@ do_autosave(void)
        シリアライズされず復元後に不整合を起こすためオートセーブを抑止する */
     if (program_state.saving || program_state.gameover || u.uhp <= 0
         || program_state.panicking || program_state.restoring
+        || program_state.input_state != commandInp
         || In_tutorial(&u.uz))
         return 0;
 
@@ -259,25 +260,9 @@ do_autosave(void)
     program_state.saving++;
     notice_mon_off();
 
-    u.uinvulnerable = 0;
-    if (iflags.save_uswallow)
-        u.uswallow = 1, iflags.save_uswallow = 0;
-    if (iflags.save_uinwater)
-        u.uinwater = 1, iflags.save_uinwater = 0;
-    if (iflags.save_uburied)
-        u.uburied = 1, iflags.save_uburied = 0;
-    /* DartHack: do_autosave() はゲームを終了しないため、done_object_cleanup() 内の
-       perm_invent 無効化および WIN_INVEN 破棄を抑止する */
-    {
-        boolean saved_perm_invent = iflags.perm_invent;
-        iflags.perm_invent = FALSE;
-        done_object_cleanup();
-        iflags.perm_invent = saved_perm_invent;
-    }
-
-    /* Clear deleted objects queue before saving */
-    if (go.objs_deleted)
-        dobjsfree();
+    /* DartHack: do_autosave() はゲームを継続するため、ゲーム終了専用の
+       done_object_cleanup()（inven_inuse による in_use オブジェクト解放等）や
+       dobjsfree()・状態フラグ書き換えは行わない */
 
     if (!program_state.something_worth_saving || !gs.SAVEF[0])
         goto done;
