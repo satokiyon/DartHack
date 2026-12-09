@@ -1691,6 +1691,7 @@ get_saved_games(void)
     }
 #endif /* UNIX && !ANDROID */
 #if defined(ANDROID) || defined(FLUTTER_PORT)
+    extern void debuglog(const char *fmt, ...);
     int myuid=getuid();
     struct dirent **namelist;
     struct dirent **namelist2;
@@ -1729,7 +1730,8 @@ get_saved_games(void)
                 /* DartHack: パニック時のエラーセーブ (.e) はロード不能かつ幽霊エントリになるため削除して除外 */
                 if (name_len > 2 && strcmp(name + name_len - 2, ".e") == 0) {
                     char err_path[BUFSZ];
-                    Sprintf(err_path, "save/%s", namelist[i]->d_name);
+                    Snprintf(err_path, sizeof(err_path), "save/%s", namelist[i]->d_name);
+                    debuglog("get_saved_games: removing error savefile '%s'", err_path);
                     (void) unlink(err_path);
                     continue;
                 }
@@ -1766,36 +1768,36 @@ get_saved_games(void)
                             }
                             gzclose(gz_in);
                             (void) unlink(gz_path);
+                            effective_name[name_len - 3] = '\0';
                         }
                     }
-                    effective_name[name_len - 3] = '\0';
                 }
 #endif
 
                 char filename[BUFSZ];
                 char* r;
-                Sprintf(filename,"save/%d%s", uid, effective_name);
+                Snprintf(filename, sizeof(filename), "save/%d%s", uid, effective_name);
                 r = plname_from_file(filename, ALLOW_WAITSYNCH_PERFILE, 0);
                 if ( r ) {
                     /* DartHack: 実ファイル名と中身 plname から期待される正規ファイル名を照合し、
-                       ロード不能なファイル名不一致ファイルは削除せず一覧からのみ除外する */
+                       不一致時は問題を隠さず一覧へ残しつつ debuglog で原因特定できるようにする */
                     const char *raw_plname = r;
                     const char *prefix_jp = "[自動セーブ] ";
                     const char *prefix_en = "[Autosave] ";
-                    char expected_base[SAVESIZE];
-                    char actual_base[SAVESIZE];
+                    char expected_base[BUFSZ];
+                    char actual_base[BUFSZ];
 
                     if (strncmp(raw_plname, prefix_jp, strlen(prefix_jp)) == 0)
                         raw_plname += strlen(prefix_jp);
                     else if (strncmp(raw_plname, prefix_en, strlen(prefix_en)) == 0)
                         raw_plname += strlen(prefix_en);
 
-                    Sprintf(expected_base, "%d%s", uid, raw_plname);
+                    Snprintf(expected_base, sizeof(expected_base), "%d%s", uid, raw_plname);
                     regularize(expected_base);
-                    Sprintf(actual_base, "%d%s", uid, effective_name);
+                    Snprintf(actual_base, sizeof(actual_base), "%d%s", uid, effective_name);
                     if (strcmp(expected_base, actual_base) != 0) {
-                        free((genericptr_t) r);
-                        continue;
+                        debuglog("get_saved_games: save filename mismatch (actual='save/%s', expected='save/%s', plname='%s')",
+                                 actual_base, expected_base, raw_plname);
                     }
                     result[j++] = r;
                 }
@@ -1809,15 +1811,15 @@ get_saved_games(void)
                 char* r = plname_from_running(run_path);
                 if ( r ) {
                     /* DartHack: getlock() が参照する正規ロック名 (<uid><regularized_plname>.0) と
-                       一致しない孤立進行中ファイルは削除せず一覧からのみ除外する */
-                    char expected_lock[SAVESIZE];
-                    Sprintf(expected_lock, "%d%s", uid, r);
+                       一致しない場合は問題を隠さず一覧へ残しつつ debuglog で原因特定できるようにする */
+                    char expected_lock[BUFSZ];
+                    Snprintf(expected_lock, sizeof(expected_lock), "%d%s", uid, r);
                     regularize(expected_lock);
                     if (strlen(expected_lock) + 2 < sizeof(expected_lock))
                         Strcat(expected_lock, ".0");
                     if (strcmp(expected_lock, namelist2[i]->d_name) != 0) {
-                        free((genericptr_t) r);
-                        continue;
+                        debuglog("get_saved_games: running level filename mismatch (actual='%s', expected='%s', plname='%s')",
+                                 namelist2[i]->d_name, expected_lock, r);
                     }
                     result[j++] = r;
                 }
