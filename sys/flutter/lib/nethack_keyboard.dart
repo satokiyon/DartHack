@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'utils/tap_highlight_style.dart';
 
 enum _Layout { qwerty, symbols, meta, ctrl }
 
@@ -285,6 +286,9 @@ class _NetHackKeyboardState extends State<NetHackKeyboard> {
           borderRadius: BorderRadius.circular(4),
           child: InkWell(
             onTap: () => _tapKey(label, code),
+            highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+            splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
+            borderRadius: BorderRadius.circular(4),
             child: Container(
               height: 40,
               alignment: Alignment.center,
@@ -313,6 +317,9 @@ class _NetHackKeyboardState extends State<NetHackKeyboard> {
           borderRadius: BorderRadius.circular(4),
           child: InkWell(
             onTap: () => widget.onRawKeyCode(k.code),
+            highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+            splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
+            borderRadius: BorderRadius.circular(4),
             child: Container(
               height: 40,
               alignment: Alignment.center,
@@ -341,6 +348,9 @@ class _NetHackKeyboardState extends State<NetHackKeyboard> {
           borderRadius: BorderRadius.circular(4),
           child: InkWell(
             onTap: () => widget.onRawKeyCode(k.code),
+            highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+            splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
+            borderRadius: BorderRadius.circular(4),
             child: Container(
               height: 40,
               alignment: Alignment.center,
@@ -393,6 +403,9 @@ class _NetHackKeyboardState extends State<NetHackKeyboard> {
           borderRadius: BorderRadius.circular(4),
           child: InkWell(
             onTap: () => _tapNav(label),
+            highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+            splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
+            borderRadius: BorderRadius.circular(4),
             child: Container(
               height: 40,
               alignment: Alignment.center,

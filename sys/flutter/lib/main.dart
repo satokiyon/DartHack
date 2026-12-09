@@ -61,10 +61,12 @@ import 'widgets/overlays/askname_overlay.dart';
 import 'widgets/overlays/text_overlay.dart';
 import 'widgets/status_bar_view.dart';
 import 'widgets/permanent_inventory_panel.dart';
+import 'utils/tap_highlight_style.dart';
 
 export 'widgets/status_bar_view.dart'
     show
         StatusBarInteractiveView,
+        VerticalStatusPanelView,
         HpBarClipper,
         splitVerticalStatusFields,
         parseStatusLine;
@@ -973,35 +975,10 @@ class _MyHomePageState extends State<MyHomePage>
           builder: (context) {
             return Opacity(
               opacity: isFocused ? 1.0 : 0.6,
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: isFocused ? Colors.amberAccent : Colors.transparent,
-                    width: 2.0,
-                  ),
-                  boxShadow: isFocused
-                      ? [
-                          BoxShadow(
-                            color: Colors.amberAccent.withValues(alpha: 0.6),
-                            blurRadius: 10,
-                            spreadRadius: 2,
-                          ),
-                        ]
-                      : null,
-                ),
-                child: CircleAvatar(
-                  backgroundColor: isFocused ? const Color(0xFF2E2612) : Colors.black87,
-                  radius: 20,
-                  child: IconButton(
-                    icon: Icon(
-                      Icons.menu,
-                      color: isFocused ? Colors.amberAccent : Colors.white,
-                      size: 20,
-                    ),
-                    onPressed: () => _openMenu(context),
-                  ),
-                ),
+              child: _buildFloatingCircleButton(
+                isFocused: isFocused,
+                icon: Icons.menu,
+                onPressed: () => _openMenu(context),
               ),
             );
           }
@@ -1123,42 +1100,70 @@ class _MyHomePageState extends State<MyHomePage>
           builder: (context) {
             return Opacity(
               opacity: isFocused ? 1.0 : 0.6,
-              child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: isFocused ? Colors.amberAccent : Colors.transparent,
-                    width: 2.0,
-                  ),
-                  boxShadow: isFocused
-                      ? [
-                          BoxShadow(
-                            color: Colors.amberAccent.withValues(alpha: 0.6),
-                            blurRadius: 10,
-                            spreadRadius: 2,
-                          ),
-                        ]
-                      : null,
-                ),
-                child: CircleAvatar(
-                  backgroundColor: isFocused ? const Color(0xFF2E2612) : Colors.black87,
-                  radius: 20,
-                  child: IconButton(
-                    tooltip: '階層全体地図',
-                    icon: Icon(
-                      Icons.map,
-                      color: isFocused ? Colors.amberAccent : Colors.white,
-                      size: 20,
-                    ),
-                    onPressed: _showFullMapDialog,
-                  ),
-                ),
+              child: _buildFloatingCircleButton(
+                isFocused: isFocused,
+                icon: Icons.map,
+                tooltip: '階層全体地図',
+                onPressed: _showFullMapDialog,
               ),
             );
           },
         ),
       ),
     );
+  }
+
+  /// メニュー・全体地図のフローティング円形ボタン共通ビルダー（Material + InkWell で白ハイライト統一）
+  Widget _buildFloatingCircleButton({
+    required bool isFocused,
+    required IconData icon,
+    required VoidCallback onPressed,
+    String? tooltip,
+  }) {
+    final button = Container(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: isFocused ? Colors.amberAccent : Colors.transparent,
+          width: 2.0,
+        ),
+        boxShadow: isFocused
+            ? [
+                BoxShadow(
+                  color: Colors.amberAccent.withValues(alpha: 0.6),
+                  blurRadius: 10,
+                  spreadRadius: 2,
+                ),
+              ]
+            : null,
+      ),
+      child: Material(
+        color: isFocused ? const Color(0xFF2E2612) : Colors.black87,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          highlightColor: TapHighlightStyle.highlightColor(),
+          splashColor: TapHighlightStyle.splashColor(),
+          onTap: onPressed,
+          child: SizedBox(
+            width: 40,
+            height: 40,
+            child: Center(
+              child: Icon(
+                icon,
+                color: isFocused ? Colors.amberAccent : Colors.white,
+                size: 20,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (tooltip != null) {
+      return Tooltip(message: tooltip, child: button);
+    }
+    return button;
   }
 
   Size _resolveCurrentMapViewportSize() {
@@ -4934,7 +4939,6 @@ class _MyHomePageState extends State<MyHomePage>
           }
         });
 
-        final lines = splitVerticalStatusFields(_screen.statusLines);
         final VoidCallback? tapHandler =
             (_isGameRunning && _isMainGameStarted && _waitingForInput)
                 ? () => _sendShortcutToC('#attributes\n')
@@ -4944,31 +4948,12 @@ class _MyHomePageState extends State<MyHomePage>
                 ? () => _sendShortcutToC('#seeall\n')
                 : null;
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: tapHandler,
-          onLongPress: equipmentTapHandler,
-          child: Container(
-            width: (115.0 * (_statusFontSize / 13.0)).clamp(100.0, MediaQuery.of(context).size.width * 0.42),
-            height: double.infinity,
-            color: Colors.black.withValues(alpha: 0.85),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-            alignment: isRight ? Alignment.topRight : Alignment.topLeft,
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: lines.map((line) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 1.5),
-                    child: Text.rich(
-                      _parseStatusLine(line, onEquipmentTap: equipmentTapHandler),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-          ),
+        return VerticalStatusPanelView(
+          statusLines: _screen.statusLines,
+          statusFontSize: _statusFontSize,
+          isRight: isRight,
+          onStatusTap: tapHandler,
+          onEquipmentTap: equipmentTapHandler,
         );
       },
     );
@@ -5111,55 +5096,63 @@ class _MyHomePageState extends State<MyHomePage>
           alignment: _getAlignment(effectivePos),
           child: ConstrainedBox(
             constraints: BoxConstraints(maxWidth: maxWidth),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: _msgOpacity),
+            child: Material(
+              color: Colors.black.withValues(alpha: _msgOpacity),
+              borderRadius: BorderRadius.circular(6.0),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
                 borderRadius: BorderRadius.circular(6.0),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: displayedLines.asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final line = entry.value;
-                  final isMoreLine = _screen.isMoreActive && index == displayedLines.length - 1;
-                  final isToplineLine = isToplineActive &&
-                      index == displayedLines.length - 1 - (_screen.isMoreActive ? 1 : 0);
-                  final double ratio = displayedLines.length > 1
-                      ? index / (displayedLines.length - 1)
-                      : 1.0;
-                  final color = isMoreLine
-                      ? Colors.amber[400]!
-                      : isToplineLine
-                          ? Colors.cyanAccent[200]!
-                          : Color.lerp(Colors.white30, Colors.white, ratio)!;
+                highlightColor: TapHighlightStyle.highlightColor(
+                  opacity: _msgOpacity,
+                ),
+                splashColor: TapHighlightStyle.splashColor(
+                  opacity: _msgOpacity,
+                ),
+                onTap: () {
+                  if (_screen.isMoreActive) {
+                    _sendFfiKey(32, 'Space');
+                    _screen.setMoreActive(false);
+                  } else {
+                    _showMsgHistoryPanel();
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: displayedLines.asMap().entries.map((entry) {
+                      final index = entry.key;
+                      final line = entry.value;
+                      final isMoreLine = _screen.isMoreActive && index == displayedLines.length - 1;
+                      final isToplineLine = isToplineActive &&
+                          index == displayedLines.length - 1 - (_screen.isMoreActive ? 1 : 0);
+                      final double ratio = displayedLines.length > 1
+                          ? index / (displayedLines.length - 1)
+                          : 1.0;
+                      final color = isMoreLine
+                          ? Colors.amber[400]!
+                          : isToplineLine
+                              ? Colors.cyanAccent[200]!
+                              : Color.lerp(Colors.white30, Colors.white, ratio)!;
 
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 2.0),
-                    child: GestureDetector(
-                      onTap: () {
-                        if (_screen.isMoreActive) {
-                          _sendFfiKey(32, 'Space');
-                          _screen.setMoreActive(false);
-                        } else {
-                          _showMsgHistoryPanel();
-                        }
-                      },
-                      child: Text(
-                        line.replaceAll('\r', '').replaceAll('\n', ' '),
-                        style: FontManager.instance.getStyle(
-                          FontTarget.message,
-                          color: color,
-                          fontSize: _msgFontSize,
-                          fontWeight: (isMoreLine || isToplineLine)
-                              ? FontWeight.bold
-                              : FontWeight.normal,
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 2.0),
+                        child: Text(
+                          line.replaceAll('\r', '').replaceAll('\n', ' '),
+                          style: FontManager.instance.getStyle(
+                            FontTarget.message,
+                            color: color,
+                            fontSize: _msgFontSize,
+                            fontWeight: (isMoreLine || isToplineLine)
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                          ),
                         ),
-                      ),
-                    ),
-                  );
-                }).toList(),
+                      );
+                    }).toList(),
+                  ),
+                ),
               ),
             ),
           ),
@@ -5758,10 +5751,6 @@ class _MyHomePageState extends State<MyHomePage>
     ),
   );
 }
-
-  // ステータス行のマークアップパース処理
-  TextSpan _parseStatusLine(String line, {VoidCallback? onEquipmentTap}) =>
-      parseStatusLine(line, fontSize: _statusFontSize, onEquipmentTap: onEquipmentTap);
 }
 
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'utils/app_prefs.dart';
+import 'utils/tap_highlight_style.dart';
 import 'nethack_cmd_panel.dart';
 
 class NetHackShortcutPad extends StatefulWidget {
@@ -113,6 +114,8 @@ class _NetHackShortcutPadState extends State<NetHackShortcutPad> {
               widget.onShortcutLongPress!(index);
             }
           },
+          highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+          splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
           child: Container(
             alignment: Alignment.center,
             padding: const EdgeInsets.symmetric(horizontal: 2),

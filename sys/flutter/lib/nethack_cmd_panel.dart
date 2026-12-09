@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'utils/app_prefs.dart';
 import 'utils/command_label_helper.dart';
+import 'utils/tap_highlight_style.dart';
 import 'utils/text_insert_helper.dart';
 import 'widgets/command_description_card.dart';
 import 'l10n/app_localizations.dart';
@@ -495,6 +496,8 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                 _inspectedCmdInfo = null;
               });
             },
+            highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+            splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
             borderRadius: BorderRadius.circular(10),
             child: const Padding(
               padding: EdgeInsets.all(2),
@@ -521,6 +524,8 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
             }
           });
         },
+        highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+        splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
         borderRadius: BorderRadius.circular(4),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
@@ -801,6 +806,8 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                         child: InkWell(
                           onTap: _panels.length > 1 ? () => _setExpanded(!_effectiveIsExpanded) : null,
                           mouseCursor: _panels.length > 1 ? SystemMouseCursors.click : MouseCursor.defer,
+                          highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+                          splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
                           child: Container(
                             alignment: Alignment.center,
                             padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -940,6 +947,8 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
                       child: InkWell(
                         onTap: _panels.length > 1 ? () => _setExpanded(!_effectiveIsExpanded) : null,
                         mouseCursor: _panels.length > 1 ? SystemMouseCursors.click : MouseCursor.defer,
+                        highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+                        splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -1100,6 +1109,8 @@ class _NetHackCmdPanelState extends State<NetHackCmdPanel> {
             }
           },
           onLongPress: () => _showButtonCustomizeDialog(panelIndex, itemIndex, item),
+          highlightColor: TapHighlightStyle.highlightColor(opacity: widget.opacity),
+          splashColor: TapHighlightStyle.splashColor(opacity: widget.opacity),
           borderRadius: BorderRadius.circular(4),
           child: Container(
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),

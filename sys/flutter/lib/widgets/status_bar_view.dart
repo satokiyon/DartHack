@@ -2,6 +2,135 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../services/font_manager.dart';
 import '../utils/nethack_colors.dart';
+import '../utils/tap_highlight_style.dart';
+
+/// ステータス領域（水平・縦）共通の前面白ハイライト＋タップ／長押しラッパー
+///
+/// HP バー等の不透明背景の上にも均一に白ハイライトが乗るよう Stack 最前面に描画し、
+/// 子要素（武器・防具リンク）のポインタ押下中は親ハイライトを抑止して二重ハイライトを防ぐ。
+class _StatusHighlightSurface extends StatefulWidget {
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final double surfaceOpacity;
+  final Key? highlightKey;
+  final Widget Function(
+    BuildContext context,
+    ValueChanged<bool> onEquipmentPointerChanged,
+  ) builder;
+
+  const _StatusHighlightSurface({
+    required this.onTap,
+    required this.onLongPress,
+    required this.surfaceOpacity,
+    required this.builder,
+    this.highlightKey,
+  });
+
+  @override
+  State<_StatusHighlightSurface> createState() =>
+      _StatusHighlightSurfaceState();
+}
+
+class _StatusHighlightSurfaceState extends State<_StatusHighlightSurface>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _highlightController;
+  bool _isChildPointerDown = false;
+
+  bool get _isInteractive =>
+      widget.onTap != null || widget.onLongPress != null;
+
+  @override
+  void initState() {
+    super.initState();
+    _highlightController = AnimationController(
+      vsync: this,
+      duration: TapHighlightStyle.fadeDuration,
+    );
+  }
+
+  @override
+  void dispose() {
+    _highlightController.dispose();
+    super.dispose();
+  }
+
+  void _startHighlight() {
+    _highlightController.stop();
+    _highlightController.value = 1.0;
+  }
+
+  void _fadeOutHighlight() {
+    if (_highlightController.value <= 0.0) return;
+    _highlightController.reverse(from: _highlightController.value);
+  }
+
+  void _handleEquipmentPointerChanged(bool isDown) {
+    _isChildPointerDown = isDown;
+    if (isDown) {
+      _highlightController.stop();
+      _highlightController.value = 0.0;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Listener(
+      behavior: HitTestBehavior.opaque,
+      onPointerDown: _isInteractive
+          ? (_) {
+              if (_isChildPointerDown) return;
+              _startHighlight();
+            }
+          : null,
+      onPointerUp: _isInteractive
+          ? (_) {
+              if (!_isChildPointerDown) {
+                _fadeOutHighlight();
+              }
+            }
+          : null,
+      onPointerCancel: _isInteractive
+          ? (_) {
+              if (!_isChildPointerDown) {
+                _fadeOutHighlight();
+              }
+            }
+          : null,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onTap,
+        onLongPress: widget.onLongPress,
+        child: Stack(
+          fit: StackFit.passthrough,
+          children: [
+            widget.builder(context, _handleEquipmentPointerChanged),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: AnimatedBuilder(
+                  animation: _highlightController,
+                  builder: (context, _) {
+                    if (_highlightController.value <= 0.0) {
+                      return const SizedBox.shrink();
+                    }
+                    final baseColor = TapHighlightStyle.highlightColor(
+                      opacity: widget.surfaceOpacity,
+                    );
+                    return ColoredBox(
+                      key: widget.highlightKey,
+                      color: baseColor.withValues(
+                        alpha: baseColor.a * _highlightController.value,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// 水平配置のステータスバー描画とタップ（属性／装備一覧）／長押しハンドリングを担当するウィジェット
 class StatusBarInteractiveView extends StatelessWidget {
@@ -30,42 +159,108 @@ class StatusBarInteractiveView extends StatelessWidget {
     final fitStatusHeight =
         (statusFontSize * 1.38 * activeLineCount + 6.0).clamp(24.0, maxFitHeight);
 
-    final children = <InlineSpan>[];
-    for (int i = 0; i < visibleLines.length; i++) {
-      if (i > 0) {
-        children.add(const TextSpan(text: '\n'));
-      }
-      children.add(parseStatusLine(
-        visibleLines[i],
-        fontSize: statusFontSize,
-        onEquipmentTap: onEquipmentTap,
-      ));
-    }
-    final richContent = Text.rich(TextSpan(children: children));
-
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return _StatusHighlightSurface(
       onTap: onStatusTap,
       onLongPress: onEquipmentTap,
-      child: statusDisplayMode == 0
-          ? Container(
-              height: fitStatusHeight,
-              width: double.infinity,
-              color: Colors.black,
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-              alignment: Alignment.centerLeft,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
+      surfaceOpacity: 1.0,
+      highlightKey: const ValueKey<String>('status_bar_highlight_overlay'),
+      builder: (context, onEquipmentPointerChanged) {
+        final children = <InlineSpan>[];
+        for (int i = 0; i < visibleLines.length; i++) {
+          if (i > 0) {
+            children.add(const TextSpan(text: '\n'));
+          }
+          children.add(parseStatusLine(
+            visibleLines[i],
+            fontSize: statusFontSize,
+            onEquipmentTap: onEquipmentTap,
+            onEquipmentPointerChanged: onEquipmentPointerChanged,
+            surfaceOpacity: 1.0,
+          ));
+        }
+        final richContent = Text.rich(TextSpan(children: children));
+
+        return statusDisplayMode == 0
+            ? Container(
+                height: fitStatusHeight,
+                width: double.infinity,
+                color: Colors.black,
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 alignment: Alignment.centerLeft,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: richContent,
+                ),
+              )
+            : Container(
+                width: double.infinity,
+                color: Colors.black,
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 child: richContent,
-              ),
-            )
-          : Container(
-              width: double.infinity,
-              color: Colors.black,
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-              child: richContent,
+              );
+      },
+    );
+  }
+}
+
+/// 縦配置のステータスバー描画とタップ（属性／装備一覧）／長押しハンドリングを担当するウィジェット
+class VerticalStatusPanelView extends StatelessWidget {
+  final List<String> statusLines;
+  final double statusFontSize;
+  final bool isRight;
+  final VoidCallback? onStatusTap;
+  final VoidCallback? onEquipmentTap;
+
+  const VerticalStatusPanelView({
+    super.key,
+    required this.statusLines,
+    required this.statusFontSize,
+    required this.isRight,
+    this.onStatusTap,
+    this.onEquipmentTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final lines = splitVerticalStatusFields(statusLines);
+    const double panelOpacity = 0.85;
+
+    return _StatusHighlightSurface(
+      onTap: onStatusTap,
+      onLongPress: onEquipmentTap,
+      surfaceOpacity: panelOpacity,
+      highlightKey: const ValueKey<String>('vertical_status_highlight_overlay'),
+      builder: (context, onEquipmentPointerChanged) {
+        return Container(
+          width: (115.0 * (statusFontSize / 13.0))
+              .clamp(100.0, MediaQuery.of(context).size.width * 0.42),
+          height: double.infinity,
+          color: Colors.black.withValues(alpha: panelOpacity),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+          alignment: isRight ? Alignment.topRight : Alignment.topLeft,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: lines.map((line) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 1.5),
+                  child: Text.rich(
+                    parseStatusLine(
+                      line,
+                      fontSize: statusFontSize,
+                      onEquipmentTap: onEquipmentTap,
+                      onEquipmentPointerChanged: onEquipmentPointerChanged,
+                      surfaceOpacity: panelOpacity,
+                    ),
+                  ),
+                );
+              }).toList(),
             ),
+          ),
+        );
+      },
     );
   }
 }
@@ -220,6 +415,8 @@ TextSpan parseStatusLine(
   String line, {
   double fontSize = 13.0,
   VoidCallback? onEquipmentTap,
+  ValueChanged<bool>? onEquipmentPointerChanged,
+  double surfaceOpacity = 1.0,
 }) {
   // 1. まず、金貨のエスケープ \G が残っていれば $: に置換する (フォールバック)
   final processedLine = line.replaceAll(RegExp(r'\\G([0-9a-fA-F]{8}):?'), '\$:');
@@ -312,21 +509,47 @@ TextSpan parseStatusLine(
         WidgetSpan(
           alignment: PlaceholderAlignment.baseline,
           baseline: TextBaseline.alphabetic,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: spanTap,
-            child: Text.rich(
-              TextSpan(children: innerSpans),
-              style: FontManager.instance
-                  .getStyle(
-                    FontTarget.status,
-                    fontSize: fontSize,
-                  )
-                  .copyWith(
-                    decoration: TextDecoration.underline,
-                    decorationStyle: TextDecorationStyle.dotted,
-                    decorationColor: Colors.amberAccent.withValues(alpha: 0.7),
+          child: Listener(
+            onPointerDown: spanTap != null
+                ? (_) => onEquipmentPointerChanged?.call(true)
+                : null,
+            onPointerUp: spanTap != null
+                ? (_) => onEquipmentPointerChanged?.call(false)
+                : null,
+            onPointerCancel: spanTap != null
+                ? (_) => onEquipmentPointerChanged?.call(false)
+                : null,
+            child: Material(
+              color: Colors.transparent,
+              borderRadius: BorderRadius.circular(3),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(3),
+                highlightColor: TapHighlightStyle.highlightColor(
+                  opacity: surfaceOpacity,
+                ),
+                splashColor: TapHighlightStyle.splashColor(
+                  opacity: surfaceOpacity,
+                ),
+                onTap: spanTap,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: Text.rich(
+                    TextSpan(children: innerSpans),
+                    style: FontManager.instance
+                        .getStyle(
+                          FontTarget.status,
+                          fontSize: fontSize,
+                        )
+                        .copyWith(
+                          decoration: TextDecoration.underline,
+                          decorationStyle: TextDecorationStyle.dotted,
+                          decorationColor:
+                              Colors.amberAccent.withValues(alpha: 0.7),
+                        ),
                   ),
+                ),
+              ),
             ),
           ),
         ),

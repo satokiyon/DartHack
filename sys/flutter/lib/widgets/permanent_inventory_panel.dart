@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../nethack_screen.dart';
 import '../services/font_manager.dart';
 import '../utils/nethack_colors.dart';
+import '../utils/tap_highlight_style.dart';
 import 'menu_item_tile_painter.dart';
 
 /// ステータスバー（上／下／左／右）とマップ、常時表示インベントリ（最外側フルハイト）を組み立てるレイアウト関数
@@ -306,6 +307,8 @@ class PermanentInventoryPanel extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: () => onItemTap?.call(item),
+        highlightColor: TapHighlightStyle.highlightColor(),
+        splashColor: TapHighlightStyle.splashColor(),
         borderRadius: BorderRadius.circular(4),
         child: rowContent,
       ),

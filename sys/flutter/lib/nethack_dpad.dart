@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'utils/tap_highlight_style.dart';
 
 class NetHackDPad extends StatefulWidget {
   final Map<String, String> directionLabels;
@@ -26,9 +27,11 @@ class NetHackDPad extends StatefulWidget {
   State<NetHackDPad> createState() => _NetHackDPadState();
 }
 
-class _NetHackDPadState extends State<NetHackDPad> {
-  // 現在押されているキー（ハイライト表示用）
-  String? _pressedKey;
+class _NetHackDPadState extends State<NetHackDPad>
+    with SingleTickerProviderStateMixin {
+  // 現在または直前に押されたキー（白ハイライト表示用）
+  String? _highlightedKey;
+  late final AnimationController _highlightController;
 
   // 9分割セルのキー配置（左上→右下の順）
   // 'c' は中央ボタン
@@ -38,8 +41,32 @@ class _NetHackDPadState extends State<NetHackDPad> {
     'b', 'j', 'n',
   ];
 
-  void _onCellTapDown(String key) {
-    setState(() => _pressedKey = key);
+  @override
+  void initState() {
+    super.initState();
+    _highlightController = AnimationController(
+      vsync: this,
+      duration: TapHighlightStyle.fadeDuration,
+    );
+  }
+
+  @override
+  void dispose() {
+    _highlightController.dispose();
+    super.dispose();
+  }
+
+  void _startHighlight(String key) {
+    _highlightController.stop();
+    if (_highlightedKey != key) {
+      setState(() => _highlightedKey = key);
+    }
+    _highlightController.value = 1.0;
+  }
+
+  void _fadeOutHighlight() {
+    if (_highlightedKey == null || _highlightController.value <= 0.0) return;
+    _highlightController.reverse(from: _highlightController.value);
   }
 
   void _onCellTapUp(String key) {
@@ -48,15 +75,9 @@ class _NetHackDPadState extends State<NetHackDPad> {
     } else {
       widget.onDirectionPress(key);
     }
-    setState(() => _pressedKey = null);
-  }
-
-  void _onCellTapCancel() {
-    setState(() => _pressedKey = null);
   }
 
   void _onCellLongPress(String key) {
-    setState(() => _pressedKey = null);
     if (key == 'c') {
       widget.onCenterLongPress();
     } else {
@@ -110,14 +131,16 @@ class _NetHackDPadState extends State<NetHackDPad> {
               top: row * cellSize,
               width: cellSize,
               height: cellSize,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque, // 透明領域でもヒット判定あり
-                onTapDown: (_) => _onCellTapDown(key),
-                onTapUp: (_) => _onCellTapUp(key),
-                onTapCancel: _onCellTapCancel,
-                onLongPress: () => _onCellLongPress(key),
-                onLongPressStart: (_) => setState(() => _pressedKey = key),
-                onLongPressEnd: (_) => setState(() => _pressedKey = null),
+              child: Listener(
+                behavior: HitTestBehavior.opaque,
+                onPointerDown: (_) => _startHighlight(key),
+                onPointerUp: (_) => _fadeOutHighlight(),
+                onPointerCancel: (_) => _fadeOutHighlight(),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque, // 透明領域でもヒット判定あり
+                  onTapUp: (_) => _onCellTapUp(key),
+                  onLongPress: () => _onCellLongPress(key),
+                ),
               ),
             );
           }),
@@ -149,13 +172,34 @@ class _NetHackDPadState extends State<NetHackDPad> {
     }
   }
 
+  Widget _buildHighlightOverlay(String key) {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _highlightController,
+          builder: (context, _) {
+            if (_highlightedKey != key || _highlightController.value <= 0.0) {
+              return const SizedBox.shrink();
+            }
+            final baseColor = TapHighlightStyle.highlightColor(
+              opacity: widget.opacity,
+            );
+            return ColoredBox(
+              key: ValueKey<String>('dpad_highlight_$key'),
+              color: baseColor.withValues(
+                alpha: baseColor.a * _highlightController.value,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
   /// 見た目のみの方向ボタン（五角形）。タッチ判定は持たない
   Widget _buildDirectionVisual(String viKey) {
     final angle = _getAngle(viKey);
-    final isPressed = _pressedKey == viKey;
-    final baseColor = isPressed
-        ? const Color(0xFF4E4E4E) // 押下時は少し明るく
-        : const Color(0xFF1E1E1E);
+    const baseColor = Color(0xFF1E1E1E);
     return ClipPath(
       clipper: ArrowClipper(angle),
       child: CustomPaint(
@@ -164,21 +208,25 @@ class _NetHackDPadState extends State<NetHackDPad> {
           borderColor: const Color(0xFF3E3E3E).withValues(alpha: widget.opacity),
           borderWidth: 3.0,
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            color: baseColor.withValues(alpha: widget.opacity),
-          ),
-          child: Container(
-            alignment: Alignment.center,
-            child: Text(
-              widget.directionLabels[viKey] ?? viKey,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: baseColor.withValues(alpha: widget.opacity),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                widget.directionLabels[viKey] ?? viKey,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
+            _buildHighlightOverlay(viKey),
+          ],
         ),
       ),
     );
@@ -186,10 +234,7 @@ class _NetHackDPadState extends State<NetHackDPad> {
 
   /// 見た目のみの中央ボタン（円）。タッチ判定は持たない
   Widget _buildCenterVisual() {
-    final isPressed = _pressedKey == 'c';
-    final baseColor = isPressed
-        ? const Color(0xFF4E4E4E) // 押下時は少し明るく
-        : const Color(0xFF1E1E1E);
+    const baseColor = Color(0xFF1E1E1E);
     return Container(
       decoration: BoxDecoration(
         color: baseColor.withValues(alpha: widget.opacity),
@@ -200,22 +245,28 @@ class _NetHackDPadState extends State<NetHackDPad> {
         ),
       ),
       clipBehavior: Clip.antiAlias,
-      child: Container(
-        alignment: Alignment.center,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2),
-            child: Text(
-              widget.centerLabel,
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Container(
+            alignment: Alignment.center,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: Text(
+                  widget.centerLabel,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ),
           ),
-        ),
+          _buildHighlightOverlay('c'),
+        ],
       ),
     );
   }
@@ -361,11 +412,32 @@ class NetHackVerticalDirPad extends StatefulWidget {
   State<NetHackVerticalDirPad> createState() => _NetHackVerticalDirPadState();
 }
 
-class _NetHackVerticalDirPadState extends State<NetHackVerticalDirPad> {
-  String? _pressedKey;
+class _NetHackVerticalDirPadState extends State<NetHackVerticalDirPad>
+    with SingleTickerProviderStateMixin {
+  String? _highlightedKey;
+  late final AnimationController _highlightController;
+
+  @override
+  void initState() {
+    super.initState();
+    _highlightController = AnimationController(
+      vsync: this,
+      duration: TapHighlightStyle.fadeDuration,
+    );
+  }
+
+  @override
+  void dispose() {
+    _highlightController.dispose();
+    super.dispose();
+  }
 
   void _onTapDown(String key) {
-    setState(() => _pressedKey = key);
+    _highlightController.stop();
+    if (_highlightedKey != key) {
+      setState(() => _highlightedKey = key);
+    }
+    _highlightController.value = 1.0;
   }
 
   void _onTapUp(String key) {
@@ -374,11 +446,15 @@ class _NetHackVerticalDirPadState extends State<NetHackVerticalDirPad> {
     } else {
       widget.onDownPress();
     }
-    setState(() => _pressedKey = null);
+    if (_highlightedKey != null) {
+      _highlightController.reverse(from: _highlightController.value);
+    }
   }
 
   void _onTapCancel() {
-    setState(() => _pressedKey = null);
+    if (_highlightedKey != null) {
+      _highlightController.reverse(from: _highlightController.value);
+    }
   }
 
   @override
@@ -451,10 +527,7 @@ class _NetHackVerticalDirPadState extends State<NetHackVerticalDirPad> {
   }
 
   Widget _buildArrowVisual(String label, double angle) {
-    final isPressed = _pressedKey == label;
-    final baseColor = isPressed
-        ? const Color(0xFF4E4E4E)
-        : const Color(0xFF1E1E1E);
+    const baseColor = Color(0xFF1E1E1E);
     return ClipPath(
       clipper: ArrowClipper(angle),
       child: CustomPaint(
@@ -463,19 +536,46 @@ class _NetHackVerticalDirPadState extends State<NetHackVerticalDirPad> {
           borderColor: const Color(0xFF3E3E3E).withValues(alpha: widget.opacity),
           borderWidth: 3.0,
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            color: baseColor.withValues(alpha: widget.opacity),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            label,
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: baseColor.withValues(alpha: widget.opacity),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                label,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
-          ),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: AnimatedBuilder(
+                  animation: _highlightController,
+                  builder: (context, _) {
+                    if (_highlightedKey != label ||
+                        _highlightController.value <= 0.0) {
+                      return const SizedBox.shrink();
+                    }
+                    final highlight = TapHighlightStyle.highlightColor(
+                      opacity: widget.opacity,
+                    );
+                    return ColoredBox(
+                      key: ValueKey<String>('vertical_dir_pad_highlight_$label'),
+                      color: highlight.withValues(
+                        alpha: highlight.a * _highlightController.value,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
