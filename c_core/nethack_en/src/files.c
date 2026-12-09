@@ -1645,7 +1645,17 @@ get_saved_games(void)
                 if (name_len > 4 && (strcmp(name + name_len - 4, ".bak") == 0 || strcmp(name + name_len - 4, ".tmp") == 0)) {
                     continue;
                 }
-                
+                /* DartHack: パニック時のエラーセーブ (.e) はロード不能かつ幽霊エントリになるため削除して除外 */
+                if (name_len > 2 && strcmp(name + name_len - 2, ".e") == 0) {
+                    char err_path[BUFSZ];
+                    Sprintf(err_path, "save/%s", namelist[i]->d_name);
+                    (void) unlink(err_path);
+                    continue;
+                }
+
+                char effective_name[64];
+                Strcpy(effective_name, name);
+
                 /* 旧バージョンの .gz 残存ファイルの自動マイグレーション／クリーンアップ */
                 #if (defined(ZLIB_COMP) || defined(ANDROID)) && !defined(FLUTTER_WIN32)
                 if (name_len > 3 && strcmp(name + name_len - 3, ".gz") == 0) {
@@ -1677,25 +1687,59 @@ get_saved_games(void)
                             (void) unlink(gz_path);
                         }
                     }
+                    effective_name[name_len - 3] = '\0';
                 }
 #endif
 
                 char filename[BUFSZ];
                 char* r;
-                Sprintf(filename,"save/%d%s", uid, name);
+                Sprintf(filename,"save/%d%s", uid, effective_name);
                 r = plname_from_file(filename, ALLOW_WAITSYNCH_PERFILE, 0);
-                if ( r )
+                if ( r ) {
+                    /* DartHack: 実ファイル名と中身 plname から期待される正規ファイル名を照合し、
+                       ロード不能なファイル名不一致ファイルは削除せず一覧からのみ除外する */
+                    const char *raw_plname = r;
+                    const char *prefix_jp = "[自動セーブ] ";
+                    const char *prefix_en = "[Autosave] ";
+                    char expected_base[SAVESIZE];
+                    char actual_base[SAVESIZE];
+
+                    if (strncmp(raw_plname, prefix_jp, strlen(prefix_jp)) == 0)
+                        raw_plname += strlen(prefix_jp);
+                    else if (strncmp(raw_plname, prefix_en, strlen(prefix_en)) == 0)
+                        raw_plname += strlen(prefix_en);
+
+                    Sprintf(expected_base, "%d%s", uid, raw_plname);
+                    regularize(expected_base);
+                    Sprintf(actual_base, "%d%s", uid, effective_name);
+                    if (strcmp(expected_base, actual_base) != 0) {
+                        free((genericptr_t) r);
+                        continue;
+                    }
                     result[j++] = r;
+                }
             }
         }
     }
     for (i=0; i<n2; i++) {
         if ( sscanf( namelist2[i]->d_name, "%d%63[^.].0", &uid, name ) == 2 ) {
             if ( uid == myuid ) {
-                char* r;
-                r = plname_from_running(fqname(namelist2[i]->d_name, LEVELPREFIX, 0));
-                if ( r )
+                const char *run_path = fqname(namelist2[i]->d_name, LEVELPREFIX, 0);
+                char* r = plname_from_running(run_path);
+                if ( r ) {
+                    /* DartHack: getlock() が参照する正規ロック名 (<uid><regularized_plname>.0) と
+                       一致しない孤立進行中ファイルは削除せず一覧からのみ除外する */
+                    char expected_lock[SAVESIZE];
+                    Sprintf(expected_lock, "%d%s", uid, r);
+                    regularize(expected_lock);
+                    if (strlen(expected_lock) + 2 < sizeof(expected_lock))
+                        Strcat(expected_lock, ".0");
+                    if (strcmp(expected_lock, namelist2[i]->d_name) != 0) {
+                        free((genericptr_t) r);
+                        continue;
+                    }
                     result[j++] = r;
+                }
             }
         }
     }
