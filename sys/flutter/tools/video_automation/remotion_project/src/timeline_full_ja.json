@@ -1,0 +1,3000 @@
+{
+  "lang": "ja",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "total_duration_sec": 631.774,
+  "chapters": [
+    {
+      "chapter_id": "ch00_intro_hook",
+      "title": "伝説のローグライクが現代UIで進化！「DartHack」",
+      "subtitle": "DARTHACK 公式チュートリアル完全ガイド",
+      "timeline_start_sec": 0.0,
+      "timeline_duration_sec": 25.489
+    },
+    {
+      "chapter_id": "ch01_basic_move_and_ui",
+      "title": "キャラ作成・基本移動・扉と DartHack 快適 UI",
+      "subtitle": "CHAPTER 01",
+      "timeline_start_sec": 25.489,
+      "timeline_duration_sec": 85.592
+    },
+    {
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "title": "遠見・隠し扉・暗い通路と罠解除",
+      "subtitle": "CHAPTER 02",
+      "timeline_start_sec": 111.081,
+      "timeline_duration_sec": 73.543
+    },
+    {
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "title": "#拡張コマンド・装備と初戦闘【基本編まとめ】",
+      "subtitle": "CHAPTER 03",
+      "timeline_start_sec": 184.624,
+      "timeline_duration_sec": 90.717
+    },
+    {
+      "chapter_id": "ch04_boulder_and_curse",
+      "title": "応用編：岩押しと「呪われた鎧」の謎",
+      "subtitle": "CHAPTER 04",
+      "timeline_start_sec": 275.341,
+      "timeline_duration_sec": 48.686
+    },
+    {
+      "chapter_id": "ch05_weight_and_slider",
+      "title": "落石と重量管理・DartHack 個数スライダー",
+      "subtitle": "CHAPTER 05",
+      "timeline_start_sec": 324.027,
+      "timeline_duration_sec": 29.984
+    },
+    {
+      "chapter_id": "ch06_ranged_combat",
+      "title": "遠距離戦マスター（投擲・スリング・待機）",
+      "subtitle": "CHAPTER 06",
+      "timeline_start_sec": 354.011,
+      "timeline_duration_sec": 54.489
+    },
+    {
+      "chapter_id": "ch07_containers_wands_travel",
+      "title": "容器・魔法の杖・高速移動（マップタップ）",
+      "subtitle": "CHAPTER 07",
+      "timeline_start_sec": 408.5,
+      "timeline_duration_sec": 59.659
+    },
+    {
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "title": "食事・二刀流と武器持ち替え",
+      "subtitle": "CHAPTER 08",
+      "timeline_start_sec": 468.159,
+      "timeline_duration_sec": 35.364
+    },
+    {
+      "chapter_id": "ch09_lava_and_stairs",
+      "title": "浮遊の指輪で溶岩越え＆階段昇降",
+      "subtitle": "CHAPTER 09",
+      "timeline_start_sec": 503.523,
+      "timeline_duration_sec": 46.396
+    },
+    {
+      "chapter_id": "ch10_advanced_and_outro",
+      "title": "上級テクニック（すき間・呪文・薬）＆完全制覇！",
+      "subtitle": "CHAPTER 10",
+      "timeline_start_sec": 549.919,
+      "timeline_duration_sec": 81.855
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "clip_intro_0_0",
+      "narration_id": "nar_00_01",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 70.308,
+      "video_end_sec": 74.44,
+      "timeline_start_sec": 0.0,
+      "timeline_duration_sec": 4.132,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_0_1",
+      "narration_id": "nar_00_01",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 79.638,
+      "video_end_sec": 83.77,
+      "timeline_start_sec": 4.132,
+      "timeline_duration_sec": 4.132,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_1_0",
+      "narration_id": "nar_00_02",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/ja/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 10.809,
+      "video_end_sec": 14.931,
+      "timeline_start_sec": 8.264,
+      "timeline_duration_sec": 4.122,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_1_1",
+      "narration_id": "nar_00_02",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 32.617,
+      "video_end_sec": 36.739,
+      "timeline_start_sec": 12.386,
+      "timeline_duration_sec": 4.122,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_2_0",
+      "narration_id": "nar_00_03",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 68.733,
+      "video_end_sec": 73.224,
+      "timeline_start_sec": 16.507,
+      "timeline_duration_sec": 4.491,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_2_1",
+      "narration_id": "nar_00_03",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 41.978,
+      "video_end_sec": 46.469,
+      "timeline_start_sec": 20.998,
+      "timeline_duration_sec": 4.491,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch01_basic_move_and_ui_pad",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 25.489,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_00a",
+      "narration_id": "nar_01_00a",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 1.847,
+      "video_end_sec": 9.134,
+      "timeline_start_sec": 26.289,
+      "timeline_duration_sec": 7.287,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_00b",
+      "narration_id": "nar_01_00b",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 9.134,
+      "video_end_sec": 18.539,
+      "timeline_start_sec": 33.576,
+      "timeline_duration_sec": 9.405,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_01",
+      "narration_id": "nar_01_01",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 18.539,
+      "video_end_sec": 23.747,
+      "timeline_start_sec": 42.981,
+      "timeline_duration_sec": 5.208,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_02",
+      "narration_id": "nar_01_02",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 23.747,
+      "video_end_sec": 32.724,
+      "timeline_start_sec": 48.189,
+      "timeline_duration_sec": 8.977,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_03",
+      "narration_id": "nar_01_03",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 32.724,
+      "video_end_sec": 41.973,
+      "timeline_start_sec": 57.166,
+      "timeline_duration_sec": 9.249,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_04",
+      "narration_id": "nar_01_04",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 41.973,
+      "video_end_sec": 51.159,
+      "timeline_start_sec": 66.415,
+      "timeline_duration_sec": 9.186,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_05",
+      "narration_id": "nar_01_05",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 51.16,
+      "video_end_sec": 58.794,
+      "timeline_start_sec": 75.601,
+      "timeline_duration_sec": 7.634,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_06",
+      "narration_id": "nar_01_06",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 58.794,
+      "video_end_sec": 68.9,
+      "timeline_start_sec": 83.235,
+      "timeline_duration_sec": 10.106,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_07",
+      "narration_id": "nar_01_07",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 68.9,
+      "video_end_sec": 77.725,
+      "timeline_start_sec": 93.341,
+      "timeline_duration_sec": 8.825,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_08",
+      "narration_id": "nar_01_08",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/ja/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 77.725,
+      "video_end_sec": 86.64,
+      "timeline_start_sec": 102.166,
+      "timeline_duration_sec": 8.915,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch02_look_secrets_and_traps_pad",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/ja/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 111.081,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_01",
+      "narration_id": "nar_02_01",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/ja/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 14.181,
+      "timeline_start_sec": 111.881,
+      "timeline_duration_sec": 12.88,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_02",
+      "narration_id": "nar_02_02",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/ja/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 14.181,
+      "video_end_sec": 25.731,
+      "timeline_start_sec": 124.761,
+      "timeline_duration_sec": 11.55,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_03",
+      "narration_id": "nar_02_03",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/ja/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 25.731,
+      "video_end_sec": 38.062,
+      "timeline_start_sec": 136.311,
+      "timeline_duration_sec": 12.331,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_04",
+      "narration_id": "nar_02_04",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/ja/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 38.062,
+      "video_end_sec": 48.593,
+      "timeline_start_sec": 148.642,
+      "timeline_duration_sec": 10.531,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_05",
+      "narration_id": "nar_02_05",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/ja/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 48.593,
+      "video_end_sec": 58.052,
+      "timeline_start_sec": 159.173,
+      "timeline_duration_sec": 9.459,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_06",
+      "narration_id": "nar_02_06",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/ja/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 58.052,
+      "video_end_sec": 74.044,
+      "timeline_start_sec": 168.632,
+      "timeline_duration_sec": 15.992,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch03_gear_combat_and_basics_wrap_pad",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 184.624,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_01",
+      "narration_id": "nar_03_01",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 10.872,
+      "timeline_start_sec": 185.424,
+      "timeline_duration_sec": 9.571,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_02",
+      "narration_id": "nar_03_02",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 10.872,
+      "video_end_sec": 24.654,
+      "timeline_start_sec": 194.995,
+      "timeline_duration_sec": 13.782,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_03",
+      "narration_id": "nar_03_03",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 24.654,
+      "video_end_sec": 37.289,
+      "timeline_start_sec": 208.777,
+      "timeline_duration_sec": 12.635,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_04",
+      "narration_id": "nar_03_04",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 37.289,
+      "video_end_sec": 53.425,
+      "timeline_start_sec": 221.412,
+      "timeline_duration_sec": 16.136,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_04b",
+      "narration_id": "nar_03_04b",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 53.425,
+      "video_end_sec": 64.986,
+      "timeline_start_sec": 237.548,
+      "timeline_duration_sec": 11.561,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_05",
+      "narration_id": "nar_03_05",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 64.986,
+      "video_end_sec": 77.803,
+      "timeline_start_sec": 249.109,
+      "timeline_duration_sec": 12.817,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_06",
+      "narration_id": "nar_03_06",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/ja/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 77.803,
+      "video_end_sec": 91.218,
+      "timeline_start_sec": 261.926,
+      "timeline_duration_sec": 13.415,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch04_boulder_and_curse_pad",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/ja/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 275.341,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_01",
+      "narration_id": "nar_04_01",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/ja/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 11.037,
+      "timeline_start_sec": 276.141,
+      "timeline_duration_sec": 9.736,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_02",
+      "narration_id": "nar_04_02",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/ja/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 10.853,
+      "video_end_sec": 17.349,
+      "timeline_start_sec": 285.877,
+      "timeline_duration_sec": 6.496,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_03",
+      "narration_id": "nar_04_03",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/ja/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 17.349,
+      "video_end_sec": 26.995,
+      "timeline_start_sec": 292.373,
+      "timeline_duration_sec": 9.646,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_04",
+      "narration_id": "nar_04_04",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/ja/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 26.995,
+      "video_end_sec": 36.617,
+      "timeline_start_sec": 302.019,
+      "timeline_duration_sec": 9.622,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_05",
+      "narration_id": "nar_04_05",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/ja/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 36.468,
+      "video_end_sec": 48.854,
+      "timeline_start_sec": 311.641,
+      "timeline_duration_sec": 12.386,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch05_weight_and_slider_pad",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/ja/ch05_weight_and_slider.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 324.027,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_05_01",
+      "narration_id": "nar_05_01",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/ja/ch05_weight_and_slider.mp4",
+      "video_start_sec": 1.3,
+      "video_end_sec": 8.569,
+      "timeline_start_sec": 324.827,
+      "timeline_duration_sec": 7.269,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_05_02",
+      "narration_id": "nar_05_02",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/ja/ch05_weight_and_slider.mp4",
+      "video_start_sec": 8.547,
+      "video_end_sec": 16.035,
+      "timeline_start_sec": 332.096,
+      "timeline_duration_sec": 7.488,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_05_03",
+      "narration_id": "nar_05_03",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/ja/ch05_weight_and_slider.mp4",
+      "video_start_sec": 16.035,
+      "video_end_sec": 30.462,
+      "timeline_start_sec": 339.584,
+      "timeline_duration_sec": 14.427,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch06_ranged_combat_pad",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/ja/ch06_ranged_combat.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 354.011,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_01",
+      "narration_id": "nar_06_01",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/ja/ch06_ranged_combat.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 9.64,
+      "timeline_start_sec": 354.811,
+      "timeline_duration_sec": 8.339,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_02",
+      "narration_id": "nar_06_02",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/ja/ch06_ranged_combat.mp4",
+      "video_start_sec": 9.64,
+      "video_end_sec": 24.42,
+      "timeline_start_sec": 363.15,
+      "timeline_duration_sec": 14.78,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_03",
+      "narration_id": "nar_06_03",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/ja/ch06_ranged_combat.mp4",
+      "video_start_sec": 24.42,
+      "video_end_sec": 32.718,
+      "timeline_start_sec": 377.93,
+      "timeline_duration_sec": 8.298,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_04",
+      "narration_id": "nar_06_04",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/ja/ch06_ranged_combat.mp4",
+      "video_start_sec": 32.718,
+      "video_end_sec": 40.279,
+      "timeline_start_sec": 386.228,
+      "timeline_duration_sec": 7.561,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_05",
+      "narration_id": "nar_06_05",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/ja/ch06_ranged_combat.mp4",
+      "video_start_sec": 40.279,
+      "video_end_sec": 54.99,
+      "timeline_start_sec": 393.789,
+      "timeline_duration_sec": 14.711,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch07_containers_wands_travel_pad",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/ja/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 408.5,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_01",
+      "narration_id": "nar_07_01",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/ja/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 11.089,
+      "timeline_start_sec": 409.3,
+      "timeline_duration_sec": 9.788,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_02",
+      "narration_id": "nar_07_02",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/ja/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 11.089,
+      "video_end_sec": 19.374,
+      "timeline_start_sec": 419.088,
+      "timeline_duration_sec": 8.285,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_03",
+      "narration_id": "nar_07_03",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/ja/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 19.366,
+      "video_end_sec": 31.172,
+      "timeline_start_sec": 427.373,
+      "timeline_duration_sec": 11.806,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_04",
+      "narration_id": "nar_07_04",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/ja/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 31.172,
+      "video_end_sec": 44.477,
+      "timeline_start_sec": 439.179,
+      "timeline_duration_sec": 13.305,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_05",
+      "narration_id": "nar_07_05",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/ja/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 44.477,
+      "video_end_sec": 60.152,
+      "timeline_start_sec": 452.484,
+      "timeline_duration_sec": 15.675,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch08_eat_and_twoweapon_pad",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/ja/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 468.159,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_01",
+      "narration_id": "nar_08_01",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/ja/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 8.414,
+      "timeline_start_sec": 468.959,
+      "timeline_duration_sec": 7.113,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_02",
+      "narration_id": "nar_08_02",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/ja/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 8.37,
+      "video_end_sec": 18.407,
+      "timeline_start_sec": 476.072,
+      "timeline_duration_sec": 10.037,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_03",
+      "narration_id": "nar_08_03",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/ja/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 18.407,
+      "video_end_sec": 26.65,
+      "timeline_start_sec": 486.109,
+      "timeline_duration_sec": 8.243,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_04",
+      "narration_id": "nar_08_04",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/ja/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 26.65,
+      "video_end_sec": 35.821,
+      "timeline_start_sec": 494.352,
+      "timeline_duration_sec": 9.171,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch09_lava_and_stairs_pad",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/ja/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 503.523,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_01",
+      "narration_id": "nar_09_01",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/ja/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 1.302,
+      "video_end_sec": 9.634,
+      "timeline_start_sec": 504.323,
+      "timeline_duration_sec": 8.332,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_02",
+      "narration_id": "nar_09_02",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/ja/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 9.634,
+      "video_end_sec": 17.113,
+      "timeline_start_sec": 512.655,
+      "timeline_duration_sec": 7.479,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_03",
+      "narration_id": "nar_09_03",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/ja/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 17.113,
+      "video_end_sec": 30.798,
+      "timeline_start_sec": 520.134,
+      "timeline_duration_sec": 13.685,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_04",
+      "narration_id": "nar_09_04",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/ja/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 30.798,
+      "video_end_sec": 37.716,
+      "timeline_start_sec": 533.819,
+      "timeline_duration_sec": 6.918,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_05",
+      "narration_id": "nar_09_05",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/ja/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 37.716,
+      "video_end_sec": 46.898,
+      "timeline_start_sec": 540.737,
+      "timeline_duration_sec": 9.182,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch10_advanced_and_outro_pad",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 549.919,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_01",
+      "narration_id": "nar_10_01",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 9.989,
+      "timeline_start_sec": 550.719,
+      "timeline_duration_sec": 8.688,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_02",
+      "narration_id": "nar_10_02",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 9.889,
+      "video_end_sec": 18.667,
+      "timeline_start_sec": 559.407,
+      "timeline_duration_sec": 8.778,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_03",
+      "narration_id": "nar_10_03",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 18.667,
+      "video_end_sec": 30.842,
+      "timeline_start_sec": 568.185,
+      "timeline_duration_sec": 12.175,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_04",
+      "narration_id": "nar_10_04",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 30.842,
+      "video_end_sec": 40.036,
+      "timeline_start_sec": 580.36,
+      "timeline_duration_sec": 9.194,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_05",
+      "narration_id": "nar_10_05",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 40.036,
+      "video_end_sec": 51.0,
+      "timeline_start_sec": 589.554,
+      "timeline_duration_sec": 10.964,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_06",
+      "narration_id": "nar_10_06",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 51.0,
+      "video_end_sec": 64.32,
+      "timeline_start_sec": 600.518,
+      "timeline_duration_sec": 13.32,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_07",
+      "narration_id": "nar_10_07",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 64.32,
+      "video_end_sec": 76.042,
+      "timeline_start_sec": 613.838,
+      "timeline_duration_sec": 11.722,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_08",
+      "narration_id": "nar_10_08",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/ja/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 76.042,
+      "video_end_sec": 82.256,
+      "timeline_start_sec": 625.56,
+      "timeline_duration_sec": 6.214,
+      "playback_rate": 1.0
+    }
+  ],
+  "narrations": [
+    {
+      "id": "nar_00_01",
+      "scene_id": "sc00_01",
+      "audio_file": "audio/ja/nar_00_01.wav",
+      "start_sec": 0.0,
+      "duration_sec": 7.864,
+      "subtitle_text": "さあ、伝説のローグライク『NetHack』が、現代の快適UIと美麗タイルで生まれ変わった——それが『DartHack』です。",
+      "highlight_words": [
+        "NetHack",
+        "DartHack"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_00_02",
+      "scene_id": "sc00_01",
+      "audio_file": "audio/ja/nar_00_02.wav",
+      "start_sec": 8.264,
+      "duration_sec": 7.843,
+      "subtitle_text": "溶岩の上を浮遊して渡ったり、光の呪文で闇を照らしたり、奥深い冒険がBGMとエフェクト付きで楽しめます。",
+      "highlight_words": [
+        "溶岩の上を浮遊",
+        "光の呪文",
+        "BGMとエフェクト"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_00_03",
+      "scene_id": "sc00_01",
+      "audio_file": "audio/ja/nar_00_03.wav",
+      "start_sec": 16.507,
+      "duration_sec": 8.282,
+      "subtitle_text": "「NetHackって難しそう…」という方もご安心ください。この動画でチュートリアルを完全攻略すれば、すぐ冒険を始められます。",
+      "highlight_words": [
+        "チュートリアルを完全攻略"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_00a",
+      "scene_id": "sc01_00",
+      "audio_file": "audio/ja/nar_01_00a.wav",
+      "start_sec": 26.289,
+      "duration_sec": 5.99,
+      "subtitle_text": "それでは冒険を始めましょう。まずは名前を入力して、新しいキャラクターを作成します。",
+      "highlight_words": [
+        "名前を入力",
+        "キャラクターを作成"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_00b",
+      "scene_id": "sc01_00",
+      "audio_file": "audio/ja/nar_01_00b.wav",
+      "start_sec": 33.576,
+      "duration_sec": 8.9,
+      "subtitle_text": "今回は魔力が高く呪文エリアまで完全実演できる『エルフの魔法使い』を選択。確認画面で『はい』を選べばチュートリアル開始です。",
+      "highlight_words": [
+        "エルフの魔法使い",
+        "チュートリアル開始"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_01",
+      "scene_id": "sc01_01",
+      "audio_file": "audio/ja/nar_01_01.wav",
+      "start_sec": 42.981,
+      "duration_sec": 4.807,
+      "subtitle_text": "さあ、チュートリアルに到着しました。まずは基本の移動から見ていきましょう。",
+      "highlight_words": [
+        "チュートリアル",
+        "基本の移動"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_02",
+      "scene_id": "sc01_01",
+      "audio_file": "audio/ja/nar_01_02.wav",
+      "start_sec": 48.189,
+      "duration_sec": 8.576,
+      "subtitle_text": "上下左右はもちろん、斜め移動も重要。DartHackならキーボードだけでなく、方向パッドやマップタップでも直感的に動かせます。",
+      "highlight_words": [
+        "斜め移動",
+        "方向パッド",
+        "マップタップ"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_03",
+      "scene_id": "sc01_01",
+      "audio_file": "audio/ja/nar_01_03.wav",
+      "start_sec": 57.166,
+      "duration_sec": 8.749,
+      "subtitle_text": "ほら、一見行き止まりの壁のすき間も斜め移動ですり抜けられます。ちなみに騎士で始めると『跳躍』の専用案内も出ますよ。",
+      "highlight_words": [
+        "壁のすき間",
+        "騎士",
+        "跳躍"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_01_04",
+      "scene_id": "sc01_02",
+      "audio_file": "audio/ja/nar_01_04.wav",
+      "start_sec": 66.415,
+      "duration_sec": 8.786,
+      "subtitle_text": "閉じた扉はそのままぶつかれば開きます。ただし1回で開かないこともあるので、失敗しても何度か試すのがNetHackの基本です。",
+      "highlight_words": [
+        "閉じた扉",
+        "何度か試す"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_05",
+      "scene_id": "sc01_02",
+      "audio_file": "audio/ja/nar_01_05.wav",
+      "start_sec": 75.601,
+      "duration_sec": 7.234,
+      "subtitle_text": "扉を閉めるには c [閉める]。そしてここがDartHackの超便利機能。[ここ] と [そこ] ボタンに注目してください。",
+      "highlight_words": [
+        "c [閉める]",
+        "[ここ]",
+        "[そこ]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_06",
+      "scene_id": "sc01_02",
+      "audio_file": "audio/ja/nar_01_06.wav",
+      "start_sec": 83.235,
+      "duration_sec": 9.606,
+      "subtitle_text": "足元や周囲の状況に合わせて最適なコマンドを提案してくれるので、複雑なキーを暗記しなくても大丈夫です。[そこ] ボタンで周囲のマスも調べられます。",
+      "highlight_words": [
+        "最適なコマンドを提案",
+        "[そこ]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_07",
+      "scene_id": "sc01_03",
+      "audio_file": "audio/ja/nar_01_07.wav",
+      "start_sec": 93.341,
+      "duration_sec": 8.425,
+      "subtitle_text": "次は上部のパネルバーをタップしてみましょう。戦闘・道具・魔法など、よく使うコマンドが綺麗に整理された全パネルが開きます。",
+      "highlight_words": [
+        "上部のパネルバー",
+        "全パネルが開きます"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_08",
+      "scene_id": "sc01_03",
+      "audio_file": "audio/ja/nar_01_08.wav",
+      "start_sec": 102.166,
+      "duration_sec": 8.315,
+      "subtitle_text": "目の前の扉は施錠されていますね。こういう時は Ctrl-D [蹴る] で豪快に蹴り破りましょう。バキッと開けば爽快です。",
+      "highlight_words": [
+        "施錠",
+        "Ctrl-D [蹴る]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_02_01",
+      "scene_id": "sc02_01",
+      "audio_file": "audio/ja/nar_02_01.wav",
+      "start_sec": 111.881,
+      "duration_sec": 11.679,
+      "subtitle_text": "ダンジョン探索の要、『遠見』を使ってみましょう。; [遠見] でカーソルを動かすと、この部屋にある溶岩や水たまりなどの危険な地形も安全に確認でき、[Esc] で戻れます。",
+      "highlight_words": [
+        "; [遠見]",
+        "溶岩",
+        "水たまり",
+        "[Esc]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_02_02",
+      "scene_id": "sc02_01",
+      "audio_file": "audio/ja/nar_02_02.wav",
+      "start_sec": 124.761,
+      "duration_sec": 10.534,
+      "subtitle_text": "一見すると行き止まりの部屋ですが……実は隠し扉があります。DartHackの [20探索] ボタンを1タップするだけで、20ターン分の探索を一気に実行できます。",
+      "highlight_words": [
+        "隠し扉",
+        "[20探索]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_02_03",
+      "scene_id": "sc02_01",
+      "audio_file": "audio/ja/nar_02_03.wav",
+      "start_sec": 136.311,
+      "duration_sec": 11.198,
+      "subtitle_text": "おっ、南にも隠し扉が見つかりました。中へ入って床の刻印を読んでみると……『外れだ』！こういう遊び心もNetHackらしさですね。正解は北側の扉です。",
+      "highlight_words": [
+        "南にも隠し扉",
+        "外れだ",
+        "北側の扉"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_02_04",
+      "scene_id": "sc02_02",
+      "audio_file": "audio/ja/nar_02_04.wav",
+      "start_sec": 148.642,
+      "duration_sec": 8.448,
+      "subtitle_text": "扉の先は暗い通路。透過タイルと視界システムのおかげで、足元だけが照らされるダンジョンの緊張感がしっかり味わえます。",
+      "highlight_words": [
+        "暗い通路",
+        "透過タイル"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_02_05",
+      "scene_id": "sc02_02",
+      "audio_file": "audio/ja/nar_02_05.wav",
+      "start_sec": 159.173,
+      "duration_sec": 9.023,
+      "subtitle_text": "うわっ、『すぐ近くに罠が4つある』との警告！配置はプレイごとにランダムですが、[20探索] を使えば全部あぶり出して安全に避けられます。",
+      "highlight_words": [
+        "罠が4つ",
+        "[20探索]"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_02_06",
+      "scene_id": "sc02_02",
+      "audio_file": "audio/ja/nar_02_06.wav",
+      "start_sec": 168.632,
+      "duration_sec": 15.078,
+      "subtitle_text": "南に進むとクモの巣が行く手を阻んでいます。うわっ、引っかかってしまいました！何度か動いてもがけば脱出できます。なお、このあと短剣を手に入れたら戻ってきて #untrap [罠解除] で取り除く方法も実演しますよ。",
+      "highlight_words": [
+        "クモの巣",
+        "もがけば脱出",
+        "#untrap [罠解除]"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_03_01",
+      "scene_id": "sc03_01",
+      "audio_file": "audio/ja/nar_03_01.wav",
+      "start_sec": 185.424,
+      "duration_sec": 8.714,
+      "subtitle_text": "パネルに無い特殊な行動をしたい時は、# キーの出番です。DartHackでは検索ウィンドウからコマンドを絞り込んで即実行できます。",
+      "highlight_words": [
+        "# キー",
+        "検索ウィンドウ"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_03_02",
+      "scene_id": "sc03_01",
+      "audio_file": "audio/ja/nar_03_02.wav",
+      "start_sec": 194.995,
+      "duration_sec": 12.506,
+      "subtitle_text": "ではアイテム操作をじっくり覚えましょう。まず足元の革鎧を , [拾う] で拾い、W [着る] の一覧から革鎧を選んで装備します。なおモンクの場合は革手袋に変わりますよ。",
+      "highlight_words": [
+        ", [拾う]",
+        "W [着る]",
+        "革鎧"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_03_03",
+      "scene_id": "sc03_01",
+      "audio_file": "audio/ja/nar_03_03.wav",
+      "start_sec": 208.777,
+      "duration_sec": 11.068,
+      "subtitle_text": "i [持ち物] を開くと、革鎧が装備中になっていることを確認できます。……ちなみに今着た革鎧、実はとんでもない秘密があるのですが、それは後ほどのお楽しみです。",
+      "highlight_words": [
+        "i [持ち物]",
+        "装備中",
+        "とんでもない秘密"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_03_04",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/ja/nar_03_04.wav",
+      "start_sec": 221.412,
+      "duration_sec": 13.999,
+      "subtitle_text": "続いて短剣を , [拾う] で拾い、w [構える] で武器を装備します。せっかくなので先ほどのクモの巣へ戻って、短剣を持った状態で #untrap [罠解除] を実行し、安全に取り除いてみましょう。",
+      "highlight_words": [
+        "w [構える]",
+        "#untrap [罠解除]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_03_04b",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/ja/nar_03_04b.wav",
+      "start_sec": 237.548,
+      "duration_sec": 10.312,
+      "subtitle_text": "部屋へ戻ると最初のモンスターが現れました。まずは / [調べる] を押して『地図上の何か』を選び、怪物にカーソルを合わせてメッセージを確認しましょう。",
+      "highlight_words": [
+        "/ [調べる]",
+        "地図上の何か",
+        "メッセージを確認"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_03_05",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/ja/nar_03_05.wav",
+      "start_sec": 249.109,
+      "duration_sec": 11.747,
+      "subtitle_text": "正体は『苔の怪物』と表示されましたね。戦闘は敵に向かって体当たりするだけ。一呼吸おいて攻撃しましょう。DartHackなら爽快なエフェクトと効果音で手応え抜群です。",
+      "highlight_words": [
+        "苔の怪物",
+        "体当たり",
+        "エフェクト"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_03_06",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/ja/nar_03_06.wav",
+      "start_sec": 261.926,
+      "duration_sec": 12.801,
+      "subtitle_text": "これで基本操作はマスターです。この先のポータルから出てすぐ本編を遊べますし、メニューにはガイドブックや練習用の探索モードも完備。……ですが、せっかくなので奥の『応用エリア』まで完全制覇していきましょう。",
+      "highlight_words": [
+        "基本操作はマスター",
+        "ガイドブック",
+        "探索モード",
+        "応用エリア"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_04_01",
+      "scene_id": "sc04_01",
+      "audio_file": "audio/ja/nar_04_01.wav",
+      "start_sec": 276.141,
+      "duration_sec": 9.486,
+      "subtitle_text": "ここからは応用編です。通路を塞ぐ巨大な岩は、そのまま体当たりして押せば動かせます。倉庫番のようなパズル要素にも繋がる基本技ですね。",
+      "highlight_words": [
+        "巨大な岩",
+        "押せば動かせる"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_04_02",
+      "scene_id": "sc04_01",
+      "audio_file": "audio/ja/nar_04_02.wav",
+      "start_sec": 285.877,
+      "duration_sec": 4.105,
+      "subtitle_text": "次は T [脱ぐ] で、さっき着た革鎧を脱いでみましょう。……あれっ！？",
+      "highlight_words": [
+        "T [脱ぐ]"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_04_03",
+      "scene_id": "sc04_01",
+      "audio_file": "audio/ja/nar_04_03.wav",
+      "start_sec": 292.373,
+      "duration_sec": 9.127,
+      "subtitle_text": "なんと『呪われていて脱げない』！これがNetHack名物、呪いのシステムです。未鑑定の装備を安易に着てはいけない理由がよく分かりますね。",
+      "highlight_words": [
+        "呪われていて脱げない",
+        "未鑑定の装備"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_04_04",
+      "scene_id": "sc04_02",
+      "audio_file": "audio/ja/nar_04_04.wav",
+      "start_sec": 302.019,
+      "duration_sec": 9.372,
+      "subtitle_text": "でも大丈夫です。近くの巻物を拾ってみましょう。巻物や薬の見た目はプレイごとに変わりますが、今回は『解呪の巻物』が用意されています。",
+      "highlight_words": [
+        "見た目はプレイごとに変わる",
+        "解呪の巻物"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_04_05",
+      "scene_id": "sc04_02",
+      "audio_file": "audio/ja/nar_04_05.wav",
+      "start_sec": 311.641,
+      "duration_sec": 7.583,
+      "subtitle_text": "r [読む] で巻物を読むと……呪いが解けました。これでもう一度 T [脱ぐ] を選べば、無事に革鎧を脱ぐことができます。",
+      "highlight_words": [
+        "r [読む]",
+        "呪いが解けました"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_05_01",
+      "scene_id": "sc05_01",
+      "audio_file": "audio/ja/nar_05_01.wav",
+      "start_sec": 324.827,
+      "duration_sec": 7.019,
+      "subtitle_text": "続いては落石エリア。床に散らばった石を大量に拾ってみると……ステータス欄に『重荷』と表示されました。",
+      "highlight_words": [
+        "重荷"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_05_02",
+      "scene_id": "sc05_01",
+      "audio_file": "audio/ja/nar_05_02.wav",
+      "start_sec": 332.096,
+      "duration_sec": 6.981,
+      "subtitle_text": "荷物が重いと移動速度が落ちて敵に追いつかれてしまいます。そんな時は d [置く] で不要な荷物を落としましょう。",
+      "highlight_words": [
+        "d [置く]"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_05_03",
+      "scene_id": "sc05_01",
+      "audio_file": "audio/ja/nar_05_03.wav",
+      "start_sec": 339.584,
+      "duration_sec": 13.107,
+      "subtitle_text": "ここでDartHackの推しポイントです。束の一部だけ落としたい時は、数字キーで個数を指定するか、項目を長押しして個数スライダーで直感的に調整できます。次の戦闘用に石を10個ほど残しておきましょう。",
+      "highlight_words": [
+        "数字キー",
+        "個数スライダー",
+        "石を10個ほど残す"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_06_01",
+      "scene_id": "sc06_01",
+      "audio_file": "audio/ja/nar_06_01.wav",
+      "start_sec": 354.811,
+      "duration_sec": 7.527,
+      "subtitle_text": "お次は遠距離戦の練習です。奥にいる『イエローモールド』は近づいて殴ると反撃で混乱させてくる厄介な相手です。",
+      "highlight_words": [
+        "イエローモールド",
+        "遠距離戦"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_06_02",
+      "scene_id": "sc06_01",
+      "audio_file": "audio/ja/nar_06_02.wav",
+      "start_sec": 363.15,
+      "duration_sec": 9.756,
+      "subtitle_text": "こういう敵には部屋に入って射線を合わせ、距離を取って t [投げる] で先ほど残しておいた石を投げつけましょう。安全圏からノーダメージで撃破できました。",
+      "highlight_words": [
+        "t [投げる]",
+        "石を投げつけ",
+        "ノーダメージ"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_06_03",
+      "scene_id": "sc06_02",
+      "audio_file": "audio/ja/nar_06_03.wav",
+      "start_sec": 377.93,
+      "duration_sec": 7.975,
+      "subtitle_text": "さらに強力な遠距離戦テクニックです。床の『スリング』を拾って w [構える] で装備し、石を Q [矢筒] にセットします。",
+      "highlight_words": [
+        "スリング",
+        "Q [矢筒]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_06_04",
+      "scene_id": "sc06_02",
+      "audio_file": "audio/ja/nar_06_04.wav",
+      "start_sec": 386.228,
+      "duration_sec": 7.177,
+      "subtitle_text": "敵との間合いを合わせたい時は . [待機] で1ターン待つのが有効。ターン制ならではの頭脳戦が楽しめます。",
+      "highlight_words": [
+        ". [待機]",
+        "1ターン待つ"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_06_05",
+      "scene_id": "sc06_02",
+      "audio_file": "audio/ja/nar_06_05.wav",
+      "start_sec": 393.789,
+      "duration_sec": 9.628,
+      "subtitle_text": "準備ができたら f [射撃] で発射。手投げとは段違いの威力が出ます。狼をこれ以上いじめるのはかわいそうなので、このあたりでそっとしておきましょう。",
+      "highlight_words": [
+        "f [射撃]",
+        "段違いの威力"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_07_01",
+      "scene_id": "sc07_01",
+      "audio_file": "audio/ja/nar_07_01.wav",
+      "start_sec": 409.3,
+      "duration_sec": 9.493,
+      "subtitle_text": "続いては宝箱や箱の扱い方。大きな箱の上で #loot [あさる] を使うと、中身をタイル付きの見やすいリストで確認して取り出せます。",
+      "highlight_words": [
+        "#loot [あさる]",
+        "タイル付きリスト"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_07_02",
+      "scene_id": "sc07_01",
+      "audio_file": "audio/ja/nar_07_02.wav",
+      "start_sec": 419.088,
+      "duration_sec": 8.035,
+      "subtitle_text": "中身を全部まとめて出したい時は #tip [空にする] も便利ですよ。中には『隠し扉探知の杖』が入っていました。",
+      "highlight_words": [
+        "#tip [空にする]",
+        "隠し扉探知の杖"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_07_03",
+      "scene_id": "sc07_01",
+      "audio_file": "audio/ja/nar_07_03.wav",
+      "start_sec": 427.373,
+      "duration_sec": 8.486,
+      "subtitle_text": "魔法の杖は z [杖] で振ります。ほら、一振りでこの部屋の壁に隠されていた3つの隠し扉がパッと出現しました。",
+      "highlight_words": [
+        "z [杖]",
+        "3つの隠し扉"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_07_04",
+      "scene_id": "sc07_02",
+      "audio_file": "audio/ja/nar_07_04.wav",
+      "start_sec": 439.179,
+      "duration_sec": 12.022,
+      "subtitle_text": "長い通路を移動する時は g [走る] や方向パッド長押しで一気に駆け抜けられます。おっ、途中の壁にも隠し扉があるので [20探索] で見つけて開け、中を確認してみましょう。",
+      "highlight_words": [
+        "g [走る]",
+        "途中の隠し扉",
+        "[20探索]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_07_05",
+      "scene_id": "sc07_02",
+      "audio_file": "audio/ja/nar_07_05.wav",
+      "start_sec": 452.484,
+      "duration_sec": 9.217,
+      "subtitle_text": "さらに目的地を直接マップタップするだけで自動経路移動してくれる _ [移動] も超快適です。広いダンジョンでもサクサク探索できます。",
+      "highlight_words": [
+        "マップタップ",
+        "_ [移動]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_08_01",
+      "scene_id": "sc08_01",
+      "audio_file": "audio/ja/nar_08_01.wav",
+      "start_sec": 468.959,
+      "duration_sec": 6.863,
+      "subtitle_text": "冒険では空腹管理も命綱です。リンゴやキャンディバーを見つけたら、e [食べる] で栄養を補給しましょう。",
+      "highlight_words": [
+        "空腹管理",
+        "e [食べる]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_08_02",
+      "scene_id": "sc08_01",
+      "audio_file": "audio/ja/nar_08_02.wav",
+      "start_sec": 476.072,
+      "duration_sec": 9.145,
+      "subtitle_text": "ちなみに今回食べた『苔の怪物の死体』は、NetHackで唯一絶対に腐らない非常食です。覚えておくと本編で大助かりです。",
+      "highlight_words": [
+        "苔の怪物の死体",
+        "絶対に腐らない非常食"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_08_03",
+      "scene_id": "sc08_02",
+      "audio_file": "audio/ja/nar_08_03.wav",
+      "start_sec": 486.109,
+      "duration_sec": 7.877,
+      "subtitle_text": "南の部屋にはナイフと祝福された短剣が落ちています。武器を複数持つ時は、x [持ち替] で1ターン消費せず素早く持ち替えられます。",
+      "highlight_words": [
+        "x [持ち替]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_08_04",
+      "scene_id": "sc08_02",
+      "audio_file": "audio/ja/nar_08_04.wav",
+      "start_sec": 494.352,
+      "duration_sec": 8.495,
+      "subtitle_text": "さらに侍やワルキューレなど二刀流が可能な職業なら、#twoweapon [二刀流] で両手に武器を構えて大ダメージを狙えますよ。",
+      "highlight_words": [
+        "#twoweapon [二刀流]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_09_01",
+      "scene_id": "sc09_01",
+      "audio_file": "audio/ja/nar_09_01.wav",
+      "start_sec": 504.323,
+      "duration_sec": 7.932,
+      "subtitle_text": "見てください、目の前には真っ赤な溶岩があります。このまま歩けば即ゲームオーバーですが……近くに『浮遊の指輪』があります。",
+      "highlight_words": [
+        "真っ赤な溶岩",
+        "浮遊の指輪"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_09_02",
+      "scene_id": "sc09_01",
+      "audio_file": "audio/ja/nar_09_02.wav",
+      "start_sec": 512.655,
+      "duration_sec": 7.078,
+      "subtitle_text": "P [はめる] で指輪を装着すると、体がフワリと宙に浮きます。このまま溶岩の上を悠々と渡ってしまいましょう。",
+      "highlight_words": [
+        "P [はめる]",
+        "溶岩の上を横断"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_09_03",
+      "scene_id": "sc09_01",
+      "audio_file": "audio/ja/nar_09_03.wav",
+      "start_sec": 520.134,
+      "duration_sec": 9.018,
+      "subtitle_text": "無事に対岸へ着いたら、R [外す] で指輪を外して着地。浮いたままだと階段を下りたり床の物を拾えないので、外し忘れに注意です。",
+      "highlight_words": [
+        "R [外す]",
+        "外し忘れに注意"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_09_04",
+      "scene_id": "sc09_02",
+      "audio_file": "audio/ja/nar_09_04.wav",
+      "start_sec": 533.819,
+      "duration_sec": 6.518,
+      "subtitle_text": "次は階段の昇降です。下り階段の上で > [下りる] を使うと、チュートリアル2階へ移動します。",
+      "highlight_words": [
+        "> [下りる]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_09_05",
+      "scene_id": "sc09_02",
+      "audio_file": "audio/ja/nar_09_05.wav",
+      "start_sec": 540.737,
+      "duration_sec": 8.582,
+      "subtitle_text": "戻りたい時は上り階段の上で < [上る]。本編でもこの階段を使って何十階もの迷宮を踏破していくことになります。",
+      "highlight_words": [
+        "< [上る]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_01",
+      "scene_id": "sc10_01",
+      "audio_file": "audio/ja/nar_10_01.wav",
+      "start_sec": 550.719,
+      "duration_sec": 8.438,
+      "subtitle_text": "さあ、いよいよラストの上級小部屋群です。まずは南東の『狭いすき間』。荷物を持ちすぎていると岩の間をすり抜けられません。",
+      "highlight_words": [
+        "狭いすき間",
+        "荷物を持ちすぎ"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_10_02",
+      "scene_id": "sc10_01",
+      "audio_file": "audio/ja/nar_10_02.wav",
+      "start_sec": 559.407,
+      "duration_sec": 8.39,
+      "subtitle_text": "そんな時は D [複数置] で複数アイテムを一気にドロップできます。荷物を素早く整理して身軽になれる便利なコマンドです。",
+      "highlight_words": [
+        "D [複数置]",
+        "複数アイテムを一気にドロップ"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_03",
+      "scene_id": "sc10_02",
+      "audio_file": "audio/ja/nar_10_03.wav",
+      "start_sec": 568.185,
+      "duration_sec": 7.188,
+      "subtitle_text": "続いては北の『呪文詠唱エリア』です。最初に + [呪文] で自分が覚えている呪文と成功率を確認できます。",
+      "highlight_words": [
+        "呪文詠唱エリア",
+        "+ [呪文]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_10_04",
+      "scene_id": "sc10_02",
+      "audio_file": "audio/ja/nar_10_04.wav",
+      "start_sec": 580.36,
+      "duration_sec": 8.246,
+      "subtitle_text": "ここでエルフの魔法使いを選んだ真価が発揮されます。足元の『光の魔法書』を拾い、r [読む] で新しい呪文を習得しましょう。",
+      "highlight_words": [
+        "光の魔法書",
+        "r [読む]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_05",
+      "scene_id": "sc10_02",
+      "audio_file": "audio/ja/nar_10_05.wav",
+      "start_sec": 589.554,
+      "duration_sec": 8.708,
+      "subtitle_text": "真っ暗な部屋の中央で Z [詠唱] を実行すると……パァッと部屋全体が明るく照らされました。これぞ魔法使いの醍醐味ですね。",
+      "highlight_words": [
+        "Z [詠唱]",
+        "部屋全体が明るく"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_06",
+      "scene_id": "sc10_03",
+      "audio_file": "audio/ja/nar_10_06.wav",
+      "start_sec": 600.518,
+      "duration_sec": 12.067,
+      "subtitle_text": "最後の小部屋は薬の体験。祝福された『物体探知の薬』を q [飲む] で飲み干すと、マップ全体を見渡してフロア中の全アイテムの位置を確認でき、o キーで順番にジャンプもできます。",
+      "highlight_words": [
+        "物体探知の薬",
+        "q [飲む]",
+        "o キー"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_07",
+      "scene_id": "sc10_03",
+      "audio_file": "audio/ja/nar_10_07.wav",
+      "start_sec": 613.838,
+      "duration_sec": 10.548,
+      "subtitle_text": "おちゃめな『工事中』の刻印を横目に、魔法のポータルへ飛び込めば……チュートリアル完全制覇です。そのまま本編ダンジョン1階からの冒険が始まります。お疲れさまでした。",
+      "highlight_words": [
+        "チュートリアル完全制覇",
+        "本編ダンジョン1階"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_08",
+      "scene_id": "sc10_03",
+      "audio_file": "audio/ja/nar_10_08.wav",
+      "start_sec": 625.56,
+      "duration_sec": 4.99,
+      "subtitle_text": "ぜひDartHackをインストールして、あなただけのダンジョン冒険を始めてみてください。",
+      "highlight_words": [
+        "DartHack",
+        "ダンジョン冒険"
+      ],
+      "emotion": "friendly"
+    }
+  ],
+  "focus_cues": [
+    {
+      "id": "cue_nar_01_00a_0",
+      "scene_id": "sc01_00",
+      "start_sec": 28.106,
+      "end_sec": 32.306,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 660,
+        "y": 180,
+        "w": 600,
+        "h": 680
+      },
+      "key_badge": "名前入力 → エルフの魔法使い → チュートリアル開始",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 960,
+        "y": 390
+      }
+    },
+    {
+      "id": "cue_nar_01_01_0",
+      "scene_id": "sc01_01",
+      "start_sec": 43.388,
+      "end_sec": 46.574,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 350,
+        "y": 241,
+        "w": 353,
+        "h": 353
+      },
+      "key_badge": "h j k l / y u b n ・ 方向パッド",
+      "effect": "key_badge_pop",
+      "rect_track": [
+        {
+          "time_sec": 43.388,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 43.516,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 43.694,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 43.822,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 43.949,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 44.088,
+          "rect": {
+            "x": 206,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 44.211,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 44.376,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 44.501,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 44.623,
+          "rect": {
+            "x": 738,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 44.762,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 44.884,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 45.057,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 45.226,
+          "rect": {
+            "x": 738,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 45.372,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 45.497,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 45.62,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 45.756,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 45.889,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 46.02,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 46.147,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 46.271,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 46.274,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        }
+      ]
+    },
+    {
+      "id": "cue_nar_01_02_0",
+      "scene_id": "sc01_01",
+      "start_sec": 48.19,
+      "end_sec": 52.39,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 4,
+        "y": 730,
+        "w": 236,
+        "h": 260
+      },
+      "key_badge": "h j k l / y u b n ・ 方向パッド",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_01_03_0",
+      "scene_id": "sc01_01",
+      "start_sec": 57.167,
+      "end_sec": 61.367,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 675,
+        "y": 402,
+        "w": 427,
+        "h": 427
+      },
+      "key_badge": "h j k l / y u b n ・ 方向パッド",
+      "effect": "tip_card",
+      "tip_title": "NetHack 豆知識：職業ごとの分岐",
+      "tip_body": "騎士（Knight）で始めると『跳躍 (#jump)』専用の案内刻印も出現します！"
+    },
+    {
+      "id": "cue_nar_01_04_0",
+      "scene_id": "sc01_02",
+      "start_sec": 66.416,
+      "end_sec": 70.616,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 828,
+        "y": 412,
+        "w": 263,
+        "h": 550
+      },
+      "key_badge": "c [閉める] ・ [ここ] / [そこ]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_01_05_0",
+      "scene_id": "sc01_02",
+      "start_sec": 80.104,
+      "end_sec": 83.085,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 1690,
+        "y": 830,
+        "w": 168,
+        "h": 84
+      },
+      "key_badge": "c [閉める] ・ [ここ] / [そこ]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 1800,
+        "y": 872
+      }
+    },
+    {
+      "id": "cue_nar_01_06_0",
+      "scene_id": "sc01_02",
+      "start_sec": 86.408,
+      "end_sec": 90.608,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 1690,
+        "y": 830,
+        "w": 168,
+        "h": 84
+      },
+      "key_badge": "c [閉める] ・ [ここ] / [そこ]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 1728,
+        "y": 872
+      }
+    },
+    {
+      "id": "cue_nar_01_07_0",
+      "scene_id": "sc01_03",
+      "start_sec": 94.152,
+      "end_sec": 98.352,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 730,
+        "w": 1920,
+        "h": 350
+      },
+      "key_badge": "パネル展開 → Ctrl-D [蹴る]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 960,
+        "y": 1005
+      }
+    },
+    {
+      "id": "cue_nar_01_08_0",
+      "scene_id": "sc01_03",
+      "start_sec": 102.167,
+      "end_sec": 106.367,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 818,
+        "y": 312,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "パネル展開 → Ctrl-D [蹴る]",
+      "effect": "sparkle_success",
+      "click_pos": {
+        "x": 306,
+        "y": 922
+      }
+    },
+    {
+      "id": "cue_nar_02_01_0",
+      "scene_id": "sc02_01",
+      "start_sec": 114.486,
+      "end_sec": 118.686,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 823,
+        "y": 498,
+        "w": 273,
+        "h": 273
+      },
+      "key_badge": "; [遠見] / [Esc] ・ s [捜索] / [20探索]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_02_01_1",
+      "scene_id": "sc02_01",
+      "start_sec": 118.12,
+      "end_sec": 122.32,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 823,
+        "y": 407,
+        "w": 273,
+        "h": 273
+      },
+      "key_badge": "; [遠見] / [Esc] ・ s [捜索] / [20探索]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_02_02_0",
+      "scene_id": "sc02_01",
+      "start_sec": 124.761,
+      "end_sec": 128.961,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 96,
+        "y": 1020,
+        "w": 84,
+        "h": 60
+      },
+      "key_badge": "; [遠見] / [Esc] ・ s [捜索] / [20探索]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 135,
+        "y": 1052
+      }
+    },
+    {
+      "id": "cue_nar_02_03_0",
+      "scene_id": "sc02_01",
+      "start_sec": 138.167,
+      "end_sec": 142.367,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "; [遠見] / [Esc] ・ s [捜索] / [20探索]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_02_04_0",
+      "scene_id": "sc02_02",
+      "start_sec": 148.643,
+      "end_sec": 152.843,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "[20探索] ・ #untrap [罠解除]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_02_05_0",
+      "scene_id": "sc02_02",
+      "start_sec": 159.174,
+      "end_sec": 163.374,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 758,
+        "y": 342,
+        "w": 403,
+        "h": 403
+      },
+      "key_badge": "[20探索] ・ #untrap [罠解除]",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_02_06_0",
+      "scene_id": "sc02_02",
+      "start_sec": 171.335,
+      "end_sec": 175.535,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "[20探索] ・ #untrap [罠解除]",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_03_01_0",
+      "scene_id": "sc03_01",
+      "start_sec": 187.129,
+      "end_sec": 191.329,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 449,
+        "y": 6,
+        "w": 1021,
+        "h": 1068
+      },
+      "key_badge": "# ・ , [拾う] ・ W [着る] ・ i [持ち物]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 98,
+        "y": 1052
+      }
+    },
+    {
+      "id": "cue_nar_03_02_0",
+      "scene_id": "sc03_01",
+      "start_sec": 197.737,
+      "end_sec": 202.937,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 682,
+        "y": 162,
+        "w": 556,
+        "h": 92
+      },
+      "key_badge": "# ・ , [拾う] ・ W [着る] ・ i [持ち物]",
+      "effect": "tip_card",
+      "tip_title": "NetHack 豆知識：モンクの装備",
+      "tip_body": "武闘家（Monk）では鎧の代わりに『革手袋』が配置されます！"
+    },
+    {
+      "id": "cue_nar_03_03_0",
+      "scene_id": "sc03_01",
+      "start_sec": 210.086,
+      "end_sec": 215.286,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 682,
+        "y": 88,
+        "w": 556,
+        "h": 92
+      },
+      "key_badge": "# ・ , [拾う] ・ W [着る] ・ i [持ち物]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_03_04_0",
+      "scene_id": "sc03_02",
+      "start_sec": 223.946,
+      "end_sec": 228.146,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 682,
+        "y": 295,
+        "w": 556,
+        "h": 92
+      },
+      "key_badge": "w [構える] ・ / [調べる] ・ 体当たり攻撃",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_03_04_1",
+      "scene_id": "sc03_02",
+      "start_sec": 230.505,
+      "end_sec": 234.705,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 818,
+        "y": 493,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "w [構える] ・ / [調べる] ・ 体当たり攻撃",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_03_04b_0",
+      "scene_id": "sc03_02",
+      "start_sec": 244.524,
+      "end_sec": 248.959,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "w [構える] ・ / [調べる] ・ 体当たり攻撃",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_03_05_0",
+      "scene_id": "sc03_02",
+      "start_sec": 249.11,
+      "end_sec": 253.31,
+      "zoom": 1.14,
+      "focus_rect": {
+        "x": 818,
+        "y": 402,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "w [構える] ・ / [調べる] ・ 体当たり攻撃",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_03_06_0",
+      "scene_id": "sc03_02",
+      "start_sec": 263.102,
+      "end_sec": 267.302,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 360
+      },
+      "key_badge": "w [構える] ・ / [調べる] ・ 体当たり攻撃",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_04_01_0",
+      "scene_id": "sc04_01",
+      "start_sec": 276.141,
+      "end_sec": 280.341,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 818,
+        "y": 258,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "T [脱ぐ] → 呪いで脱げない！",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_04_02_0",
+      "scene_id": "sc04_01",
+      "start_sec": 289.873,
+      "end_sec": 292.223,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "T [脱ぐ] → 呪いで脱げない！",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_04_04_0",
+      "scene_id": "sc04_02",
+      "start_sec": 302.02,
+      "end_sec": 306.22,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 788,
+        "y": 372,
+        "w": 343,
+        "h": 343
+      },
+      "key_badge": ", [拾う] → r [読む] → T [脱ぐ]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_04_05_0",
+      "scene_id": "sc04_02",
+      "start_sec": 313.023,
+      "end_sec": 317.223,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": ", [拾う] → r [読む] → T [脱ぐ]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_05_01_0",
+      "scene_id": "sc05_01",
+      "start_sec": 326.211,
+      "end_sec": 330.411,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 98
+      },
+      "key_badge": "d [置く] ＋ 個数スライダー",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_05_03_0",
+      "scene_id": "sc05_01",
+      "start_sec": 339.585,
+      "end_sec": 343.785,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 682,
+        "y": 411,
+        "w": 556,
+        "h": 89
+      },
+      "key_badge": "d [置く] ＋ 個数スライダー",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_06_01_0",
+      "scene_id": "sc06_01",
+      "start_sec": 354.811,
+      "end_sec": 359.011,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 828,
+        "y": 125,
+        "w": 263,
+        "h": 550
+      },
+      "key_badge": "t [投げる]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_06_02_0",
+      "scene_id": "sc06_01",
+      "start_sec": 363.151,
+      "end_sec": 367.351,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 823,
+        "y": 120,
+        "w": 273,
+        "h": 560
+      },
+      "key_badge": "t [投げる]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_06_03_0",
+      "scene_id": "sc06_02",
+      "start_sec": 380.853,
+      "end_sec": 385.053,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 682,
+        "y": 278,
+        "w": 556,
+        "h": 89
+      },
+      "key_badge": "w [構える] → Q [矢筒] → . [待機] → f [射撃]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_06_04_0",
+      "scene_id": "sc06_02",
+      "start_sec": 386.229,
+      "end_sec": 390.429,
+      "zoom": 1.1,
+      "focus_rect": {
+        "x": 255,
+        "y": 412,
+        "w": 837,
+        "h": 263
+      },
+      "key_badge": "w [構える] → Q [矢筒] → . [待機] → f [射撃]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_06_05_0",
+      "scene_id": "sc06_02",
+      "start_sec": 393.79,
+      "end_sec": 397.99,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 250,
+        "y": 407,
+        "w": 847,
+        "h": 273
+      },
+      "key_badge": "w [構える] → Q [矢筒] → . [待機] → f [射撃]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_01_0",
+      "scene_id": "sc07_01",
+      "start_sec": 409.3,
+      "end_sec": 413.5,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 360,
+        "y": 24,
+        "w": 1200,
+        "h": 960
+      },
+      "key_badge": "#loot [あさる] / #tip [空にする] → z [杖]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_02_0",
+      "scene_id": "sc07_01",
+      "start_sec": 419.476,
+      "end_sec": 423.676,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "#loot [あさる] / #tip [空にする] → z [杖]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_03_0",
+      "scene_id": "sc07_01",
+      "start_sec": 428.876,
+      "end_sec": 434.076,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 269,
+        "y": 0,
+        "w": 1381,
+        "h": 1080
+      },
+      "key_badge": "#loot [あさる] / #tip [空にする] → z [杖]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_04_0",
+      "scene_id": "sc07_02",
+      "start_sec": 439.18,
+      "end_sec": 443.38,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 4,
+        "y": 730,
+        "w": 236,
+        "h": 260
+      },
+      "key_badge": "g [走る]（長押し） ・ _ [移動]（マップタップ）",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_07_04_1",
+      "scene_id": "sc07_02",
+      "start_sec": 442.556,
+      "end_sec": 446.756,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 531,
+        "y": 402,
+        "w": 570,
+        "h": 283
+      },
+      "key_badge": "g [走る]（長押し） ・ _ [移動]（マップタップ）",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_07_05_0",
+      "scene_id": "sc07_02",
+      "start_sec": 452.485,
+      "end_sec": 456.685,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 768,
+        "y": 443,
+        "w": 383,
+        "h": 383
+      },
+      "key_badge": "g [走る]（長押し） ・ _ [移動]（マップタップ）",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_08_01_0",
+      "scene_id": "sc08_01",
+      "start_sec": 468.962,
+      "end_sec": 473.162,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "e [食べる]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_08_02_0",
+      "scene_id": "sc08_01",
+      "start_sec": 476.073,
+      "end_sec": 480.273,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 778,
+        "y": 368,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "e [食べる]",
+      "effect": "tip_card",
+      "tip_title": "NetHack 豆知識：最強の非常食",
+      "tip_body": "苔の怪物の死体は絶対に腐らない唯一の非常食です！"
+    },
+    {
+      "id": "cue_nar_08_03_0",
+      "scene_id": "sc08_02",
+      "start_sec": 488.186,
+      "end_sec": 492.386,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "x [持ち替] ・ #twoweapon [二刀流]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_09_01_0",
+      "scene_id": "sc09_01",
+      "start_sec": 507.32,
+      "end_sec": 511.52,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 705,
+        "y": 575,
+        "w": 510,
+        "h": 367
+      },
+      "key_badge": "P [はめる] → 溶岩横断 → R [外す]",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_09_02_0",
+      "scene_id": "sc09_01",
+      "start_sec": 514.003,
+      "end_sec": 517.011,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 793,
+        "y": 377,
+        "w": 333,
+        "h": 333
+      },
+      "key_badge": "P [はめる] → 溶岩横断 → R [外す]",
+      "effect": "sparkle_success",
+      "rect_track": [
+        {
+          "time_sec": 514.003,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.136,
+          "rect": {
+            "x": 793,
+            "y": 520,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.258,
+          "rect": {
+            "x": 793,
+            "y": 382,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.38,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.501,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.622,
+          "rect": {
+            "x": 793,
+            "y": 520,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.744,
+          "rect": {
+            "x": 793,
+            "y": 390,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.866,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 514.992,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.114,
+          "rect": {
+            "x": 793,
+            "y": 520,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.235,
+          "rect": {
+            "x": 793,
+            "y": 477,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.358,
+          "rect": {
+            "x": 793,
+            "y": 468,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.482,
+          "rect": {
+            "x": 793,
+            "y": 468,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.605,
+          "rect": {
+            "x": 793,
+            "y": 468,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.726,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.847,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 515.979,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 516.1,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 516.223,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 516.344,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 516.465,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 516.587,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 516.71,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 516.711,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        }
+      ]
+    },
+    {
+      "id": "cue_nar_09_03_0",
+      "scene_id": "sc09_01",
+      "start_sec": 520.135,
+      "end_sec": 524.335,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "P [はめる] → 溶岩横断 → R [外す]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_09_04_0",
+      "scene_id": "sc09_02",
+      "start_sec": 533.82,
+      "end_sec": 538.02,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "> [下りる] ・ < [上る]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_09_05_0",
+      "scene_id": "sc09_02",
+      "start_sec": 540.738,
+      "end_sec": 544.938,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "> [下りる] ・ < [上る]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_01_0",
+      "scene_id": "sc10_01",
+      "start_sec": 550.722,
+      "end_sec": 554.922,
+      "zoom": 1.1,
+      "focus_rect": {
+        "x": 818,
+        "y": 402,
+        "w": 714,
+        "h": 678
+      },
+      "key_badge": "D [複数置]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_02_0",
+      "scene_id": "sc10_01",
+      "start_sec": 560.077,
+      "end_sec": 564.277,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 536,
+        "y": 6,
+        "w": 848,
+        "h": 1068
+      },
+      "key_badge": "D [複数置]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_03_0",
+      "scene_id": "sc10_02",
+      "start_sec": 577.559,
+      "end_sec": 580.21,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 4,
+        "y": 95,
+        "w": 1150,
+        "h": 280
+      },
+      "key_badge": "+ [呪文] → r [読む] → Z [詠唱]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_04_0",
+      "scene_id": "sc10_02",
+      "start_sec": 580.36,
+      "end_sec": 584.56,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "+ [呪文] → r [読む] → Z [詠唱]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_10_05_0",
+      "scene_id": "sc10_02",
+      "start_sec": 589.555,
+      "end_sec": 593.755,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 798,
+        "y": 382,
+        "w": 897,
+        "h": 323
+      },
+      "key_badge": "+ [呪文] → r [読む] → Z [詠唱]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_10_06_0",
+      "scene_id": "sc10_03",
+      "start_sec": 603.64,
+      "end_sec": 608.84,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 40,
+        "y": 100,
+        "w": 1840,
+        "h": 760
+      },
+      "key_badge": "q [飲む] → チュートリアル完全制覇！",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_10_07_0",
+      "scene_id": "sc10_03",
+      "start_sec": 618.027,
+      "end_sec": 619.327,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 592,
+        "y": 368,
+        "w": 544,
+        "h": 352
+      },
+      "key_badge": "q [飲む] → チュートリアル完全制覇！",
+      "effect": "sparkle_success"
+    }
+  ]
+}

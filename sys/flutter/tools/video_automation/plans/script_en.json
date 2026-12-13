@@ -1,0 +1,617 @@
+{
+  "lang": "en",
+  "speaker": "en-US-AndrewNeural",
+  "engine": "edge-tts",
+  "segments": [
+    {
+      "id": "nar_00_01",
+      "scene_id": "sc00_01",
+      "subtitle_text": "The legendary roguelike NetHack, reborn with a modern UI and crisp tiles—welcome to DartHack!",
+      "tts_text": "The legendary roguelike NetHack, reborn with a modern UI and crisp tiles—welcome to DartHack!",
+      "emotion": "excited",
+      "speed_scale": 1.04,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["NetHack", "DartHack"]
+    },
+    {
+      "id": "nar_00_02",
+      "scene_id": "sc00_01",
+      "subtitle_text": "Levitate across molten lava, light up dark rooms with spells, and enjoy full BGM and lively visual effects.",
+      "tts_text": "Levitate across molten lava, light up dark rooms with spells, and enjoy full BGM and lively visual effects.",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["Levitate", "spells", "BGM"]
+    },
+    {
+      "id": "nar_00_03",
+      "scene_id": "sc00_01",
+      "subtitle_text": "Always thought NetHack was too intimidating? Follow this complete tutorial walkthrough and you'll be ready to dive in!",
+      "tts_text": "Always thought NetHack was too intimidating? Follow this complete tutorial walkthrough and you'll be ready to dive in!",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.7,
+      "highlight_words": ["complete tutorial walkthrough"]
+    },
+    {
+      "id": "nar_01_00a",
+      "scene_id": "sc01_00",
+      "subtitle_text": "Let's start our adventure! First, enter your character's name and begin setup.",
+      "tts_text": "Let's start our adventure! First, enter your character's name and begin setup.",
+      "emotion": "friendly",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["character's name"]
+    },
+    {
+      "id": "nar_01_00b",
+      "scene_id": "sc01_00",
+      "subtitle_text": "We'll pick an Elf Wizard so we have plenty of energy for the spellcasting room later. Choose 'Yes' on the prompt, and we're in the tutorial!",
+      "tts_text": "We'll pick an Elf Wizard so we have plenty of energy for the spellcasting room later. Choose Yes on the prompt, and we're in the tutorial!",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.5,
+      "highlight_words": ["Elf Wizard", "tutorial"]
+    },
+    {
+      "id": "nar_01_01",
+      "scene_id": "sc01_01",
+      "subtitle_text": "Welcome to the tutorial dungeon! Let's start with basic movement.",
+      "tts_text": "Welcome to the tutorial dungeon! Let's start with basic movement.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["tutorial dungeon", "basic movement"]
+    },
+    {
+      "id": "nar_01_02",
+      "scene_id": "sc01_01",
+      "subtitle_text": "Moving diagonally is just as important as moving straight. In DartHack, you can use keyboard keys, the 8-way D-Pad, or simply tap the map.",
+      "tts_text": "Moving diagonally is just as important as moving straight. In DartHack, you can use keyboard keys, the 8-way D-Pad, or simply tap the map.",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["diagonally", "D-Pad", "tap the map"]
+    },
+    {
+      "id": "nar_01_03",
+      "scene_id": "sc01_01",
+      "subtitle_text": "See that tight corner? Move diagonally to squeeze right past it! Fun fact: if you start as a Knight, you'll also see a special #jump hint.",
+      "tts_text": "See that tight corner? Move diagonally to squeeze right past it! Fun fact: if you start as a Knight, you'll also see a special jump hint.",
+      "emotion": "calm",
+      "speed_scale": 1.01,
+      "pause_after_sec": 0.5,
+      "highlight_words": ["squeeze right past", "Knight", "#jump"]
+    },
+    {
+      "id": "nar_01_04",
+      "scene_id": "sc01_02",
+      "subtitle_text": "To open a closed door, just walk into it. Some actions take a few tries in NetHack, so don't hesitate to try again.",
+      "tts_text": "To open a closed door, just walk into it. Some actions take a few tries in NetHack, so don't hesitate to try again.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["closed door", "few tries"]
+    },
+    {
+      "id": "nar_01_05",
+      "scene_id": "sc01_02",
+      "subtitle_text": "Close doors with 'c' [Close]. Now check out one of DartHack's killer features: the [Here] and [There] buttons.",
+      "tts_text": "Close doors with C, Close. Now check out one of DartHack's killer features: the Here and There buttons.",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["c [Close]", "[Here]", "[There]"]
+    },
+    {
+      "id": "nar_01_06",
+      "scene_id": "sc01_02",
+      "subtitle_text": "They pop up smart context menus for what's at your feet or nearby—no need to memorize dozens of hotkeys! Tap [There] to inspect surrounding tiles too.",
+      "tts_text": "They pop up smart context menus for what's at your feet or nearby—no need to memorize dozens of hotkeys! Tap There to inspect surrounding tiles too.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.5,
+      "highlight_words": ["smart context menus", "[There]"]
+    },
+    {
+      "id": "nar_01_07",
+      "scene_id": "sc01_03",
+      "subtitle_text": "Next, tap the top panel bar to expand all command panels—Combat, Items, Magic, and more, all neatly organized.",
+      "tts_text": "Next, tap the top panel bar to expand all command panels—Combat, Items, Magic, and more, all neatly organized.",
+      "emotion": "confident",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["top panel bar", "command panels"]
+    },
+    {
+      "id": "nar_01_08",
+      "scene_id": "sc01_03",
+      "subtitle_text": "This door is locked tight. Let's smash it open with Ctrl-D [Kick]! Nothing beats the sound of a locked door flying open.",
+      "tts_text": "This door is locked tight. Let's smash it open with Control D, Kick! Nothing beats the sound of a locked door flying open.",
+      "emotion": "excited",
+      "speed_scale": 1.04,
+      "pause_after_sec": 0.6,
+      "highlight_words": ["locked", "Ctrl-D [Kick]"]
+    },
+    {
+      "id": "nar_02_01",
+      "scene_id": "sc02_01",
+      "subtitle_text": "Need to scout ahead? Press ';' [Glance] to move a cursor across the room and inspect hazards like lava and water pools safely, then hit [Esc] when done.",
+      "tts_text": "Need to scout ahead? Press semicolon, Glance, to move a cursor across the room and inspect hazards like lava and water pools safely, then hit Escape when done.",
+      "emotion": "friendly",
+      "speed_scale": 1.0,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["; [Glance]", "lava", "water pools", "[Esc]"]
+    },
+    {
+      "id": "nar_02_02",
+      "scene_id": "sc02_01",
+      "subtitle_text": "Looks like a dead end, right? Not in NetHack! Tap DartHack's [20Srch] button to search twenty turns at once and reveal secret doors.",
+      "tts_text": "Looks like a dead end, right? Not in NetHack! Tap DartHack's 20 Search button to search twenty turns at once and reveal secret doors.",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["[20Srch]", "secret doors"]
+    },
+    {
+      "id": "nar_02_03",
+      "scene_id": "sc02_01",
+      "subtitle_text": "Aha, a secret door to the south—let's step inside and read the engraving... 'Wrong secret'! Classic NetHack humor. The real way forward is through the north door.",
+      "tts_text": "Aha, a secret door to the south—let's step inside and read the engraving... Wrong secret! Classic NetHack humor. The real way forward is through the north door.",
+      "emotion": "surprised",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["Wrong secret", "north door"]
+    },
+    {
+      "id": "nar_02_04",
+      "scene_id": "sc02_02",
+      "subtitle_text": "Beyond lies a dark corridor. DartHack's layered transparent tiles and lighting make exploring the darkness genuinely atmospheric.",
+      "tts_text": "Beyond lies a dark corridor. DartHack's layered transparent tiles and lighting make exploring the darkness genuinely atmospheric.",
+      "emotion": "calm",
+      "speed_scale": 1.0,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["dark corridor", "transparent tiles"]
+    },
+    {
+      "id": "nar_02_05",
+      "scene_id": "sc02_02",
+      "subtitle_text": "Whoa—'There are four traps next to you!' Their positions are randomized every run, so use [20Srch] to uncover them all and step safely around.",
+      "tts_text": "Whoa—There are four traps next to you! Their positions are randomized every run, so use 20 Search to uncover them all and step safely around.",
+      "emotion": "surprised",
+      "speed_scale": 1.04,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["four traps", "[20Srch]"]
+    },
+    {
+      "id": "nar_02_06",
+      "scene_id": "sc02_02",
+      "subtitle_text": "A spider web blocks the passage south. Oops, we got stuck in it! Keep struggling to break free—and once we pick up a dagger, we'll come back to clear it safely with #untrap [Untrap].",
+      "tts_text": "A spider web blocks the passage south. Oops, we got stuck in it! Keep struggling to break free—and once we pick up a dagger, we'll come back to clear it safely with Untrap.",
+      "emotion": "surprised",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["spider web", "break free", "#untrap [Untrap]"]
+    },
+    {
+      "id": "nar_03_01",
+      "scene_id": "sc03_01",
+      "subtitle_text": "Want to run an extended command that's not on the panel? Just press '#' to open DartHack's searchable command palette.",
+      "tts_text": "Want to run an extended command that's not on the panel? Just press hash to open DartHack's searchable command palette.",
+      "emotion": "confident",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["#", "command palette"]
+    },
+    {
+      "id": "nar_03_02",
+      "scene_id": "sc03_01",
+      "subtitle_text": "Now let's gear up. Grab the leather armor with ',' [Pick] and select it from the 'W' [Wear] menu. If you're playing a Monk, you'll find leather gloves instead.",
+      "tts_text": "Now let's gear up. Grab the leather armor with comma, Pick, and select it from the capital W, Wear menu. If you're playing a Monk, you'll find leather gloves instead.",
+      "emotion": "friendly",
+      "speed_scale": 1.0,
+      "pause_after_sec": 1.4,
+      "highlight_words": [", [Pick]", "W [Wear]", "leather armor"]
+    },
+    {
+      "id": "nar_03_03",
+      "scene_id": "sc03_01",
+      "subtitle_text": "Press 'i' [Inv] anytime to check that your leather armor is equipped. By the way, that armor has a hidden surprise waiting for us—stay tuned.",
+      "tts_text": "Press I, Inventory, anytime to check that your leather armor is equipped. By the way, that armor has a hidden surprise waiting for us—stay tuned.",
+      "emotion": "calm",
+      "speed_scale": 1.0,
+      "pause_after_sec": 1.4,
+      "highlight_words": ["i [Inv]", "equipped", "hidden surprise"]
+    },
+    {
+      "id": "nar_03_04",
+      "scene_id": "sc03_02",
+      "subtitle_text": "Next, pick up this dagger and equip it with 'w' [Wield]. Now that we have a blade, let's head back to that spider web and clear it safely using #untrap [Untrap].",
+      "tts_text": "Next, pick up this dagger and equip it with lowercase W, Wield. Now that we have a blade, let's head back to that spider web and clear it safely using Untrap.",
+      "emotion": "friendly",
+      "speed_scale": 1.0,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["w [Wield]", "#untrap [Untrap]"]
+    },
+    {
+      "id": "nar_03_04b",
+      "scene_id": "sc03_02",
+      "subtitle_text": "Back in the room, our very first monster awaits. Tap '/' [WhatIs], choose something on the map, move the cursor onto the creature, and check the message.",
+      "tts_text": "Back in the room, our very first monster awaits. Tap slash, What Is, choose something on the map, move the cursor onto the creature, and check the message.",
+      "emotion": "friendly",
+      "speed_scale": 1.0,
+      "pause_after_sec": 1.4,
+      "highlight_words": ["/ [WhatIs]", "check the message"]
+    },
+    {
+      "id": "nar_03_05",
+      "scene_id": "sc03_02",
+      "subtitle_text": "It's a lichen. Take a breath, then simply bump into monsters to attack. DartHack brings every strike to life with crisp combat VFX and sound effects.",
+      "tts_text": "It's a lichen. Take a breath, then simply bump into monsters to attack. DartHack brings every strike to life with crisp combat VFX and sound effects.",
+      "emotion": "confident",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["lichen", "bump into", "combat VFX"]
+    },
+    {
+      "id": "nar_03_06",
+      "scene_id": "sc03_02",
+      "subtitle_text": "That wraps up the core basics! You can exit via this portal anytime, and the menu even includes a full Guidebook and Explore mode. Ready for the advanced tricks? Let's push deeper!",
+      "tts_text": "That wraps up the core basics! You can exit via this portal anytime, and the menu even includes a full Guidebook and Explore mode. Ready for the advanced tricks? Let's push deeper!",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.7,
+      "highlight_words": ["core basics", "Guidebook", "Explore mode", "advanced tricks"]
+    },
+    {
+      "id": "nar_04_01",
+      "scene_id": "sc04_01",
+      "subtitle_text": "Welcome to the advanced wing! Heavy boulders blocking your path can be pushed by walking straight into them—key for Sokoban puzzles later.",
+      "tts_text": "Welcome to the advanced wing! Heavy boulders blocking your path can be pushed by walking straight into them—key for Sokoban puzzles later.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["boulders", "pushed"]
+    },
+    {
+      "id": "nar_04_02",
+      "scene_id": "sc04_01",
+      "subtitle_text": "Now let's try taking off that leather armor using 'T' [Takeoff]... Wait a second!",
+      "tts_text": "Now let's try taking off that leather armor using capital T, Takeoff... Wait a second!",
+      "emotion": "surprised",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.3,
+      "highlight_words": ["T [Takeoff]"]
+    },
+    {
+      "id": "nar_04_03",
+      "scene_id": "sc04_01",
+      "subtitle_text": "It's cursed and welded to our body! Welcome to NetHack's iconic curse system—this is why you think twice before wearing unidentified gear.",
+      "tts_text": "It's cursed and welded to our body! Welcome to NetHack's iconic curse system—this is why you think twice before wearing unidentified gear.",
+      "emotion": "surprised",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.5,
+      "highlight_words": ["cursed", "unidentified gear"]
+    },
+    {
+      "id": "nar_04_04",
+      "scene_id": "sc04_02",
+      "subtitle_text": "No worries! Pick up the scroll right over here. Scrolls and potions shuffle their appearances every game, and this one is a blessed scroll of remove curse.",
+      "tts_text": "No worries! Pick up the scroll right over here. Scrolls and potions shuffle their appearances every game, and this one is a blessed scroll of remove curse.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["shuffle their appearances", "scroll of remove curse"]
+    },
+    {
+      "id": "nar_04_05",
+      "scene_id": "sc04_02",
+      "subtitle_text": "Read it with 'r' [Read]—boom, curse lifted! Now hit 'T' [Takeoff] again and the armor comes right off.",
+      "tts_text": "Read it with R, Read—boom, curse lifted! Now hit capital T, Takeoff again and the armor comes right off.",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.6,
+      "highlight_words": ["r [Read]", "curse lifted"]
+    },
+    {
+      "id": "nar_05_01",
+      "scene_id": "sc05_01",
+      "subtitle_text": "Next up, the rockfall room. Pick up a big pile of rocks and look at your status bar—you're now 'Burdened'!",
+      "tts_text": "Next up, the rockfall room. Pick up a big pile of rocks and look at your status bar—you're now Burdened!",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["Burdened"]
+    },
+    {
+      "id": "nar_05_02",
+      "scene_id": "sc05_01",
+      "subtitle_text": "Carrying too much slows you down and makes it easy for monsters to catch you. Press 'd' [Drop] to lighten your load.",
+      "tts_text": "Carrying too much slows you down and makes it easy for monsters to catch you. Press D, Drop, to lighten your load.",
+      "emotion": "calm",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["d [Drop]"]
+    },
+    {
+      "id": "nar_05_03",
+      "scene_id": "sc05_01",
+      "subtitle_text": "Here's another DartHack highlight: type a count or long-press an item to use the Count Slider and drop part of a stack effortlessly. Let's keep about ten rocks for combat.",
+      "tts_text": "Here's another DartHack highlight: type a count or long-press an item to use the Count Slider and drop part of a stack effortlessly. Let's keep about ten rocks for combat.",
+      "emotion": "confident",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.4,
+      "highlight_words": ["Count Slider", "ten rocks"]
+    },
+    {
+      "id": "nar_06_01",
+      "scene_id": "sc06_01",
+      "subtitle_text": "Time for ranged combat! That yellow mold ahead can confuse you if you hit it in melee.",
+      "tts_text": "Time for ranged combat! That yellow mold ahead can confuse you if you hit it in melee.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["yellow mold", "ranged combat"]
+    },
+    {
+      "id": "nar_06_02",
+      "scene_id": "sc06_01",
+      "subtitle_text": "Step into the room to line up your shot, keep your distance, and press 't' [Throw] to hurl one of those rocks. Clean takedown with zero damage taken.",
+      "tts_text": "Step into the room to line up your shot, keep your distance, and press T, Throw, to hurl one of those rocks. Clean takedown with zero damage taken.",
+      "emotion": "confident",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["t [Throw]", "zero damage"]
+    },
+    {
+      "id": "nar_06_03",
+      "scene_id": "sc06_02",
+      "subtitle_text": "Let's level up our ranged game: grab this sling, equip it with 'w' [Wield], and load your rocks into your quiver with 'Q' [Quiver].",
+      "tts_text": "Let's level up our ranged game: grab this sling, equip it with W, Wield, and load your rocks into your quiver with capital Q, Quiver.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["sling", "Q [Quiver]"]
+    },
+    {
+      "id": "nar_06_04",
+      "scene_id": "sc06_02",
+      "subtitle_text": "Need to line up your shot? Press '.' [Wait] to pass a single turn and let enemies step right into range.",
+      "tts_text": "Need to line up your shot? Press period, Wait, to pass a single turn and let enemies step right into range.",
+      "emotion": "calm",
+      "speed_scale": 1.01,
+      "pause_after_sec": 0.4,
+      "highlight_words": [". [Wait]", "single turn"]
+    },
+    {
+      "id": "nar_06_05",
+      "scene_id": "sc06_02",
+      "subtitle_text": "Now hit 'f' [Fire] to unleash the sling. Way stronger than throwing by hand—we'll leave the wolf alone from here.",
+      "tts_text": "Now hit F, Fire, to unleash the sling. Way stronger than throwing by hand—we'll leave the wolf alone from here.",
+      "emotion": "confident",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.6,
+      "highlight_words": ["f [Fire]", "wolf"]
+    },
+    {
+      "id": "nar_07_01",
+      "scene_id": "sc07_01",
+      "subtitle_text": "Let's check out containers. Stand over this large box and use #loot [Loot] to browse its contents with clear item tiles.",
+      "tts_text": "Let's check out containers. Stand over this large box and use Loot to browse its contents with clear item tiles.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["#loot [Loot]", "item tiles"]
+    },
+    {
+      "id": "nar_07_02",
+      "scene_id": "sc07_01",
+      "subtitle_text": "You can also dump everything out at once with #tip [Tip]. Inside, we found a wand of secret door detection!",
+      "tts_text": "You can also dump everything out at once with Tip. Inside, we found a wand of secret door detection!",
+      "emotion": "calm",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["#tip [Tip]", "wand of secret door detection"]
+    },
+    {
+      "id": "nar_07_03",
+      "scene_id": "sc07_01",
+      "subtitle_text": "Zap magic wands with 'z' [Zap]. One wave, and all three secret doors in this room appear at once.",
+      "tts_text": "Zap magic wands with Z, Zap. One wave, and all three secret doors in this room appear at once.",
+      "emotion": "confident",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.4,
+      "highlight_words": ["z [Zap]", "three secret doors"]
+    },
+    {
+      "id": "nar_07_04",
+      "scene_id": "sc07_02",
+      "subtitle_text": "For long hallways, breeze through with 'g' [Run] or long-press the D-Pad. Notice there's a secret door along this corridor too—let's uncover it with [20Srch] and peek inside.",
+      "tts_text": "For long hallways, breeze through with G, Run, or long-press the D-Pad. Notice there's a secret door along this corridor too—let's uncover it with 20 Search and peek inside.",
+      "emotion": "confident",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["g [Run]", "secret door", "[20Srch]"]
+    },
+    {
+      "id": "nar_07_05",
+      "scene_id": "sc07_02",
+      "subtitle_text": "Even better: use '_' [Travel] or just tap anywhere on the map to auto-path right across the level. Navigating huge dungeons feels effortless!",
+      "tts_text": "Even better: use underscore, Travel, or just tap anywhere on the map to auto-path right across the level. Navigating huge dungeons feels effortless!",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.6,
+      "highlight_words": ["_ [Travel]", "tap anywhere on the map"]
+    },
+    {
+      "id": "nar_08_01",
+      "scene_id": "sc08_01",
+      "subtitle_text": "Managing hunger is vital in the dungeon. Grab apples or candy bars and press 'e' [Eat] to keep your strength up.",
+      "tts_text": "Managing hunger is vital in the dungeon. Grab apples or candy bars and press E, Eat, to keep your strength up.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["hunger", "e [Eat]"]
+    },
+    {
+      "id": "nar_08_02",
+      "scene_id": "sc08_01",
+      "subtitle_text": "Pro tip: the lichen corpse we just ate never rots. It's NetHack's ultimate emergency ration—remember that for your real runs.",
+      "tts_text": "Pro tip: the lichen corpse we just ate never rots. It's NetHack's ultimate emergency ration—remember that for your real runs.",
+      "emotion": "calm",
+      "speed_scale": 1.0,
+      "pause_after_sec": 1.0,
+      "highlight_words": ["lichen corpse", "never rots"]
+    },
+    {
+      "id": "nar_08_03",
+      "scene_id": "sc08_02",
+      "subtitle_text": "Down south we have a knife and a blessed dagger. Press 'x' [Swap] to switch between your primary and secondary weapons in an instant.",
+      "tts_text": "Down south we have a knife and a blessed dagger. Press X, Swap, to switch between your primary and secondary weapons in an instant.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["x [Swap]"]
+    },
+    {
+      "id": "nar_08_04",
+      "scene_id": "sc08_02",
+      "subtitle_text": "And if you play dual-wielding roles like Samurai or Valkyrie, toggle #twoweapon [TwoWep] to swing both blades at once!",
+      "tts_text": "And if you play dual-wielding roles like Samurai or Valkyrie, toggle Two Weapon to swing both blades at once!",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.6,
+      "highlight_words": ["#twoweapon [TwoWep]"]
+    },
+    {
+      "id": "nar_09_01",
+      "scene_id": "sc09_01",
+      "subtitle_text": "Look ahead—a pool of glowing molten lava! Stepping in is instant death, unless we use this ring of levitation.",
+      "tts_text": "Look ahead—a pool of glowing molten lava! Stepping in is instant death, unless we use this ring of levitation.",
+      "emotion": "surprised",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["molten lava", "ring of levitation"]
+    },
+    {
+      "id": "nar_09_02",
+      "scene_id": "sc09_01",
+      "subtitle_text": "Slip it on with 'P' [Puton] and you float right off the ground! Now glide straight across the lava like a pro.",
+      "tts_text": "Slip it on with capital P, Put on, and you float right off the ground! Now glide straight across the lava like a pro.",
+      "emotion": "excited",
+      "speed_scale": 1.04,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["P [Puton]", "glide straight across"]
+    },
+    {
+      "id": "nar_09_03",
+      "scene_id": "sc09_01",
+      "subtitle_text": "Once you reach safe ground, take it off with 'R' [Remove]. You can't pick up items or descend stairs while floating, so don't forget to land!",
+      "tts_text": "Once you reach safe ground, take it off with capital R, Remove. You can't pick up items or descend stairs while floating, so don't forget to land!",
+      "emotion": "calm",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.5,
+      "highlight_words": ["R [Remove]", "don't forget to land"]
+    },
+    {
+      "id": "nar_09_04",
+      "scene_id": "sc09_02",
+      "subtitle_text": "Next, stairs! Stand on the downward staircase and press '>' [Down] to descend into the second tutorial level.",
+      "tts_text": "Next, stairs! Stand on the downward staircase and press Down to descend into the second tutorial level.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["> [Down]"]
+    },
+    {
+      "id": "nar_09_05",
+      "scene_id": "sc09_02",
+      "subtitle_text": "To climb back up, press '<' [Up] on the upstairs. In a full game, these staircases are your gateway to dozens of deep dungeon levels!",
+      "tts_text": "To climb back up, press Up on the upstairs. In a full game, these staircases are your gateway to dozens of deep dungeon levels!",
+      "emotion": "confident",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.6,
+      "highlight_words": ["< [Up]"]
+    },
+    {
+      "id": "nar_10_01",
+      "scene_id": "sc10_01",
+      "subtitle_text": "Final stretch—the advanced mini-rooms! First, squeezing through tight boulder gaps: if you're carrying too much, you won't fit.",
+      "tts_text": "Final stretch—the advanced mini-rooms! First, squeezing through tight boulder gaps: if you're carrying too much, you won't fit.",
+      "emotion": "friendly",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["tight boulder gaps", "carrying too much"]
+    },
+    {
+      "id": "nar_10_02",
+      "scene_id": "sc10_01",
+      "subtitle_text": "Use 'D' [DropT] to drop multiple items at once! It's a handy command to quickly lighten your pack.",
+      "tts_text": "Use capital D, Drop Type, to drop multiple items at once! It's a handy command to quickly lighten your pack.",
+      "emotion": "confident",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.6,
+      "highlight_words": ["D [DropT]", "drop multiple items"]
+    },
+    {
+      "id": "nar_10_03",
+      "scene_id": "sc10_02",
+      "subtitle_text": "Now for the northern Spellcasting room! Press '+' [Spells] first to view the spells you know and their failure rates.",
+      "tts_text": "Now for the northern Spellcasting room! Press plus, Spells, first to view the spells you know and their failure rates.",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["Spellcasting", "+ [Spells]"]
+    },
+    {
+      "id": "nar_10_04",
+      "scene_id": "sc10_02",
+      "subtitle_text": "This is why we picked an Elf Wizard! Pick up the blessed spellbook of light and study it with 'r' [Read] to learn the spell.",
+      "tts_text": "This is why we picked an Elf Wizard! Pick up the blessed spellbook of light and study it with R, Read, to learn the spell.",
+      "emotion": "confident",
+      "speed_scale": 1.03,
+      "pause_after_sec": 0.4,
+      "highlight_words": ["spellbook of light", "r [Read]"]
+    },
+    {
+      "id": "nar_10_05",
+      "scene_id": "sc10_02",
+      "subtitle_text": "Step into the pitch-dark room and press 'Z' [Cast]—boom! The entire room lights up in a flash. Pure wizard magic!",
+      "tts_text": "Step into the pitch-dark room and press capital Z, Cast—boom! The entire room lights up in a flash. Pure wizard magic!",
+      "emotion": "excited",
+      "speed_scale": 1.04,
+      "pause_after_sec": 0.5,
+      "highlight_words": ["Z [Cast]", "lights up in a flash"]
+    },
+    {
+      "id": "nar_10_06",
+      "scene_id": "sc10_03",
+      "subtitle_text": "One last room: potions. Grab the blessed potion of object detection and drink it with 'q' [Quaff] to zoom out across the entire floor and jump between items with 'o'.",
+      "tts_text": "One last room: potions. Grab the blessed potion of object detection and drink it with Q, Quaff, to zoom out across the entire floor and jump between items with O.",
+      "emotion": "confident",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.4,
+      "highlight_words": ["potion of object detection", "q [Quaff]", "'o'"]
+    },
+    {
+      "id": "nar_10_07",
+      "scene_id": "sc10_03",
+      "subtitle_text": "Wave goodbye to the cheeky 'UNDER CONSTRUCTION' sign, step into the magic portal—and you've mastered the DartHack tutorial, stepping straight into Dungeon Level 1.",
+      "tts_text": "Wave goodbye to the cheeky Under Construction sign, step into the magic portal—and you've mastered the DartHack tutorial, stepping straight into Dungeon Level 1.",
+      "emotion": "confident",
+      "speed_scale": 1.01,
+      "pause_after_sec": 1.4,
+      "highlight_words": ["DartHack tutorial", "Dungeon Level 1"]
+    },
+    {
+      "id": "nar_10_08",
+      "scene_id": "sc10_03",
+      "subtitle_text": "Download DartHack today and start your own legendary dungeon run!",
+      "tts_text": "Download DartHack today and start your own legendary dungeon run!",
+      "emotion": "friendly",
+      "speed_scale": 1.02,
+      "pause_after_sec": 1.2,
+      "highlight_words": ["Download DartHack", "dungeon run"]
+    }
+  ]
+}

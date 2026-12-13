@@ -1,0 +1,27 @@
+# 動画・音声・画像などの大容量バイナリおよび生成物を除外
+artifacts/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.wav
+*.mp3
+*.ogg
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# 実行時の一時テレメトリ・キャッシュ
+live_state.json
+live_state.json.tmp
+recording_manifest.json
+audio_manifest_*.json
+__pycache__/
+*.pyc
+
+# Remotion 依存・コピー済みメディア
+remotion_project/node_modules/
+remotion_project/public/
+remotion_project/out/
+remotion_project/src/timeline_pilot_*.json

@@ -1,0 +1,3004 @@
+{
+  "lang": "en",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "total_duration_sec": 539.385,
+  "chapters": [
+    {
+      "chapter_id": "ch00_intro_hook",
+      "title": "Intro: Welcome to DartHack",
+      "subtitle": "DARTHACK OFFICIAL GUIDE",
+      "timeline_start_sec": 0.0,
+      "timeline_duration_sec": 19.191
+    },
+    {
+      "chapter_id": "ch01_basic_move_and_ui",
+      "title": "Character Setup, Movement, Doors & Smart UI",
+      "subtitle": "CHAPTER 01",
+      "timeline_start_sec": 19.191,
+      "timeline_duration_sec": 75.424
+    },
+    {
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "title": "Looking, Secret Doors & Traps",
+      "subtitle": "CHAPTER 02",
+      "timeline_start_sec": 94.615,
+      "timeline_duration_sec": 65.404
+    },
+    {
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "title": "Extended Commands, Gear & First Battle",
+      "subtitle": "CHAPTER 03",
+      "timeline_start_sec": 160.019,
+      "timeline_duration_sec": 80.069
+    },
+    {
+      "chapter_id": "ch04_boulder_and_curse",
+      "title": "Pushing Boulders & The Cursed Armor",
+      "subtitle": "CHAPTER 04",
+      "timeline_start_sec": 240.088,
+      "timeline_duration_sec": 44.355
+    },
+    {
+      "chapter_id": "ch05_weight_and_slider",
+      "title": "Weight Management & Count Slider",
+      "subtitle": "CHAPTER 05",
+      "timeline_start_sec": 284.443,
+      "timeline_duration_sec": 24.482
+    },
+    {
+      "chapter_id": "ch06_ranged_combat",
+      "title": "Ranged Combat: Throw, Sling & Wait",
+      "subtitle": "CHAPTER 06",
+      "timeline_start_sec": 308.925,
+      "timeline_duration_sec": 44.521
+    },
+    {
+      "chapter_id": "ch07_containers_wands_travel",
+      "title": "Containers, Wands & Fast Travel",
+      "subtitle": "CHAPTER 07",
+      "timeline_start_sec": 353.446,
+      "timeline_duration_sec": 46.345
+    },
+    {
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "title": "Eating, Two-Weapon Fighting & Swapping",
+      "subtitle": "CHAPTER 08",
+      "timeline_start_sec": 399.791,
+      "timeline_duration_sec": 30.096
+    },
+    {
+      "chapter_id": "ch09_lava_and_stairs",
+      "title": "Levitating Over Lava & Stairs",
+      "subtitle": "CHAPTER 09",
+      "timeline_start_sec": 429.887,
+      "timeline_duration_sec": 41.471
+    },
+    {
+      "chapter_id": "ch10_advanced_and_outro",
+      "title": "Advanced Tips (Gaps, Spells, Potions) & Outro",
+      "subtitle": "CHAPTER 10",
+      "timeline_start_sec": 471.358,
+      "timeline_duration_sec": 68.027
+    }
+  ],
+  "clips": [
+    {
+      "clip_id": "clip_intro_0_0",
+      "narration_id": "nar_00_01",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 62.606,
+      "video_end_sec": 65.522,
+      "timeline_start_sec": 0.0,
+      "timeline_duration_sec": 2.916,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_0_1",
+      "narration_id": "nar_00_01",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 71.024,
+      "video_end_sec": 73.94,
+      "timeline_start_sec": 2.916,
+      "timeline_duration_sec": 2.916,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_1_0",
+      "narration_id": "nar_00_02",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/en/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 9.159,
+      "video_end_sec": 12.614,
+      "timeline_start_sec": 5.831,
+      "timeline_duration_sec": 3.455,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_1_1",
+      "narration_id": "nar_00_02",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 28.004,
+      "video_end_sec": 31.459,
+      "timeline_start_sec": 9.286,
+      "timeline_duration_sec": 3.455,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_2_0",
+      "narration_id": "nar_00_03",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 62.609,
+      "video_end_sec": 65.833,
+      "timeline_start_sec": 12.742,
+      "timeline_duration_sec": 3.224,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_intro_2_1",
+      "narration_id": "nar_00_03",
+      "chapter_id": "ch00_intro_hook",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 35.45,
+      "video_end_sec": 38.674,
+      "timeline_start_sec": 15.966,
+      "timeline_duration_sec": 3.224,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch01_basic_move_and_ui_pad",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 19.191,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_00a",
+      "narration_id": "nar_01_00a",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 1.822,
+      "video_end_sec": 8.284,
+      "timeline_start_sec": 19.991,
+      "timeline_duration_sec": 6.462,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_00b",
+      "narration_id": "nar_01_00b",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 8.284,
+      "video_end_sec": 17.377,
+      "timeline_start_sec": 26.453,
+      "timeline_duration_sec": 9.093,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_01",
+      "narration_id": "nar_01_01",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 17.377,
+      "video_end_sec": 21.04,
+      "timeline_start_sec": 35.546,
+      "timeline_duration_sec": 3.663,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_02",
+      "narration_id": "nar_01_02",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 21.04,
+      "video_end_sec": 29.779,
+      "timeline_start_sec": 39.209,
+      "timeline_duration_sec": 8.739,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_03",
+      "narration_id": "nar_01_03",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 29.779,
+      "video_end_sec": 38.002,
+      "timeline_start_sec": 47.948,
+      "timeline_duration_sec": 8.223,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_04",
+      "narration_id": "nar_01_04",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 38.002,
+      "video_end_sec": 44.833,
+      "timeline_start_sec": 56.171,
+      "timeline_duration_sec": 6.831,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_05",
+      "narration_id": "nar_01_05",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 44.833,
+      "video_end_sec": 52.127,
+      "timeline_start_sec": 63.002,
+      "timeline_duration_sec": 7.294,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_06",
+      "narration_id": "nar_01_06",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 52.127,
+      "video_end_sec": 60.964,
+      "timeline_start_sec": 70.296,
+      "timeline_duration_sec": 8.837,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_07",
+      "narration_id": "nar_01_07",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 60.964,
+      "video_end_sec": 69.354,
+      "timeline_start_sec": 79.133,
+      "timeline_duration_sec": 8.39,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_01_08",
+      "narration_id": "nar_01_08",
+      "chapter_id": "ch01_basic_move_and_ui",
+      "video_file": "videos/en/ch01_basic_move_and_ui.mp4",
+      "video_start_sec": 69.354,
+      "video_end_sec": 76.446,
+      "timeline_start_sec": 87.523,
+      "timeline_duration_sec": 7.092,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch02_look_secrets_and_traps_pad",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/en/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 94.615,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_01",
+      "narration_id": "nar_02_01",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/en/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 1.318,
+      "video_end_sec": 12.93,
+      "timeline_start_sec": 95.415,
+      "timeline_duration_sec": 11.612,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_02",
+      "narration_id": "nar_02_02",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/en/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 12.93,
+      "video_end_sec": 20.94,
+      "timeline_start_sec": 107.027,
+      "timeline_duration_sec": 8.01,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_03",
+      "narration_id": "nar_02_03",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/en/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 20.94,
+      "video_end_sec": 32.188,
+      "timeline_start_sec": 115.037,
+      "timeline_duration_sec": 11.248,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_04",
+      "narration_id": "nar_02_04",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/en/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 32.188,
+      "video_end_sec": 46.496,
+      "timeline_start_sec": 126.285,
+      "timeline_duration_sec": 14.308,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_05",
+      "narration_id": "nar_02_05",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/en/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 46.496,
+      "video_end_sec": 54.71,
+      "timeline_start_sec": 140.593,
+      "timeline_duration_sec": 8.214,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_02_06",
+      "narration_id": "nar_02_06",
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "video_file": "videos/en/ch02_look_secrets_and_traps.mp4",
+      "video_start_sec": 54.71,
+      "video_end_sec": 65.922,
+      "timeline_start_sec": 148.807,
+      "timeline_duration_sec": 11.212,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch03_gear_combat_and_basics_wrap_pad",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 160.019,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_01",
+      "narration_id": "nar_03_01",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 11.708,
+      "timeline_start_sec": 160.819,
+      "timeline_duration_sec": 10.407,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_02",
+      "narration_id": "nar_03_02",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 11.708,
+      "video_end_sec": 22.584,
+      "timeline_start_sec": 171.226,
+      "timeline_duration_sec": 10.876,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_03",
+      "narration_id": "nar_03_03",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 22.584,
+      "video_end_sec": 32.024,
+      "timeline_start_sec": 182.102,
+      "timeline_duration_sec": 9.44,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_04",
+      "narration_id": "nar_03_04",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 32.024,
+      "video_end_sec": 47.926,
+      "timeline_start_sec": 191.542,
+      "timeline_duration_sec": 15.902,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_04b",
+      "narration_id": "nar_03_04b",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 47.926,
+      "video_end_sec": 59.624,
+      "timeline_start_sec": 207.444,
+      "timeline_duration_sec": 11.698,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_05",
+      "narration_id": "nar_03_05",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 59.624,
+      "video_end_sec": 69.481,
+      "timeline_start_sec": 219.142,
+      "timeline_duration_sec": 9.857,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_03_06",
+      "narration_id": "nar_03_06",
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "video_file": "videos/en/ch03_gear_combat_and_basics_wrap.mp4",
+      "video_start_sec": 69.481,
+      "video_end_sec": 80.57,
+      "timeline_start_sec": 228.999,
+      "timeline_duration_sec": 11.089,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch04_boulder_and_curse_pad",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/en/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 240.088,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_01",
+      "narration_id": "nar_04_01",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/en/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 1.3,
+      "video_end_sec": 8.919,
+      "timeline_start_sec": 240.888,
+      "timeline_duration_sec": 7.619,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_02",
+      "narration_id": "nar_04_02",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/en/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 8.919,
+      "video_end_sec": 15.446,
+      "timeline_start_sec": 248.507,
+      "timeline_duration_sec": 6.527,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_03",
+      "narration_id": "nar_04_03",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/en/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 15.446,
+      "video_end_sec": 23.545,
+      "timeline_start_sec": 255.034,
+      "timeline_duration_sec": 8.099,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_04",
+      "narration_id": "nar_04_04",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/en/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 23.546,
+      "video_end_sec": 32.541,
+      "timeline_start_sec": 263.133,
+      "timeline_duration_sec": 8.995,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_04_05",
+      "narration_id": "nar_04_05",
+      "chapter_id": "ch04_boulder_and_curse",
+      "video_file": "videos/en/ch04_boulder_and_curse.mp4",
+      "video_start_sec": 32.541,
+      "video_end_sec": 44.856,
+      "timeline_start_sec": 272.128,
+      "timeline_duration_sec": 12.315,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch05_weight_and_slider_pad",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/en/ch05_weight_and_slider.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 284.443,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_05_01",
+      "narration_id": "nar_05_01",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/en/ch05_weight_and_slider.mp4",
+      "video_start_sec": 1.3,
+      "video_end_sec": 7.81,
+      "timeline_start_sec": 285.243,
+      "timeline_duration_sec": 6.51,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_05_02",
+      "narration_id": "nar_05_02",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/en/ch05_weight_and_slider.mp4",
+      "video_start_sec": 7.81,
+      "video_end_sec": 14.52,
+      "timeline_start_sec": 291.753,
+      "timeline_duration_sec": 6.71,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_05_03",
+      "narration_id": "nar_05_03",
+      "chapter_id": "ch05_weight_and_slider",
+      "video_file": "videos/en/ch05_weight_and_slider.mp4",
+      "video_start_sec": 14.52,
+      "video_end_sec": 24.982,
+      "timeline_start_sec": 298.463,
+      "timeline_duration_sec": 10.462,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch06_ranged_combat_pad",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/en/ch06_ranged_combat.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 308.925,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_01",
+      "narration_id": "nar_06_01",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/en/ch06_ranged_combat.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 6.161,
+      "timeline_start_sec": 309.725,
+      "timeline_duration_sec": 4.86,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_02",
+      "narration_id": "nar_06_02",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/en/ch06_ranged_combat.mp4",
+      "video_start_sec": 6.161,
+      "video_end_sec": 15.96,
+      "timeline_start_sec": 314.585,
+      "timeline_duration_sec": 9.799,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_03",
+      "narration_id": "nar_06_03",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/en/ch06_ranged_combat.mp4",
+      "video_start_sec": 15.96,
+      "video_end_sec": 24.047,
+      "timeline_start_sec": 324.384,
+      "timeline_duration_sec": 8.087,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_04",
+      "narration_id": "nar_06_04",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/en/ch06_ranged_combat.mp4",
+      "video_start_sec": 24.047,
+      "video_end_sec": 30.872,
+      "timeline_start_sec": 332.471,
+      "timeline_duration_sec": 6.825,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_06_05",
+      "narration_id": "nar_06_05",
+      "chapter_id": "ch06_ranged_combat",
+      "video_file": "videos/en/ch06_ranged_combat.mp4",
+      "video_start_sec": 30.872,
+      "video_end_sec": 45.022,
+      "timeline_start_sec": 339.296,
+      "timeline_duration_sec": 14.15,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch07_containers_wands_travel_pad",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/en/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 353.446,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_01",
+      "narration_id": "nar_07_01",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/en/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 8.291,
+      "timeline_start_sec": 354.246,
+      "timeline_duration_sec": 6.99,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_02",
+      "narration_id": "nar_07_02",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/en/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 8.291,
+      "video_end_sec": 14.075,
+      "timeline_start_sec": 361.236,
+      "timeline_duration_sec": 5.784,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_03",
+      "narration_id": "nar_07_03",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/en/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 14.075,
+      "video_end_sec": 21.659,
+      "timeline_start_sec": 367.02,
+      "timeline_duration_sec": 7.584,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_04",
+      "narration_id": "nar_07_04",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/en/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 21.659,
+      "video_end_sec": 33.36,
+      "timeline_start_sec": 374.604,
+      "timeline_duration_sec": 11.701,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_07_05",
+      "narration_id": "nar_07_05",
+      "chapter_id": "ch07_containers_wands_travel",
+      "video_file": "videos/en/ch07_containers_wands_travel.mp4",
+      "video_start_sec": 33.36,
+      "video_end_sec": 46.846,
+      "timeline_start_sec": 386.305,
+      "timeline_duration_sec": 13.486,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch08_eat_and_twoweapon_pad",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/en/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 399.791,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_01",
+      "narration_id": "nar_08_01",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/en/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 8.273,
+      "timeline_start_sec": 400.591,
+      "timeline_duration_sec": 6.972,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_02",
+      "narration_id": "nar_08_02",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/en/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 8.273,
+      "video_end_sec": 16.332,
+      "timeline_start_sec": 407.563,
+      "timeline_duration_sec": 8.059,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_03",
+      "narration_id": "nar_08_03",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/en/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 16.332,
+      "video_end_sec": 24.052,
+      "timeline_start_sec": 415.622,
+      "timeline_duration_sec": 7.72,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_08_04",
+      "narration_id": "nar_08_04",
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "video_file": "videos/en/ch08_eat_and_twoweapon.mp4",
+      "video_start_sec": 24.052,
+      "video_end_sec": 30.597,
+      "timeline_start_sec": 423.342,
+      "timeline_duration_sec": 6.545,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch09_lava_and_stairs_pad",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/en/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 429.887,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_01",
+      "narration_id": "nar_09_01",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/en/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 1.301,
+      "video_end_sec": 7.876,
+      "timeline_start_sec": 430.687,
+      "timeline_duration_sec": 6.575,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_02",
+      "narration_id": "nar_09_02",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/en/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 7.876,
+      "video_end_sec": 14.997,
+      "timeline_start_sec": 437.262,
+      "timeline_duration_sec": 7.121,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_03",
+      "narration_id": "nar_09_03",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/en/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 14.997,
+      "video_end_sec": 28.197,
+      "timeline_start_sec": 444.383,
+      "timeline_duration_sec": 13.2,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_04",
+      "narration_id": "nar_09_04",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/en/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 28.197,
+      "video_end_sec": 34.471,
+      "timeline_start_sec": 457.583,
+      "timeline_duration_sec": 6.274,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_09_05",
+      "narration_id": "nar_09_05",
+      "chapter_id": "ch09_lava_and_stairs",
+      "video_file": "videos/en/ch09_lava_and_stairs.mp4",
+      "video_start_sec": 34.471,
+      "video_end_sec": 41.972,
+      "timeline_start_sec": 463.857,
+      "timeline_duration_sec": 7.501,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "ch10_advanced_and_outro_pad",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 0.0,
+      "video_end_sec": 0.8,
+      "timeline_start_sec": 471.358,
+      "timeline_duration_sec": 0.8,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_01",
+      "narration_id": "nar_10_01",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 1.3,
+      "video_end_sec": 8.985,
+      "timeline_start_sec": 472.158,
+      "timeline_duration_sec": 7.685,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_02",
+      "narration_id": "nar_10_02",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 8.985,
+      "video_end_sec": 15.937,
+      "timeline_start_sec": 479.843,
+      "timeline_duration_sec": 6.952,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_03",
+      "narration_id": "nar_10_03",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 15.937,
+      "video_end_sec": 26.955,
+      "timeline_start_sec": 486.795,
+      "timeline_duration_sec": 11.018,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_04",
+      "narration_id": "nar_10_04",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 26.955,
+      "video_end_sec": 33.407,
+      "timeline_start_sec": 497.813,
+      "timeline_duration_sec": 6.452,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_05",
+      "narration_id": "nar_10_05",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 33.407,
+      "video_end_sec": 43.442,
+      "timeline_start_sec": 504.265,
+      "timeline_duration_sec": 10.035,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_06",
+      "narration_id": "nar_10_06",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 43.442,
+      "video_end_sec": 54.357,
+      "timeline_start_sec": 514.3,
+      "timeline_duration_sec": 10.915,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_07",
+      "narration_id": "nar_10_07",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 54.357,
+      "video_end_sec": 63.997,
+      "timeline_start_sec": 525.215,
+      "timeline_duration_sec": 9.64,
+      "playback_rate": 1.0
+    },
+    {
+      "clip_id": "clip_nar_10_08",
+      "narration_id": "nar_10_08",
+      "chapter_id": "ch10_advanced_and_outro",
+      "video_file": "videos/en/ch10_advanced_and_outro.mp4",
+      "video_start_sec": 63.997,
+      "video_end_sec": 68.527,
+      "timeline_start_sec": 534.855,
+      "timeline_duration_sec": 4.53,
+      "playback_rate": 1.0
+    }
+  ],
+  "narrations": [
+    {
+      "id": "nar_00_01",
+      "scene_id": "sc00_01",
+      "audio_file": "audio/en/nar_00_01.wav",
+      "start_sec": 0.0,
+      "duration_sec": 5.431,
+      "subtitle_text": "The legendary roguelike NetHack, reborn with a modern UI and crisp tiles—welcome to DartHack!",
+      "highlight_words": [
+        "NetHack",
+        "DartHack"
+      ],
+      "emotion": "excited"
+    },
+    {
+      "id": "nar_00_02",
+      "scene_id": "sc00_01",
+      "audio_file": "audio/en/nar_00_02.wav",
+      "start_sec": 5.831,
+      "duration_sec": 6.511,
+      "subtitle_text": "Levitate across molten lava, light up dark rooms with spells, and enjoy full BGM and lively visual effects.",
+      "highlight_words": [
+        "Levitate",
+        "spells",
+        "BGM"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_00_03",
+      "scene_id": "sc00_01",
+      "audio_file": "audio/en/nar_00_03.wav",
+      "start_sec": 12.742,
+      "duration_sec": 5.749,
+      "subtitle_text": "Always thought NetHack was too intimidating? Follow this complete tutorial walkthrough and you'll be ready to dive in!",
+      "highlight_words": [
+        "complete tutorial walkthrough"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_00a",
+      "scene_id": "sc01_00",
+      "audio_file": "audio/en/nar_01_00a.wav",
+      "start_sec": 19.991,
+      "duration_sec": 4.488,
+      "subtitle_text": "Let's start our adventure! First, enter your character's name and begin setup.",
+      "highlight_words": [
+        "character's name"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_00b",
+      "scene_id": "sc01_00",
+      "audio_file": "audio/en/nar_01_00b.wav",
+      "start_sec": 26.453,
+      "duration_sec": 6.358,
+      "subtitle_text": "We'll pick an Elf Wizard so we have plenty of energy for the spellcasting room later. Choose 'Yes' on the prompt, and we're in the tutorial!",
+      "highlight_words": [
+        "Elf Wizard",
+        "tutorial"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_01",
+      "scene_id": "sc01_01",
+      "audio_file": "audio/en/nar_01_01.wav",
+      "start_sec": 35.546,
+      "duration_sec": 3.241,
+      "subtitle_text": "Welcome to the tutorial dungeon! Let's start with basic movement.",
+      "highlight_words": [
+        "tutorial dungeon",
+        "basic movement"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_02",
+      "scene_id": "sc01_01",
+      "audio_file": "audio/en/nar_01_02.wav",
+      "start_sec": 39.209,
+      "duration_sec": 8.339,
+      "subtitle_text": "Moving diagonally is just as important as moving straight. In DartHack, you can use keyboard keys, the 8-way D-Pad, or simply tap the map.",
+      "highlight_words": [
+        "diagonally",
+        "D-Pad",
+        "tap the map"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_03",
+      "scene_id": "sc01_01",
+      "audio_file": "audio/en/nar_01_03.wav",
+      "start_sec": 47.948,
+      "duration_sec": 7.723,
+      "subtitle_text": "See that tight corner? Move diagonally to squeeze right past it! Fun fact: if you start as a Knight, you'll also see a special #jump hint.",
+      "highlight_words": [
+        "squeeze right past",
+        "Knight",
+        "#jump"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_01_04",
+      "scene_id": "sc01_02",
+      "audio_file": "audio/en/nar_01_04.wav",
+      "start_sec": 56.171,
+      "duration_sec": 6.421,
+      "subtitle_text": "To open a closed door, just walk into it. Some actions take a few tries in NetHack, so don't hesitate to try again.",
+      "highlight_words": [
+        "closed door",
+        "few tries"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_05",
+      "scene_id": "sc01_02",
+      "audio_file": "audio/en/nar_01_05.wav",
+      "start_sec": 63.002,
+      "duration_sec": 5.778,
+      "subtitle_text": "Close doors with 'c' [Close]. Now check out one of DartHack's killer features: the [Here] and [There] buttons.",
+      "highlight_words": [
+        "c [Close]",
+        "[Here]",
+        "[There]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_06",
+      "scene_id": "sc01_02",
+      "audio_file": "audio/en/nar_01_06.wav",
+      "start_sec": 70.296,
+      "duration_sec": 8.337,
+      "subtitle_text": "They pop up smart context menus for what's at your feet or nearby—no need to memorize dozens of hotkeys! Tap [There] to inspect surrounding tiles too.",
+      "highlight_words": [
+        "smart context menus",
+        "[There]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_01_07",
+      "scene_id": "sc01_03",
+      "audio_file": "audio/en/nar_01_07.wav",
+      "start_sec": 79.133,
+      "duration_sec": 7.989,
+      "subtitle_text": "Next, tap the top panel bar to expand all command panels—Combat, Items, Magic, and more, all neatly organized.",
+      "highlight_words": [
+        "top panel bar",
+        "command panels"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_01_08",
+      "scene_id": "sc01_03",
+      "audio_file": "audio/en/nar_01_08.wav",
+      "start_sec": 87.523,
+      "duration_sec": 6.491,
+      "subtitle_text": "This door is locked tight. Let's smash it open with Ctrl-D [Kick]! Nothing beats the sound of a locked door flying open.",
+      "highlight_words": [
+        "locked",
+        "Ctrl-D [Kick]"
+      ],
+      "emotion": "excited"
+    },
+    {
+      "id": "nar_02_01",
+      "scene_id": "sc02_01",
+      "audio_file": "audio/en/nar_02_01.wav",
+      "start_sec": 95.415,
+      "duration_sec": 9.421,
+      "subtitle_text": "Need to scout ahead? Press ';' [Glance] to move a cursor across the room and inspect hazards like lava and water pools safely, then hit [Esc] when done.",
+      "highlight_words": [
+        "; [Glance]",
+        "lava",
+        "water pools",
+        "[Esc]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_02_02",
+      "scene_id": "sc02_01",
+      "audio_file": "audio/en/nar_02_02.wav",
+      "start_sec": 107.027,
+      "duration_sec": 7.61,
+      "subtitle_text": "Looks like a dead end, right? Not in NetHack! Tap DartHack's [20Srch] button to search twenty turns at once and reveal secret doors.",
+      "highlight_words": [
+        "[20Srch]",
+        "secret doors"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_02_03",
+      "scene_id": "sc02_01",
+      "audio_file": "audio/en/nar_02_03.wav",
+      "start_sec": 115.037,
+      "duration_sec": 10.048,
+      "subtitle_text": "Aha, a secret door to the south—let's step inside and read the engraving... 'Wrong secret'! Classic NetHack humor. The real way forward is through the north door.",
+      "highlight_words": [
+        "Wrong secret",
+        "north door"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_02_04",
+      "scene_id": "sc02_02",
+      "audio_file": "audio/en/nar_02_04.wav",
+      "start_sec": 126.285,
+      "duration_sec": 6.997,
+      "subtitle_text": "Beyond lies a dark corridor. DartHack's layered transparent tiles and lighting make exploring the darkness genuinely atmospheric.",
+      "highlight_words": [
+        "dark corridor",
+        "transparent tiles"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_02_05",
+      "scene_id": "sc02_02",
+      "audio_file": "audio/en/nar_02_05.wav",
+      "start_sec": 140.593,
+      "duration_sec": 7.814,
+      "subtitle_text": "Whoa—'There are four traps next to you!' Their positions are randomized every run, so use [20Srch] to uncover them all and step safely around.",
+      "highlight_words": [
+        "four traps",
+        "[20Srch]"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_02_06",
+      "scene_id": "sc02_02",
+      "audio_file": "audio/en/nar_02_06.wav",
+      "start_sec": 148.807,
+      "duration_sec": 10.011,
+      "subtitle_text": "A spider web blocks the passage south. Oops, we got stuck in it! Keep struggling to break free—and once we pick up a dagger, we'll come back to clear it safely with #untrap [Untrap].",
+      "highlight_words": [
+        "spider web",
+        "break free",
+        "#untrap [Untrap]"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_03_01",
+      "scene_id": "sc03_01",
+      "audio_file": "audio/en/nar_03_01.wav",
+      "start_sec": 160.819,
+      "duration_sec": 5.652,
+      "subtitle_text": "Want to run an extended command that's not on the panel? Just press '#' to open DartHack's searchable command palette.",
+      "highlight_words": [
+        "#",
+        "command palette"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_03_02",
+      "scene_id": "sc03_01",
+      "audio_file": "audio/en/nar_03_02.wav",
+      "start_sec": 171.226,
+      "duration_sec": 9.475,
+      "subtitle_text": "Now let's gear up. Grab the leather armor with ',' [Pick] and select it from the 'W' [Wear] menu. If you're playing a Monk, you'll find leather gloves instead.",
+      "highlight_words": [
+        ", [Pick]",
+        "W [Wear]",
+        "leather armor"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_03_03",
+      "scene_id": "sc03_01",
+      "audio_file": "audio/en/nar_03_03.wav",
+      "start_sec": 182.102,
+      "duration_sec": 8.04,
+      "subtitle_text": "Press 'i' [Inv] anytime to check that your leather armor is equipped. By the way, that armor has a hidden surprise waiting for us—stay tuned.",
+      "highlight_words": [
+        "i [Inv]",
+        "equipped",
+        "hidden surprise"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_03_04",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/en/nar_03_04.wav",
+      "start_sec": 191.542,
+      "duration_sec": 9.197,
+      "subtitle_text": "Next, pick up this dagger and equip it with 'w' [Wield]. Now that we have a blade, let's head back to that spider web and clear it safely using #untrap [Untrap].",
+      "highlight_words": [
+        "w [Wield]",
+        "#untrap [Untrap]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_03_04b",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/en/nar_03_04b.wav",
+      "start_sec": 207.444,
+      "duration_sec": 9.189,
+      "subtitle_text": "Back in the room, our very first monster awaits. Tap '/' [WhatIs], choose something on the map, move the cursor onto the creature, and check the message.",
+      "highlight_words": [
+        "/ [WhatIs]",
+        "check the message"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_03_05",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/en/nar_03_05.wav",
+      "start_sec": 219.142,
+      "duration_sec": 8.657,
+      "subtitle_text": "It's a lichen. Take a breath, then simply bump into monsters to attack. DartHack brings every strike to life with crisp combat VFX and sound effects.",
+      "highlight_words": [
+        "lichen",
+        "bump into",
+        "combat VFX"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_03_06",
+      "scene_id": "sc03_02",
+      "audio_file": "audio/en/nar_03_06.wav",
+      "start_sec": 228.999,
+      "duration_sec": 10.388,
+      "subtitle_text": "That wraps up the core basics! You can exit via this portal anytime, and the menu even includes a full Guidebook and Explore mode. Ready for the advanced tricks? Let's push deeper!",
+      "highlight_words": [
+        "core basics",
+        "Guidebook",
+        "Explore mode",
+        "advanced tricks"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_04_01",
+      "scene_id": "sc04_01",
+      "audio_file": "audio/en/nar_04_01.wav",
+      "start_sec": 240.888,
+      "duration_sec": 7.218,
+      "subtitle_text": "Welcome to the advanced wing! Heavy boulders blocking your path can be pushed by walking straight into them—key for Sokoban puzzles later.",
+      "highlight_words": [
+        "boulders",
+        "pushed"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_04_02",
+      "scene_id": "sc04_01",
+      "audio_file": "audio/en/nar_04_02.wav",
+      "start_sec": 248.507,
+      "duration_sec": 5.126,
+      "subtitle_text": "Now let's try taking off that leather armor using 'T' [Takeoff]... Wait a second!",
+      "highlight_words": [
+        "T [Takeoff]"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_04_03",
+      "scene_id": "sc04_01",
+      "audio_file": "audio/en/nar_04_03.wav",
+      "start_sec": 255.034,
+      "duration_sec": 7.599,
+      "subtitle_text": "It's cursed and welded to our body! Welcome to NetHack's iconic curse system—this is why you think twice before wearing unidentified gear.",
+      "highlight_words": [
+        "cursed",
+        "unidentified gear"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_04_04",
+      "scene_id": "sc04_02",
+      "audio_file": "audio/en/nar_04_04.wav",
+      "start_sec": 263.133,
+      "duration_sec": 8.594,
+      "subtitle_text": "No worries! Pick up the scroll right over here. Scrolls and potions shuffle their appearances every game, and this one is a blessed scroll of remove curse.",
+      "highlight_words": [
+        "shuffle their appearances",
+        "scroll of remove curse"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_04_05",
+      "scene_id": "sc04_02",
+      "audio_file": "audio/en/nar_04_05.wav",
+      "start_sec": 272.128,
+      "duration_sec": 6.575,
+      "subtitle_text": "Read it with 'r' [Read]—boom, curse lifted! Now hit 'T' [Takeoff] again and the armor comes right off.",
+      "highlight_words": [
+        "r [Read]",
+        "curse lifted"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_05_01",
+      "scene_id": "sc05_01",
+      "audio_file": "audio/en/nar_05_01.wav",
+      "start_sec": 285.243,
+      "duration_sec": 5.457,
+      "subtitle_text": "Next up, the rockfall room. Pick up a big pile of rocks and look at your status bar—you're now 'Burdened'!",
+      "highlight_words": [
+        "Burdened"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_05_02",
+      "scene_id": "sc05_01",
+      "audio_file": "audio/en/nar_05_02.wav",
+      "start_sec": 291.753,
+      "duration_sec": 6.309,
+      "subtitle_text": "Carrying too much slows you down and makes it easy for monsters to catch you. Press 'd' [Drop] to lighten your load.",
+      "highlight_words": [
+        "d [Drop]"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_05_03",
+      "scene_id": "sc05_01",
+      "audio_file": "audio/en/nar_05_03.wav",
+      "start_sec": 298.463,
+      "duration_sec": 9.061,
+      "subtitle_text": "Here's another DartHack highlight: type a count or long-press an item to use the Count Slider and drop part of a stack effortlessly. Let's keep about ten rocks for combat.",
+      "highlight_words": [
+        "Count Slider",
+        "ten rocks"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_06_01",
+      "scene_id": "sc06_01",
+      "audio_file": "audio/en/nar_06_01.wav",
+      "start_sec": 309.725,
+      "duration_sec": 4.46,
+      "subtitle_text": "Time for ranged combat! That yellow mold ahead can confuse you if you hit it in melee.",
+      "highlight_words": [
+        "yellow mold",
+        "ranged combat"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_06_02",
+      "scene_id": "sc06_01",
+      "audio_file": "audio/en/nar_06_02.wav",
+      "start_sec": 314.585,
+      "duration_sec": 8.598,
+      "subtitle_text": "Step into the room to line up your shot, keep your distance, and press 't' [Throw] to hurl one of those rocks. Clean takedown with zero damage taken.",
+      "highlight_words": [
+        "t [Throw]",
+        "zero damage"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_06_03",
+      "scene_id": "sc06_02",
+      "audio_file": "audio/en/nar_06_03.wav",
+      "start_sec": 324.384,
+      "duration_sec": 7.676,
+      "subtitle_text": "Let's level up our ranged game: grab this sling, equip it with 'w' [Wield], and load your rocks into your quiver with 'Q' [Quiver].",
+      "highlight_words": [
+        "sling",
+        "Q [Quiver]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_06_04",
+      "scene_id": "sc06_02",
+      "audio_file": "audio/en/nar_06_04.wav",
+      "start_sec": 332.471,
+      "duration_sec": 6.425,
+      "subtitle_text": "Need to line up your shot? Press '.' [Wait] to pass a single turn and let enemies step right into range.",
+      "highlight_words": [
+        ". [Wait]",
+        "single turn"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_06_05",
+      "scene_id": "sc06_02",
+      "audio_file": "audio/en/nar_06_05.wav",
+      "start_sec": 339.296,
+      "duration_sec": 6.324,
+      "subtitle_text": "Now hit 'f' [Fire] to unleash the sling. Way stronger than throwing by hand—we'll leave the wolf alone from here.",
+      "highlight_words": [
+        "f [Fire]",
+        "wolf"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_07_01",
+      "scene_id": "sc07_01",
+      "audio_file": "audio/en/nar_07_01.wav",
+      "start_sec": 354.246,
+      "duration_sec": 6.099,
+      "subtitle_text": "Let's check out containers. Stand over this large box and use #loot [Loot] to browse its contents with clear item tiles.",
+      "highlight_words": [
+        "#loot [Loot]",
+        "item tiles"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_07_02",
+      "scene_id": "sc07_01",
+      "audio_file": "audio/en/nar_07_02.wav",
+      "start_sec": 361.236,
+      "duration_sec": 5.384,
+      "subtitle_text": "You can also dump everything out at once with #tip [Tip]. Inside, we found a wand of secret door detection!",
+      "highlight_words": [
+        "#tip [Tip]",
+        "wand of secret door detection"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_07_03",
+      "scene_id": "sc07_01",
+      "audio_file": "audio/en/nar_07_03.wav",
+      "start_sec": 367.02,
+      "duration_sec": 5.939,
+      "subtitle_text": "Zap magic wands with 'z' [Zap]. One wave, and all three secret doors in this room appear at once.",
+      "highlight_words": [
+        "z [Zap]",
+        "three secret doors"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_07_04",
+      "scene_id": "sc07_02",
+      "audio_file": "audio/en/nar_07_04.wav",
+      "start_sec": 374.604,
+      "duration_sec": 10.5,
+      "subtitle_text": "For long hallways, breeze through with 'g' [Run] or long-press the D-Pad. Notice there's a secret door along this corridor too—let's uncover it with [20Srch] and peek inside.",
+      "highlight_words": [
+        "g [Run]",
+        "secret door",
+        "[20Srch]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_07_05",
+      "scene_id": "sc07_02",
+      "audio_file": "audio/en/nar_07_05.wav",
+      "start_sec": 386.305,
+      "duration_sec": 8.688,
+      "subtitle_text": "Even better: use '_' [Travel] or just tap anywhere on the map to auto-path right across the level. Navigating huge dungeons feels effortless!",
+      "highlight_words": [
+        "_ [Travel]",
+        "tap anywhere on the map"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_08_01",
+      "scene_id": "sc08_01",
+      "audio_file": "audio/en/nar_08_01.wav",
+      "start_sec": 400.591,
+      "duration_sec": 6.571,
+      "subtitle_text": "Managing hunger is vital in the dungeon. Grab apples or candy bars and press 'e' [Eat] to keep your strength up.",
+      "highlight_words": [
+        "hunger",
+        "e [Eat]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_08_02",
+      "scene_id": "sc08_01",
+      "audio_file": "audio/en/nar_08_02.wav",
+      "start_sec": 407.563,
+      "duration_sec": 7.059,
+      "subtitle_text": "Pro tip: the lichen corpse we just ate never rots. It's NetHack's ultimate emergency ration—remember that for your real runs.",
+      "highlight_words": [
+        "lichen corpse",
+        "never rots"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_08_03",
+      "scene_id": "sc08_02",
+      "audio_file": "audio/en/nar_08_03.wav",
+      "start_sec": 415.622,
+      "duration_sec": 7.319,
+      "subtitle_text": "Down south we have a knife and a blessed dagger. Press 'x' [Swap] to switch between your primary and secondary weapons in an instant.",
+      "highlight_words": [
+        "x [Swap]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_08_04",
+      "scene_id": "sc08_02",
+      "audio_file": "audio/en/nar_08_04.wav",
+      "start_sec": 423.342,
+      "duration_sec": 5.945,
+      "subtitle_text": "And if you play dual-wielding roles like Samurai or Valkyrie, toggle #twoweapon [TwoWep] to swing both blades at once!",
+      "highlight_words": [
+        "#twoweapon [TwoWep]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_09_01",
+      "scene_id": "sc09_01",
+      "audio_file": "audio/en/nar_09_01.wav",
+      "start_sec": 430.687,
+      "duration_sec": 6.174,
+      "subtitle_text": "Look ahead—a pool of glowing molten lava! Stepping in is instant death, unless we use this ring of levitation.",
+      "highlight_words": [
+        "molten lava",
+        "ring of levitation"
+      ],
+      "emotion": "surprised"
+    },
+    {
+      "id": "nar_09_02",
+      "scene_id": "sc09_01",
+      "audio_file": "audio/en/nar_09_02.wav",
+      "start_sec": 437.262,
+      "duration_sec": 6.72,
+      "subtitle_text": "Slip it on with 'P' [Puton] and you float right off the ground! Now glide straight across the lava like a pro.",
+      "highlight_words": [
+        "P [Puton]",
+        "glide straight across"
+      ],
+      "emotion": "excited"
+    },
+    {
+      "id": "nar_09_03",
+      "scene_id": "sc09_01",
+      "audio_file": "audio/en/nar_09_03.wav",
+      "start_sec": 444.383,
+      "duration_sec": 8.251,
+      "subtitle_text": "Once you reach safe ground, take it off with 'R' [Remove]. You can't pick up items or descend stairs while floating, so don't forget to land!",
+      "highlight_words": [
+        "R [Remove]",
+        "don't forget to land"
+      ],
+      "emotion": "calm"
+    },
+    {
+      "id": "nar_09_04",
+      "scene_id": "sc09_02",
+      "audio_file": "audio/en/nar_09_04.wav",
+      "start_sec": 457.583,
+      "duration_sec": 5.873,
+      "subtitle_text": "Next, stairs! Stand on the downward staircase and press '>' [Down] to descend into the second tutorial level.",
+      "highlight_words": [
+        "> [Down]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_09_05",
+      "scene_id": "sc09_02",
+      "audio_file": "audio/en/nar_09_05.wav",
+      "start_sec": 463.857,
+      "duration_sec": 6.901,
+      "subtitle_text": "To climb back up, press '<' [Up] on the upstairs. In a full game, these staircases are your gateway to dozens of deep dungeon levels!",
+      "highlight_words": [
+        "< [Up]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_01",
+      "scene_id": "sc10_01",
+      "audio_file": "audio/en/nar_10_01.wav",
+      "start_sec": 472.158,
+      "duration_sec": 7.285,
+      "subtitle_text": "Final stretch—the advanced mini-rooms! First, squeezing through tight boulder gaps: if you're carrying too much, you won't fit.",
+      "highlight_words": [
+        "tight boulder gaps",
+        "carrying too much"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_10_02",
+      "scene_id": "sc10_01",
+      "audio_file": "audio/en/nar_10_02.wav",
+      "start_sec": 479.843,
+      "duration_sec": 6.351,
+      "subtitle_text": "Use 'D' [DropT] to drop multiple items at once! It's a handy command to quickly lighten your pack.",
+      "highlight_words": [
+        "D [DropT]",
+        "drop multiple items"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_03",
+      "scene_id": "sc10_02",
+      "audio_file": "audio/en/nar_10_03.wav",
+      "start_sec": 486.795,
+      "duration_sec": 6.188,
+      "subtitle_text": "Now for the northern Spellcasting room! Press '+' [Spells] first to view the spells you know and their failure rates.",
+      "highlight_words": [
+        "Spellcasting",
+        "+ [Spells]"
+      ],
+      "emotion": "friendly"
+    },
+    {
+      "id": "nar_10_04",
+      "scene_id": "sc10_02",
+      "audio_file": "audio/en/nar_10_04.wav",
+      "start_sec": 497.813,
+      "duration_sec": 6.051,
+      "subtitle_text": "This is why we picked an Elf Wizard! Pick up the blessed spellbook of light and study it with 'r' [Read] to learn the spell.",
+      "highlight_words": [
+        "spellbook of light",
+        "r [Read]"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_05",
+      "scene_id": "sc10_02",
+      "audio_file": "audio/en/nar_10_05.wav",
+      "start_sec": 504.265,
+      "duration_sec": 7.356,
+      "subtitle_text": "Step into the pitch-dark room and press 'Z' [Cast]—boom! The entire room lights up in a flash. Pure wizard magic!",
+      "highlight_words": [
+        "Z [Cast]",
+        "lights up in a flash"
+      ],
+      "emotion": "excited"
+    },
+    {
+      "id": "nar_10_06",
+      "scene_id": "sc10_03",
+      "audio_file": "audio/en/nar_10_06.wav",
+      "start_sec": 514.3,
+      "duration_sec": 9.504,
+      "subtitle_text": "One last room: potions. Grab the blessed potion of object detection and drink it with 'q' [Quaff] to zoom out across the entire floor and jump between items with 'o'.",
+      "highlight_words": [
+        "potion of object detection",
+        "q [Quaff]",
+        "'o'"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_07",
+      "scene_id": "sc10_03",
+      "audio_file": "audio/en/nar_10_07.wav",
+      "start_sec": 525.215,
+      "duration_sec": 8.038,
+      "subtitle_text": "Wave goodbye to the cheeky 'UNDER CONSTRUCTION' sign, step into the magic portal—and you've mastered the DartHack tutorial, stepping straight into Dungeon Level 1.",
+      "highlight_words": [
+        "DartHack tutorial",
+        "Dungeon Level 1"
+      ],
+      "emotion": "confident"
+    },
+    {
+      "id": "nar_10_08",
+      "scene_id": "sc10_03",
+      "audio_file": "audio/en/nar_10_08.wav",
+      "start_sec": 534.855,
+      "duration_sec": 3.329,
+      "subtitle_text": "Download DartHack today and start your own legendary dungeon run!",
+      "highlight_words": [
+        "Download DartHack",
+        "dungeon run"
+      ],
+      "emotion": "friendly"
+    }
+  ],
+  "focus_cues": [
+    {
+      "id": "cue_nar_01_00a_0",
+      "scene_id": "sc01_00",
+      "start_sec": 21.603,
+      "end_sec": 25.803,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 660,
+        "y": 180,
+        "w": 600,
+        "h": 680
+      },
+      "key_badge": "Enter Name -> Elf Wizard -> Start Tutorial",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 960,
+        "y": 390
+      }
+    },
+    {
+      "id": "cue_nar_01_01_0",
+      "scene_id": "sc01_01",
+      "start_sec": 35.946,
+      "end_sec": 39.059,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 350,
+        "y": 241,
+        "w": 353,
+        "h": 353
+      },
+      "key_badge": "h j k l / y u b n / D-Pad",
+      "effect": "key_badge_pop",
+      "rect_track": [
+        {
+          "time_sec": 35.946,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.068,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.189,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.311,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.432,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.554,
+          "rect": {
+            "x": 350,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.676,
+          "rect": {
+            "x": 206,
+            "y": 241,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.797,
+          "rect": {
+            "x": 764,
+            "y": 363,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 36.919,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.041,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.162,
+          "rect": {
+            "x": 640,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.284,
+          "rect": {
+            "x": 770,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.407,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.559,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.68,
+          "rect": {
+            "x": 640,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.802,
+          "rect": {
+            "x": 770,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 37.924,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 38.048,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 38.213,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 38.503,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 38.629,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 38.763,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 38.902,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        },
+        {
+          "time_sec": 38.908,
+          "rect": {
+            "x": 783,
+            "y": 367,
+            "w": 353,
+            "h": 353
+          }
+        }
+      ]
+    },
+    {
+      "id": "cue_nar_01_02_0",
+      "scene_id": "sc01_01",
+      "start_sec": 39.253,
+      "end_sec": 43.453,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 4,
+        "y": 730,
+        "w": 236,
+        "h": 260
+      },
+      "key_badge": "h j k l / y u b n / D-Pad",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_01_03_0",
+      "scene_id": "sc01_01",
+      "start_sec": 47.95,
+      "end_sec": 52.15,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 675,
+        "y": 402,
+        "w": 427,
+        "h": 427
+      },
+      "key_badge": "h j k l / y u b n / D-Pad",
+      "effect": "tip_card",
+      "tip_title": "NetHack Tip: Role Perks",
+      "tip_body": "Start as a Knight to reveal an exclusive #jump engraving!"
+    },
+    {
+      "id": "cue_nar_01_04_0",
+      "scene_id": "sc01_02",
+      "start_sec": 56.172,
+      "end_sec": 60.372,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 828,
+        "y": 412,
+        "w": 263,
+        "h": 550
+      },
+      "key_badge": "c [Close] / [Here] / [There]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_01_05_0",
+      "scene_id": "sc01_02",
+      "start_sec": 67.487,
+      "end_sec": 70.146,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 1690,
+        "y": 830,
+        "w": 168,
+        "h": 84
+      },
+      "key_badge": "c [Close] / [Here] / [There]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 1800,
+        "y": 872
+      }
+    },
+    {
+      "id": "cue_nar_01_06_0",
+      "scene_id": "sc01_02",
+      "start_sec": 73.481,
+      "end_sec": 77.681,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 1690,
+        "y": 830,
+        "w": 168,
+        "h": 84
+      },
+      "key_badge": "c [Close] / [Here] / [There]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 1728,
+        "y": 872
+      }
+    },
+    {
+      "id": "cue_nar_01_07_0",
+      "scene_id": "sc01_03",
+      "start_sec": 79.912,
+      "end_sec": 84.112,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 730,
+        "w": 1920,
+        "h": 350
+      },
+      "key_badge": "Expand Panel -> Ctrl-D [Kick]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 960,
+        "y": 1005
+      }
+    },
+    {
+      "id": "cue_nar_01_08_0",
+      "scene_id": "sc01_03",
+      "start_sec": 87.524,
+      "end_sec": 91.724,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 818,
+        "y": 312,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "Expand Panel -> Ctrl-D [Kick]",
+      "effect": "sparkle_success",
+      "click_pos": {
+        "x": 306,
+        "y": 922
+      }
+    },
+    {
+      "id": "cue_nar_02_01_0",
+      "scene_id": "sc02_01",
+      "start_sec": 97.946,
+      "end_sec": 102.146,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 823,
+        "y": 498,
+        "w": 273,
+        "h": 273
+      },
+      "key_badge": "; [Glance] / [Esc] ・ s [Search] / [20Srch]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_02_01_1",
+      "scene_id": "sc02_01",
+      "start_sec": 101.558,
+      "end_sec": 105.758,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 823,
+        "y": 407,
+        "w": 273,
+        "h": 273
+      },
+      "key_badge": "; [Glance] / [Esc] ・ s [Search] / [20Srch]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_02_02_0",
+      "scene_id": "sc02_01",
+      "start_sec": 107.027,
+      "end_sec": 111.227,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 96,
+        "y": 1020,
+        "w": 84,
+        "h": 60
+      },
+      "key_badge": "; [Glance] / [Esc] ・ s [Search] / [20Srch]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 135,
+        "y": 1052
+      }
+    },
+    {
+      "id": "cue_nar_02_03_0",
+      "scene_id": "sc02_01",
+      "start_sec": 116.888,
+      "end_sec": 121.088,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "; [Glance] / [Esc] ・ s [Search] / [20Srch]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_02_04_0",
+      "scene_id": "sc02_02",
+      "start_sec": 126.286,
+      "end_sec": 130.486,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "[20Srch] ・ #untrap [Untrap]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_02_05_0",
+      "scene_id": "sc02_02",
+      "start_sec": 140.594,
+      "end_sec": 144.794,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 758,
+        "y": 342,
+        "w": 403,
+        "h": 403
+      },
+      "key_badge": "[20Srch] ・ #untrap [Untrap]",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_02_06_0",
+      "scene_id": "sc02_02",
+      "start_sec": 151.857,
+      "end_sec": 156.057,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "[20Srch] ・ #untrap [Untrap]",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_03_01_0",
+      "scene_id": "sc03_01",
+      "start_sec": 162.08,
+      "end_sec": 166.28,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 478,
+        "y": 6,
+        "w": 964,
+        "h": 1068
+      },
+      "key_badge": "# ・ , [Pick] ・ W [Wear] ・ i [Inv]",
+      "effect": "key_badge_pop",
+      "click_pos": {
+        "x": 98,
+        "y": 1052
+      }
+    },
+    {
+      "id": "cue_nar_03_02_0",
+      "scene_id": "sc03_01",
+      "start_sec": 173.958,
+      "end_sec": 179.158,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 630,
+        "y": 162,
+        "w": 660,
+        "h": 92
+      },
+      "key_badge": "# ・ , [Pick] ・ W [Wear] ・ i [Inv]",
+      "effect": "tip_card",
+      "tip_title": "NetHack Tip: Monk Gear",
+      "tip_body": "For Monks, this armor becomes leather gloves instead!"
+    },
+    {
+      "id": "cue_nar_03_03_0",
+      "scene_id": "sc03_01",
+      "start_sec": 183.436,
+      "end_sec": 188.636,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 597,
+        "y": 88,
+        "w": 726,
+        "h": 92
+      },
+      "key_badge": "# ・ , [Pick] ・ W [Wear] ・ i [Inv]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_03_04_0",
+      "scene_id": "sc03_02",
+      "start_sec": 194.07,
+      "end_sec": 198.27,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 625,
+        "y": 295,
+        "w": 670,
+        "h": 92
+      },
+      "key_badge": "w [Wield] ・ / [WhatIs] ・ Bump to Attack",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_03_04_1",
+      "scene_id": "sc03_02",
+      "start_sec": 200.519,
+      "end_sec": 204.719,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 818,
+        "y": 493,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "w [Wield] ・ / [WhatIs] ・ Bump to Attack",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_03_04b_0",
+      "scene_id": "sc03_02",
+      "start_sec": 214.374,
+      "end_sec": 218.992,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 8,
+        "y": 95,
+        "w": 1240,
+        "h": 320
+      },
+      "key_badge": "w [Wield] ・ / [WhatIs] ・ Bump to Attack",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_03_05_0",
+      "scene_id": "sc03_02",
+      "start_sec": 219.143,
+      "end_sec": 223.343,
+      "zoom": 1.14,
+      "focus_rect": {
+        "x": 818,
+        "y": 402,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "w [Wield] ・ / [WhatIs] ・ Bump to Attack",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_03_06_0",
+      "scene_id": "sc03_02",
+      "start_sec": 230.173,
+      "end_sec": 234.373,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 360
+      },
+      "key_badge": "w [Wield] ・ / [WhatIs] ・ Bump to Attack",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_04_01_0",
+      "scene_id": "sc04_01",
+      "start_sec": 240.889,
+      "end_sec": 245.089,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 818,
+        "y": 258,
+        "w": 283,
+        "h": 427
+      },
+      "key_badge": "T [Takeoff] -> Stuck! It's cursed!",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_04_02_0",
+      "scene_id": "sc04_01",
+      "start_sec": 252.534,
+      "end_sec": 254.884,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "T [Takeoff] -> Stuck! It's cursed!",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_04_04_0",
+      "scene_id": "sc04_02",
+      "start_sec": 263.134,
+      "end_sec": 267.334,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 788,
+        "y": 372,
+        "w": 343,
+        "h": 343
+      },
+      "key_badge": ", [Pick] -> r [Read] -> T [Takeoff]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_04_05_0",
+      "scene_id": "sc04_02",
+      "start_sec": 273.505,
+      "end_sec": 277.705,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": ", [Pick] -> r [Read] -> T [Takeoff]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_05_01_0",
+      "scene_id": "sc05_01",
+      "start_sec": 286.621,
+      "end_sec": 290.821,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1920,
+        "h": 98
+      },
+      "key_badge": "d [Drop] + Count Slider",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_05_03_0",
+      "scene_id": "sc05_01",
+      "start_sec": 298.465,
+      "end_sec": 302.665,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 594,
+        "y": 428,
+        "w": 732,
+        "h": 92
+      },
+      "key_badge": "d [Drop] + Count Slider",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_06_01_0",
+      "scene_id": "sc06_01",
+      "start_sec": 309.725,
+      "end_sec": 313.925,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 828,
+        "y": 125,
+        "w": 263,
+        "h": 550
+      },
+      "key_badge": "t [Throw]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_06_02_0",
+      "scene_id": "sc06_01",
+      "start_sec": 314.586,
+      "end_sec": 318.786,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 823,
+        "y": 120,
+        "w": 273,
+        "h": 560
+      },
+      "key_badge": "t [Throw]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_06_03_0",
+      "scene_id": "sc06_02",
+      "start_sec": 327.299,
+      "end_sec": 331.499,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 623,
+        "y": 295,
+        "w": 674,
+        "h": 92
+      },
+      "key_badge": "w [Wield] -> Q [Quiver] -> . [Wait] -> f [Fire]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_06_04_0",
+      "scene_id": "sc06_02",
+      "start_sec": 332.471,
+      "end_sec": 336.671,
+      "zoom": 1.1,
+      "focus_rect": {
+        "x": 255,
+        "y": 412,
+        "w": 837,
+        "h": 263
+      },
+      "key_badge": "w [Wield] -> Q [Quiver] -> . [Wait] -> f [Fire]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_06_05_0",
+      "scene_id": "sc06_02",
+      "start_sec": 339.298,
+      "end_sec": 343.498,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 250,
+        "y": 407,
+        "w": 847,
+        "h": 273
+      },
+      "key_badge": "w [Wield] -> Q [Quiver] -> . [Wait] -> f [Fire]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_01_0",
+      "scene_id": "sc07_01",
+      "start_sec": 354.247,
+      "end_sec": 358.447,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 360,
+        "y": 24,
+        "w": 1200,
+        "h": 960
+      },
+      "key_badge": "#loot [Loot] / #tip [Tip] -> z [Zap]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_02_0",
+      "scene_id": "sc07_01",
+      "start_sec": 361.622,
+      "end_sec": 365.822,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "#loot [Loot] / #tip [Tip] -> z [Zap]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_03_0",
+      "scene_id": "sc07_01",
+      "start_sec": 368.448,
+      "end_sec": 373.648,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 269,
+        "y": 0,
+        "w": 1381,
+        "h": 1080
+      },
+      "key_badge": "#loot [Loot] / #tip [Tip] -> z [Zap]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_07_04_0",
+      "scene_id": "sc07_02",
+      "start_sec": 374.605,
+      "end_sec": 378.805,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 4,
+        "y": 730,
+        "w": 236,
+        "h": 260
+      },
+      "key_badge": "g [Run] (Long-press) ・ _ [Travel] (Tap Map)",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_07_04_1",
+      "scene_id": "sc07_02",
+      "start_sec": 377.851,
+      "end_sec": 382.051,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 531,
+        "y": 402,
+        "w": 570,
+        "h": 283
+      },
+      "key_badge": "g [Run] (Long-press) ・ _ [Travel] (Tap Map)",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_07_05_0",
+      "scene_id": "sc07_02",
+      "start_sec": 386.306,
+      "end_sec": 390.506,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 768,
+        "y": 443,
+        "w": 383,
+        "h": 383
+      },
+      "key_badge": "g [Run] (Long-press) ・ _ [Travel] (Tap Map)",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_08_01_0",
+      "scene_id": "sc08_01",
+      "start_sec": 400.592,
+      "end_sec": 404.792,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "e [Eat]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_08_02_0",
+      "scene_id": "sc08_01",
+      "start_sec": 407.564,
+      "end_sec": 411.764,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "e [Eat]",
+      "effect": "tip_card",
+      "tip_title": "NetHack Tip: Best Ration",
+      "tip_body": "Lichen corpses never rot—keep them as emergency rations!"
+    },
+    {
+      "id": "cue_nar_08_03_0",
+      "scene_id": "sc08_02",
+      "start_sec": 417.687,
+      "end_sec": 421.887,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "x [Swap] ・ #twoweapon [TwoWep]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_09_01_0",
+      "scene_id": "sc09_01",
+      "start_sec": 433.578,
+      "end_sec": 437.112,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 705,
+        "y": 575,
+        "w": 510,
+        "h": 367
+      },
+      "key_badge": "P [Puton] -> Cross Lava -> R [Remove]",
+      "effect": "curse_shock"
+    },
+    {
+      "id": "cue_nar_09_02_0",
+      "scene_id": "sc09_01",
+      "start_sec": 438.605,
+      "end_sec": 441.703,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 793,
+        "y": 377,
+        "w": 333,
+        "h": 333
+      },
+      "key_badge": "P [Puton] -> Cross Lava -> R [Remove]",
+      "effect": "sparkle_success",
+      "rect_track": [
+        {
+          "time_sec": 438.605,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 438.745,
+          "rect": {
+            "x": 793,
+            "y": 520,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 438.869,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.011,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.133,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.254,
+          "rect": {
+            "x": 793,
+            "y": 506,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.377,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.506,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.628,
+          "rect": {
+            "x": 793,
+            "y": 377,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.749,
+          "rect": {
+            "x": 793,
+            "y": 520,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 439.872,
+          "rect": {
+            "x": 793,
+            "y": 468,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.014,
+          "rect": {
+            "x": 793,
+            "y": 468,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.139,
+          "rect": {
+            "x": 793,
+            "y": 468,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.273,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.427,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.549,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.672,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.794,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 440.915,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 441.037,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 441.158,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 441.28,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 441.401,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        },
+        {
+          "time_sec": 441.403,
+          "rect": {
+            "x": 793,
+            "y": 611,
+            "w": 333,
+            "h": 333
+          }
+        }
+      ]
+    },
+    {
+      "id": "cue_nar_09_03_0",
+      "scene_id": "sc09_01",
+      "start_sec": 444.384,
+      "end_sec": 448.584,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 0,
+        "y": 90,
+        "w": 1920,
+        "h": 268
+      },
+      "key_badge": "P [Puton] -> Cross Lava -> R [Remove]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_09_04_0",
+      "scene_id": "sc09_02",
+      "start_sec": 457.584,
+      "end_sec": 461.784,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "> [Down] ・ < [Up]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_09_05_0",
+      "scene_id": "sc09_02",
+      "start_sec": 463.858,
+      "end_sec": 468.058,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "> [Down] ・ < [Up]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_01_0",
+      "scene_id": "sc10_01",
+      "start_sec": 472.159,
+      "end_sec": 476.359,
+      "zoom": 1.1,
+      "focus_rect": {
+        "x": 818,
+        "y": 402,
+        "w": 714,
+        "h": 678
+      },
+      "key_badge": "D [DropT]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_02_0",
+      "scene_id": "sc10_01",
+      "start_sec": 480.511,
+      "end_sec": 484.711,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 425,
+        "y": 6,
+        "w": 1070,
+        "h": 1068
+      },
+      "key_badge": "D [DropT]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_03_0",
+      "scene_id": "sc10_02",
+      "start_sec": 495.013,
+      "end_sec": 497.663,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 4,
+        "y": 95,
+        "w": 1150,
+        "h": 280
+      },
+      "key_badge": "+ [Spells] -> r [Read] -> Z [Cast]",
+      "effect": "key_badge_pop"
+    },
+    {
+      "id": "cue_nar_10_04_0",
+      "scene_id": "sc10_02",
+      "start_sec": 497.814,
+      "end_sec": 502.014,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 778,
+        "y": 362,
+        "w": 363,
+        "h": 363
+      },
+      "key_badge": "+ [Spells] -> r [Read] -> Z [Cast]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_10_05_0",
+      "scene_id": "sc10_02",
+      "start_sec": 504.265,
+      "end_sec": 508.465,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 798,
+        "y": 382,
+        "w": 897,
+        "h": 323
+      },
+      "key_badge": "+ [Spells] -> r [Read] -> Z [Cast]",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_10_06_0",
+      "scene_id": "sc10_03",
+      "start_sec": 517.455,
+      "end_sec": 522.655,
+      "zoom": 1.0,
+      "focus_rect": {
+        "x": 40,
+        "y": 100,
+        "w": 1840,
+        "h": 760
+      },
+      "key_badge": "q [Quaff] -> Tutorial Complete!",
+      "effect": "sparkle_success"
+    },
+    {
+      "id": "cue_nar_10_07_0",
+      "scene_id": "sc10_03",
+      "start_sec": 530.289,
+      "end_sec": 531.589,
+      "zoom": 1.12,
+      "focus_rect": {
+        "x": 592,
+        "y": 368,
+        "w": 544,
+        "h": 352
+      },
+      "key_badge": "q [Quaff] -> Tutorial Complete!",
+      "effect": "sparkle_success"
+    }
+  ]
+}

@@ -40,6 +40,7 @@ import 'utils/rewarded_ad_manager.dart';
 import 'utils/yn_choice_parser.dart';
 import 'utils/map_tap_resolver.dart';
 import 'utils/more_prompt_helper.dart';
+import 'utils/automation_telemetry.dart';
 
 import 'models/game_enums.dart';
 import 'models/ext_cmd_entry.dart';
@@ -237,6 +238,12 @@ class _MyHomePageState extends State<MyHomePage>
 
   // 主人公追従・スクロール用変数
   final GlobalKey _mapViewportKey = GlobalKey();
+  final GlobalKey _telemetryMapPaintKey = GlobalKey();
+  final GlobalKey _telemetryStatusKey = GlobalKey();
+  final GlobalKey _telemetryMessageKey = GlobalKey();
+  final GlobalKey _telemetryDpadKey = GlobalKey();
+  final GlobalKey _telemetryShortcutKey = GlobalKey();
+  Timer? _telemetryTimer;
   late TransformationController _transformationController;
   double _currentScale = 1.0; // ピンチズームで設定された現在のズーム率を保持する状態変数
   TapDownDetails? _lastMapTapDownDetails; // マップタップ時の座標一時保持用
@@ -410,6 +417,12 @@ class _MyHomePageState extends State<MyHomePage>
         _ensureGameFocus();
       }
     });
+    if (AutomationTelemetry.isActive) {
+      _telemetryTimer = Timer.periodic(
+        const Duration(milliseconds: 100),
+        (_) => _dumpAutomationTelemetry(),
+      );
+    }
     _loadPreferences().then((_) {
       _applyScreenMode(_screenMode);
       _initAssets();
@@ -2367,8 +2380,111 @@ class _MyHomePageState extends State<MyHomePage>
     }
   }
 
+  /// テレメトリ有効時にゲーム状態および実画面 UI 座標を JSON 出力する。
+  void _dumpAutomationTelemetry() {
+    if (!AutomationTelemetry.isActive || !mounted) return;
+    final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0;
+
+    String overlay = 'none';
+    if (_isAskNameVisible) {
+      overlay = 'askname';
+    } else if (_isYnVisible) {
+      overlay = 'yn';
+    } else if (_isAnyKeyVisible) {
+      overlay = 'anykey';
+    } else if (_isGetLineVisible) {
+      overlay = 'getline';
+    } else if (_screen.isMenuWindowVisible) {
+      overlay = 'menu';
+    } else if (_screen.isTextWindowVisible) {
+      overlay = 'text';
+    }
+
+    final mapRows = <String>[
+      for (final row in _screen.mapGrid)
+        row.map((g) => g.char.isEmpty ? ' ' : g.char).join(),
+    ];
+
+    final uiBounds = <String, dynamic>{};
+    final msgRect = AutomationTelemetry.captureKeyBounds(
+      _telemetryMessageKey,
+      dpr,
+    );
+    if (msgRect != null) uiBounds['messageBox'] = msgRect;
+    final statusRect = AutomationTelemetry.captureKeyBounds(
+      _telemetryStatusKey,
+      dpr,
+    );
+    if (statusRect != null) uiBounds['statusBar'] = statusRect;
+    final dpadRect = AutomationTelemetry.captureKeyBounds(
+      _telemetryDpadKey,
+      dpr,
+    );
+    if (dpadRect != null) uiBounds['dpad'] = dpadRect;
+    final shortcutRect = AutomationTelemetry.captureKeyBounds(
+      _telemetryShortcutKey,
+      dpr,
+    );
+    if (shortcutRect != null) uiBounds['shortcutPad'] = shortcutRect;
+    final mapViewportRect = AutomationTelemetry.captureKeyBounds(
+      _mapViewportKey,
+      dpr,
+    );
+    if (mapViewportRect != null) uiBounds['mapViewport'] = mapViewportRect;
+
+    if (_screen.isMenuWindowVisible) {
+      final menuBounds = _menuOverlayKey.currentState?.collectTelemetryBounds(
+        dpr,
+      );
+      if (menuBounds != null) {
+        uiBounds.addAll(menuBounds);
+      }
+    }
+
+    final mapCamera = AutomationTelemetry.captureMapGridTransform(
+      mapPaintKey: _telemetryMapPaintKey,
+      devicePixelRatio: dpr,
+      useTiles: _useTiles,
+      tileWidth: _tileWidth,
+      tileHeight: _tileHeight,
+    );
+
+    AutomationTelemetry.writeState({
+      'isGameRunning': _isGameRunning,
+      'isMainGameStarted': _isMainGameStarted,
+      'waitingForInput': _waitingForInput,
+      'isMoreActive': _screen.isMoreActive,
+      'isCmdPanelExpanded': _isCmdPanelExpanded,
+      'overlay': overlay,
+      'playerX': _screen.playerX,
+      'playerY': _screen.playerY,
+      'cursorX': _screen.cursorX,
+      'cursorY': _screen.cursorY,
+      'ynQuestion': _ynQuestion,
+      'ynChoices': _ynChoices,
+      'menuPrompt': _screen.menuPrompt,
+      'menuHow': _screen.menuHow,
+      'menuItems': [
+        for (final it in _screen.menuItems)
+          {
+            'ident': it.ident,
+            'accel': it.accelerator >= 0x21 && it.accelerator <= 0x7E
+                ? String.fromCharCode(it.accelerator)
+                : '',
+            'text': it.text,
+          },
+      ],
+      'messages': List<String>.from(_screen.messages),
+      'statusLines': List<String>.from(_screen.statusLines),
+      'map': mapRows,
+      'uiBounds': uiBounds,
+      'mapCamera': ?mapCamera,
+    });
+  }
+
   @override
   void dispose() {
+    _telemetryTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _cameraAnimController.dispose();
     _mapAnimController.dispose();
@@ -4801,6 +4917,7 @@ class _MyHomePageState extends State<MyHomePage>
                           children: [
                             RepaintBoundary(
                               child: CustomPaint(
+                                key: kEnableAutomationTelemetry ? _telemetryMapPaintKey : null,
                                 painter: NetHackMapPainter(
                                   screen: _screen,
                                   tileImage: _tileImage,
@@ -4857,6 +4974,7 @@ class _MyHomePageState extends State<MyHomePage>
             });
             final canInteract = _isGameRunning && _isMainGameStarted && _waitingForInput;
             return StatusBarInteractiveView(
+              key: kEnableAutomationTelemetry ? _telemetryStatusKey : null,
               statusLines: _screen.statusLines,
               statusDisplayMode: _statusDisplayMode,
               statusFontSize: _statusFontSize,
@@ -5388,7 +5506,9 @@ class _MyHomePageState extends State<MyHomePage>
                       child: SizedBox(
                         width: 150.0,
                         height: 150.0,
-                        child: NetHackDPad(
+                        child: KeyedSubtree(
+                          key: kEnableAutomationTelemetry ? _telemetryDpadKey : null,
+                          child: NetHackDPad(
                           opacity: _padOpacity,
                           directionLabels: _buildDirectionLabels(),
                           centerLabel: _isDirectionPromptActive ? '.' : _moveModeLabel(_dPadMoveMode, shortLabel: true),
@@ -5402,6 +5522,7 @@ class _MyHomePageState extends State<MyHomePage>
                           onCenterLongPress: () {
                             _showMoveModeSelectDialog();
                           },
+                        ),
                         ),
                       ),
                     ),
@@ -5495,13 +5616,16 @@ class _MyHomePageState extends State<MyHomePage>
                   child: SizedBox(
                     width: 150.0,
                     height: 150.0,
-                    child: NetHackShortcutPad(
+                    child: KeyedSubtree(
+                      key: kEnableAutomationTelemetry ? _telemetryShortcutKey : null,
+                      child: NetHackShortcutPad(
                       key: ValueKey(_controlsVersion),
                       opacity: _padOpacity,
                       onKeyPress: (key) => _sendKeysToC(key),
                       onRawKeyCode: (code) => _sendFfiKey(code, "Raw($code)"),
                       onShortcut: (cmd) => _sendShortcutToC(cmd),
                       onShortcutLongPress: (index) => _showShortcutEditDialog(index),
+                    ),
                     ),
                   ),
                 ),
@@ -5588,7 +5712,12 @@ class _MyHomePageState extends State<MyHomePage>
       bottom: msgBottom,
       left: msgLeft,
       right: msgRight,
-      child: _buildMessageWidget(),
+      child: kEnableAutomationTelemetry
+          ? KeyedSubtree(
+              key: _telemetryMessageKey,
+              child: _buildMessageWidget(),
+            )
+          : _buildMessageWidget(),
     );
   }
 

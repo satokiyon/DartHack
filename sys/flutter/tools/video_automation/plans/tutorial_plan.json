@@ -1,0 +1,628 @@
+{
+  "project": "DartHack Tutorial Complete Guide & Promotion",
+  "version": "1.0.0",
+  "target_duration_sec": 740,
+  "video_spec": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "tileset": "pixelhack_32x32"
+  },
+  "recommended_character": {
+    "role": "Wizard",
+    "race": "Elf",
+    "gender": "any",
+    "alignment": "chaotic",
+    "reason": "初期最大魔力(Pw)が確実に5以上あり「光の呪文書」を1プレイで完全実演できる。さらに僧侶(Priest)と異なりBUC自動判別を持たないため、革鎧を着た際の「呪われて脱げない！」伏線演出が最も自然に成立する。",
+    "role_differences_to_cover": [
+      {
+        "role": "Knight",
+        "coord": [12, 1],
+        "note_ja": "騎士(Knight)で開始すると #jump [跳ぶ] の専用刻印が出現",
+        "note_en": "Starting as a Knight reveals an exclusive #jump engraving"
+      },
+      {
+        "role": "Monk",
+        "coord": [19, 14],
+        "note_ja": "モンク(Monk)では呪われた防具が革鎧ではなく革手袋に変化",
+        "note_en": "For Monks, the cursed armor becomes leather gloves instead of leather armor"
+      }
+    ]
+  },
+  "speaker_config": {
+    "ja": {
+      "engine": "AivisSpeech",
+      "speaker_name": "阿井田 茂",
+      "styles": {
+        "friendly": { "name": "ノーマル", "style_id": 1310138976 },
+        "calm": { "name": "Calm", "style_id": 1310138977 },
+        "confident": { "name": "Mid", "style_id": 1310138980 },
+        "excited": { "name": "Shout", "style_id": 1310138981 },
+        "surprised": { "name": "Surprise", "style_id": 1310138982 }
+      }
+    },
+    "en": {
+      "engine": "edge-tts",
+      "voice": "en-US-AndrewNeural",
+      "fallback_providers": ["elevenlabs", "openai-tts"]
+    }
+  },
+  "random_elements_handling": [
+    {
+      "id": "random_doors_dark_corridor",
+      "coords": [[10, 9], [15, 10], [20, 3], [40, 15]],
+      "behavior": "50%の確率で施錠または閉鎖（(20,3)は開放または閉鎖、(40,15)はランダム）",
+      "automation_strategy": "まず扉方向へ移動して開くか試し、施錠メッセージが出た場合は [蹴る] (Ctrl+D) を扉が開くまで自動リトライする。"
+    },
+    {
+      "id": "shuffled_four_traps",
+      "coords": [[14, 11], [14, 12], [15, 12], [16, 12], [16, 11]],
+      "behavior": "5マスのうち4マスに眠りガスまたはきしむ床の罠がシャッフル配置される",
+      "automation_strategy": "(15,11)で [20探索] を実行して全罠を露呈させ、安全な空きマスまたは回避ルートを通って南へ抜ける。"
+    },
+    {
+      "id": "shuffled_item_appearances",
+      "coords": [[23, 11], [72, 2]],
+      "behavior": "解呪の巻物・物体探知の薬はプレイごとにランダムな未鑑定名で表示される",
+      "automation_strategy": "拾得直後にインベントリから巻物('?')／薬('!')カテゴリで選択するか、最新拾得スロットを画面から取得して使用する。"
+    },
+    {
+      "id": "rockfall_quantities",
+      "coords": [[14, 5], [15, 5], [14, 4], [15, 6], [14, 6]],
+      "behavior": "石の個数が乱数（10〜99個）で生成される",
+      "automation_strategy": "石の束を拾って『重荷(Burdened)』になったことを確認後、個数スライダーまたはドロップで必要数だけ落として身軽に戻す。"
+    },
+    {
+      "id": "combat_rng",
+      "coords": [[23, 15], [26, 2], [29, 2]],
+      "behavior": "ライケン・イエロームールド・狼との戦闘ターン数が乱数で変動する",
+      "automation_strategy": "敵タイル消失または撃破メッセージが出るまで攻撃/投擲/射撃ループを継続する。"
+    },
+    {
+      "id": "magic_portal_safety",
+      "coords": [[4, 4], [27, 16], [19, 11], [21, 1], [27, 14], [66, 2]],
+      "behavior": "魔法のポータルを踏むとチュートリアルが終了する",
+      "automation_strategy": "最終エンディングまで途中ポータル座標を踏まない安全経路を厳守する。"
+    }
+  ],
+  "chapters": [
+    {
+      "chapter_id": "ch00_intro_hook",
+      "title_ja": "伝説のローグライクが現代UIで進化！「DartHack」",
+      "title_en": "Intro: Welcome to DartHack",
+      "estimated_sec": 30,
+      "scenes": [
+        {
+          "scene_id": "sc00_01",
+          "goal": "冒頭30秒プロモフック：美麗透過タイル・VFX・溶岩浮遊・光の呪文・快適UIのハイライト映像と本動画の約束",
+          "map_coords": [[9, 3]],
+          "game_actions": [
+            "本編録画からベストショット（溶岩浮遊・光の呪文・スライダー・戦闘VFX・透過タイル）を1〜2秒ずつ高速カット繋ぎ"
+          ],
+          "darthack_highlight": "透過タイル・VFX・BGM/SE・日英完全対応・直感UI",
+          "visual_directives": {
+            "zoom": 1.0,
+            "focus_target": "full_screen_montage",
+            "callout_type": "chapter_banner",
+            "key_badge_ja": "DartHack 公式チュートリアル完全ガイド",
+            "key_badge_en": "DartHack Official Tutorial Guide",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_00_01", "nar_00_02", "nar_00_03"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch01_basic_move_and_ui",
+      "title_ja": "キャラ作成・基本移動・扉と DartHack 快適 UI",
+      "title_en": "Character Setup, Movement, Doors & Smart UI",
+      "estimated_sec": 95,
+      "scenes": [
+        {
+          "scene_id": "sc01_00",
+          "goal": "タイトル画面「冒険を始める」→ 名前入力(Guide) → エルフの魔法使い作成 → チュートリアル突入",
+          "map_coords": [[9, 3]],
+          "game_actions": [
+            "タイトル画面で「冒険を始める」をクリック",
+            "お名前ダイアログで Guide を入力してゲーム開始",
+            "職業:魔法使い(w)・種族:エルフ(e)・性別(m)を選択 → オープニングOK → チュートリアル開始(y)"
+          ],
+          "darthack_highlight": "日本語・英語ネイティブ対応の見やすいキャラ作成UI",
+          "visual_directives": {
+            "zoom": 1.0,
+            "focus_target": "name_and_char_creation",
+            "callout_type": "chapter_banner",
+            "key_badge_ja": "名前入力 → エルフの魔法使い → チュートリアル開始",
+            "key_badge_en": "Enter Name -> Elf Wizard -> Start Tutorial",
+            "effect": "key_badge_pop"
+          },
+          "narration_ids": ["nar_01_00a", "nar_01_00b"]
+        },
+        {
+          "scene_id": "sc01_01",
+          "goal": "チュートリアル開始(9,3)：上下左右移動・斜め移動・壁のすき間すり抜け（騎士跳躍の豆知識含む）",
+          "map_coords": [[9, 3], [5, 2], [3, 2], [2, 3]],
+          "game_actions": [
+            "エルフの魔法使いでチュートリアル開始、(9,3)の刻印確認",
+            "西へ移動し(5,2)で斜め移動を確認",
+            "(3,2)の突き当たりから南西斜め移動で壁のすき間をすり抜ける"
+          ],
+          "darthack_highlight": "キーボード・方向パッド（8方向）・マップタップのすべてに対応",
+          "visual_directives": {
+            "zoom": 1.5,
+            "focus_target": "player_and_diagonal_gap",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "h j k l / y u b n ・ 方向パッド",
+            "key_badge_en": "h j k l / y u b n / D-Pad",
+            "effect": "tip_card"
+          },
+          "narration_ids": ["nar_01_01", "nar_01_02", "nar_01_03"]
+        },
+        {
+          "scene_id": "sc01_02",
+          "goal": "扉の開閉と DartHack 独自ショートカット [ここ] / [そこ] メニュー",
+          "map_coords": [[2, 4], [2, 5], [2, 6], [2, 7], [3, 7], [4, 8]],
+          "game_actions": [
+            "(2,5)で扉に向かって進み(2,6)の閉じた扉を開ける",
+            "(2,7)で 'c' [閉める] を使って扉を閉める",
+            "(3,7)で [ここ] ボタン、(4,8)で [そこ] ボタンをタップしてコンテキストメニューを見せる",
+            "北の魔法のポータル(4,4)を「いつでも終了できる出口」として紹介（入らない）"
+          ],
+          "darthack_highlight": "足元や周囲の状況に応じた操作を自動提案する [ここ] / [そこ] メニュー",
+          "visual_directives": {
+            "zoom": 1.4,
+            "focus_target": "door_and_context_menu",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "c [閉める] ・ [ここ] / [そこ]",
+            "key_badge_en": "c [Close] / [Here] / [There]",
+            "effect": "key_badge_pop"
+          },
+          "narration_ids": ["nar_01_04", "nar_01_05", "nar_01_06"]
+        },
+        {
+          "scene_id": "sc01_03",
+          "goal": "上部パネルバー展開と施錠された扉を蹴り破る",
+          "map_coords": [[5, 8], [5, 9], [5, 10]],
+          "game_actions": [
+            "(5,8)で上部のパネルバーをタップして「戦闘・道具」などの全パネルを展開する",
+            "(5,9)で施錠扉(5,10)に向かって Ctrl-D [蹴る] を実行し扉を蹴り破る"
+          ],
+          "darthack_highlight": "カテゴリ別に整理された展開式コマンドパネル（キー暗記不要）",
+          "visual_directives": {
+            "zoom": 1.45,
+            "focus_target": "panel_bar_and_locked_door",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "パネル展開 → Ctrl-D [蹴る]",
+            "key_badge_en": "Expand Panel -> Ctrl-D [Kick]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_01_07", "nar_01_08"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch02_look_secrets_and_traps",
+      "title_ja": "遠見・隠し扉・暗い通路と罠解除",
+      "title_en": "Looking, Secret Doors & Traps",
+      "estimated_sec": 75,
+      "scenes": [
+        {
+          "scene_id": "sc02_01",
+          "goal": "マップを見回す「遠見」と [20探索] による隠し扉探し（外れ部屋ネタ含む）",
+          "map_coords": [[5, 12], [10, 13], [10, 15], [10, 10]],
+          "game_actions": [
+            "(5,12)で ';' [遠見] を使いカーソルで周囲を見回し [Esc] で終了",
+            "(10,13)で [20探索] ボタン（または 's'）を使って隠し扉を発見",
+            "南の『外れだ』(10,15)を軽く見せてユーモアを添えた後、北の扉(10,9)へ"
+          ],
+          "darthack_highlight": "1タップで20ターン分の探索を行う超便利な [20探索] ボタン",
+          "visual_directives": {
+            "zoom": 1.45,
+            "focus_target": "secret_door_and_20search",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "; [遠見] / [Esc] ・ s [捜索] / [20探索]",
+            "key_badge_en": "; [Glance] / [Esc] ・ s [Search] / [20Srch]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_02_01", "nar_02_02", "nar_02_03"]
+        },
+        {
+          "scene_id": "sc02_02",
+          "goal": "暗い通路を抜けて罠4つの捜索＆クモの巣の罠解除",
+          "map_coords": [[10, 9], [15, 10], [15, 11], [15, 15], [15, 16]],
+          "game_actions": [
+            "暗い通路(10,9)〜(15,10)を通過（扉が施錠されていれば蹴る）",
+            "(15,11)で『すぐ近くに罠が4つある!』を確認し [20探索] で4つの罠をすべて発見",
+            "罠を避けて南へ進み、(15,15)で #untrap [罠解除] を使って(15,16)のクモの巣を解除"
+          ],
+          "darthack_highlight": "透過タイル＋視界処理による暗い通路の雰囲気と罠アイコンの明瞭さ",
+          "visual_directives": {
+            "zoom": 1.55,
+            "focus_target": "four_traps_and_web",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "[20探索] ・ #untrap [罠解除]",
+            "key_badge_en": "[20Srch] ・ #untrap [Untrap]",
+            "effect": "curse_shock"
+          },
+          "narration_ids": ["nar_02_04", "nar_02_05", "nar_02_06"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch03_gear_combat_and_basics_wrap",
+      "title_ja": "#拡張コマンド・装備と初戦闘【基本編まとめ】",
+      "title_en": "Extended Commands, Gear & First Battle",
+      "estimated_sec": 85,
+      "scenes": [
+        {
+          "scene_id": "sc03_01",
+          "goal": "#拡張コマンド検索・アイテム拾得・革鎧の装備（呪いの伏線）・持ち物確認",
+          "map_coords": [[17, 13], [18, 13], [19, 13], [19, 14], [19, 15], [20, 16]],
+          "game_actions": [
+            "(17,13)で '#' を開いて拡張コマンド検索UIを見せる",
+            "扉(18,13)を開け、(19,14)で ',' [拾う] で革鎧を拾い、'W' [着る] で装備する（実は呪われている伏線！）",
+            "(20,16)で 'i' [持ち物] を開いて装備状態を確認する"
+          ],
+          "darthack_highlight": "パネルに無いコマンドも即座に探せる '#' 拡張コマンド検索＆視認性の高い持ち物リスト",
+          "visual_directives": {
+            "zoom": 1.35,
+            "focus_target": "extended_cmd_and_inventory",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "# ・ , [拾う] ・ W [着る] ・ i [持ち物]",
+            "key_badge_en": "# ・ , [Pick] ・ W [Wear] ・ i [Inv]",
+            "effect": "tip_card"
+          },
+          "narration_ids": ["nar_03_01", "nar_03_02", "nar_03_03"]
+        },
+        {
+          "scene_id": "sc03_02",
+          "goal": "短剣装備・敵を調べる・ライケン初戦闘＆基本編まとめ（ガイドブック・探索モード）",
+          "map_coords": [[21, 15], [21, 14], [22, 13], [23, 14], [23, 15], [25, 16]],
+          "game_actions": [
+            "(21,15)の短剣を拾い 'w' [構える] で装備",
+            "(23,14)で '/' [調べる] を使って(23,15)のライケンを調べる",
+            "ライケンに体当たりして討伐（攻撃VFX＆効果音）",
+            "(25,16)のガイドブック・探索モード案内と基本編出口ポータル(27,16)を紹介し、奥の応用エリアへ進む"
+          ],
+          "darthack_highlight": "攻撃アニメーションVFX・敵を調べる機能・内蔵ガイドブック＆探索モード",
+          "visual_directives": {
+            "zoom": 1.5,
+            "focus_target": "lichen_battle_and_portal",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "w [構える] ・ / [調べる] ・ 体当たり攻撃",
+            "key_badge_en": "w [Wield] ・ / [WhatIs] ・ Bump to Attack",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_03_04", "nar_03_04b", "nar_03_05", "nar_03_06"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch04_boulder_and_curse",
+      "title_ja": "応用編：岩押しと「呪われた鎧」の謎",
+      "title_en": "Pushing Boulders & The Cursed Armor",
+      "estimated_sec": 65,
+      "scenes": [
+        {
+          "scene_id": "sc04_01",
+          "goal": "巨大な岩を押し、先ほど着た革鎧を脱ごうとして「呪われている！」と発覚する名シーン",
+          "map_coords": [[25, 13], [25, 12], [27, 9]],
+          "game_actions": [
+            "(25,12)の巨大な岩に体当たりして北へ押し動かす",
+            "(27,9)で 'T' [脱ぐ] を実行 → 革鎧が呪われていて脱げないメッセージを表示！"
+          ],
+          "darthack_highlight": "NetHack名物『呪い』のシステムをわかりやすく体験",
+          "visual_directives": {
+            "zoom": 1.55,
+            "focus_target": "message_bar_curse_alert",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "T [脱ぐ] → 呪いで脱げない！",
+            "key_badge_en": "T [Takeoff] -> Stuck! It's cursed!",
+            "effect": "curse_shock"
+          },
+          "narration_ids": ["nar_04_01", "nar_04_02", "nar_04_03"]
+        },
+        {
+          "scene_id": "sc04_02",
+          "goal": "アイテムのランダム外観解説 → 解呪の巻物を拾って読み、無事に革鎧を脱ぐ",
+          "map_coords": [[22, 11], [23, 11]],
+          "game_actions": [
+            "(22,11)のランダム外観の案内を確認",
+            "(23,11)で祝福された解呪の巻物を拾い、'r' [読む] で読んで解呪（キラキラ演出）",
+            "もう一度 'T' [脱ぐ] を実行して革鎧を脱ぐことに成功！"
+          ],
+          "darthack_highlight": "魔法・解呪のエフェクト演出と日本語訳のわかりやすさ",
+          "visual_directives": {
+            "zoom": 1.45,
+            "focus_target": "scroll_read_and_uncurse",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": ", [拾う] → r [読む] → T [脱ぐ]",
+            "key_badge_en": ", [Pick] -> r [Read] -> T [Takeoff]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_04_04", "nar_04_05"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch05_weight_and_slider",
+      "title_ja": "落石と重量管理・DartHack 個数スライダー",
+      "title_en": "Weight Management & Count Slider",
+      "estimated_sec": 55,
+      "scenes": [
+        {
+          "scene_id": "sc05_01",
+          "goal": "落石エリアで大量の石を拾い「重荷」状態を確認 → 個数スライダーで一部だけスマートに落とす",
+          "map_coords": [[14, 5], [15, 5], [20, 3], [21, 3], [22, 3], [22, 4]],
+          "game_actions": [
+            "落石エリア(14,5)周辺で石を拾ってステータス欄に『重荷(Burdened)』が出るのを見せる",
+            "(22,3)〜(22,4)で 'd' [置く] を開き、DartHack 独自の個数スライダーをスライドして石の一部だけ落とす（遠距離戦用に数個残す）"
+          ],
+          "darthack_highlight": "本来は数字入力が必要な分割ドロップを直感的に行える DartHack 独自の個数スライダー",
+          "visual_directives": {
+            "zoom": 1.4,
+            "focus_target": "status_burdened_and_count_slider",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "d [置く] ＋ 個数スライダー",
+            "key_badge_en": "d [Drop] + Count Slider",
+            "effect": "key_badge_pop"
+          },
+          "narration_ids": ["nar_05_01", "nar_05_02", "nar_05_03"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch06_ranged_combat",
+      "title_ja": "遠距離戦マスター（投擲・スリング・待機）",
+      "title_en": "Ranged Combat: Throw, Sling & Wait",
+      "estimated_sec": 75,
+      "scenes": [
+        {
+          "scene_id": "sc06_01",
+          "goal": "イエロームールドを距離を取って 't' [投げる] で撃破",
+          "map_coords": [[25, 5], [26, 2]],
+          "game_actions": [
+            "(25,5)から 't' [投げる] で石を投げて(26,2)のイエロームールドを安全に倒す"
+          ],
+          "darthack_highlight": "投擲の飛翔アニメーションVFX",
+          "visual_directives": {
+            "zoom": 1.5,
+            "focus_target": "yellow_mold_throw",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "t [投げる]",
+            "key_badge_en": "t [Throw]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_06_01", "nar_06_02"]
+        },
+        {
+          "scene_id": "sc06_02",
+          "goal": "狼戦：スリング装備・矢筒(Q)へ石を装填・1ターン待機(.)・射撃(f)で連射撃破",
+          "map_coords": [[37, 4], [37, 3], [36, 1], [35, 4], [33, 4], [29, 2]],
+          "game_actions": [
+            "(37,3)で +9 スリングを拾って 'w' [構える] で装備",
+            "(35,4)で 'Q' [矢筒] に石をセット",
+            "(33,4)で '.' [待機] を1回実演してターン制の間合い調整を解説",
+            "'f' [射撃] で(29,2)の狼をスリング射撃で撃破！"
+          ],
+          "darthack_highlight": "射撃VFXとコンボ操作の快適さ",
+          "visual_directives": {
+            "zoom": 1.45,
+            "focus_target": "wolf_sling_combat",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "w [構える] → Q [矢筒] → . [待機] → f [射撃]",
+            "key_badge_en": "w [Wield] -> Q [Quiver] -> . [Wait] -> f [Fire]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_06_03", "nar_06_04", "nar_06_05"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch07_containers_wands_travel",
+      "title_ja": "容器・魔法の杖・高速移動（マップタップ）",
+      "title_en": "Containers, Wands & Fast Travel",
+      "estimated_sec": 65,
+      "scenes": [
+        {
+          "scene_id": "sc07_01",
+          "goal": "大きな箱をあさる/ひっくり返す → 隠し扉探知の杖を振って隠し扉を一発発見",
+          "map_coords": [[38, 6], [39, 6], [41, 6], [42, 6], [45, 6]],
+          "game_actions": [
+            "扉(38,6)を開けて(41,6)の大きな箱へ",
+            "#loot [あさる]（および #tip [空にする] の紹介）で中から隠し扉探知の杖を取り出す",
+            "(45,6)で 'z' [杖] を振って隠し扉を一発発見！"
+          ],
+          "darthack_highlight": "コンテナ一覧でのアイテムタイル表示と杖の魔法VFX",
+          "visual_directives": {
+            "zoom": 1.5,
+            "focus_target": "large_box_and_wand_zap",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "#loot [あさる] / #tip [空にする] → z [杖]",
+            "key_badge_en": "#loot [Loot] / #tip [Tip] -> z [Zap]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_07_01", "nar_07_02", "nar_07_03"]
+        },
+        {
+          "scene_id": "sc07_02",
+          "goal": "高速移動：走る（方向パッド長押し）＆フロア横断移動（マップタップ）",
+          "map_coords": [[34, 9], [35, 15]],
+          "game_actions": [
+            "(34,9)で 'g' [走る]（または方向パッド長押し）で通路を一気に走る",
+            "(35,15)で '_' [移動]（または目的地のマップタップ）で遠距離へオート移動する快適さを実演"
+          ],
+          "darthack_highlight": "スマホでもPCでもサクサク進める方向パッド長押し走り＆マップタップ横断移動",
+          "visual_directives": {
+            "zoom": 1.25,
+            "focus_target": "corridor_run_and_map_tap",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "g [走る]（長押し） ・ _ [移動]（マップタップ）",
+            "key_badge_en": "g [Run] (Long-press) ・ _ [Travel] (Tap Map)",
+            "effect": "key_badge_pop"
+          },
+          "narration_ids": ["nar_07_04", "nar_07_05"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch08_eat_and_twoweapon",
+      "title_ja": "食事・二刀流と武器持ち替え",
+      "title_en": "Eating, Two-Weapon Fighting & Swapping",
+      "estimated_sec": 55,
+      "scenes": [
+        {
+          "scene_id": "sc08_01",
+          "goal": "食料エリアでリンゴ・キャンディバー・ライケンの死体を食べる（ライケンの死体は腐らない豆知識）",
+          "map_coords": [[48, 1], [50, 3]],
+          "game_actions": [
+            "(50,3)でリンゴ・キャンディバー・ライケンの死体を確認し 'e' [食べる] を実演"
+          ],
+          "darthack_highlight": "見やすいタイルアイコンで食料と死体が一目瞭然",
+          "visual_directives": {
+            "zoom": 1.5,
+            "focus_target": "food_and_lichen_corpse",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "e [食べる]",
+            "key_badge_en": "e [Eat]",
+            "effect": "tip_card"
+          },
+          "narration_ids": ["nar_08_01", "nar_08_02"]
+        },
+        {
+          "scene_id": "sc08_02",
+          "goal": "ナイフ＆祝福された短剣を拾い、武器持ち替え(x)と二刀流(#twoweapon)を実演",
+          "map_coords": [[46, 11], [43, 11], [43, 13], [43, 14], [43, 16]],
+          "game_actions": [
+            "(43,13)のナイフと(43,14)の祝福された短剣を拾う",
+            "(43,16)で 'x' [持ち替] による素早い武器スワップと、#twoweapon [二刀流] の概念を実演・解説"
+          ],
+          "darthack_highlight": "武器切替もコマンドパネルから1タップ",
+          "visual_directives": {
+            "zoom": 1.45,
+            "focus_target": "weapons_and_swap",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "x [持ち替] ・ #twoweapon [二刀流]",
+            "key_badge_en": "x [Swap] ・ #twoweapon [TwoWep]",
+            "effect": "key_badge_pop"
+          },
+          "narration_ids": ["nar_08_03", "nar_08_04"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch09_lava_and_stairs",
+      "title_ja": "浮遊の指輪で溶岩越え＆階段昇降",
+      "title_en": "Levitating Over Lava & Stairs",
+      "estimated_sec": 60,
+      "scenes": [
+        {
+          "scene_id": "sc09_01",
+          "goal": "浮遊の指輪をはめて溶岩の上を華麗に横断し、渡り終えたら指輪を外す",
+          "map_coords": [[48, 7], [48, 10], [48, 12], [48, 13], [48, 16]],
+          "game_actions": [
+            "(48,7)で浮遊の指輪を拾い、(48,10)で 'P' [はめる] で装着",
+            "溶岩(LLL)の上を浮遊しながら南へ横断！",
+            "(48,16)で 'R' [外す] で指輪を外して安全に着地"
+          ],
+          "darthack_highlight": "溶岩の美麗タイル＋浮遊状態のエフェクトとBGMの臨場感",
+          "visual_directives": {
+            "zoom": 1.55,
+            "focus_target": "lava_crossing_levitation",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "P [はめる] → 溶岩横断 → R [外す]",
+            "key_badge_en": "P [Puton] -> Cross Lava -> R [Remove]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_09_01", "nar_09_02", "nar_09_03"]
+        },
+        {
+          "scene_id": "sc09_02",
+          "goal": "階段を下りて tut-2.lua へ移動し、階段を上って tut-1.lua へ戻る",
+          "map_coords": [[58, 9], [58, 10]],
+          "game_actions": [
+            "(58,10)の下り階段で '>' [下りる] を実行し tut-2.lua へ移動",
+            "tut-2.lua の刻印を確認し、(2,2)の上り階段で '<' [上る] を実行して tut-1.lua へ帰還"
+          ],
+          "darthack_highlight": "階層移動のスムーズな画面遷移とマップ再描画",
+          "visual_directives": {
+            "zoom": 1.4,
+            "focus_target": "stairs_down_and_up",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "> [下りる] ・ < [上る]",
+            "key_badge_en": "> [Down] ・ < [Up]",
+            "effect": "key_badge_pop"
+          },
+          "narration_ids": ["nar_09_04", "nar_09_05"]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch10_advanced_and_outro",
+      "title_ja": "上級テクニック（すき間・呪文・薬）＆完全制覇！",
+      "title_en": "Advanced Tips (Gaps, Spells, Potions) & Outro",
+      "estimated_sec": 90,
+      "scenes": [
+        {
+          "scene_id": "sc10_01",
+          "goal": "狭いすき間のすり抜け：複数ドロップ(D)で荷物を減らし、岩の向こうの落とし穴を発見",
+          "map_coords": [[69, 12], [70, 13], [71, 16], [73, 15]],
+          "game_actions": [
+            "(69,12)〜(70,13)で 'D' [複数置] を使って不要アイテムをまとめて床に落とす",
+            "身軽になって岩のすき間をすり抜け、(73,15)の落とし穴（trap door）を確認"
+          ],
+          "darthack_highlight": "複数アイテム選択メニューのチェックボックス操作が快適",
+          "visual_directives": {
+            "zoom": 1.5,
+            "focus_target": "squeeze_gap_and_droptype",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "D [複数置]",
+            "key_badge_en": "D [DropT]",
+            "effect": "curse_shock"
+          },
+          "narration_ids": ["nar_10_01", "nar_10_02"]
+        },
+        {
+          "scene_id": "sc10_02",
+          "goal": "呪文詠唱エリア：覚えている呪文確認(+) → 光の呪文書を拾って読む(r) → 詠唱(Z)で暗い部屋を照らす！",
+          "map_coords": [[61, 2], [59, 2], [57, 2], [55, 2], [53, 2]],
+          "game_actions": [
+            "(59,2)で '+' [呪文] を開いて魔法使いの初期呪文一覧を見せる",
+            "(57,2)で祝福された光の呪文書を拾い、'r' [読む] で習得",
+            "(53,2)の暗い部屋で 'Z' [詠唱] → 光の呪文を唱えて部屋が一気に明るくなる爽快演出！"
+          ],
+          "darthack_highlight": "呪文一覧UIと『光の呪文』で部屋全体がパッと明るくなるビジュアル演出",
+          "visual_directives": {
+            "zoom": 1.45,
+            "focus_target": "dark_room_light_spell",
+            "callout_type": "spotlight_and_arrow",
+            "key_badge_ja": "+ [呪文] → r [読む] → Z [詠唱]",
+            "key_badge_en": "+ [Spells] -> r [Read] -> Z [Cast]",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_10_03", "nar_10_04", "nar_10_05"]
+        },
+        {
+          "scene_id": "sc10_03",
+          "goal": "物体探知の薬を飲む(q) → 工事中＆最終ポータル(66,2)から帰還＆エンディングCTA",
+          "map_coords": [[72, 2], [65, 3], [66, 2]],
+          "game_actions": [
+            "(72,2)で祝福された物体探知の薬を拾い、'q' [飲む] でフロア全体のアイテム位置を可視化！",
+            "(65,3)のユーモラスな『工事中』刻印を軽く紹介しつつ、(66,2)の魔法のポータルに入ってチュートリアル完全制覇！",
+            "エンディングカード：ダウンロード・高評価・チャンネル登録CTA"
+          ],
+          "darthack_highlight": "物体探知の華やかな画面表示と、本編ダンジョンへすぐ飛び込める導線",
+          "visual_directives": {
+            "zoom": 1.35,
+            "focus_target": "potion_detection_and_final_portal",
+            "callout_type": "chapter_banner",
+            "key_badge_ja": "q [飲む] → チュートリアル完全制覇！",
+            "key_badge_en": "q [Quaff] -> Tutorial Complete!",
+            "effect": "sparkle_success"
+          },
+          "narration_ids": ["nar_10_06", "nar_10_07", "nar_10_08"]
+        }
+      ]
+    }
+  ]
+}

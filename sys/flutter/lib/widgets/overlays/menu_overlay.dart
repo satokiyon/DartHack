@@ -11,6 +11,7 @@ import '../../services/font_manager.dart';
 import '../../input/hardware_key_router.dart';
 import '../../utils/item_count_parser.dart';
 import '../../utils/menu_tab_layout.dart';
+import '../../utils/automation_telemetry.dart';
 
 /// メニュー画面での Tab キーフォーカス対象
 enum MenuFocusTarget {
@@ -74,6 +75,39 @@ class MenuOverlayState extends State<MenuOverlay> {
   late ScrollController _horizontalScrollController;
   int? _selectedExtCmdIndex;
   MenuFocusTarget _currentFocusTarget = MenuFocusTarget.none;
+  final GlobalKey _telemetryCardKey = GlobalKey();
+  final Map<int, GlobalKey> _telemetryItemKeys = {};
+  List<MenuItemData> _telemetryLastItems = const [];
+
+  /// テレメトリ有効時にメニューカード外枠と表示中アイテム行の実画面座標を返す。
+  Map<String, dynamic> collectTelemetryBounds(double devicePixelRatio) {
+    if (!AutomationTelemetry.isActive) return const {};
+    final cardRect = AutomationTelemetry.captureKeyBounds(
+      _telemetryCardKey,
+      devicePixelRatio,
+    );
+    final itemRects = <Map<String, dynamic>>[];
+    for (int i = 0; i < _telemetryLastItems.length; i++) {
+      final key = _telemetryItemKeys[i];
+      if (key == null) continue;
+      final rect = AutomationTelemetry.captureKeyBounds(key, devicePixelRatio);
+      if (rect == null) continue;
+      final item = _telemetryLastItems[i];
+      itemRects.add({
+        'index': i,
+        'ident': item.ident,
+        'accel': item.accelerator >= 0x21 && item.accelerator <= 0x7E
+            ? String.fromCharCode(item.accelerator)
+            : '',
+        'text': item.text,
+        ...rect,
+      });
+    }
+    return {
+      'menuContainer': ?cardRect,
+      'menuItemRects': itemRects,
+    };
+  }
 
   MenuFocusTarget get currentFocusTarget => _currentFocusTarget;
   ScrollController get scrollController => _scrollController;
@@ -1131,6 +1165,7 @@ class MenuOverlayState extends State<MenuOverlay> {
             width: constrainedCardWidth ?? double.infinity,
             height: double.infinity,
             child: Card(
+          key: kEnableAutomationTelemetry ? _telemetryCardKey : null,
           margin: EdgeInsets.zero,
           color: const Color(0xFF12161D),
           elevation: 12,
@@ -1236,11 +1271,15 @@ class MenuOverlayState extends State<MenuOverlay> {
                       ),
                       child: LayoutBuilder(
                         builder: (context, constraints) {
+                          if (kEnableAutomationTelemetry) {
+                            _telemetryLastItems = filteredItems;
+                          }
                           final listView = ListView.builder(
                           controller: _scrollController,
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
                           itemCount: filteredItems.length,
                           itemBuilder: (context, index) {
+                            Widget buildRow() {
                             final item = filteredItems[index];
                             final isSelectable = widget.menuHow > 0 && item.ident != 0 && item.ident != 4294967294 && !_isMenuCategoryItem(item);
                             final isCategory = _isMenuCategoryItem(item);
@@ -1576,6 +1615,14 @@ class MenuOverlayState extends State<MenuOverlay> {
                                 onLongPress: () => _handleItemLongPress(item),
                               ),
                             );
+                            }
+                            final row = buildRow();
+                            if (!kEnableAutomationTelemetry) return row;
+                            final key = _telemetryItemKeys.putIfAbsent(
+                              index,
+                              GlobalKey.new,
+                            );
+                            return KeyedSubtree(key: key, child: row);
                           },
                         );
                         final needsHorizontalScroll =
