@@ -13,7 +13,7 @@
 #endif
 
 /*
- * MS DOS - compilers
+ * MS-DOS - compilers
  *
  * Microsoft C auto-defines MSDOS,
  * Borland C   auto-defines __MSDOS__,
