@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 extern.h 2026/10/17_14:49:13 NetHack-5.0:1.1583 $ */
 /* Copyright (c) Steve Creps, 1988.                               */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1486,6 +1486,7 @@ extern boolean picking_at(coordxy, coordxy);
 extern void breakchestlock(struct obj *, boolean) NONNULLARG1;
 extern void reset_pick(void);
 extern void maybe_reset_pick(struct obj *);
+extern void maybe_reset_magic_key(struct obj *) NONNULLARG1;
 extern struct obj *autokey(boolean);
 extern int pick_lock(struct obj *, coordxy, coordxy, struct obj *);
 extern boolean u_have_forceable_weapon(void);
@@ -2316,6 +2317,7 @@ extern char *yname(struct obj *) NONNULL NONNULLARG1;
 extern char *Yname2(struct obj *) NONNULL NONNULLARG1;
 extern char *ysimple_name(struct obj *) NONNULL NONNULLARG1;
 extern char *Ysimple_name2(struct obj *) NONNULL NONNULLARG1;
+extern char *my_your_name(struct obj *obj) NONNULL NONNULLARG1;
 extern char *simpleonames(struct obj *) NONNULL NONNULLARG1;
 extern char *ansimpleoname(struct obj *) NONNULL NONNULLARG1;
 extern char *en_ansimpleoname(struct obj *) NONNULL NONNULLARG1;
@@ -3085,6 +3087,7 @@ extern boolean block_door(coordxy, coordxy);
 extern boolean block_entry(coordxy, coordxy);
 extern char *shk_your(char *, struct obj *) NONNULLPTRS;
 extern char *Shk_Your(char *, struct obj *) NONNULLPTRS;
+extern char *my_your(char *, struct obj *) NONNULLPTRS;
 extern void globby_bill_fixup(struct obj *, struct obj *) NONNULLARG12;
 /*extern void globby_donation(struct obj *, struct obj *); */
 extern void credit_report(struct monst *shkp, int idx,

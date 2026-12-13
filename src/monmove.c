@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 monmove.c 2026/06/20_22:26:43 NetHack-5.0:1.286 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2006. */
@@ -412,6 +412,7 @@ bee_eat_jelly(struct monst *mon, struct obj *obj)
         if (DEADMONSTER(mon))
             return 1; /* dead; apparently queen bees have been genocided */
         mon->mfrozen = m_delay, mon->mcanmove = 0;
+        mon->mtimed_sleep = 0;
         return 0; /* bee used its move */
     }
     return -1; /* a queen is already present; ordinary bee hasn't moved yet */

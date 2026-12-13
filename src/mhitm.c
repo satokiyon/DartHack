@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 mhitm.c 2026/06/20_22:26:43 NetHack-5.0:1.271 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -1247,6 +1247,7 @@ paralyze_monst(struct monst *mon, int amt)
 
     mon->mcanmove = 0;
     mon->mfrozen = amt;
+    mon->mtimed_sleep = 0;
     mon->meating = 0; /* terminate any meal-in-progress */
     mon->mstrategy &= ~STRAT_WAITFORU;
 }
@@ -1270,6 +1271,7 @@ sleep_monst(struct monst *mon, int amt, int how)
         if (amt > 0) { /* sleep for N turns */
             mon->mcanmove = 0;
             mon->mfrozen = min(amt, 127);
+            mon->mtimed_sleep = 1;
         } else { /* sleep until awakened */
             mon->msleeping = 1;
         }

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 lock.c 2026/11/02_21:05:17 NetHack-5.0:1.155 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -271,6 +271,18 @@ maybe_reset_pick(struct obj *container) /* passed from obfree() */
     if (container ? (container == gx.xlock.box)
                   : (!gx.xlock.box || !carried(gx.xlock.box)))
         reset_pick();
+}
+
+/* locking/unlocking takes multiple turns; effectiveness of the Master Key
+   of Thievery depends on its BUC state which might change during that time */
+void
+maybe_reset_magic_key(struct obj *otmp)
+{
+    /* minor BUG: if an ordinary skeleton key is in use and MKoT's BUC
+       state changes while it's carried, the locking/unlocking process in
+       progress could be affected */
+    if (otmp->oartifact && gx.xlock.picktyp == otmp->otyp)
+        gx.xlock.magic_key = is_magic_key(&gy.youmonst, otmp);
 }
 
 /* pick a tool for autounlock */
@@ -640,6 +652,9 @@ pick_lock(
             gx.xlock.door = door;
             gx.xlock.box = 0;
         }
+    }
+    if (pick && pick->oartifact) {
+        (void) arti_speak(pick);
     }
     svc.context.move = 0;
     gx.xlock.chance = ch;

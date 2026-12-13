@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 botl.c 2026/06/20_16:30:42 NetHack-5.0:1.289 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2006. */
@@ -3094,13 +3094,18 @@ boolean
 parse_status_hl1(char *op, boolean from_configfile)
 {
 #define MAX_THRESH 21
-    char hsbuf[MAX_THRESH][QBUFSZ];
+    /* one extra row that is never written and so always empty:
+       parse_status_hl2() and parse_condition() walk s[] until an empty
+       field and also look one past the current one, so a line that fills
+       all MAX_THRESH fields must still be followed by an empty row, or they
+       read -- and Strcpy() into a BUFSZ stack buffer -- past the array */
+    char hsbuf[MAX_THRESH + 1][QBUFSZ];
     boolean rslt, badopt = FALSE;
     int i, fldnum, ccount = 0;
     char c;
 
     fldnum = 0;
-    for (i = 0; i < MAX_THRESH; ++i) {
+    for (i = 0; i <= MAX_THRESH; ++i) {
         hsbuf[i][0] = '\0';
     }
     while (*op && fldnum < MAX_THRESH && ccount < (QBUFSZ - 2)) {
@@ -3120,7 +3125,7 @@ parse_status_hl1(char *op, boolean from_configfile)
                     break;
                 }
             }
-            for (i = 0; i < MAX_THRESH; ++i) {
+            for (i = 0; i <= MAX_THRESH; ++i) {
                 hsbuf[i][0] = '\0';
             }
             fldnum = 0;

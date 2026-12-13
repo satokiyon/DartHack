@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 hacklib.c 2026/11/02_21:05:17 NetHack-5.0:1.137 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2007. */
@@ -586,6 +586,27 @@ strsubst(
     /* [this could be replaced by strNsubst(bp, orig, replacement, 1)] */
 
     found = strstr(bp, orig);
+    if (found) {
+        Strcpy(buf, found + strlen(orig));
+        Strcpy(found, replacement);
+        Strcat(bp, buf);
+    }
+    return bp;
+}
+
+/* substitute a word or phrase in a string (in place), matching in a
+   case-insensitive manner;
+caller is responsible for ensuring that bp points to big enough buffer */
+char *
+strsubsti(
+    char *bp,
+    const char *orig,
+    const char *replacement)
+{
+    char *found, buf[BUFSZ];
+    /* [this could be replaced by strNsubst(bp, orig, replacement, 1)] */
+
+    found = strstri(bp, orig);
     if (found) {
         Strcpy(buf, found + strlen(orig));
         Strcpy(found, replacement);

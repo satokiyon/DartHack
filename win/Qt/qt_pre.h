@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 qt_pre.h 2026/06/20_22:26:43 NetHack-5.0:1.12 $ */
 /* Copyright (c) Michael Allison 2020. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -24,6 +24,10 @@
 #ifdef NEED_RINDX
 #undef rindex
 #endif
+#endif
+
+#if defined(__clang__) && (defined(__aarch64__) || defined(__arm64__))
+#include <arm_acle.h>
 #endif
 
 #if defined(__cplusplus)

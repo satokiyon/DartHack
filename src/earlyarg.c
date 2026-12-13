@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 earlyarg.c 2026/07/20_20:11:01 NetHack-5.0:1.15 $ */
 /* Copyright (c) Robert Patrick Rankin, 2012. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -367,6 +367,7 @@ genl_prag(int argc, char *argv[])
 {
     char *arg;
     int i;
+    boolean prev_arg_is_u = FALSE;
 
     config_error_init(FALSE, "command line", FALSE);
 
@@ -380,6 +381,9 @@ genl_prag(int argc, char *argv[])
             /* "--a=b" violates the "--" ok when at least 2 chars long rule */
             && (arg[3] != '\0' && arg[3] != '=' && arg[3] != ':'))
             ++arg;
+        if (arg[1] == 'u') {
+            prev_arg_is_u = TRUE;
+        }
         if (strchr("prag@", arg[1])) {
             switch (arg[1]) {
             case 'a':
@@ -430,11 +434,20 @@ genl_prag(int argc, char *argv[])
                 flags.randomall = 1;
                 break;
             }
+            prev_arg_is_u = FALSE;
         } else {
-            /* default for "-x" is to play as the role that starts with "x" */
-            if ((i = str2role(&argv[1][0])) >= 0) {
-                flags.initrole = i;
+            /* if this follows -u, then we want to avoid using this
+             * non-'-' argument as a role, since it was meant to be
+             * the player name, even if it matches a role name (wizard
+             * for example). */
+            if (!prev_arg_is_u) {
+                /* default for "-x" is to play as the role that starts with
+                 * "x" */
+                if ((i = str2role(&argv[1][0])) >= 0) {
+                    flags.initrole = i;
+                }
             }
+            prev_arg_is_u = FALSE;
         }
     }
 

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 windsys.c 2026/05/16_16:15:20 NetHack-5.0:1.121 $ */
 /* Copyright (c) Michael Allison, 2026 */
 /* Copyright (c) NetHack PC Development Team 1993, 1994 */
@@ -23,8 +23,10 @@
 #ifndef __BORLANDC__
 #include <direct.h>
 #endif
+#ifndef SFCTOOL
 #ifdef TTY_GRAPHICS
 #include "wintty.h"
+#endif
 #endif
 #include <inttypes.h>
 #include <errno.h>

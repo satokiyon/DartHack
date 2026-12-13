@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 trap.c 2026/11/02_21:05:17 NetHack-5.0:1.653 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -600,7 +600,7 @@ maketrap(coordxy x, coordxy y, int typ)
 
         /*
          * some cases which can happen when digging
-         * down while phasing thru solid areas
+         * down while phasing through solid areas
          */
         } else if (lev->typ == STONE || lev->typ == SCORR) {
             (void) set_levltyp(x, y, CORR);
@@ -1952,7 +1952,7 @@ trapeffect_pit(
         } else if (u.umonnum == PM_PIT_VIPER || u.umonnum == PM_PIT_FIEND) {
             pline("なんて悲惨なんだ.");
         }
-        if (relevant_spikes && wearing_iron_shoes(mtmp)) {
+        if (!u.usteed && (relevant_spikes && wearing_iron_shoes(mtmp))) {
             pline("%sは鋭い鉄の棘からあなたを守ってくれた.", xname(uarmf));
             relevant_spikes = FALSE;
         } else if (relevant_spikes) {
@@ -5533,7 +5533,7 @@ try_disarm(
         && bad_rock(gy.youmonst.data, ttmp->tx, u.uy)) {
         if ((gi.invent && (inv_weight() + weight_cap() > WT_TOOMUCH_DIAGONAL))
             || bigmonst(gy.youmonst.data)) {
-            /* don't allow untrap if they can't get thru to it */
+            /* don't allow untrap if they can't get through to it */
             You("%sに手が届かない!",
                 jp_trapname_for_display(ttype, FALSE));
             return 0;

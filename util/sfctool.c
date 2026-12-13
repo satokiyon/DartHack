@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* NetHack 5.0	sfctool.c */
 /* $NHDT-Header: NetHack 5.0 sfctool.c 2026/04/26_16:34:02 NetHack-5.0:1.12 $ */
 /* Copyright (c) Michael Allison, 2025.                           */
@@ -315,7 +315,7 @@ process_savefile(const char *srcfnam, enum saveformats srcstyle,
 
     if ((nhfp[srcidx] = open_srcfile(srcfnam, srcstyle)) == 0)
         return 0;
-    sfstatus = validate(nhfp[srcidx], srcfnam, FALSE);
+    sfstatus = validate(nhfp[srcidx], srcfnam, FALSE, 0);
     dmfile = what_datamodel_is_this(0,
                                     cscbuf[1],  /* short */
                                     cscbuf[2],  /* int */
@@ -411,7 +411,7 @@ process_savefile(const char *srcfnam, enum saveformats srcstyle,
         * player name info *
         ********************/
 
-    get_plname_from_file(nhfp[srcidx], plname, TRUE);
+    get_plname_from_file(nhfp[srcidx], plname, TRUE, TRUE);
 
     {
         /********************

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 // $NHDT-Header: NetHack 5.0 qt_click.h 2019/12/06_15:36:54 NetHack-5.0:1.1 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -9,29 +9,31 @@
 #ifndef QT4CLICK_H
 #define QT4CLICK_H
 
-namespace nethack_qt_ {
+namespace nethack_qt_
+{
 
-class NetHackQtClickBuffer {
+class NetHackQtClickBuffer
+{
 public:
-	NetHackQtClickBuffer();
+    NetHackQtClickBuffer();
 
-	bool Empty() const;
-	bool Full() const;
+    bool Empty() const;
+    bool Full() const;
 
-	void Put(int x, int y, int mod);
+    void Put(int x, int y, int mod);
 
-	int NextX() const;
-	int NextY() const;
-	int NextMod() const;
+    int NextX() const;
+    int NextY() const;
+    int NextMod() const;
 
-	void Get();
+    void Get();
 
 private:
-	enum { maxclick=64 };
-	struct ClickRec {
-		int x,y,mod;
-	} click[maxclick];
-	int in,out;
+    enum { maxclick = 64 };
+    struct ClickRec {
+        int x, y, mod;
+    } click[maxclick];
+    int in, out;
 };
 
 } // namespace nethack_qt_

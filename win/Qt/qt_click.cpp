@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 // $NHDT-Header: NetHack 5.0 qt_click.cpp 2021/12/30_19:29:03 NetHack-5.0:1.7 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -15,31 +15,53 @@ extern "C" {
 #include "qt_post.h"
 #include "qt_click.h"
 
-namespace nethack_qt_ {
+namespace nethack_qt_
+{
 
-NetHackQtClickBuffer::NetHackQtClickBuffer() :
-    in(0), out(0)
+NetHackQtClickBuffer::NetHackQtClickBuffer() : in(0), out(0)
 {
 }
 
-bool NetHackQtClickBuffer::Empty() const { return in==out; }
-bool NetHackQtClickBuffer::Full() const { return (in+1)%maxclick==out; }
-
-void NetHackQtClickBuffer::Put(int x, int y, int mod)
+bool
+NetHackQtClickBuffer::Empty() const
 {
-    click[in].x=x;
-    click[in].y=y;
-    click[in].mod=mod;
-    in=(in+1)%maxclick;
+    return in == out;
+}
+bool
+NetHackQtClickBuffer::Full() const
+{
+    return (in + 1) % maxclick == out;
 }
 
-int NetHackQtClickBuffer::NextX() const { return click[out].x; }
-int NetHackQtClickBuffer::NextY() const { return click[out].y; }
-int NetHackQtClickBuffer::NextMod() const { return click[out].mod; }
-
-void NetHackQtClickBuffer::Get()
+void
+NetHackQtClickBuffer::Put(int x, int y, int mod)
 {
-    out=(out+1)%maxclick;
+    click[in].x = x;
+    click[in].y = y;
+    click[in].mod = mod;
+    in = (in + 1) % maxclick;
+}
+
+int
+NetHackQtClickBuffer::NextX() const
+{
+    return click[out].x;
+}
+int
+NetHackQtClickBuffer::NextY() const
+{
+    return click[out].y;
+}
+int
+NetHackQtClickBuffer::NextMod() const
+{
+    return click[out].mod;
+}
+
+void
+NetHackQtClickBuffer::Get()
+{
+    out = (out + 1) % maxclick;
 }
 
 } // namespace nethack_qt_

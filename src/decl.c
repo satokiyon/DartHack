@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 decl.c 2026/10/18_12:54:26 NetHack-5.0:1.374 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2009. */
@@ -1219,7 +1219,9 @@ decl_globals_init(void)
     gs.stored_4bit_valuemask = (long) ((long) 0xF << (cg.long_bits - 5));
     gs.stored_4bit_removalmask = ~gs.stored_4bit_valuemask;
 
+#ifndef SFCTOOL
     init_default_menu_keys();
+#endif
 
 #if 0
     MAGICCHECK(g_init);

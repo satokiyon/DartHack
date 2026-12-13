@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 topl.c 2026/06/20_22:26:43 NetHack-5.0:1.96 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2009. */
@@ -666,7 +666,7 @@ tty_yn_function(
     else
         (void) key2txt(q, rtmp);
     /* addtopl(rtmp); -- rewrite gt.toplines instead */
-    Sprintf(gt.toplines, "%s%s", prompt, rtmp);
+    Snprintf(gt.toplines, sizeof gt.toplines, "%s%s", prompt, rtmp);
 #ifdef DUMPLOG_CORE
     dumplogmsg(gt.toplines);
 #endif
@@ -833,7 +833,7 @@ tty_putmsghistory(const char *msg, boolean restoring_msghist)
 
         /* move most recent message to history, make this become most recent */
         remember_topl();
-        Strcpy(gt.toplines, msg);
+        Snprintf(gt.toplines, sizeof gt.toplines, "%s", msg);
 #ifdef DUMPLOG_CORE
         dumplogmsg(gt.toplines);
 #endif
@@ -844,7 +844,8 @@ tty_putmsghistory(const char *msg, boolean restoring_msghist)
         /* done putting arbitrary messages in; put the snapshot ones back */
         for (idx = 0; snapshot_mesgs[idx]; ++idx) {
             remember_topl();
-            Strcpy(gt.toplines, snapshot_mesgs[idx]);
+            Snprintf(gt.toplines, sizeof gt.toplines, "%s",
+                     snapshot_mesgs[idx]);
 #ifdef DUMPLOG_CORE
             dumplogmsg(gt.toplines);
 #endif

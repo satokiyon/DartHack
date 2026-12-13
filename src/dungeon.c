@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 dungeon.c 2026/11/02_21:05:17 NetHack-5.0:1.243 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -2117,7 +2117,7 @@ level_difficulty(void)
     return res;
 }
 
-/* within same branch, or else main dungeon <-> gehennom */
+/* within same branch, or else main dungeon <-> Gehennom */
 #define dlev_in_current_branch(dlev) \
     (dlev.dnum == u.uz.dnum                     \
      || (u.uz.dnum == valley_level.dnum         \

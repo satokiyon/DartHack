@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 windows.c 2026/09/30_14:47:34 NetHack-5.0:1.153 $ */
 /* Copyright (c) D. Cohrs, 1993. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1484,6 +1484,10 @@ decode_glyph(const char *str, int *glyph_ptr)
             } else
                 break;
         }
+        /* the glyph comes from player text and indexes glyphmap[]; reject
+           an out-of-range value so the caller renders literal text */
+        if (*glyph_ptr < 0 || *glyph_ptr >= MAX_GLYPH)
+            return 0;
         return retval;
     }
     return 0;

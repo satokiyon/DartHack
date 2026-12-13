@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 config1.h 2026/06/20_22:26:43 NetHack-5.0:1.35 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Kenneth Lorber, Kensington, Maryland, 2015. */
@@ -8,7 +8,7 @@
 #define CONFIG1_H
 
 /*
- * MS DOS - compilers
+ * MS-DOS - compilers
  *
  * Microsoft C auto-defines MSDOS,
  * Borland C   auto-defines __MSDOS__,

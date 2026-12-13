@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 apply.c 2026/06/20_16:30:40 NetHack-5.0:1.486 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1598,7 +1598,7 @@ catch_lit(struct obj *obj)
             check_unpaid(obj);
             SetVoice(shkp, 0, 80, 0);
             verbalize("もちろん、それとは別に%sの代金も払ってもらう.",
-                      xname(obj));
+                      my_your_name(obj));
             bill_dummy_object(obj);
         }
         begin_burn(obj, FALSE);
@@ -1693,7 +1693,18 @@ light_cocktail(struct obj **optr)
     }
 
     if (obj->lamplit) {
-        You("点いていたポーションの火を消した.");
+        /*
+         * You can't easily light multiple potions of oil
+         * in your inventory as a group because they will
+         * split off from the main group as they are lit.
+         * However, multiple potions on the floor can be
+         * lit by fire and remain in a group, which you
+         * can then pick up.
+         */
+        if (obj->quan > 1L)
+            You("点いていた%ld本のポーションの火を消した.", obj->quan);
+        else
+            You("点いていたポーションの火を消した.");
         end_burn(obj, TRUE);
         /*
          * Free & add to re-merge potion.  This will average the

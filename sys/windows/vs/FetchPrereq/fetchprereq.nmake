@@ -1,4 +1,4 @@
-# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-10-01.
+# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10.
 # NetHack 5.0 fetchprereq.nmake
 #==============================================================================
 #
@@ -11,7 +11,7 @@ NHV=$(NHV:"=)
 
 # The version of pdcursesmod that we want
 PDCDIST=pdcursesmod
-PDCURSES_VERSION = 4.4.0
+PDCURSES_VERSION = 4.5.4
 PDCURL=https://github.com/Bill-Gray/PDCursesMod/archive/refs/tags/v
 CURLPDCSRC=$(PDCURL)$(PDCURSES_VERSION).zip
 CURLPDCDST=$(PDCDIST)

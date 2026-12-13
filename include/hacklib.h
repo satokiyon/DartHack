@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 hacklib.h 2026/06/20_22:26:43 NetHack-5.0:1.7 $ */
 /* Copyright (c) Steve Creps, 1988.                               */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -41,6 +41,7 @@ extern char *stripchars(char *, const char *,
                                             const char *) NONNULL NONNULLPTRS;
 extern char *stripdigits(char *) NONNULL NONNULLARG1;
 extern char *strsubst(char *, const char *, const char *) NONNULL NONNULLPTRS;
+extern char *strsubsti(char *, const char *, const char *) NONNULL NONNULLPTRS;
 extern int strNsubst(char *, const char *, const char *, int) NONNULLPTRS;
 extern const char *findword(const char *, const char *, int,
                                                          boolean) NONNULLARG2;
