@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* vim:set cin ft=c sw=4 sts=4 ts=8 et ai cino=Ls\:0t0(0 : -*- mode:c;fill-column:80;tab-width:8;c-basic-offset:4;indent-tabs-mode:nil;c-file-style:"k&r" -*-*/
 /* $NHDT-Header: NetHack 5.0 cursmesg.c 2026/11/07_00:30:42 NetHack-5.0:1.89 $ */
 /* Copyright (c) Karl Garrison, 2010. */
@@ -128,7 +128,8 @@ curses_message_win_puts(const char *message, boolean recursed)
     }
 
     if (!recursed) {
-        strcpy(gt.toplines, message);
+        /* gt.toplines[TBUFSZ] is followed by gt.thrownobj; truncate */
+        Snprintf(gt.toplines, sizeof gt.toplines, "%s", message);
         mesg_add_line(message);
     }
 
@@ -833,7 +834,9 @@ curses_message_win_getline(const char *prompt, char *answer, int buffer)
         case '\n':
             (void) strncpy(answer, p_answer, buffer);
             answer[buffer - 1] = '\0';
-            Strcpy(gt.toplines, tmpbuf);
+            /* tmpbuf is prompt + " " + up to buffer-1 chars of answer, which
+               can exceed gt.toplines[TBUFSZ] (followed by gt.thrownobj) */
+            Snprintf(gt.toplines, sizeof gt.toplines, "%s", tmpbuf);
             mesg_add_line(tmpbuf);
 #if 1
             /* position at end of current line so next message will be
@@ -898,6 +901,11 @@ curses_message_win_getline(const char *prompt, char *answer, int buffer)
             }
             break;
         default:
+            /* store plain bytes only: ignore control characters (tty's
+               getlin rejects them too) and KEY_xxx codes above 0xFF, which
+               would otherwise be truncated into an unrelated byte */
+            if (ch < ' ' || ch > 0xff)
+                break;
             p_answer[len++] = ch;
             if (len >= buffer) {
                 len = buffer - 1;

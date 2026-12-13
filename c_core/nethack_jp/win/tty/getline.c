@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 getline.c 2026/06/20_22:26:43 NetHack-5.0:1.74 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2006. */
@@ -178,8 +178,10 @@ hooked_tty_getlin(
         boolean show_wait_cursor;
 
         (void) fflush(stdout);
-        Strcat(strcpy(gt.toplines, query), append_query_space ? " " : "");
-        Strcat(gt.toplines, obufp);
+        /* query (QBUFSZ) plus obufp (BUFSZ, preloaded under
+           EDIT_GETLIN) can exceed gt.toplines[TBUFSZ]; truncate */
+        Snprintf(gt.toplines, sizeof gt.toplines, "%s%s%s",
+                 query, append_query_space ? " " : "", obufp);
         show_wait_cursor = append_query_space || (obufp[0] != '\0');
         term_curs_set(show_wait_cursor ? 1 : 0);
         tty_prompt_cursor_suppressed = !show_wait_cursor;

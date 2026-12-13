@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 // $NHDT-Header: NetHack 5.0 qt_str.cpp 2026/11/06_21:44:16 NetHack-5.0:1.4 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -6,6 +6,7 @@
 
 // qt_str.cpp -- some string functions
 
+#include "qt_pre.h"
 #include <QtCore/QString>
 #include <QtCore/QStringList>
 #include <cstdarg>

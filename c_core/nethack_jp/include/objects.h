@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 objects.h 2026/06/20_22:26:43 NetHack-5.0:1.41 $ */
 /* Copyright (c) Mike Threepoint, 1989.                           */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1458,7 +1458,7 @@ WAND("create monster",  "maple", 50, 200, 1, NODIR, WOOD, HI_WOOD,
                                                     WAN_CREATE_MONSTER),
 WAND("wishing",          "pine",  5, 500, 1, NODIR, WOOD, HI_WOOD,
                                                     WAN_WISHING),
-WAND("stasis",        "redwood", 45, 150, 1, NODIR, WOOD, CLR_RED,
+WAND("stasis",        "redwood", 25, 150, 1, NODIR, WOOD, CLR_RED,
                                                     WAN_STASIS),
 WAND("nothing",           "oak", 25, 100, 0, IMMEDIATE, WOOD, HI_WOOD,
                                                     WAN_NOTHING),
@@ -1480,9 +1480,9 @@ WAND("teleportation", "iridium", 45, 200, 1, IMMEDIATE, METAL,
                                      CLR_BRIGHT_CYAN, WAN_TELEPORTATION),
 WAND("opening",          "zinc", 30, 150, 1, IMMEDIATE, METAL, HI_METAL,
                                                     WAN_OPENING),
-WAND("locking",      "aluminum", 30, 150, 1, IMMEDIATE, METAL, HI_METAL,
+WAND("locking",      "aluminum", 40, 150, 1, IMMEDIATE, METAL, HI_METAL,
                                                     WAN_LOCKING),
-WAND("probing",       "uranium", 30, 150, 1, IMMEDIATE, METAL, HI_METAL,
+WAND("probing",       "uranium", 40, 150, 1, IMMEDIATE, METAL, HI_METAL,
                                                     WAN_PROBING),
 WAND("digging",          "iron", 40, 150, 1, RAY, IRON, HI_METAL,
                                                     WAN_DIGGING),

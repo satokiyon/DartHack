@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 shk.c 2026/10/18_12:54:26 NetHack-5.0:1.329 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -69,7 +69,7 @@ staticfn void pacify_shk(struct monst *, boolean);
 staticfn struct bill_x *onbill(struct obj *, struct monst *, boolean);
 staticfn struct monst *next_shkp(struct monst *, boolean);
 staticfn long shop_debt(struct eshk *);
-staticfn char *shk_owns(char *, struct obj *);
+staticfn char *shk_owns(char *, struct obj *, boolean);
 staticfn char *mon_owns(char *, struct obj *);
 staticfn void remove_ushop(char);
 staticfn void clear_unpaid_obj(struct monst *, struct obj *);
@@ -3425,6 +3425,13 @@ add_to_billobjs(struct obj *obj)
     obj->in_use = 0;
     /* ... same for bypass by destroy_items */
     obj->bypass = 0;
+    /* bill objects are never worn; catch any path which fails to clear
+       the worn mask before the object ends up here */
+    if (obj->owornmask) {
+        impossible("add_to_billobjs: worn obj (%d: 0x%08lx)", obj->otyp,
+                   obj->owornmask);
+        obj->owornmask = 0L;
+    }
 }
 
 /* recursive billing of objects within containers. */
@@ -3719,6 +3726,7 @@ sub_one_frombill(struct obj *obj, struct monst *shkp)
             otmp->oextra = (struct oextra *) 0;
             bp->bo_id = otmp->o_id = next_ident(); /* svc.context.ident++ */
             otmp->where = OBJ_FREE;
+            otmp->owornmask = 0L;
             otmp->quan = (bp->bquan -= obj->quan);
             otmp->owt = 0; /* superfluous */
             bp->useup = TRUE;
@@ -5905,7 +5913,24 @@ shk_your(char *buf, struct obj *obj)
         return buf; /* skip ownership prefix: "メデューサの死体" */
     else if (chk_pm && the_unique_pm(&mons[obj->corpsenm]))
         return buf;
-    else if (!shk_owns(buf, obj) && !mon_owns(buf, obj)) {
+    else if (!shk_owns(buf, obj, FALSE) && !mon_owns(buf, obj)) {
+        buf[0] = '\0';
+    }
+    return buf;
+}
+
+/* "" (所持品) or "うちの" or "ゴブリンの" (末尾スペースなし) */
+char *
+my_your(char *buf, struct obj *obj)
+{
+    boolean chk_pm = obj->otyp == CORPSE && ismnum(obj->corpsenm);
+
+    buf[0] = '\0';
+    if (chk_pm && type_is_pname(&mons[obj->corpsenm]))
+        return buf; /* skip ownership prefix: "メデューサの死体" */
+    else if (chk_pm && the_unique_pm(&mons[obj->corpsenm]))
+        return buf;
+    else if (!shk_owns(buf, obj, TRUE) && !mon_owns(buf, obj)) {
         buf[0] = '\0';
     }
     return buf;
@@ -5921,7 +5946,7 @@ Shk_Your(char *buf, struct obj *obj)
 }
 
 staticfn char *
-shk_owns(char *buf, struct obj *obj)
+shk_owns(char *buf, struct obj *obj, boolean use_my)
 {
     struct monst *shkp;
     coordxy x, y;
@@ -5931,7 +5956,10 @@ shk_owns(char *buf, struct obj *obj)
                             && costly_spot(x, y)))) {
         shkp = shop_keeper(inside_shop(x, y));
         if (shkp) {
-            Sprintf(buf, "%sの", jp_shkname_for_display(shkp));
+            if (use_my)
+                Strcpy(buf, "うちの");
+            else
+                Sprintf(buf, "%sの", jp_shkname_for_display(shkp));
             return buf;
         }
     }

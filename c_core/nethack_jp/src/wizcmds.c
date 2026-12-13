@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 wizcmds.c 2026/06/20_16:31:14 NetHack-5.0:1.41 $ */
 /*-Copyright (c) Robert Patrick Rankin, 2024. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -446,12 +446,23 @@ wiz_load_lua(void)
         nhl_sandbox_info sbi = {NHL_SB_SAFE | NHL_SB_DEBUGGING,
                 16*1024*1024, 0, 16*1024*1024};
 
+        size_t blen;
+
         buf[0] = '\0';
         getlin("どのLuaファイルを読み込みますか？", buf);
         if (buf[0] == '\033' || buf[0] == '\0')
             return ECMD_CANCEL;
-        if (!strchr(buf, '.'))
-            strcat(buf, ".lua");
+        /* require a .lua suffix: a dot anywhere is not enough (it let
+           "foo.txt" or a path fragment through), and appending must not
+           overflow buf */
+        blen = strlen(buf);
+        if (blen < 4 || strcmp(buf + blen - 4, ".lua") != 0) {
+            if (blen + 4 >= sizeof buf) {
+                pline("そのファイル名は長すぎます.");
+                return ECMD_CANCEL;
+            }
+            Strcat(buf, ".lua");
+        }
         (void) load_lua(buf, &sbi);
     } else
         pline(unavailcmd, ecname_from_fn(wiz_load_lua));
@@ -464,13 +475,21 @@ wiz_load_splua(void)
 {
     if (wizard) {
         char buf[BUFSZ];
+        size_t blen;
 
         buf[0] = '\0';
         getlin("どのdes Luaファイルを読み込みますか？", buf);
         if (buf[0] == '\033' || buf[0] == '\0')
             return ECMD_CANCEL;
-        if (!strchr(buf, '.'))
-            strcat(buf, ".lua");
+        /* require a .lua suffix; appending must not overflow buf */
+        blen = strlen(buf);
+        if (blen < 4 || strcmp(buf + blen - 4, ".lua") != 0) {
+            if (blen + 4 >= sizeof buf) {
+                pline("そのファイル名は長すぎます.");
+                return ECMD_CANCEL;
+            }
+            Strcat(buf, ".lua");
+        }
 
         lspo_reset_level(NULL);
         (void) load_special(buf);

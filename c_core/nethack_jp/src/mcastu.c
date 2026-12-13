@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 mcastu.c 2026/06/20_22:26:43 NetHack-5.0:1.124 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -449,6 +449,14 @@ mcast_summon_mons(struct monst *mtmp)
             pline(one ? "どこからともなく怪物が現れた!"
                       : "どこからともなく怪物たちが現れた!");
     }
+
+    /* prevent repeated rapid summoning of monsters; this leads to a
+       positive feedback loop because the created monsters block your
+       path to kill the caster, allowing it to summon more and more
+       repeatedly, which can rapidly get out of control */
+    if (mtmp && mtmp->mspec_used < rn2(10)) {
+        mtmp->mspec_used += 4;
+    }
 }
 
 staticfn void
@@ -660,9 +668,9 @@ mcast_insects(struct monst *mtmp)
     const char *what;
 
     oldseen = monster_census(TRUE);
-    quan = (mtmp->m_lev < 2) ? 1 : rnd((int) mtmp->m_lev / 2);
-    if (quan < 3)
-        quan = 3;
+    quan = (mtmp->m_lev < 4) ? 1 : rnd((int) mtmp->m_lev / 4);
+    if (quan < 2)
+        quan = 2;
     for (i = 0; i <= quan; i++) {
         if (!enexto(&bypos, mtmp->mux, mtmp->muy, mtmp->data))
             return;

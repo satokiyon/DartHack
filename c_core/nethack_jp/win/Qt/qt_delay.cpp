@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 // $NHDT-Header: NetHack 5.0 qt_delay.cpp 2021/12/30_19:29:03 NetHack-5.0:1.8 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -15,21 +15,23 @@ extern "C" {
 #include "qt_post.h"
 #include "qt_delay.h"
 
-namespace nethack_qt_ {
+namespace nethack_qt_
+{
 
 // RLC Can we use QTimer::single_shot for this?
-NetHackQtDelay::NetHackQtDelay(int ms) :
-    msec(ms), m_timer(0), m_loop(this)
+NetHackQtDelay::NetHackQtDelay(int ms) : msec(ms), m_timer(0), m_loop(this)
 {
 }
 
-void NetHackQtDelay::wait()
+void
+NetHackQtDelay::wait()
 {
     m_timer = startTimer(msec);
     m_loop.exec();
 }
 
-void NetHackQtDelay::timerEvent(QTimerEvent* timer UNUSED)
+void
+NetHackQtDelay::timerEvent(QTimerEvent *timer UNUSED)
 {
     m_loop.exit();
     killTimer(m_timer);

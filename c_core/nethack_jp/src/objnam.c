@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 objnam.c 2026/11/02_21:05:17 NetHack-5.0:1.474 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -1816,13 +1816,14 @@ doname_base(
                      nochrg ? "中身" : "販売中", pricebuf);
         } else if (nochrg > 0) {
             Concat(bp, 0, " (無料)");
-        } else if (iflags.pricequotes && !objects[obj->otyp].oc_name_known) {
+        } else if (iflags.pricequotes && obj->dknown
+                   && !objects[obj->otyp].oc_name_known) {
             append_price_quote(bp, &bp_eos, obj->otyp);
         }
 
         if (price > 0L)
             record_price_quote(obj->otyp, price / obj->quan, TRUE);
-    } else if (iflags.pricequotes && !objects[obj->otyp].oc_name_known) {
+    } else if (iflags.pricequotes && !objects[obj->otyp].oc_name_known && dknown) {
         append_price_quote(bp, &bp_eos, obj->otyp);
     }
 
@@ -3024,6 +3025,25 @@ Ysimple_name2(struct obj *obj)
     *s = highc(*s);
     return s;
 }
+/* returns "[your ]xname(obj)" or "my xname(obj)" or "the xname(obj)" */
+char *
+my_your_name(struct obj *obj)
+{
+    char *s = cxname(obj);
+
+    /* leave off "your" for most of your artifacts, but prepend
+     * "your" for unique objects and "foo of bar" quest artifacts */
+    if (!carried(obj) || !obj_is_pname(obj)
+        || obj->oartifact >= ART_ORB_OF_DETECTION) {
+        char *outbuf = my_your(nextobuf(), obj);
+        int space_left = BUFSZ - 1 - Strlen(outbuf);
+
+        s = strncat(outbuf, s, space_left);
+    }
+
+    return s;
+}
+
 
     /*
      * FIXME:
@@ -4001,12 +4021,12 @@ wishymatch(
             return fuzzymatch(u_str + 6, o_str + 6, " -", TRUE);
     } else if (strstri(o_str, "helm") && strstri(u_str, "helmet")) {
         copynchars(buf, u_str, (int) sizeof buf - 1);
-        (void) strsubst(buf, "helmet", "helm");
+        (void) strsubsti(buf, "helmet", "helm");
         return wishymatch(buf, o_str,  TRUE);
     } else if (strstri(o_str, "gauntlets") && strstri(u_str, "gloves")) {
         /* -3: room to replace shorter "gloves" with longer "gauntlets" */
         copynchars(buf, u_str, (int) sizeof buf - 1 - 3);
-        (void) strsubst(buf, "gloves", "gauntlets");
+        (void) strsubsti(buf, "gloves", "gauntlets");
         return wishymatch(buf, o_str, TRUE);
     } else if (!strncmp(o_str, detect_SP, sizeof detect_SP - 1)) {
         /* check for "detect <foo>" vs "<foo> detection" */
@@ -5209,17 +5229,17 @@ readobjnam_preparse(struct _readobjnam_data *d)
             d->mgend = FEMALE;
             /* if after "corpse/statue/figurine of", remove from string */
             if (save_bp)
-                strsubst(d->bp, "female ", ""), l = 0;
+                strsubsti(d->bp, "female ", ""), l = 0;
         } else if (!strncmpi(d->bp, "male ", l = 5)
                    || match_prefix_list(d->bp, jp_male_prefixes, &l)) {
             d->mgend = MALE;
             if (save_bp)
-                strsubst(d->bp, "male ", ""), l = 0;
+                strsubsti(d->bp, "male ", ""), l = 0;
         } else if (!strncmpi(d->bp, "neuter ", l = 7)
                    || match_prefix_list(d->bp, jp_neuter_prefixes, &l)) {
             d->mgend = NEUTRAL;
             if (save_bp)
-                strsubst(d->bp, "neuter ", ""), l = 0;
+                strsubsti(d->bp, "neuter ", ""), l = 0;
 
         /*
          * Corpse/statue/figurine gender hack:  in order to accept
@@ -6782,7 +6802,7 @@ readobjnam(char *bp, struct obj *no_wish)
                     d.mntmp = genus(d.mntmp, 1);
                 set_corpsenm(d.otmp, d.mntmp);
             }
-            if (d.zombify && zombie_form(&mons[d.mntmp])) {
+            if (d.zombify && zombie_form(&mons[d.mntmp]) != NON_PM) {
                 (void) start_timer(rn1(5, 10), TIMER_OBJECT,
                                    ZOMBIFY_MON, obj_to_any(d.otmp));
             }
