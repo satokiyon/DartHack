@@ -728,8 +728,9 @@ http://creativecommons.org/publicdomain/zero/1.0/''',
 
   /// TextPainter による文字アスペクト比の自動計測
   double _measureAndCacheAspectRatio(String? fontFamily) {
+    TextPainter? painter;
     try {
-      final painter = TextPainter(
+      painter = TextPainter(
         text: TextSpan(
           text: 'M',
           style: TextStyle(
@@ -754,6 +755,8 @@ http://creativecommons.org/publicdomain/zero/1.0/''',
     } catch (_) {
       _aspectRatioCache[fontFamily] = 0.5;
       return 0.5;
+    } finally {
+      painter?.dispose();
     }
   }
 

@@ -4,7 +4,7 @@ import 'dart:isolate';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show kDebugMode, visibleForTesting;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -81,6 +81,17 @@ import 'services/sound_manager.dart';
 import 'services/font_manager.dart';
 import 'services/tileset_manager.dart';
 import 'input/hardware_key_router.dart';
+
+/// 本編開始前のキャンセル終了（空文字 / "bye"）で終了ダイアログを省略すべきか判定する
+@visibleForTesting
+bool shouldSkipExitDialogBeforeMainGame({
+  required bool isMainGameStarted,
+  required String exitMessage,
+}) {
+  if (isMainGameStarted) return false;
+  final trimmed = exitMessage.trim();
+  return trimmed.isEmpty || trimmed == 'bye';
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -3662,13 +3673,21 @@ class _MyHomePageState extends State<MyHomePage>
         } else if (type == 'game_exit') {
           _snapAllAnimations();
           final exitMessage = (message['message'] as String?) ?? '';
+          final skipDialog = shouldSkipExitDialogBeforeMainGame(
+            isMainGameStarted: _isMainGameStarted,
+            exitMessage: exitMessage,
+          );
           setState(() {
             _waitingForInput = false;
             _currentInputState = 0;
             _isGameRunning = false;
             _isGameFinished = true;
           });
-          unawaited(_showExitDialogAndTerminate(exitMessage));
+          if (skipDialog) {
+            _stopGame();
+          } else {
+            unawaited(_showExitDialogAndTerminate(exitMessage));
+          }
         } else if (type == 'addMenu') {
           _screen.addMenu(
             message['winId'],
@@ -3742,6 +3761,13 @@ class _MyHomePageState extends State<MyHomePage>
   }
 
   void _stopGame() {
+    if (Platform.isAndroid) {
+      // Android で libc exit(0) を呼ぶと稼働中スレッドと C++ 静的デストラクタ
+      // (Skia/HarfBuzz の SkLRUCache 等) が競合し SIGABRT を起こすため、
+      // Activity 終了経由 (MainActivity.onDestroy -> Process.killProcess) で安全終了する。
+      unawaited(SystemNavigator.pop());
+      return;
+    }
     exit(0);
   }
 

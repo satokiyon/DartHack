@@ -112,7 +112,7 @@ void remove_all_lock_files(void)
 #endif
 void nethack_exit(int code)
 {
-	longjmp(env, code);
+	longjmp(env, code ? code : 1);
 }
 
 static void backup_savefile(const char *src_path) {
@@ -330,7 +330,6 @@ int NetHackMain(int argc, char** argv)
 	}
 
 	moveloop(resuming);
-    exit(EXIT_SUCCESS);
 
 	return (0);
 }

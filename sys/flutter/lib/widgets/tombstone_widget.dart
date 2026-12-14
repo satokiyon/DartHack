@@ -73,6 +73,7 @@ class TombstoneAsciiView extends StatelessWidget {
     )..layout();
     final innerWidth = tp.width;
     final lineHeight = tp.height;
+    tp.dispose();
 
     final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,

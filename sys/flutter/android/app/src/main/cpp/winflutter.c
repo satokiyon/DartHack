@@ -1442,7 +1442,7 @@ static void flutter_player_selection(void) {
         {
             clearlocks();
             flutter_exit_nhwindows("bye");
-            exit(0);
+            nethack_exit(1);
         }
 
         /* Select a race, if necessary */
@@ -1591,7 +1591,8 @@ static void flutter_askname(void) {
     
     if (g_askname_result[0] == '\033' || (unsigned char)g_askname_result[0] == 0x80 || g_askname_result[0] == '\0') {
         clearlocks();
-        exit(0);
+        flutter_exit_nhwindows("bye");
+        nethack_exit(1);
     }
     
     if (g_askname_mode == 1) {

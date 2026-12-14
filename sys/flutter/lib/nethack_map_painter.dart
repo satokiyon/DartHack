@@ -306,7 +306,8 @@ class NetHackMapPainter extends CustomPainter {
       textPainter.layout();
 
       if (_textPainterCache.length >= 512) {
-        _textPainterCache.clear();
+        final oldestKey = _textPainterCache.keys.first;
+        _textPainterCache.remove(oldestKey)?.dispose();
       }
       _textPainterCache[cacheKey] = textPainter;
     }

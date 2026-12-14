@@ -658,7 +658,8 @@ class NetHackAnimationOverlayPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       if (_badgeTextCache.length >= 256) {
-        _badgeTextCache.clear();
+        final oldestKey = _badgeTextCache.keys.first;
+        _badgeTextCache.remove(oldestKey)?.dispose();
       }
       _badgeTextCache[cacheKey] = tp;
     }
@@ -842,7 +843,8 @@ class NetHackAnimationOverlayPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       if (_textCache.length >= 512) {
-        _textCache.clear();
+        final oldestKey = _textCache.keys.first;
+        _textCache.remove(oldestKey)?.dispose();
       }
       _textCache[cacheKey] = tp;
     }
