@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 read.c 2026/07/04_18:17:43 NetHack-5.0:1.337 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -879,7 +879,7 @@ p_glow2(struct obj *otmp, const char *color)
     if (Blind)
         pline("%sは一瞬震えた.", xname(otmp));
     else
-        pline("%sは一瞬%s色に光った.", xname(otmp), hcolor(color));
+        pline("%sは一瞬%sに光った.", xname(otmp), hcolor(color));
 }
 
 staticfn void
@@ -888,7 +888,7 @@ p_glow3(struct obj *otmp, const char *color)
     if (Blind)
         pline("%sはかすかに震えた.", xname(otmp));
     else
-        pline("%sはしばらくかすかに%s色に光った.", xname(otmp),
+        pline("%sはしばらくかすかに%sに光った.", xname(otmp),
               hcolor(color));
 }
 
@@ -1352,10 +1352,10 @@ seffect_enchant_armor(struct obj **sobjp)
             pline("%sは一瞬熱を帯びた.", xname(otmp));
         } else {
             otmp->rknown = TRUE;
-            pline(scursed ? "%sはまだらな%s色の光に包まれた!"
+            pline(scursed ? "%sはまだらな%sの光に包まれた!"
                           : (is_shield(otmp)
-                                 ? "%sはきらめく%s色の膜に包まれた!"
-                                 : "%sはきらめく%s色の盾に包まれた!"),
+                                 ? "%sはきらめく%sの膜に包まれた!"
+                                 : "%sはきらめく%sの盾に包まれた!"),
                   xname(otmp), hcolor(scursed ? NH_BLACK : NH_GOLDEN));
         }
         if (new_erodeproof && (otmp->oeroded || otmp->oeroded2)) {
@@ -1391,7 +1391,7 @@ seffect_enchant_armor(struct obj **sobjp)
             pline("%sはしばらく激しく%s、その後に消え去った.", xname(otmp),
                 Blind ? "震え" : "輝き");
         } else {
-            pline("%sはしばらく激しく%s色に%s、その後に消え去った.", xname(otmp),
+            pline("%sはしばらく激しく%sに%s、その後に消え去った.", xname(otmp),
                 hcolor(scursed ? NH_BLACK : NH_SILVER),
                 Blind ? "震え" : "輝き");
         }
@@ -1467,7 +1467,7 @@ seffect_enchant_armor(struct obj **sobjp)
                 (s == 0) ? "激しく" : "",
                 Blind ? "震え" : "輝い");
         } else {
-            pline("%sは%s%s%s色に%sた.", xname(otmp),
+            pline("%sは%s%s%sに%sた.", xname(otmp),
                 (s * s > 1) ? "しばらく" : "一瞬",
                 (s == 0) ? "激しく" : "",
                 hcolor(scursed ? NH_BLACK : NH_SILVER),
@@ -1630,14 +1630,14 @@ seffect_confuse_monster(struct obj **sobjp)
             if (altfeedback)
                 Your("%sがむずむずし始めた.", hands);
             else
-                Your("%sが%s色に光り始めた.", hands, hcolor(NH_PURPLE));
+                Your("%sが%sに光り始めた.", hands, hcolor(NH_PURPLE));
             make_confused(HConfusion + rnd(100), FALSE);
         } else {
             if (altfeedback)
                 pline("%sの周囲にかすかなざわめきが広がった.",
                       jp_body_part(HEAD));
             else
-                pline("%sの周囲に%s色の輝きが広がった.",
+                pline("%sの周囲に%sの輝きが広がった.",
                       jp_body_part(HEAD), hcolor(NH_RED));
             make_confused(0L, TRUE);
         }
@@ -1649,16 +1649,16 @@ seffect_confuse_monster(struct obj **sobjp)
             if (altfeedback)
                 Your("%sが%sむずむずした.", hands, u.umconf ? "さらに" : "");
             else if (!u.umconf)
-                Your("%sが%s色に光り始めた.", hands, hcolor(NH_RED));
+                Your("%sが%sに光り始めた.", hands, hcolor(NH_RED));
             else
-                pline("%sの%s色の輝きが増した.", hands, hcolor(NH_RED));
+                pline("%sの%sの輝きが増した.", hands, hcolor(NH_RED));
             incr += rnd(2);
         } else {
             if (altfeedback)
                 Your("%sが%s激しくむずむずした.", hands,
                      u.umconf ? "さらに" : "非常に");
             else
-                Your("%sが%s鮮やかな%s色に光った.", hands,
+                Your("%sが%s鮮やかな%sに光った.", hands,
                      u.umconf ? "さらに" : "", hcolor(NH_RED));
             incr += rn1(8, 2);
         }
@@ -1806,7 +1806,7 @@ seffect_remove_curse(struct obj **sobjp)
                 /* like rndcurse(sit.c), effect on regular inventory
                    doesn't show things glowing but saddle does */
                 if (!Blind) {
-                    pline("%sは%s色に光った.", xname(obj), hcolor("amber"));
+                    pline("%sは%sに光った.", xname(obj), hcolor("amber"));
                     obj->bknown = Hallucination ? 0 : 1;
                 } else {
                     obj->bknown = 0; /* skip set_bknown() */
@@ -1865,8 +1865,8 @@ seffect_enchant_weapon(struct obj **sobjp)
             Your("武器が一瞬熱くなった.");
         } else {
             uwep->rknown = TRUE;
-            pline(scursed ? "%sはまだらな%s色の光に包まれた!"
-                          : "%sはきらめく%s色の盾に包まれた!",
+            pline(scursed ? "%sはまだらな%sの光に包まれた!"
+                          : "%sはきらめく%sの盾に包まれた!",
                   xname(uwep), hcolor(scursed ? NH_PURPLE : NH_GOLDEN));
         }
         if (new_erodeproof && (uwep->oeroded || uwep->oeroded2)) {
@@ -2153,10 +2153,9 @@ seffect_earth(struct obj **sobjp)
                 pline_The("%sが%sに鳴り響いた!", ceiling(u.ux, u.uy),
                           sblessed ? "周囲" : "頭上");
             } else {
-                pline("%sが%sから%sのように降ってきた!",
-                      sblessed ? "雪崩" : "岩塊",
-                      sblessed ? "周囲" : "頭上",
-                      sblessed ? "雪崩" : "塊");
+                pline("%sが%sから降ってきた!",
+                      sblessed ? "雪崩のように岩" : "岩の塊",
+                      sblessed ? "周囲" : "頭上");
             }
         }
         gk.known = 1;

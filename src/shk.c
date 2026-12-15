@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 shk.c 2026/10/18_12:54:26 NetHack-5.0:1.329 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -623,10 +623,9 @@ u_left_shop(char *leavestring, boolean newlev)
                                 : "%sさん、払わずに出るんじゃない！",
                       svp.plname);
         } else {
-            pline("%sは%s、支払いを済ませてから出るよう%s",
+            pline("%sは支払いを済ませてから出るよう%s",
                 jp_shkname_for_display(shkp),
-                not_upset ? "穏やかに促した" : "きっぱり告げた",
-                not_upset ? "伝えた." : "言い放った!");
+                not_upset ? "穏やかに促した." : "きっぱり言い放った!");
         }
         return;
     }
@@ -755,8 +754,9 @@ deserted_shop(/*const*/ char *enterstring)
     if (Blind && !(Blind_telepat || Detect_monsters))
         ++n; /* force feedback to be less specific */
 
-    pline("この店は%s%s。", (m < n) ? "気がする" : "である",
-          !n ? "誰もいない" : "主人がいない");
+    pline("この店には%s%s。",
+          !n ? "誰もいない" : "主人がいない",
+          (m < n) ? "ようだ" : "");
 }
 
 /* called from check_special_room(hack.c) */
@@ -1932,7 +1932,7 @@ dopay(void)
                     jp_shkname_for_display(shkp), ltmp);
                 pay(ltmp, shkp);
             } else {
-                You("%sに手持ち%sの金をすべて渡した.", jp_shkname_for_display(shkp),
+                You("%sに%s手持ちの金をすべて渡した.", jp_shkname_for_display(shkp),
                     stashed_gold ? "見えている" : "");
                 pay(umoney, shkp);
                 if (stashed_gold)
@@ -2126,9 +2126,10 @@ pay_billed_items(
                         we can deduce that it is ibill[0] */
                      || ibill[0].usedup == UndisclosedContainer);
     if ((umoney + eshkp->credit) < cheapest_item(ibillct, ibill)) {
-        You("品物%s %sを買うには金が足りない%s.",
-            more_than_one ? "のどれか" : "", "",
-            (ebillct > 1) ? "(選んだ品物に)" : "(勘定書きの品物に)");
+        You("%sを買うには金が足りない.",
+            (ebillct > 1)
+                ? (more_than_one ? "選んだ品物のどれか" : "選んだ品物")
+                : (more_than_one ? "勘定書きの品物のどれか" : "勘定書きの品物"));
         if (stashed_gold)
             pline("もしかして、隠した金があるのかもしれない？");
         return TRUE;
@@ -2498,8 +2499,8 @@ reject_purchase(
           pline("%sは%s、先に別の%sの請求を済ませるよう%s.",
               jp_shkname_for_display(shkp),
               ANGRY(shkp) ? "怒って" : "",
-              nolimbs(shkp->data) ? "身ぶりで" : "指摘した",
-              simpleonames(obj));
+              simpleonames(obj),
+              nolimbs(shkp->data) ? "身ぶりで示した" : "指摘した");
     }
     obj->quan = intact_quan;
 }
@@ -2527,8 +2528,8 @@ insufficient_funds(
         stashed_gold = hidden_gold(TRUE);
         You("%s%sの支払いに足る金%sを持っていない.",
             (stashed_gold > 0L) ? "どうやら" : "",
-            (ecredit > 0L) ? "や信用" : "",
-            paydoname(item));
+            paydoname(item),
+            (ecredit > 0L) ? "や信用" : "");
         return TRUE;
     }
     return FALSE;

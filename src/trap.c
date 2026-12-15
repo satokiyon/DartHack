@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 trap.c 2026/11/02_21:05:17 NetHack-5.0:1.653 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -734,10 +734,10 @@ fall_through(
         }
         dist = depth(&dtmp) - depth(&u.uz);
         if (dist > 1)
-            You("%s%s%s縦穴へ落ちた!",
-                controlled_flight ? "飛んで" : "落下して",
+            You("%s%s縦穴へ%s!",
                 dist > 3 ? "とても" : "",
-                dist > 2 ? "深い" : "");
+                dist > 2 ? "深い" : "",
+                controlled_flight ? "飛んで降りた" : "落ちた");
     }
     if (!td)
         Sprintf(msgbuf, "\u4e0a\u306e%s\u306e\u7a93\u304c\u3075\u3055\u304c\u308b.",
@@ -1484,10 +1484,11 @@ trapeffect_sqky_board(
             if (IndexOk(trap->tnote, tsnds)) {
                 Soundeffect(tsnds[trap->tnote], 50);
             }
-            pline("足元の床板が%s大きな音%s%s.",
-                  Deaf ? "震え" : "きしみ",
-                  Deaf ? "" : trapnote(trap, FALSE),
-                  Deaf ? "" : "を立てた");
+            if (Deaf)
+                pline("足元の床板が震えた.");
+            else
+                pline("足元の床板がきしみ、大きな音%sを立てた.",
+                      trapnote(trap, FALSE));
             wake_nearby(FALSE);
         }
     } else {
@@ -5092,10 +5093,9 @@ rescued_from_terrain(int how)
     switch (how) {
     case DROWNING:
         if (is_pool(u.ux, u.uy)) {
-                        You("%s%s%sにいた.", find_yourself,
-                                (Is_waterlevel(&u.uz) || IS_WATERWALL(lev->typ))
-                                    ? "の真ん中" : "の上",
-                                "水");
+            You("%s%s%sにいた.", find_yourself, "水",
+                (Is_waterlevel(&u.uz) || IS_WATERWALL(lev->typ))
+                    ? "の真ん中" : "の上");
             mesggiven = TRUE;
         } else if (IS_AIR(lev->typ)) {
             You("%s%sにいた.", find_yourself,
@@ -5106,8 +5106,8 @@ rescued_from_terrain(int how)
     case BURNING: /* moved onto lava without fire resistance */
     case DISSOLVED: /* sunk into lava while fire resistant */
         if (is_pool(u.ux, u.uy)) {
-            You("%s%s%sにいた.", find_yourself,
-                u.uinwater ? "の中" : "の上", "水");
+            You("%s%s%sにいた.", find_yourself, "水",
+                u.uinwater ? "の中" : "の上");
             mesggiven = TRUE;
         } else if (is_lava(u.ux, u.uy)) {
             You("%s%sの上にいた.", find_yourself, "溶岩");

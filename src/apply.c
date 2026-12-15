@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 apply.c 2026/06/20_16:30:40 NetHack-5.0:1.486 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1425,8 +1425,8 @@ use_candle(struct obj **optr)
         if (was_lamplit)
             end_burn(obj, TRUE);
 
-        You("%ld%s%sを%sに取り付けた.", obj->quan, !otmp->spe ? "" : "本を追加で", s,
-            xname(otmp));
+        You("%s%ld本の%sを%sに取り付けた.",
+            !otmp->spe ? "" : "追加で", obj->quan, s, xname(otmp));
         if (!otmp->spe || otmp->age > obj->age)
             otmp->age = obj->age;
         otmp->spe += (int) obj->quan;
@@ -1443,8 +1443,8 @@ use_candle(struct obj **optr)
                     otmp->lamplit ? "燃やす" : "使う");
         }
         if (obj->quan < 7L && otmp->spe == 7)
-            pline("%sにはいま7本%sのろうそくが付いていた.", xname(otmp),
-                otmp->lamplit ? "点灯中" : "");
+            pline("%sにはいま%s7本のろうそくが付いている.", xname(otmp),
+                otmp->lamplit ? "点灯中の" : "");
         /* candelabrum's light range might increase */
         if (otmp->lamplit)
             obj_merge_light_sources(otmp, otmp);
@@ -1541,9 +1541,9 @@ splash_lit(struct obj *obj)
         }
 
         if (useeit || uhearit)
-            pline("%sは%s%s.", xname(obj),
-                uhearit ? "パチパチと音を立て" : "",
-                useeit ? "揺らめいた" : "");
+            pline("%sは%s.", xname(obj),
+                (uhearit && useeit) ? "パチパチと音を立てて揺らめいた"
+                : uhearit ? "パチパチと音を立てた" : "揺らめいた");
         if (!dunk && !snuff)
             return FALSE;
     }
@@ -4498,14 +4498,14 @@ flip_through_book(struct obj *obj)
                      Hallucination ? "くすくす笑う"
                                    : "さらさら鳴る");
         } else if (!Blind) {
-            You_see("ページがかすかに%s色に光った.", hcolor(NH_RED));
+            You_see("ページがかすかに%sに光った.", hcolor(NH_RED));
         } else {
             You_feel("ページが震えていた.");
         }
     } else if (Blind) {
-        pline("ページの感触は%sだった.",
-              Hallucination ? "摘みたて"
-                            : "ざらざらで乾いて");
+        pline("ページの感触は%s.",
+              Hallucination ? "摘みたてのようだった"
+                            : "ざらざらして乾いていた");
     } else if (obj->otyp == SPE_BLANK_PAPER) {
         pline("この魔法書は%s.",
               Hallucination ? "筋書きが薄い"

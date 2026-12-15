@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* vim:set cin ft=c sw=4 sts=4 ts=8 et ai cino=Ls\:0t0(0 : -*- mode:c;fill-column:80;tab-width:8;c-basic-offset:4;indent-tabs-mode:nil;c-file-style:"k&r" -*-*/
 /* $NHDT-Header: NetHack 5.0 cursdial.c 2026/05/22_16:21:42 NetHack-5.0:1.97 $ */
 /* Copyright (c) Karl Garrison, 2010. */
@@ -1463,9 +1463,14 @@ curs_nonselect_menu_action(
     default: {
         int cmd = get_menu_key_cmd(menucmd);
 
-	switch (cmd) {
+        switch (cmd) {
         case MENUCMD_NONE:
-            dismiss = TRUE;
+            /* unbound or unhandled key: informational menus (e.g. #overview)
+               close on it, selection menus ignore it */
+            if (how == PICK_NONE) {
+                *num_selected_p = 0;
+                dismiss = TRUE;
+            }
             break;
         case MENUCMD_FIRST_PAGE:
             if (*curpage_p != 1) {
@@ -1532,12 +1537,6 @@ curs_nonselect_menu_action(
         break;
         } /* case MENUCMD_SEARCH */
         default:
-            break;
-        }
-
-        if (how == PICK_NONE) {
-            *num_selected_p = 0;
-            dismiss = TRUE;
             break;
         }
     }   /* default */

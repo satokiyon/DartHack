@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 cmd.c 2026/09/30_14:47:34 NetHack-5.0:1.788 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -1295,16 +1295,33 @@ lookaround_known_room(coordxy x, coordxy y)
 
     if (u_have_seen_whole_selection(sel)) {
         boolean u_in = (boolean) selection_getpoint(x, y, sel);
+        NhRect rect = cg.zeroNhRect;
+        coordxy dx, dy;
 
-        You("%sを%s%sとして記憶した.",
-            u_at(x, y) && u_in && u_can_see_whole_selection(sel) ? "ここにいるのを" :
+        selection_getbounds(sel, &rect);
+        dx = rect.hx - rect.lx + 1;
+        dy = rect.hy - rect.ly + 1;
+        Sprintf(qbuf, "%dx%dの%s", (int) dx, (int) dy,
+                selection_is_irregular(sel) ? "不規則な形の"
+                : (dx == dy) ? "正方形の" : "長方形の");
+        You("%s%s%sとして記憶した.",
+            u_at(x, y) && u_in && u_can_see_whole_selection(sel) ? "ここを" :
             (u_at(x, y)) ? "これを" : "それを",
-            an(selection_size_description(sel, qbuf)),
+            qbuf,
             rmno >= 0 ? "部屋" : "領域");
     } else if (u_have_seen_bounds_selection(sel)) {
+        NhRect rect = cg.zeroNhRect;
+        coordxy dx, dy;
+
+        selection_getbounds(sel, &rect);
+        dx = rect.hx - rect.lx + 1;
+        dy = rect.hy - rect.ly + 1;
+        Sprintf(qbuf, "%dx%dの%s", (int) dx, (int) dy,
+                selection_is_irregular(sel) ? "不規則な形の"
+                : (dx == dy) ? "正方形の" : "長方形の");
         You("%sを%s%sと推測した.",
             u_at(x, y) ? "これ" : "それ",
-            an(selection_size_description(sel, qbuf)),
+            qbuf,
             rmno >= 0 ? "部屋" : "領域");
     } else {
         You("%sの大きさは推測できない.",
@@ -4280,9 +4297,10 @@ help_dir(
         }
     }
 
-        Sprintf(buf, "有効な方向キー%s%s%sは:",
-            prefixhandling ? " for " : "", prefixhandling ? dothat : "",
-            NODIAG(u.umonnum) ? " 現在の形態では" : "");
+        Sprintf(buf, "%s%s%s有効な方向キー:",
+            NODIAG(u.umonnum) ? "現在の形態で" : "",
+            prefixhandling ? dothat : "",
+            prefixhandling ? "に" : "");
     putstr(win, 0, buf);
     show_direction_keys(win, !prefixhandling ? '.' : ' ', NODIAG(u.umonnum));
 

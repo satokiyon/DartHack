@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 dothrow.c 2026/06/20_16:30:46 NetHack-5.0:1.321 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -597,10 +597,10 @@ endmultishot(boolean verbose)
 {
     if (gm.m_shot.i < gm.m_shot.n) {
         if (verbose && !svc.context.mon_moving) {
-            You("%d%sで%sつのをやめた.",
+            You("%d%sで%sのをやめた.",
                 gm.m_shot.i,
                 gm.m_shot.s ? "射目" : "投目",
-                gm.m_shot.s ? "撃" : "投げ");
+                gm.m_shot.s ? "撃つ" : "投げる");
         }
         gm.m_shot.n = gm.m_shot.i; /* make current shot be the last */
     }

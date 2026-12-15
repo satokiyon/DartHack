@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 do_name.c 2026/08/16_14:31:31 NetHack-5.0:1.342 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Pasi Kallinen, 2018. */
@@ -2176,27 +2176,28 @@ static const struct {
     const char *en;
     const char *ja;
 } color_translation[] = {
-    { "black", "黒" },
-    { "amber", "琥珀" },
-    { "golden", "金" },
-    { "light blue", "淡い青" },
-    { "red", "赤" },
-    { "green", "緑" },
-    { "silver", "銀" },
-    { "blue", "青" },
-    { "purple", "紫" },
-    { "white", "白" },
-    { "orange", "橙" },
-    { "brown", "茶" },
-    { "magenta", "赤紫" },
-    { "cyan", "青緑" },
-    { "gray", "灰" },
+    { "black", "黒色" },
+    { "amber", "琥珀色" },
+    { "golden", "金色" },
+    { "light blue", "淡い青色" },
+    { "red", "赤色" },
+    { "dark red", "濃い赤色" },
+    { "green", "緑色" },
+    { "silver", "銀色" },
+    { "blue", "青色" },
+    { "purple", "紫色" },
+    { "white", "白色" },
+    { "orange", "橙色" },
+    { "brown", "茶色" },
+    { "magenta", "赤紫色" },
+    { "cyan", "青緑色" },
+    { "gray", "灰色" },
     { "transparent", "透明" },
-    { "bright green", "明るい緑" },
-    { "yellow", "黄" },
-    { "bright blue", "明るい青" },
-    { "bright magenta", "明るい赤紫" },
-    { "bright cyan", "明るい青緑" }
+    { "bright green", "明るい緑色" },
+    { "yellow", "黄色" },
+    { "bright blue", "明るい青色" },
+    { "bright magenta", "明るい赤紫色" },
+    { "bright cyan", "明るい青緑色" }
 };
 
 const char *

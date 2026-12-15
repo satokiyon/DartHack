@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 do.c 2026/10/17_14:49:13 NetHack-5.0:1.416 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -241,7 +241,7 @@ flooreffects(
                 You_hear("ドーンという音が下から聞こえた!");
             } else if (!Blind && cansee(x, y)) {
                 pline_The("巨大な岩が%s%s.",
-                          (ttyp == TRAPDOOR && !tseen) ? "作動して " : "",
+                          (ttyp == TRAPDOOR && !tseen) ? "作動して" : "",
                           (ttyp == TRAPDOOR) ? "落とし戸をふさいだ"
                           : (ttyp == HOLE) ? "穴をふさいだ"
                             : "落とし穴を埋めた");

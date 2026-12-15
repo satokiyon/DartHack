@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 mon.c 2026/11/02_21:05:17 NetHack-5.0:1.643 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1908,7 +1908,7 @@ mpickstuff(struct monst *mtmp)
                 /* call distant_name() for its possible side-effects even
                    if the result won't be printed; do it before the extract
                    from floor and subsequent pickup by mtmp */
-                char *otmpname = distant_name(otmp, doname);
+                char *otmpname = distant_name(otmp3, doname);
 
                 if (flags.verbose)
                     pline_mon(mtmp, "%sは%sを拾った.",

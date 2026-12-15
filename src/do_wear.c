@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 do_wear.c 2026/06/20_22:26:43 NetHack-5.0:1.214 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -485,7 +485,7 @@ Helmet_on(void)
             if (Blind)
                 pline("%sがしばらく震えた.", xname(uarmh));
             else
-                pline("%sがしばらく%s色に輝いた.", xname(uarmh),
+                pline("%sがしばらく%sに輝いた.", xname(uarmh),
                       hcolor(NH_BLACK));
             curse(uarmh);
             /* curse() doesn't touch bknown so doesn't update persistent

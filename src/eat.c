@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 eat.c 2026/07/31_10:25:58 NetHack-5.0:1.358 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1834,7 +1834,7 @@ consume_tin(const char *mesg)
     } else { /* spinach... */
         if (tin->cursed) {
             pline("中には腐りかけの%s%s物質が入っていた.",
-                  Blind ? "" : " ", Blind ? "" : hcolor(NH_GREEN));
+                  Blind ? "" : hcolor(NH_GREEN), Blind ? "" : "の");
         } else {
             pline("ほうれん草が入っていた.");
             observe_object(tin);

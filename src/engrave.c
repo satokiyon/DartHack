@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 engrave.c 2026/06/20_22:26:43 NetHack-5.0:1.181 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1287,11 +1287,11 @@ doengrave(void)
                 }
             } else if (de->type == DUST || de->type == MARK
                        || de->type == ENGR_BLOOD) {
-                You("ここで%s%s文字は拭い去れなかった.",
+                You("ここの%sに%s文字は拭い去れなかった.",
+                    surface(u.ux, u.uy),
                     (de->oep->engr_type == BURN)
                         ? (de->frosted ? "溶け込んでいる" : "焼き付いている")
-                        : "刻まれている",
-                    surface(u.ux, u.uy));
+                        : "刻まれている");
                 de->ret = ECMD_TIME;
                 goto doengr_exit;
             } else if (de->type != de->oep->engr_type || c == 'n') {

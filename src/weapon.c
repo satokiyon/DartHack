@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 weapon.c 2026/06/20_22:26:43 NetHack-5.0:1.149 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -1410,9 +1410,9 @@ skill_advance(int skill)
     P_SKILL(skill)++;
     u.skill_record[u.skills_advanced++] = skill;
     /* subtly change the advance message to indicate no more advancement */
-    You("今、%s%sに熟練した。",
-        P_SKILL(skill) >= P_MAX_SKILL(skill) ? "最も" : "より",
-        P_NAME_JP(skill));
+    You("%sに%s熟練した。",
+        P_NAME_JP(skill),
+        P_SKILL(skill) >= P_MAX_SKILL(skill) ? "完全に" : "さらに");
 
     /* wizards discover spellbook IDs depending on spell 'school' skill limits;
        this allows them to successfully write books for unknown spells without
@@ -1719,7 +1719,7 @@ drain_weapon_skill(int n) /* number of skills to drain */
         if (tmpskills[skill]) {
             You("%sの訓練%sを忘れた。",
                 P_NAME_JP(skill),
-                P_SKILL(skill) >= P_BASIC ? "の一部を" : "");
+                P_SKILL(skill) >= P_BASIC ? "の一部" : "");
         }
 }
 

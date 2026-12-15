@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 wintty.c 2026/11/02_21:05:17 NetHack-5.0:1.444 $ */
 /* Copyright (c) David Cohrs, 1991                                */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -4124,6 +4124,35 @@ docorner(
         bot();
     }
 }
+
+#ifdef TTY_PERM_INVENT
+extern glyph_map glyphmap[MAX_GLYPH];
+void
+ttyinv_fixup_gm(int glyph)
+{
+    glyph_map *gm, *stored_gm;
+    int row, col;
+    struct WinDesc *icw = 0;
+
+    if (iflags.perm_invent
+        && (WIN_INVEN != WIN_ERR
+            && ((icw = wins[WIN_INVEN]) && icw->cells))) {
+        gm = &glyphmap[glyph];
+        for (row = 0; row < icw->maxrow; ++row) {
+            for (col = 0; col < icw->maxcol; ++col) {
+                if (icw->cells[row][col].glyph
+                    && icw->cells[row][col].content.gi) {
+                    stored_gm = &icw->cells[row][col].content.gi->gm;
+                    if (stored_gm->u && stored_gm->u->utf8str && gm->u
+                        && gm->u->utf8str
+                        && stored_gm->u->utf8str == gm->u->utf8str)
+                        stored_gm->u = 0;
+                }
+            }
+        }
+    }
+}
+#endif
 
 void
 end_glyphout(void)
