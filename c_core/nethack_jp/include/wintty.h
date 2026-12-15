@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 /* $NHDT-Header: NetHack 5.0 wintty.h 2026/06/20_22:26:43 NetHack-5.0:1.87 $ */
 /* Copyright (c) David Cohrs, 1991,1992                           */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -26,6 +26,7 @@ struct tty_perminvent_cell {
                          * 1-16             = NetHack color + 1
                          * 17..16,777,233   = 24-bit color  + 17
                          */
+    int glyphidx;
 };
 #endif
 

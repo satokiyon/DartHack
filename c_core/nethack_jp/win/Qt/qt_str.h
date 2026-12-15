@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_str.h 2026/11/06_21:44:16 NetHack-5.0:1.2 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -26,7 +26,7 @@ extern QString nh_qsprintf(const char *format, ...)
 #if defined(__GNUC__) && (__GNUC__ >= 2)
     __attribute__((format(printf, 1, 2)))
 #endif
-;
+    ;
 
 } // namespace nethack_qt_
 

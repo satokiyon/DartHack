@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_svsel.h 2019/12/06_15:36:54 NetHack-5.0:1.1 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -13,9 +13,9 @@ namespace nethack_qt_ {
 
 class NetHackQtSavedGameSelector : public QDialog {
 public:
-	NetHackQtSavedGameSelector(const char** saved);
+    NetHackQtSavedGameSelector(const char **saved);
 
-	int choose();
+    int choose();
 };
 
 } // namespace nethack_qt_

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_icon.h 2022/02/06_02:43:44 NetHack-5.0:1.5 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -9,8 +9,7 @@
 #ifndef QT4ICON_H
 #define QT4ICON_H
 
-namespace nethack_qt_
-{
+namespace nethack_qt_ {
 
 enum CompareMode {
     NoCompare = -1,
@@ -19,8 +18,7 @@ enum CompareMode {
     NeitherIsBetter = 2
 };
 
-class NetHackQtLabelledIcon : public QWidget
-{
+class NetHackQtLabelledIcon : public QWidget {
 public:
     NetHackQtLabelledIcon(QWidget *parent, const char *label);
     NetHackQtLabelledIcon(QWidget *parent, const char *label,

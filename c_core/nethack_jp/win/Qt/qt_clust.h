@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 /* $NHDT-Header: NetHack 5.0 qt_clust.h 2019/12/06_15:36:54 NetHack-5.0:1.1 $ */
 /* Copyright (c) Warwick Allison, 1999. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -8,8 +8,7 @@
 
 #include <QtCore/QRect>
 
-class Clusterizer
-{
+class Clusterizer {
 public:
     Clusterizer(int maxclusters);
     ~Clusterizer();

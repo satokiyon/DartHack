@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_glyph.h 2022/01/04_20:23:06 NetHack-5.0:1.7 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -9,8 +9,7 @@
 #ifndef QT4GLYPH_H
 #define QT4GLYPH_H
 
-namespace nethack_qt_
-{
+namespace nethack_qt_ {
 
 enum border_code {
     NO_BORDER,
@@ -20,8 +19,7 @@ enum border_code {
     BORDER_BLESSED
 };
 
-class NetHackQtGlyphs
-{
+class NetHackQtGlyphs {
 public:
     bool no_tiles;
 
