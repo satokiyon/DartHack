@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 wield.c 2026/06/20_22:26:43 NetHack-5.0:1.126 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2009. */
@@ -937,7 +937,7 @@ chwepon(struct obj *otmp, int amount)
 
         if (amount >= 0 && uwep && will_weld(uwep)) { /* cursed tin opener */
             if (!Blind) {
-                Sprintf(buf, "%sが%sオーラで輝いた.",
+                Sprintf(buf, "%sが%sのオーラで輝いた.",
                         xname(uwep), hcolor(NH_AMBER));
                 uwep->bknown = !Hallucination; /* ok to bypass set_bknown() */
             } else {
@@ -1002,14 +1002,14 @@ chwepon(struct obj *otmp, int amount)
         wepname = ONAME(uwep);
     if (amount < 0 && uwep->oartifact && restrict_name(uwep, wepname)) {
         if (!Blind)
-            pline("%sが%s色にかすかに輝いた.", xname(uwep), color);
+            pline("%sが%sにかすかに輝いた.", xname(uwep), color);
         return 1;
     }
     /* there is a (soft) upper and lower limit to uwep->spe */
     if (((uwep->spe > 5 && amount >= 0) || (uwep->spe < -5 && amount < 0))
         && rn2(3)) {
         if (!Blind)
-            pline("%sが%s色に激しく輝いたあと、消えてしまった.",
+            pline("%sが%sに激しく輝いたあと、消えてしまった.",
                   xname(uwep), color);
         else
             pline("%sは消えてしまった.", xname(uwep));
@@ -1019,7 +1019,7 @@ chwepon(struct obj *otmp, int amount)
     }
     if (!Blind) {
           xtime = (amount * amount == 1) ? "一瞬" : "しばらく";
-          pline("%sが%s色に%s輝いた.",
+          pline("%sが%sに%s輝いた.",
               xname(uwep), color, xtime);
         if (otyp != STRANGE_OBJECT && uwep->known
             && (amount > 0 || (amount < 0 && otmp->bknown)))

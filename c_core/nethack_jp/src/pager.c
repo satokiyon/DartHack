@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 pager.c 2026/06/20_22:26:43 NetHack-5.0:1.304 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2018. */
@@ -2922,19 +2922,18 @@ doidtrap(void)
                 if (u.dz < 0 ? is_hole(tt) : tt == ROCKTRAP)
                     break;
             }
-            pline("それは%s%s%sだった.",
-                jp_trapname_for_display(tt, FALSE),
+            pline("それは%s%sだった.",
                   !trap->madeby_u
-                     ? ""
-                     : (tt == WEB)
-                                ? " (張り巡らせた)"
-                        /* trap doors & spiked pits can't be made by
-                           player, and should be considered at least
-                           as much "set" as "dug" anyway */
-                        : (tt == HOLE || tt == PIT)
-                                    ? " (掘った)"
-                                    : " (仕掛けた)",
-                        !trap->madeby_u ? "" : " あなたが");
+                      ? ""
+                      : (tt == WEB)
+                            ? "あなたが張り巡らせた"
+                            /* trap doors & spiked pits can't be made by
+                               player, and should be considered at least
+                               as much "set" as "dug" anyway */
+                            : (tt == HOLE || tt == PIT)
+                                  ? "あなたが掘った"
+                                  : "あなたが仕掛けた",
+                  jp_trapname_for_display(tt, FALSE));
             return ECMD_OK;
         }
     pline("そこに罠は見えなかった.");

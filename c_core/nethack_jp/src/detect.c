@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 detect.c 2026/06/20_22:26:43 NetHack-5.0:1.199 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2018. */
@@ -1870,11 +1870,11 @@ findit(void)
 
     if (found.num_invis) {
         if (found.num_invis > 1)
-            Sprintf(buf, "%d%s体の見えないモンスター", found.num_invis,
-                    found.num_kept_invis ? "の別" : "");
+            Sprintf(buf, "%s%d体の見えないモンスター",
+                    found.num_kept_invis ? "別の" : "", found.num_invis);
         else
             Sprintf(buf, "%s見えないモンスター1体",
-                    found.num_kept_invis ? "別の" : "1");
+                    found.num_kept_invis ? "別の" : "");
         You("%sを感知した!", buf);
         num += found.num_invis;
     }
@@ -2396,15 +2396,13 @@ reveal_terrain(
         } else {
             Strcpy(buf, "既知の地形");
             if (keep_traps)
-            Sprintf(eos(buf), "%s罠",
-                (keep_objs || keep_mons) ? "、" : "と");
+                Sprintf(eos(buf), "%s罠",
+                        (keep_objs || keep_mons) ? "、" : "と");
             if (keep_objs)
-            Sprintf(eos(buf), "%s%s物体",
-                (keep_traps || keep_mons) ? "、" : "",
-                keep_mons ? "" : "と");
+                Sprintf(eos(buf), "%s物体",
+                        keep_mons ? "、" : "と");
             if (keep_mons)
-            Sprintf(eos(buf), "%sとモンスター",
-                (keep_traps || keep_objs) ? "、" : "");
+                Strcat(buf, "とモンスター");
         }
         pline("%sだけを表示している...", buf);
 

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 worn.c 2026/06/20_22:26:43 NetHack-5.0:1.126 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -950,7 +950,7 @@ m_dowear_type(
             }
             pline_mon(mon, "%s%s%sを着た.", Monnam(mon), buf, newarm);
             if (autocurse)
-                pline("%sの%sが一瞬%s光った.", Monnam(mon),
+                pline("%sの%sが一瞬%sに光った.", Monnam(mon),
                       simpleonames(best), hcolor(NH_BLACK));
         } /* can see it */
         m_delay += objects[best->otyp].oc_delay;

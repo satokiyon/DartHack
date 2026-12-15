@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-01. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 timeout.c 2026/06/20_22:26:43 NetHack-5.0:1.214 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2018. */
@@ -279,7 +279,7 @@ static NEARDATA const char *const choke_texts[] = {
     "息をするのが苦しくなってきた.",
     "息が切れてきた.",
     "もう息ができない.",
-    "体が%sくなってきた.",
+    "体が%sになってきた.",
     "窒息してしまう."
 };
 
@@ -645,7 +645,7 @@ nh_timeout(void)
             u.uspellprot--;
             find_ac();
             if (!Blind)
-                Norep("あなたの周りの%s靄が%s.", hcolor(NH_GOLDEN),
+                Norep("あなたの周りの%sの靄が%s.", hcolor(NH_GOLDEN),
                       u.uspellprot ? "薄くなった" : "消えた");
         }
     }
@@ -1539,14 +1539,14 @@ burn_object(anything *arg, long timeout)
                 switch (obj->where) {
                 case OBJ_INVENT:
                 case OBJ_MINVENT:
-                    pline("%s%sのろうそく%s短くなってきた.", whose,
-                          menorah ? "ろうそく台" : "",
+                    pline("%s%sろうそく%s短くなってきた.", whose,
+                          menorah ? "ろうそく台の" : "",
                           many ? "たちは" : "は");
                     break;
                 case OBJ_FLOOR:
-                    You_see("%sのろうそく%sが短くなっているのを見た.",
+                    You_see("%sろうそく%sが短くなっているのを見た.",
                             menorah ? "ろうそく台の" : many ? "いくつかの"
-                                                                : "一つの",
+                                                                : "一本の",
                             many ? "たち" : "");
                     break;
                 }
@@ -1561,9 +1561,9 @@ burn_object(anything *arg, long timeout)
                           menorah ? "ろうそく台のろうそく" : "ろうそく");
                     break;
                 case OBJ_FLOOR:
-                    You_see("%sのろうそく%sの炎%sが弱々しく点滅しているのを見た!",
+                    You_see("%sろうそく%s炎%sが弱々しく点滅しているのを見た!",
                             menorah ? "ろうそく台の" : many ? "いくつかの"
-                                                                : "一つの",
+                                                                : "一本の",
                             many ? "たちの" : "の", many ? "たち" : "");
                     break;
                 }

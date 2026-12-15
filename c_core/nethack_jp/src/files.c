@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 files.c 2026/11/03_16:37:53 NetHack-5.0:1.459 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1486,7 +1486,7 @@ plname_from_file(
 
     targetfile =
 #ifdef VAR_PLAYGROUND
-        fqname(gs.SAVEF, SAVEPREFIX, 0);
+        (char *) fqname(gs.SAVEF, SAVEPREFIX, 0);
 #else
         gs.SAVEF;
 #endif

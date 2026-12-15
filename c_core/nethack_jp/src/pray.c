@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 pray.c 2026/06/20_22:26:43 NetHack-5.0:1.255 $ */
 /* Copyright (c) Benson I. Margulies, Mike Stephenson, Steve Linhart, 1989. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -756,7 +756,7 @@ angrygods(aligntyp resp_god)
     case 5:
         gods_angry(resp_god);
         if (!Blind && !Antimagic)
-            pline("%s輝きがあなたを包んだ.", hcolor(NH_BLACK));
+            pline("%sの輝きがあなたを包んだ.", hcolor(NH_BLACK));
         if (rn2(2) || !attrcurse())
             rndcurse();
         break;
@@ -1248,7 +1248,7 @@ pleased(aligntyp g_align)
             /*FALLTHRU*/
         case 2:
             if (!Blind)
-                pline("あなたは%s色の光に包まれた.", hcolor(NH_GOLDEN));
+                pline("あなたは%sの光に包まれた.", hcolor(NH_GOLDEN));
             /* if any levels have been lost (and not yet regained),
                treat this effect like blessed full healing */
             if (u.ulevel < u.ulevelmax) {
@@ -1290,7 +1290,7 @@ pleased(aligntyp g_align)
             if (Blind)
                 You_feel("%sの力を感じる.", jp_u_gname_for_display());
             else
-                pline("あなたは%s色のオーラに包まれた.", hcolor(NH_LIGHT_BLUE));
+                pline("あなたは%sのオーラに包まれた.", hcolor(NH_LIGHT_BLUE));
             for (otmp = gi.invent; otmp; otmp = nextobj) {
                 nextobj = otmp->nobj;
                 if (otmp->cursed
@@ -1405,7 +1405,7 @@ water_prayer(boolean bless_water)
             other = TRUE;
     }
     if (!Blind && changed) {
-          pline("祭壇の上の薬%sが一瞬%sく光った.",
+          pline("祭壇の上の薬%sが一瞬%sに光った.",
               ((other || changed > 1L) ? "たち" : ""),
               (bless_water ? hcolor(NH_LIGHT_BLUE) : hcolor(NH_BLACK)));
     }
@@ -1532,7 +1532,7 @@ staticfn void
 offer_real_amulet(struct obj *otmp, aligntyp altaralign)
 {
     static NEARDATA const char
-        cloud_of_smoke[] = "%s色の煙が周囲を取り囲んだ...";
+        cloud_of_smoke[] = "%sの煙が周囲を取り囲んだ...";
 
     /* The final Test.  Did you win? */
     if (uamul == otmp)
@@ -1731,7 +1731,7 @@ sacrifice_your_race(
         /* is equivalent to demon summoning */
         if (altaralign == A_CHAOTIC && u.ualign.type != A_CHAOTIC) {
             pline(
-            "血が祭壇に溢れ、祭壇は%s色の雲の中に消え去った!",
+            "血が祭壇に溢れ、祭壇は%sの雲の中に消え去った!",
                     hcolor(NH_BLACK));
             levl[u.ux][u.uy].typ = ROOM;
             levl[u.ux][u.uy].altarmask = 0;

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 music.c 2026/06/20_22:26:43 NetHack-5.0:1.128 $ */
 /*      Copyright (c) 1989 by Jean-Christophe Collet */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -603,8 +603,8 @@ do_improvisation(struct obj *instr)
                   do_spec ? "軽やかに鳴り響いた" : "ぷーと鳴った",
                   same_old_song ? "（どこか聞き覚えのある旋律だ）" : "");
         else
-            You_feel("%sが%s.", xname(instr),
-                     do_spec ? "軽やかに鳴っている" : "ぷーと鳴っている");
+            You_feel("%sが%sのを感じた.", xname(instr),
+                     do_spec ? "軽やかに震えている" : "かすかに震えている");
         Hero_playnotes(obj_to_instr(&itmp), improvisation, 50);
         if (do_spec)
             charm_snakes(u.ulevel * 3);
@@ -640,8 +640,8 @@ do_improvisation(struct obj *instr)
         break;
     case TOOLED_HORN: /* Awaken or scare monsters */
         if (!Deaf)
-            You("恐ろしく重々しい%s音を響かせた.",
-                same_old_song ? "どこか聞き覚えのある" : "");
+            You("%s恐ろしく重々しい音を響かせた.",
+                same_old_song ? "どこか聞き覚えのある、" : "");
         else
             You("角笛を吹き鳴らした.");
         Hero_playnotes(obj_to_instr(&itmp), improvisation, 80);
@@ -650,8 +650,9 @@ do_improvisation(struct obj *instr)
         break;
     case BUGLE: /* Awaken & attract soldiers */
         if (!Deaf)
-            You("%sから大き%sな音を引き出した.",
-                same_old_song ? "どこか聞き覚えのある" : "", xname(instr));
+            You("%sで%s大きな音を鳴らした.",
+                xname(instr),
+                same_old_song ? "どこか聞き覚えのある" : "");
         else
             You("ラッパを吹き鳴らした.");
         Hero_playnotes(obj_to_instr(&itmp), improvisation, 80);
@@ -678,8 +679,8 @@ do_improvisation(struct obj *instr)
                   (do_spec && same_old_song)
                   ? "どこか聞き覚えのある、軽やかな旋律を奏でた"
                   : (do_spec) ? "軽やかな旋律を奏でた"
-                    : (same_old_song) ? "どこか聞き覚えのある旋律をつま弾いた"
-                      : "音をつま弾いた");
+                    : (same_old_song) ? "どこか聞き覚えのある旋律を響かせた"
+                      : "柔らかな音を響かせた");
         else
             You_feel("心地よい振動を感じた.");
         Hero_playnotes(obj_to_instr(&itmp), improvisation, 50);
@@ -705,8 +706,8 @@ do_improvisation(struct obj *instr)
     case LEATHER_DRUM: /* Awaken monsters */
         if (!mundane) {
             if (!Deaf) {
-                You("%s耳をつんざく騒音をたたき出した!",
-                    same_old_song ? "どこか聞き覚えのある" : "");
+                You("%s耳をつんざく騒音を鳴り響かせた!",
+                    same_old_song ? "どこか聞き覚えのある、" : "");
                 Hero_playnotes(obj_to_instr(&itmp), "CCC", 100);
                 incr_itimeout(&HDeaf, rn1(20, 30));
             } else {
@@ -805,7 +806,7 @@ do_play_instrument(struct obj *instr)
         }
     }
 
-    You(!Deaf ? "%sから奇妙な音を引き出した!"
+    You(!Deaf ? "%sで奇妙な音を鳴らした!"
               : "%sが震えているのを感じた.", xname(instr));
     Hero_playnotes(obj_to_instr(instr), buf, 50);
 

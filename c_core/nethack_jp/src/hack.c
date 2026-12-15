@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 hack.c 2026/06/20_16:30:50 NetHack-5.0:1.512 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -3760,9 +3760,9 @@ check_special_room(boolean newlev)
             pline("ここは%s.", Blind ? "じめじめしている感じがした" : "どろどろして見えた");
             break;
         case COURT:
-            You("豪華%sな部屋に入った!",
+            You("豪華な%sに入った!",
                 /* the throne room in Sam quest home level lacks a throne */
-                !furniture_present(THRONE, roomno) ? "" : "王座");
+                !furniture_present(THRONE, roomno) ? "部屋" : "玉座の間");
             break;
         case LEPREHALL:
             You("レプラコーンの広間に入った!");

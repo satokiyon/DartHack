@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 artifact.c 2026/06/20_22:26:43 NetHack-5.0:1.266 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -1508,13 +1508,13 @@ artifact_hit(
     /* the four basic attacks: fire, cold, shock and missiles */
     if (attacks(AD_FIRE, otmp)) {
         if (realizes_damage)
-            pline_The("炎の刃が%s %s%c",
+            pline_The("炎の刃が%s%s%c", hittee,
                       !gs.spec_dbon_applies
-                          ? "命中した"
+                          ? "に命中した"
                           : (mdef->data == &mons[PM_WATER_ELEMENTAL])
-                                ? "一部を蒸発させた"
-                                : "焼いた",
-                      hittee, !gs.spec_dbon_applies ? '.' : '!');
+                                ? "の一部を蒸発させた"
+                                : "を焼いた",
+                      !gs.spec_dbon_applies ? '.' : '!');
         if (!rn2(4)) {
             int itemdmg = destroy_items(mdef, AD_FIRE, *dmgptr);
             if (!youdefend)
@@ -1527,8 +1527,8 @@ artifact_hit(
     }
     if (attacks(AD_COLD, otmp)) {
         if (realizes_damage)
-            pline_The("氷の刃が%s %s%c",
-                      !gs.spec_dbon_applies ? "命中した" : "凍らせた", hittee,
+            pline_The("氷の刃が%s%s%c", hittee,
+                      !gs.spec_dbon_applies ? "に命中した" : "を凍らせた",
                       !gs.spec_dbon_applies ? '.' : '!');
         if (!rn2(4)) {
             int itemdmg = destroy_items(mdef, AD_COLD, *dmgptr);
@@ -1539,9 +1539,11 @@ artifact_hit(
     }
     if (attacks(AD_ELEC, otmp)) {
         if (realizes_damage)
-            pline_The("巨大なハンマーが%s %s%c",
-                      !gs.spec_dbon_applies ? "命中した" : "叩きつけ、雷が走った",
-                      hittee, !gs.spec_dbon_applies ? '.' : '!');
+            pline_The("巨大なハンマーが%s%s%c", hittee,
+                      !gs.spec_dbon_applies
+                          ? "に命中した"
+                          : "を叩きつけ、雷が走った",
+                      !gs.spec_dbon_applies ? '.' : '!');
         if (gs.spec_dbon_applies)
             wake_nearto(mdef->mx, mdef->my, 4 * 4);
         if (!rn2(5)) {
@@ -1553,11 +1555,11 @@ artifact_hit(
     }
     if (attacks(AD_MAGM, otmp)) {
         if (realizes_damage)
-            pline_The("幻想の装置が%s %s%c",
+            pline_The("幻想の装置が%s%s%c", hittee,
                       !gs.spec_dbon_applies
-                          ? "命中した"
-                          : "作動し、魔法の矢の雨が降り注いだ",
-                      hittee, !gs.spec_dbon_applies ? '.' : '!');
+                          ? "に命中した"
+                          : "に向けて作動し、魔法の矢の雨が降り注いだ",
+                      !gs.spec_dbon_applies ? '.' : '!');
         return realizes_damage;
     }
 
@@ -2511,7 +2513,7 @@ Sting_effects(
 
             /* 'start' message */
             if (!Blind)
-                pline("%sは%s色に%s%c", bare_artifactname(uwep),
+                pline("%sは%sに%s%c", bare_artifactname(uwep),
                       glow_color(uwep->oartifact),
                       glow_verb(orc_count, FALSE),
                       (newstr > oldstr) ? '!' : '.');
@@ -2553,8 +2555,8 @@ retouch_object(
 
         /* hero can't handle this object, but didn't get touch_artifact()'s
            "<obj> evades your grasp|control" message; give an alternate one */
-        You_cant("%sを扱うことはできなかった%s!", xname(obj),
-                 obj->owornmask ? "もう" : "");
+        You_cant("%s%sを扱うことはできなかった!",
+                 obj->owornmask ? "もう" : "", xname(obj));
         /* also inflict damage unless touch_artifact() already did so */
         if (!touch_blasted) {
             const char *what = killer_xname(obj);

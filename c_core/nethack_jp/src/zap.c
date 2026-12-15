@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 zap.c 2026/06/20_16:31:15 NetHack-5.0:1.601 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -1265,7 +1265,7 @@ unturn_you(void)
     (void) unturn_dead(&gy.youmonst); /* hit carried corpses and eggs */
 
     if (is_undead(gy.youmonst.data)) {
-        You_feel("恐ろしくて%sさらに気が遠くなった.", Stunned ? "いっそう " : "");
+        You_feel("恐ろしくて%sさらに気が遠くなった.", Stunned ? "いっそう" : "");
         make_stunned((HStun & TIMEOUT) + (long) rnd(30), FALSE);
     } else {
         You("恐怖に身震いした.");
@@ -5923,7 +5923,7 @@ maybe_destroy_item(
             if (u_carry ? !Blind : vis) {
                 pline("%sは奇妙な%sに光ったが、無事だった.",
                       The(u_carry ? xname(obj) : distant_name(obj, xname)),
-                      hcolor("濃い赤"));
+                      hcolor("dark red"));
             }
             break;
         }

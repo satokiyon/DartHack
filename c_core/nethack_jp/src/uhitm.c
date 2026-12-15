@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 uhitm.c 2026/06/20_22:26:43 NetHack-5.0:1.505 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -542,7 +542,7 @@ do_attack(struct monst *mtmp)
             if (uwep)
                 You("%sでモンスターを打ち据え始めた.", xname(uwep));
             else if (!cantwield(gy.youmonst.data))
-                You("モンスターを%s始めた(%s %sで).",
+                You("モンスターを%s始めた(%s%sで).",
                     Role_if(PM_MONK) ? "殴打し" : "打ち据え",
                     uarmg ? "手袋をした" : "素手の", /* Del Lamb */
                     jp_body_part_plural(HAND));
@@ -1280,7 +1280,7 @@ hmon_hitmon_misc_obj(
                 pline(obj->otyp == CREAM_PIE ? "べちゃっ!"
                     : "ばしゃっ!");
             } else if (obj->otyp == BLINDING_VENOM) {
-                pline_The("毒液で%s%s目がくらんだ!", mon_nam(mon),
+                pline_The("毒液で%sの目が%sくらんだ!", l_monnam(mon),
                           mon->mcansee ? "" : "さらに");
             } else {
                 char *whom = mon_nam(mon);
@@ -1636,8 +1636,10 @@ hmon_hitmon_splitmon(
             withwhat[0] = '\0';
             if (u.twoweap && flags.verbose)
                 Sprintf(withwhat, "%s", xname(obj));
-            pline("%sは%sで打たれて分裂した!", Monnam(mon),
-                withwhat[0] ? withwhat : "");
+            if (withwhat[0])
+                pline("%sは%sで打たれて分裂した!", Monnam(mon), withwhat);
+            else
+                pline("%sは打たれて分裂した!", Monnam(mon));
             hmd->hittxt = TRUE;
             (void) mintrap(mclone, NO_TRAP_FLAGS);
         }
@@ -2567,9 +2569,9 @@ mhitm_ad_fire(
                              !mlifesaver(mdef) ? "完全に燃え尽きた"
                                                      : "炎に包まれた");
             else
-                You("%sが焦げたにおいを感じた.",
-                                        (pd == &mons[PM_PAPER_GOLEM]) ? "紙"
-                                            : (pd == &mons[PM_STRAW_GOLEM]) ? "藁" : "");
+                You("%s焦げたにおいを感じた.",
+                    (pd == &mons[PM_PAPER_GOLEM]) ? "紙が"
+                    : (pd == &mons[PM_STRAW_GOLEM]) ? "藁が" : "何かが");
             xkilled(mdef, XKILL_NOMSG | XKILL_NOCORPSE);
             mhm->damage = 0;
             return;
@@ -4962,9 +4964,8 @@ start_engulf(struct monst *mdef)
         tmp_at(DISP_ALWAYS, mon_to_glyph(&gy.youmonst, rn2_on_display_rng));
         tmp_at(mdef->mx, mdef->my);
     }
-    You("%sを%s%s!", l_monnam(mdef),
-        u_digest ? "丸のみした" : u_enfold ? "包み込んだ" : "飲み込んだ",
-        u_digest ? "まま" : "");
+    You("%sを%s!", l_monnam(mdef),
+        u_digest ? "丸のみにした" : u_enfold ? "包み込んだ" : "飲み込んだ");
     nh_delay_output();
     nh_delay_output();
 }
@@ -6398,7 +6399,7 @@ flash_hits_mon(
 
         /* if glyph has changed then hero saw something happen */
         if (glyph_at(mx, my) != oldglyph) {
-            pline("その%sは実は%s%c", whatbuf,
+            pline("その%sは実は%sだった%c", whatbuf,
                   /* y_monnam()+a_monnam() */
                   x_monnam(mtmp, mtmp->mtame ? ARTICLE_YOUR : ARTICLE_A,
                            (char *) 0, 0, FALSE),

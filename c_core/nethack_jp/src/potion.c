@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 potion.c 2026/06/20_22:26:43 NetHack-5.0:1.290 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -2718,10 +2718,10 @@ potion_dip(struct obj *obj, struct obj *potion)
             else /*if (!uarmg)*/
                 pline("%sが油っぽく感じられた.", xname(obj));
         } else {
-            pline("%sが以前より%sなった.", xname(obj),
+            pline("%sは以前より%s.", xname(obj),
                   (obj->oeroded && obj->oeroded2)
-                      ? "錆や腐食が減って"
-                      : obj->oeroded ? "錆びが減って" : "腐食が減って");
+                      ? "錆や腐食が減った"
+                      : obj->oeroded ? "錆が減った" : "腐食が減った");
             if (obj->oeroded > 0)
                 obj->oeroded--;
             if (obj->oeroded2 > 0)

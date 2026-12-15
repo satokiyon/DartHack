@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
 /* $NHDT-Header: NetHack 5.0 allmain.c 2026/08/23_22:51:13 NetHack-5.0:1.309 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -948,7 +948,7 @@ welcome(boolean new_game) /* false => restoring an old game */
      */
     if (new_game || u.ualignbase[A_ORIGINAL] != u.ualignbase[A_CURRENT] || adrift)
         Sprintf(eos(buf), " %s%s",
-                adrift ? "漂流した " : "",
+                adrift ? "漂流した" : "",
                 jp_align_for_display(adrift ? (u.ualign.type == A_LAWFUL)
                                             ? 0
                                             : (u.ualign.type == A_NEUTRAL)
