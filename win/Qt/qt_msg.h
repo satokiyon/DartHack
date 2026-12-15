@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_msg.h 2023/03/10_16:27:11 NetHack-5.0:1.9 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -16,38 +16,38 @@ namespace nethack_qt_ {
 class NetHackQtMapWindow2;
 
 class NetHackQtMessageWindow : QScrollArea, public NetHackQtWindow {
-	Q_OBJECT
+    Q_OBJECT
 public:
-	NetHackQtMessageWindow();
-	~NetHackQtMessageWindow();
+    NetHackQtMessageWindow();
+    ~NetHackQtMessageWindow();
 
-	virtual QWidget* Widget();
-	virtual void Clear();
-	virtual void Display(bool block);
-        virtual const char *GetStr(bool init);
-	virtual void PutStr(int attr, const QString& text);
+    virtual QWidget *Widget();
+    virtual void Clear();
+    virtual void Display(bool block);
+    virtual const char *GetStr(bool init);
+    virtual void PutStr(int attr, const QString& text);
 
-	void Scroll(int dx, int dy);
-        void ClearMessages();
+    void Scroll(int dx, int dy);
+    void ClearMessages();
 
-	void setMap(NetHackQtMapWindow2*);
+    void setMap(NetHackQtMapWindow2 *);
 
-        void RehighlightPrompt();
-        bool hilit_mesgs();
-        void unhighlight_mesgs();
-        // for adding the answer for y_n() to its prompt string
-        void AddToStr(const char *answerbuf);
+    void RehighlightPrompt();
+    bool hilit_mesgs();
+    void unhighlight_mesgs();
+    // for adding the answer for y_n() to its prompt string
+    void AddToStr(const char *answerbuf);
 
 private:
-        QListWidget *list;
-        QScrollArea *scrollarea;
-        bool changed;
-        int currgetmsg;
-	NetHackQtMapWindow2* map;
-	char historybuf[BUFSZ];
+    QListWidget *list;
+    QScrollArea *scrollarea;
+    bool changed;
+    int currgetmsg;
+    NetHackQtMapWindow2 *map;
+    char historybuf[BUFSZ];
 
 private slots:
-	void updateFont();
+    void updateFont();
 };
 
 } // namespace nethack_qt_

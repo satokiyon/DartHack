@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 /* $NHDT-Header: NetHack 5.0 utf8map.c 2026/04/26_13:25:42 NetHack-5.0:1.44 $ */
 /* Copyright (c) Michael Allison, 2021. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -67,10 +67,6 @@ free_all_glyphmap_u(void)
 
     for (glyph = 0; glyph < MAX_GLYPH; ++glyph) {
         if (glyphmap[glyph].u) {
-#if defined(TTY_GRAPHICS) && defined(TTY_PERM_INVENT)
-            if (WINDOWPORT(tty))
-                ttyinv_fixup_gm(glyph);
-#endif
             if (glyphmap[glyph].u->utf8str) {
                 free(glyphmap[glyph].u->utf8str);
                 glyphmap[glyph].u->utf8str = 0;
@@ -79,6 +75,10 @@ free_all_glyphmap_u(void)
             free(glyphmap[glyph].u);
             glyphmap[glyph].u = 0;
         }
+#if defined(TTY_GRAPHICS) && defined(TTY_PERM_INVENT)
+        if (WINDOWPORT(tty))
+            ttyinv_fixup_gm(glyph);
+#endif
     }
     /* Prevent use after free from gg.gbuf */
     for (y = 0; y < ROWNO; ++y) {

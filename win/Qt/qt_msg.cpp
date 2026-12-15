@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-09. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_msg.cpp 2023/03/10_18:54:44 NetHack-5.0:1.18 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -13,7 +13,7 @@ extern "C" {
 #include "qt_pre.h"
 #include <QtGui/QtGui>
 #if QT_VERSION >= 0x050000
-#include <QtWidgets/QtWidgets>
+# include <QtWidgets/QtWidgets>
 #endif
 #include "qt_post.h"
 #include "qt_msg.h"
@@ -24,9 +24,8 @@ extern "C" {
 
 namespace nethack_qt_ {
 
-NetHackQtMessageWindow::NetHackQtMessageWindow() :
-    list(new QListWidget()),
-    scrollarea(new QScrollArea())
+NetHackQtMessageWindow::NetHackQtMessageWindow()
+    : list(new QListWidget()), scrollarea(new QScrollArea())
 {
     list->setFocusPolicy(Qt::NoFocus);
     scrollarea->setFocusPolicy(Qt::NoFocus);
@@ -34,7 +33,7 @@ NetHackQtMessageWindow::NetHackQtMessageWindow() :
     ::iflags.window_inited = 1;
     map = 0;
     currgetmsg = 0;
-    connect(qt_settings,SIGNAL(fontChanged()),this,SLOT(updateFont()));
+    connect(qt_settings, SIGNAL(fontChanged()), this, SLOT(updateFont()));
     updateFont();
 }
 
@@ -44,49 +43,57 @@ NetHackQtMessageWindow::~NetHackQtMessageWindow()
     delete list;
 }
 
-QWidget* NetHackQtMessageWindow::Widget() {
+QWidget *
+NetHackQtMessageWindow::Widget()
+{
     return list;
 }
 
-void NetHackQtMessageWindow::setMap(NetHackQtMapWindow2* m)
+void
+NetHackQtMessageWindow::setMap(NetHackQtMapWindow2 *m)
 {
     map = m;
     updateFont();
 }
 
-void NetHackQtMessageWindow::updateFont()
+void
+NetHackQtMessageWindow::updateFont()
 {
     list->setFont(qt_settings->normalFont());
-    if ( map )
-	map->setFont(qt_settings->normalFont());
+    if (map)
+        map->setFont(qt_settings->normalFont());
 }
 
-void NetHackQtMessageWindow::Scroll(int dx UNUSED, int dy UNUSED)
+void
+NetHackQtMessageWindow::Scroll(int dx UNUSED, int dy UNUSED)
 {
     //RLC Is this necessary?
     //RLC list->Scroll(dx,dy);
 }
 
-void NetHackQtMessageWindow::Clear()
+void
+NetHackQtMessageWindow::Clear()
 {
     if (list)
         NetHackQtMessageWindow::unhighlight_mesgs();
 
     if (map)
-	map->clearMessages();
+        map->clearMessages();
 }
 
-void NetHackQtMessageWindow::ClearMessages()
+void
+NetHackQtMessageWindow::ClearMessages()
 {
     if (list)
         list->clear();
 }
 
-void NetHackQtMessageWindow::Display(bool block)
+void
+NetHackQtMessageWindow::Display(bool block)
 {
     if (changed) {
-	list->repaint();
-	changed=false;
+        list->repaint();
+        changed = false;
     }
     if (block) {
         // we don't care what the response is here
@@ -94,7 +101,8 @@ void NetHackQtMessageWindow::Display(bool block)
     }
 }
 
-const char * NetHackQtMessageWindow::GetStr(bool init)
+const char *
+NetHackQtMessageWindow::GetStr(bool init)
 {
     if (init)
         currgetmsg = 0;
@@ -103,25 +111,26 @@ const char * NetHackQtMessageWindow::GetStr(bool init)
     if (item) {
         QString str = item->text();
         /* NetHackJP: UTF-8 (Japanese) message history, not Latin-1 */
-	if (str.toUtf8().length() < (int) sizeof historybuf) {
+        if (str.toUtf8().length() < (int) sizeof historybuf) {
             return strcpy(historybuf, str.toUtf8().constData());
             //raw_printf("getstr[%d]='%s'", currgetmsg, result);
-	}
+        }
     }
     return NULL;
 }
 
-void NetHackQtMessageWindow::PutStr(int attr, const QString& text)
+void
+NetHackQtMessageWindow::PutStr(int attr, const QString& text)
 {
-    changed=true;
+    changed = true;
 
     // If the line is output from the "/" command, map the first character
     // as a symbol
     QString text2;
     if (text.mid(1, 3) == "   ") {
-	text2 = QChar(cp437(text.at(0).unicode())) + text.mid(1);
+        text2 = QChar(cp437(text.at(0).unicode())) + text.mid(1);
     } else {
-	text2 = text;
+        text2 = text;
     }
 
 #if 0
@@ -166,7 +175,7 @@ void NetHackQtMessageWindow::PutStr(int attr, const QString& text)
 #endif
 
     if (list->count() >= (int) ::iflags.msg_history)
-	delete list->item(0);
+        delete list->item(0);
     list->addItem(text2);
     /* assert( list->count() > 0 ); */
 
@@ -182,11 +191,12 @@ void NetHackQtMessageWindow::PutStr(int attr, const QString& text)
     }
 
     if (map)
-	map->putMessage(attr, text2);
+        map->putMessage(attr, text2);
 }
 
 // append to the last message; usually the user's answer to a prompt
-void NetHackQtMessageWindow::AddToStr(const char *answer)
+void
+NetHackQtMessageWindow::AddToStr(const char *answer)
 {
     if (list) {
         QListWidgetItem *item = list->currentItem();
@@ -203,7 +213,8 @@ void NetHackQtMessageWindow::AddToStr(const char *answer)
 }
 
 // used when yn_function() or more() rejects player's input and tries again
-void NetHackQtMessageWindow::RehighlightPrompt()
+void
+NetHackQtMessageWindow::RehighlightPrompt()
 {
     // selects most recent message, which causes it to be highlighted
     if (list && list->count())
@@ -211,7 +222,8 @@ void NetHackQtMessageWindow::RehighlightPrompt()
 }
 
 // are there any highlighted messages?
-bool NetHackQtMessageWindow::hilit_mesgs()
+bool
+NetHackQtMessageWindow::hilit_mesgs()
 {
     // PutStr() uses setCurrentRow() to select the last message line;
     // being selected causes that line to be highlighted.
@@ -224,7 +236,8 @@ bool NetHackQtMessageWindow::hilit_mesgs()
 }
 
 // unhighlight any highlighted messages
-void NetHackQtMessageWindow::unhighlight_mesgs()
+void
+NetHackQtMessageWindow::unhighlight_mesgs()
 {
     if (list)
         list->clearSelection();

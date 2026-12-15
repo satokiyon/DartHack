@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_delay.h 2019/12/06_15:36:54 NetHack-5.0:1.1 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -9,11 +9,9 @@
 #ifndef QT4DELAY_H
 #define QT4DELAY_H
 
-namespace nethack_qt_
-{
+namespace nethack_qt_ {
 
-class NetHackQtDelay : QObject
-{
+class NetHackQtDelay : QObject {
 private:
     int msec;
     int m_timer;

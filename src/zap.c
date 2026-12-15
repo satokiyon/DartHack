@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 /* $NHDT-Header: NetHack 5.0 zap.c 2026/06/20_16:31:15 NetHack-5.0:1.601 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -6534,6 +6534,14 @@ tally_wish(char *bufcpy, struct obj *otmp, long oldwishconduct[3])
             livelog_printf((LL_CONDUCT | LL_WISH | LL_ARTIFACT),
                            "%sアーティファクトを願った - %s",
                            !oldwishconduct[1] ? "初めて" : "", wish);
+
+/* remove the comment markers to livelog every wish */
+/*
+        else if (oldwishconduct[0] < u.uconduct.wishes)
+            livelog_printf((LL_CONDUCT | LL_WISH | maybe_LL_arti),
+                           "made a wish - %s", wish);
+*/
+
         if (oldwishconduct[2] < u.uconduct.failed_wishes)
             livelog_printf((LL_WISH | maybe_LL_arti),
                            "願い事が失敗した - %s", wish);

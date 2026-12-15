@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
 // $NHDT-Header: NetHack 5.0 qt_icon.cpp 2026/11/06_21:44:16 NetHack-5.0:1.16 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -39,8 +39,7 @@ extern "C" {
 #include "qt_icon.h"
 #include "qt_str.h"
 
-namespace nethack_qt_
-{
+namespace nethack_qt_ {
 
 /* clang-format off */
 NetHackQtLabelledIcon::NetHackQtLabelledIcon(QWidget *parent, const char *l) :
