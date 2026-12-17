@@ -159,6 +159,8 @@ reduce the chance that a monster will summon monsters that block your path
 Riders revive more slowly
 wands of stasis are rarer, and wands of locking and probing more common
 don't show price quotes for objects that are too distant to see clearly
+handle fix for too-long formatted object name when cause of death is an
+	exploding chest; suppress rather than truncate user-supplied name
 
 
 Platform- and/or Interface-Specific Fixes
@@ -365,6 +367,8 @@ Qt: menu windows in the Qt interface opened far too small - often a few rows
 	size it had the first time it was shown, because the core reuses one
 	window for WIN_INVEN and the layout's cached size hint was never
 	invalidated (pr #1671 by crissman)
+Qt: paperdoll wasn't being populated at the start of a new game when
+	iflags.perm_invent wasn't set
 
 
 General New Features
@@ -458,3 +462,7 @@ improve the performance of ensure_way_out() (used for Bustling Town), by
 	its bounds on every call
 clean up the code style used on files in win/Qt using .clang-format
 	(pr #1782, #1788, #1789, #1791, #1792 by ameliemcm)
+monsters that couldn't move and were trying to escape could use healing
+	potions at full health or read scrolls or zap wands of create monster
+	even when far from the hero, and could use other escape items when
+	crowded only by mobile monsters
