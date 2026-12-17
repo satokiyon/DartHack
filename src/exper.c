@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 exper.c 2026/10/05_23:22:41 NetHack-5.0:1.74 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2007. */
@@ -228,7 +228,7 @@ losexp(
         u.ulevel -= 1;
         /* remove intrinsic abilities */
         adjabil(u.ulevel + 1, u.ulevel);
-        livelog_printf(LL_MINORAC, "経験値レベル %d を失った", u.ulevel + 1);
+        livelog_printf(LL_MINORAC, "lost experience level %d", u.ulevel + 1);
         SoundAchievement(0, sa2_xpleveldown, 0);
     } else { /* u.ulevel==1 */
         if (drainer) {
@@ -243,7 +243,7 @@ losexp(
                a blessed potion of restore ability to restore lost levels */
             return;
         u.uexp = 0;
-        livelog_printf(LL_MINORAC, "すべての経験値を失った");
+        livelog_printf(LL_MINORAC, "lost all experience");
     }
     assert(u.ulevel >= 0 && u.ulevel < MAXULEV); /* valid array index */
 
@@ -364,8 +364,8 @@ pluslvl(
            hasn't changed or hero just regained a lost level and the rank
            achievement doesn't get repeated) */
         if (count_achievements() == old_ach_cnt)
-            livelog_printf(LL_MINORAC, "経験値レベル %d に%s達した",
-                           u.ulevel, (u.ulevel <= u.ulevelpeak) ? "再び" : "");
+            livelog_printf(LL_MINORAC, "%sgained experience level %d",
+                           (u.ulevel <= u.ulevelpeak) ? "re" : "", u.ulevel);
         if (u.ulevel > u.ulevelpeak)
             u.ulevelpeak = u.ulevel;
     }

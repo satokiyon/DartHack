@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 polyself.c 2026/06/20_22:26:43 NetHack-5.0:1.235 $ */
 /*      Copyright (C) 1987, 1988, 1989 by Ken Arromdee */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -374,17 +374,12 @@ livelog_newform(boolean viapoly, int oldgend, int newgend)
                                                   : gu.urole.name.m;
             oldrank = rank_of(u.ulevel, Role_switch, oldgend);
             newrank = rank_of(u.ulevel, Role_switch, newgend);
-            const char *jp_oldrole = jp_role_name_for_display(flags.initrole, oldgend);
-            const char *jp_newrole = jp_role_name_for_display(flags.initrole, newgend);
-            const char *jp_oldrank = jp_rank_of_for_display(u.ulevel, Role_switch, oldgend);
-            const char *jp_newrank = jp_rank_of_for_display(u.ulevel, Role_switch, newgend);
-
-            Sprintf(buf, "%sの%s", newgend ? "女性" : "男性", jp_newrank);
-            livelog_printf(LL_MINORAC, "%sに%s",
-                           strcmp(jp_newrole, jp_oldrole) ? jp_newrole
-                           : strcmp(jp_newrank, jp_oldrank) ? jp_newrank
-                             : buf,
-                           viapoly ? "ポリモーフした" : "変化した");
+            Sprintf(buf, "%.10s %.30s", genders[flags.female].adj, newrank);
+            livelog_printf(LL_MINORAC, "%s into %s",
+                           viapoly ? "polymorphed" : "transformed",
+                           an(strcmp(newrole, oldrole) ? newrole
+                              : strcmp(newrank, oldrank) ? newrank
+                                : buf));
         }
     }
 }
@@ -392,6 +387,7 @@ livelog_newform(boolean viapoly, int oldgend, int newgend)
 staticfn void
 newman(void)
 {
+    const char *newform;
     int i, oldlvl, newlvl, oldgend, newgend, hpmax, enmax;
     const char *racename;
 
@@ -490,6 +486,12 @@ newman(void)
         }
     }
     newuhs(FALSE);
+    /* use saved gender we're about to revert to, not current */
+    newform = ((Upolyd ? u.mfemale : flags.female) && gu.urace.individual.f)
+                ? gu.urace.individual.f
+                : (gu.urace.individual.m)
+                   ? gu.urace.individual.m
+                   : gu.urace.noun;
     racename = jp_current_race_noun();
     polyman("あなたは新たな%sになった気分だ!",
             racename ? racename : "<種族>");
@@ -498,8 +500,8 @@ newman(void)
     /* note: newman() bypasses achievements for new ranks attained and
        doesn't log "new <form>" when that isn't accompanied by level change */
     if (newlvl != oldlvl)
-        livelog_printf(LL_MINORAC, "新たな%sとして経験値レベル %d になった",
-                       racename ? racename : "<種族>", newlvl);
+        livelog_printf(LL_MINORAC, "became experience level %d as a new %s",
+                       newlvl, newform);
     else
         livelog_newform(TRUE, oldgend, newgend);
 
@@ -787,8 +789,8 @@ polymon(int mntmp)
     /* KMH, conduct */
     if (!u.uconduct.polyselfs++)
         livelog_printf(LL_CONDUCT,
-                       "初めて姿を変え、%sになった",
-                       jp_pmname(&mons[mntmp], flags.female ? FEMALE : MALE));
+                       "changed form for the first time, becoming %s",
+                       an(pmname(&mons[mntmp], flags.female ? FEMALE : MALE)));
 
     /* exercise used to be at the very end but only Wis was affected
        there since the polymorph was always in effect by then */

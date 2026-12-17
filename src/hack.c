@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 hack.c 2026/06/20_16:30:50 NetHack-5.0:1.512 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -709,12 +709,12 @@ still_chewing(coordxy x, coordxy y)
     /* Okay, you've chewed through something */
     if (!u.uconduct.food++)
         livelog_printf(LL_CONDUCT,
-                       "初めて食事をした - %sを噛み砕くことで",
-                       boulder ? "岩"
-                       : IS_TREE(lev->typ) ? "木"
-                         : IS_OBSTRUCTED(lev->typ) ? "石"
-                           : (lev->typ == IRONBARS) ? "鉄格子"
-                             : "扉");
+                       "ate for the first time, by chewing through %s",
+                       boulder ? "a boulder"
+                       : IS_TREE(lev->typ) ? "a tree"
+                         : IS_OBSTRUCTED(lev->typ) ? "rock"
+                           : (lev->typ == IRONBARS) ? "iron bars"
+                             : "a door");
     u.uhunger += rnd(20);
 
     if (boulder) {
@@ -2176,7 +2176,7 @@ domove_swap_with_pet(
                 int tmp, mndx;
 
                 if (!u.uconduct.killer++)
-                    livelog_printf(LL_CONDUCT, "初めて獲物を倒した");
+                    livelog_printf(LL_CONDUCT, "killed for the first time");
                 mndx = monsndx(mtmp->data);
                 tmp = experience(mtmp, (int) svm.mvitals[mndx].died);
                 more_experienced(tmp, 0);

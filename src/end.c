@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 end.c 2026/06/20_22:26:43 NetHack-5.0:1.353 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1121,7 +1121,7 @@ done(int how)
         } else {
             char killbuf[BUFSZ];
             jp_formatkiller_for_display(killbuf, BUFSZ, how, FALSE);
-            livelog_printf(LL_LIFESAVE, "死を免れた（%s）", killbuf);
+            livelog_printf(LL_LIFESAVE, "averted death (%s)", killbuf);
             survive = TRUE;
         }
     }
@@ -1306,9 +1306,9 @@ really_done(int how)
         /* it would be better to do this after killer.name fixups but
            that comes too late; included in final dumplog but might be
            excluded by active livelog */
-        jp_formatkiller_for_display(pbuf, (unsigned) sizeof pbuf, how, TRUE);
+        formatkiller(pbuf, (unsigned) sizeof pbuf, how, TRUE);
         if (!*pbuf)
-            Strcpy(pbuf, death_label_for_display(how));
+            Strcpy(pbuf, deaths[how]);
         livelog_printf(LL_DUMP, "%s", pbuf);
 
         dump_everything(how, endtime);
