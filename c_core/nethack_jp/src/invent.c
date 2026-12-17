@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 invent.c 2026/06/20 16:30:52 NetHack-5.0:1.569 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1215,7 +1215,7 @@ addinv_core2(struct obj *obj)
            scrolls */
         if (!u.uconduct.literate++)
             livelog_printf(LL_CONDUCT,
-                           "巻物のラベルを解読することで、読み書きができるようになった");
+                           "became literate by deciphering a scroll label");
     }
 }
 

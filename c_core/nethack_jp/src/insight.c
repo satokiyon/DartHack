@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 insight.c 2026/06/20_22:26:43 NetHack-5.0:1.141 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /* Copyright (c) Michael Allison, 2024.                           */
@@ -57,35 +57,35 @@ struct ll_achieve_msg {
 /* take care to keep them in sync! */
 static struct ll_achieve_msg achieve_msg [] = {
     { 0, "" }, /* actual achievements are numbered from 1 */
-    { LL_ACHIEVE, "開放のベルを入手した" },
-    { LL_ACHIEVE, "ゲヘナに入った" },
-    { LL_ACHIEVE, "祈りの燭台を入手した" },
-    { LL_ACHIEVE, "死者の書を入手した" },
-    { LL_ACHIEVE, "儀式を行った" },
-    { LL_ACHIEVE, "イェンダーの魔除けを入手した" },
-    { LL_ACHIEVE, "元素界に入った" },
-    { LL_ACHIEVE, "アストラル界に入った" },
-    { LL_ACHIEVE, "昇天した" },
+    { LL_ACHIEVE, "acquired the Bell of Opening" },
+    { LL_ACHIEVE, "entered Gehennom" },
+    { LL_ACHIEVE, "acquired the Candelabrum of Invocation" },
+    { LL_ACHIEVE, "acquired the Book of the Dead" },
+    { LL_ACHIEVE, "performed the invocation" },
+    { LL_ACHIEVE, "acquired The Amulet of Yendor" },
+    { LL_ACHIEVE, "entered the Elemental Planes" },
+    { LL_ACHIEVE, "entered the Astral Plane" },
+    { LL_ACHIEVE, "ascended" },
     /* if the type of item isn't discovered yet, disclosing the event
        via #chronicle would be a spoiler (particularly for gray stone);
        the ID'd name for the type of item will be appended to the next
        two messages, for display via livelog and/or dumplog */
-    { LL_ACHIEVE | LL_SPOILER, "ノームの鉱山を踏破した" }, /* " luckstone" */
-    { LL_ACHIEVE | LL_SPOILER, "倉庫番を踏破した" }, /* " <item>" */
-    { LL_ACHIEVE | LL_UMONST, "メデューサを倒した" },
+    { LL_ACHIEVE | LL_SPOILER, "acquired the Mines' End" }, /* " luckstone" */
+    { LL_ACHIEVE | LL_SPOILER, "acquired the Sokoban" }, /* " <item>" */
+    { LL_ACHIEVE | LL_UMONST, "killed Medusa" },
      /* these two are not logged */
-    { 0, "最初から最後まで盲目だった" },
-    { 0, "一度も防具を身に着けなかった" },
+    { 0, "hero was always blond, no, blind" },
+    { 0, "hero never wore armor" },
      /* */
-    { LL_MINORAC | LL_DUMP, "ノームの鉱山に入った" },
-    { LL_ACHIEVE, "ミネタウンに到達した" }, /* probably minor, but dnh logs it */
-    { LL_MINORAC, "店に入った" },
-    { LL_MINORAC, "寺院に入った" },
-    { LL_ACHIEVE, "神託を受けた" }, /* minor, but rare enough */
-    { LL_MINORAC | LL_DUMP, "ディスクワールド小説を読んだ" }, /* even more so */
-    { LL_ACHIEVE, "倉庫番に入った" }, /* keep as major for turn comparison
+    { LL_MINORAC | LL_DUMP, "entered the Gnomish Mines" },
+    { LL_ACHIEVE, "reached Mine Town" }, /* probably minor, but dnh logs it */
+    { LL_MINORAC, "entered a shop" },
+    { LL_MINORAC, "entered a temple" },
+    { LL_ACHIEVE, "consulted the Oracle" }, /* minor, but rare enough */
+    { LL_MINORAC | LL_DUMP, "read a Discworld novel" }, /* even more so */
+    { LL_ACHIEVE, "entered Sokoban" }, /* keep as major for turn comparison
                                         * with completed sokoban */
-    { LL_ACHIEVE, "ビッグルームに入った" },
+    { LL_ACHIEVE, "entered the Bigroom" },
     /* The following 8 are for advancing through the ranks
        and messages differ by role so are created on the fly;
        rank 0 (Xp 1 and 2) isn't an achievement */
@@ -97,7 +97,7 @@ static struct ll_achieve_msg achieve_msg [] = {
     { LL_ACHIEVE, "" }, /* Xp 22 */
     { LL_ACHIEVE, "" }, /* Xp 26 */
     { LL_ACHIEVE, "" }, /* Xp 30 */
-    { LL_MINORAC, "城の跳ね橋の旋律を覚えた" }, /* achievement #31 */
+    { LL_MINORAC, "learned castle drawbridge's tune" }, /* achievement #31 */
     { 0, "" } /* keep this one at the end */
 };
 
@@ -2164,10 +2164,10 @@ show_conduct(int final)
             Sprintf(eos(buf), "%sに使用）",
                 (u.uconduct.wisharti == 1L) ? "アーティファクト"
                             : "アーティファクト群");
-            if (u.uconduct.failed_wishes) {
-                Sprintf(eos(buf), "、うち%ld回失敗",
-                        u.uconduct.failed_wishes);
-            }
+        }
+        if (u.uconduct.failed_wishes) {
+            Sprintf(eos(buf), "、うち%ld回失敗",
+                    u.uconduct.failed_wishes);
         }
         you_have_X(buf);
 
@@ -2422,10 +2422,9 @@ record_achievement(schar achidx)
 
     if (absidx >= ACH_RNK1 && absidx <= ACH_RNK8) {
         livelog_printf(achieve_msg[absidx].llflag,
-                   "%sの階級に到達した (レベル %d)",
-                       jp_rank_of_for_display(
-                           rank_to_xlev(absidx - (ACH_RNK1 - 1)),
-                           Role_switch, (achidx < 0) ? TRUE : FALSE),
+                       "attained the rank of %s (level %d)",
+                       rank_of(rank_to_xlev(absidx - (ACH_RNK1 - 1)),
+                               Role_switch, (achidx < 0) ? TRUE : FALSE),
                        u.ulevel);
     } else if (achidx == ACH_SOKO_PRIZE
                || achidx == ACH_MINE_PRIZE) {

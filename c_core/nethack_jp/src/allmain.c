@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 allmain.c 2026/08/23_22:51:13 NetHack-5.0:1.309 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -44,6 +44,16 @@ early_init(int argc, char *argv[])
 staticfn void
 moveloop_preamble(boolean resuming)
 {
+    boolean refresh_inventory = FALSE;
+
+    refresh_inventory = (iflags.perm_invent
+#if defined(QT_GRAPHICS)
+        /* Qt needs this update_inventory, regardless of iflags.perm_invent,
+	 * to first populate its paperdoll */
+	                || WINDOWPORT(Qt)
+#endif
+                        );
+
     /* if a save file created in normal mode is now being restored in
        explore mode, treat it as normal restore followed by 'X' command
        to use up the save file and require confirmation for explore mode */
@@ -101,9 +111,12 @@ moveloop_preamble(boolean resuming)
     }
 
     program_state.in_moveloop = 1;
-    /* for perm_invent preset at startup, display persistent inventory after
-       invent is fully populated and the in_moveloop flag has been set */
-    if (iflags.perm_invent)
+
+    /* for perm_invent preset at startup, and for certain window-ports,
+     * call update_inventory() after invent is fully-populated and the
+     * in_moveloop flag has been set.
+     */
+    if (refresh_inventory)
         update_inventory();
 }
 
@@ -975,8 +988,8 @@ welcome(boolean new_game) /* false => restoring an old game */
 
     if (new_game) {
         /* guarantee that 'major' event category is never empty */
-        livelog_printf(LL_ACHIEVE, "%s%sがダンジョンに入った",
-                       svp.plname, (*buf == ' ') ? buf + 1 : buf);
+        livelog_printf(LL_ACHIEVE, "%s the%s entered the dungeon",
+                       svp.plname, buf);
     } else {
         /* if restoring in Gehennom, give same hot/smoky message as when
            first entering it */

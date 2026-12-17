@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 mfndpos.h 2026/06/20_22:26:43 NetHack-5.0:1.21 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2005. */
@@ -8,6 +8,7 @@
 #define MFNDPOS_H
 
 /* clang-format off */
+#define IGNORE_MONSTERS 0x00000800L /* pretend monster squares are empty */
 #define ALLOW_MDISP 0x00001000L  /* can displace a monster out of its way */
 #define ALLOW_TRAPS 0x00020000L  /* can enter traps */
 #define ALLOW_U     0x00040000L  /* can attack you */

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 do_name.c 2026/08/16_14:31:31 NetHack-5.0:1.342 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Pasi Kallinen, 2018. */
@@ -431,11 +431,11 @@ oname(
             /* violate illiteracy conduct since successfully wrote arti-name */
             if (!u.uconduct.literate++)
                 livelog_printf(LL_CONDUCT | LL_ARTIFACT,
-                               "%sと命名することで読み書きができるようになった",
+                               "became literate by naming %s",
                                bare_artifactname(obj));
             else
                 livelog_printf(LL_ARTIFACT,
-                               "%sの名前を\"%s\"に指定した",
+                               "chose %s to be named \"%s\"",
                                ansimpleoname(obj), bare_artifactname(obj));
         }
     }

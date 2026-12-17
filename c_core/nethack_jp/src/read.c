@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 read.c 2026/07/04_18:17:43 NetHack-5.0:1.337 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -566,7 +566,7 @@ doread(void)
         if (!Blind)
             if (!u.uconduct.literate++)
                 livelog_printf(LL_CONDUCT,
-                               "フォーチュンクッキーを読むことで、読み書きができるようになった");
+                               "became literate by reading a fortune cookie");
         useup(scroll);
         return ECMD_TIME;
     } else if (otyp == T_SHIRT || otyp == ALCHEMY_SMOCK
@@ -593,9 +593,9 @@ doread(void)
             return ECMD_TIME;
         }
         if (!u.uconduct.literate++)
-            livelog_printf(LL_CONDUCT, "%sを読むことで、読み書きができるようになった",
-                           (scroll->otyp == T_SHIRT) ? "Tシャツ"
-                           : "エプロン");
+            livelog_printf(LL_CONDUCT, "became literate by reading %s",
+                           (scroll->otyp == T_SHIRT) ? "a T-shirt"
+                           : "an apron");
 
         /* populate 'buf[]' */
         mesg = (otyp == T_SHIRT) ? jp_tshirt_text_for_display(scroll, buf)
@@ -639,9 +639,9 @@ doread(void)
             pline("%sに文字があるのを感じた.%sと読めるようだ.",
                 simpleonames(scroll), cap_text);
         if (!u.uconduct.literate++)
-            livelog_printf(LL_CONDUCT, "%sを読むことで、読み書きができるようになった",
-                           (otyp == DUNCE_CAP) ? "とんがり帽子"
-                                               : "魔法使いの帽子");
+            livelog_printf(LL_CONDUCT, "became literate by reading %s",
+                           (otyp == DUNCE_CAP) ? "a dunce cap"
+                                               : "a cornuthaum");
 
         /* yet another note: despite the fact that player will recognize
            the object type, don't make it become a discovery for hero */
@@ -686,7 +686,7 @@ doread(void)
               (flags.verbose || Blind) ? "." : "");
         if (!u.uconduct.literate++)
             livelog_printf(LL_CONDUCT,
-                           "クレジットカードを読むことで、読み書きができるようになった");
+                           "became literate by reading a credit card");
 
         return ECMD_TIME;
     } else if (otyp == CAN_OF_GREASE) {
@@ -713,7 +713,7 @@ doread(void)
               upwords(buf));
         if (!u.uconduct.literate++)
             livelog_printf(LL_CONDUCT,
-                           "魔法のマーカーを読むことで、読み書きができるようになった");
+                           "became literate by reading a magic marker");
 
         return ECMD_TIME;
     } else if (scroll->oclass == COIN_CLASS) {
@@ -724,7 +724,7 @@ doread(void)
         pline("\"1 Zorkmid.  857 GUE.  我らは Frobs を信ず.\"");
         if (!u.uconduct.literate++)
             livelog_printf(LL_CONDUCT,
-                           "硬貨の刻印を読むことで、読み書きができるようになった");
+                           "became literate by reading a coin's engravings");
 
         return ECMD_TIME;
     } else if (is_art(scroll, ART_ORB_OF_FATE)) {
@@ -735,7 +735,7 @@ doread(void)
         pline("\"オーディン.\"");
         if (!u.uconduct.literate++)
             livelog_printf(LL_CONDUCT,
-                   "オーディンの神聖な署名を読むことで、読み書きができるようになった");
+                   "became literate by reading the divine signature of Odin");
 
         return ECMD_TIME;
     } else if (otyp == CANDY_BAR) {
@@ -752,7 +752,7 @@ doread(void)
         pline("包み紙にはこう書かれている: \"%s\".", wrapper);
         if (!u.uconduct.literate++)
             livelog_printf(LL_CONDUCT,
-                           "キャンディバーの包み紙を読むことで、読み書きができるようになった");
+                           "became literate by reading a candy bar wrapper");
 
         return ECMD_TIME;
     } else if (scroll->oclass != SCROLL_CLASS
@@ -801,10 +801,10 @@ doread(void)
     if (otyp != SPE_BOOK_OF_THE_DEAD && otyp != SPE_NOVEL
         && otyp != SPE_BLANK_PAPER && otyp != SCR_BLANK_PAPER)
         if (!u.uconduct.literate++)
-            livelog_printf(LL_CONDUCT, "%sを読むことで、読み書きができるようになった",
-                           (scroll->oclass == SPBOOK_CLASS) ? "本"
-                           : (scroll->oclass == SCROLL_CLASS) ? "巻物"
-                             : "何か物");
+            livelog_printf(LL_CONDUCT, "became literate by reading %s",
+                           (scroll->oclass == SPBOOK_CLASS) ? "a book"
+                           : (scroll->oclass == SCROLL_CLASS) ? "a scroll"
+                             : something);
 
     if (scroll->oclass == SPBOOK_CLASS) {
         return study_book(scroll) ? ECMD_TIME : ECMD_OK;
@@ -2897,7 +2897,7 @@ do_class_genocide(void)
             || !strcmpi(buf, "'none'") || !strcmpi(buf, "nothing")
             || !strcmp(buf, "なし") || !strcmp(buf, "無し")) {
             livelog_printf(LL_GENOCIDE,
-                           "怪物クラスの虐殺を行うのを拒否した");
+                           "declined to perform class genocide");
             return;
         }
         /* "?" runs #genocided to show existing genocides, then re-prompts;
@@ -2964,10 +2964,10 @@ do_class_genocide(void)
                     if (!ll_done++) {
                         if (!num_genocides())
                             livelog_printf(LL_CONDUCT | LL_GENOCIDE,
-                                           "初めて虐殺を行った（怪物クラス'%c'）",
-                                           def_monsyms[class].sym);
+                                     "performed %s first genocide (class %c)",
+                                           uhis(), def_monsyms[class].sym);
                         else
-                            livelog_printf(LL_GENOCIDE, "怪物クラス'%c'を虐殺した",
+                            livelog_printf(LL_GENOCIDE, "genocided class %c",
                                            def_monsyms[class].sym);
                     }
 
@@ -3104,7 +3104,7 @@ do_genocide(
                 if (!(how & REALLY) && (ptr = rndmonst()) != 0)
                     break; /* remaining checks don't apply */
 
-                livelog_printf(LL_GENOCIDE, "虐殺を行うのを拒否した");
+                livelog_printf(LL_GENOCIDE, "declined to perform genocide");
                 return;
             }
             /* "?" or "'?'" runs #genocided to show existing genocides */
@@ -3180,10 +3180,10 @@ do_genocide(
     if (how & REALLY) {
         if (!num_genocides())
             livelog_printf(LL_CONDUCT | LL_GENOCIDE,
-                           "初めて虐殺（%s）を行った",
-                           jp_pmname(ptr, NEUTRAL));
+                           "performed %s first genocide (%s)",
+                           uhis(), makeplural(realbuf));
         else
-            livelog_printf(LL_GENOCIDE, "%sを虐殺した", jp_pmname(ptr, NEUTRAL));
+            livelog_printf(LL_GENOCIDE, "genocided %s", makeplural(realbuf));
 
         /* setting no-corpse affects wishing and random tin generation */
         svm.mvitals[mndx].mvflags |= (G_GENOD | G_NOCORPSE);

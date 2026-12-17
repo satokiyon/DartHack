@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 mon.c 2026/11/02_21:05:17 NetHack-5.0:1.643 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -2315,7 +2315,7 @@ mfndpos(
                         continue;
                     data->info[cnt] |= ALLOW_U;
                 } else {
-                    if (MON_AT(nx, ny)) {
+                    if (MON_AT(nx, ny) && !(flag & IGNORE_MONSTERS)) {
                         struct monst *mtmp2 = m_at(nx, ny);
                         long mmflag = flag | mm_aggression(mon, mtmp2);
 
@@ -3045,7 +3045,7 @@ logdeadmon(struct monst *mtmp, int mndx)
                the alternate phrasing "<shk>, shkdetails, has been killed"
                when hero isn't directly responsible */
             Snprintf(shkdetail, sizeof shkdetail, ", the %s %s%s",
-                     jp_shoptype_name_for_display(ESHK(mtmp)->shoptype - SHOPBASE),
+                     shtypes[ESHK(mtmp)->shoptype - SHOPBASE].name,
                      /* in case shk name doesn't include Mr or Ms honorific */
                      mtmp->female ? "proprietrix" : "proprietor",
                      herodidit ? "" : ",");
@@ -3073,19 +3073,18 @@ logdeadmon(struct monst *mtmp, int mndx)
                 llevent_type |= LL_ACHIEVE;
             xtra[0] = '\0';
             if (howmany > 1) /* "(2nd time)" or "(50th time)" */
-                Sprintf(xtra, "（%d回目）", howmany);
+                Sprintf(xtra, " (%d%s time)", howmany, ordin(howmany));
 
-            mkilled = nonliving(mtmp->data) ? "破壊した" : "倒した";
+            mkilled = nonliving(mtmp->data) ? "destroyed" : "killed";
             /* hero is responsible: "killed <monst>" */
             if (herodidit)
-                livelog_printf(llevent_type, "%s%sを%s%s",
+                livelog_printf(llevent_type, "%s %s%s%s",
+                               mkilled,
+                               livelog_mon_nam(mtmp), shkdetail, xtra);
+            else /* trap, pet, conflict:  "<monst> has been killed" */
+                livelog_printf(llevent_type, "%s%s has been %s%s",
                                livelog_mon_nam(mtmp), shkdetail,
                                mkilled, xtra);
-            else /* trap, pet, conflict:  "<monst> has been killed" */
-                livelog_printf(llevent_type, "%s%sが%s%s",
-                               livelog_mon_nam(mtmp), shkdetail,
-                               nonliving(mtmp->data) ? "破壊された" : "倒された",
-                               xtra);
         }
     }
 }
@@ -3556,7 +3555,7 @@ xkilled(
     mtmp->mhp = 0; /* caller will usually have already done this */
     if (!noconduct) { /* KMH, conduct */
         if (!u.uconduct.killer++)
-            livelog_printf(LL_CONDUCT, "初めて獲物を倒した");
+            livelog_printf(LL_CONDUCT, "killed for the first time");
     }
     if (!nomsg) {
         boolean namedpet = has_mgivenname(mtmp) && !Hallucination;
@@ -3772,10 +3771,10 @@ xkilled(
         if (!unique_corpstat(mdat)) {
             boolean mname = has_mgivenname(mtmp);
 
-            livelog_printf(LL_KILLEDPET, "忠実なペット%s%s（%s）を殺害した",
-                           mname ? " " : "",
+            livelog_printf(LL_KILLEDPET, "murdered %s%s%s faithful %s",
                            mname ? MGIVENNAME(mtmp) : "",
-                           jp_pmname(mdat, Mgender(mtmp)));
+                           mname ? ", " : "",
+                           uhis(), pmname(mdat, Mgender(mtmp)));
         }
     } else if (mtmp->mpeaceful)
         adjalign(-5);

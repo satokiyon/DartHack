@@ -1,4 +1,4 @@
-<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-20. -->
+<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. -->
 <!-- agent-ninja-START -->
 ## Agent Skills
 
@@ -18,6 +18,7 @@
 
 - **多言語分岐の禁止**: `NetHackJP` は日本語版専用リポジトリである（移植先でも英語/日本語は C コア自体を切り替える）。`g_language_is_jp` のような言語判定分岐や英語フォールバックを追加せず、直接自然な日本語処理を記述すること。
 - **内部識別キーの英語維持**: ハイスコア（`record`）やセーブ互換性・Lua ID 解決を保つため、`svk.killer.name`、`losehp()`、`multi_reason` 等の内部キーに日本語を直書きしてはならない。本家本来の英語キーを維持し、表示時に動的に翻訳すること。
+- **`livelog` 文字列の英語維持**: `livelog_printf()` 呼び出し、`src/insight.c` の `achieve_msg[]`、`src/polyself.c` の `livelog_newform()` 等の `livelog` 出力文言および専用補助処理は翻訳せず、`upstream-base` オリジナルの英語コードのまま維持すること。
 - **死因と墓石の翻訳集約・二重保護**:
   - すべての死因表示は `src/topten.c` の `jp_translate_killer_text_for_display` に集約し、モンスター名は `name_to_mon()` + `jp_pmname_from_idx()`、アイテム名は `name_to_otyp()` + `jp_item_name()` で動的解決すること。
   - 墓石は生成時（`src/end.c`）に `jp_formatkiller_for_display` で日本語刻印し、読取・遠見時（`src/engrave.c`, `src/pager.c`）にも `jp_headstone_text_for_display` を経由させて二重保護すること。
