@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 trap.c 2026/11/02_21:05:17 NetHack-5.0:1.653 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -6484,7 +6484,12 @@ chest_trap(
                        && *in_rooms(ox, oy, SHOPBASE) == *u.ushops);
 
             pline("%sが爆発した!", xname(obj));
-            Snprintf(buf, sizeof buf, "exploding %s", en_xname(obj));
+            /* suppress user-supplied name(s) here in case the explosion
+               turns out to be fatal; 'buf' is passed to losehp() below
+               where we'll need to avoid KILLED_BY_AN */
+            Snprintf(buf, sizeof buf, "an exploding %s", killer_xname(obj));
+            /* fix up "an exploding a chest" */
+            (void) strsubst(buf, " a ", " ");
 
             if (costly)
                 loss += stolen_value(obj, ox, oy, (boolean) shkp->mpeaceful,
@@ -6517,8 +6522,7 @@ chest_trap(
                 delobj(otmp);
             }
             wake_nearby(FALSE);
-            losehp(Maybe_Adjust_Phys(d(6, 6), STRANGE_OBJECT), buf,
-                   KILLED_BY_AN);
+            losehp(Maybe_Adjust_Phys(d(6, 6), STRANGE_OBJECT), buf, KILLED_BY);
             exercise(A_STR, FALSE);
             if (costly && loss) {
                 if (insider) {

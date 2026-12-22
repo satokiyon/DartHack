@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 options.c 2026/09/30_14:47:34 NetHack-5.0:1.799 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2008. */
@@ -8496,6 +8496,31 @@ get_menu_key_cmd(char ch)
         if (gm.mapped_menu_cmds[i].key == ch)
             return gm.mapped_menu_cmds[i].cmd;
     return MENUCMD_NONE;
+
+}
+
+/* get the index of the matching entry */
+int
+get_menu_key_cmd_idx_by_key(char ch)
+{
+    int i;
+
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].key == ch)
+            return i;
+    return MAX_MENU_MAPPED_CMDS;
+}
+
+/* get the index of the matching cmd entry */
+int
+get_menu_key_cmd_idx_by_cmd(enum menu_keyb_cmds cmd)
+{
+    int i;
+
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].cmd == cmd)
+            return i;
+    return MAX_MENU_MAPPED_CMDS;
 }
 
 /* initialize the default menu command keys */

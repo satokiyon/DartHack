@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 windconf.h 2026/10/31_22:59:35 NetHack-5.0:1.138 $ */
 /* Copyright (c) Michael Allison 2026. */
 /* Copyright (c) NetHack PC Development Team 1993, 1994.  */
@@ -101,6 +101,7 @@
 extern void interject_assistance(int, int, genericptr_t, genericptr_t);
 extern void interject(int);
 extern char *windows_exepath(void);
+
 
 /*
  *===============================================
@@ -315,6 +316,10 @@ extern boolean file_newer(const char *, const char *);
 extern void nt_assert_failed(const char *, const char *, int);
 #define nhassert(expression) (void)((!!(expression)) || \
         (nt_assert_failed(#expression, __FILE__, __LINE__), 0))
+#ifdef WIN32CON
+extern int wincon_rawprint_behavior;
+extern void set_wincon_rawprint_behavior(int);
+#endif
 
 #endif /* WINDCONF_H */
 

@@ -5432,7 +5432,7 @@ NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-1
        可能です。以下のプレースホルダーを使用できます：
 
            %% - 文字通りの「%」
-           %v - バージョン（例：「5.0.0-0」）
+           %v - バージョン（例：「5.0.1-0」）
            %u - ゲームのUID
            %t - ゲーム開始時刻（UNIXタイムスタンプ形式）
            %T - 現在時刻（UNIXタイムスタンプ形式）

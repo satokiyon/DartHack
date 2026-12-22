@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 consoletty.c 2026/10/17_14:49:13 NetHack-5.0:1.210 $ */
 /* Copyright (c) Michael Allison, 2026 */
 /* Copyright (c) NetHack PC Development Team 1993    */
@@ -38,6 +38,7 @@
 
 extern boolean getreturn_enabled; /* from windmain.c */
 extern int redirect_stdout;
+int wincon_rawprint_behavior = 0;
 
 #ifdef TTY_GRAPHICS
 /*
@@ -4712,6 +4713,13 @@ boolean
 wincon_WindowsTerminalActive(void)
 {
     return console.WindowsTerminal;
+}
+void
+set_wincon_rawprint_behavior(int val)
+{
+    if (val) {
+        wincon_rawprint_behavior = val;
+    }
 }
 #endif /* WIN32 */
 

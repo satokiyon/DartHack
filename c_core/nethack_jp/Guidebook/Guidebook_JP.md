@@ -1,6 +1,6 @@
 # NetHack 5.0 ガイドブック (NetHack Guidebook)
 
-NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04.
+NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22.
 
 **脅威の迷宮へのガイド (NetHackガイドブック)**
 
@@ -2900,7 +2900,7 @@ NetHackが SYSCF オプションを有効にして作成されている場合、
 
   ゲーム終了時のダンプログ（dumplog）が保存されるファイル名。これを定義しないと、ダンプログは作成されません。ゲームが DUMPLOG を有効にしてコンパイルされている場合にのみ利用可能です。以下のプレースホルダーを使用できます：
 
-  %% - 文字通りの「%」%v - バージョン（例：「5.0.0-0」）%u - ゲームのUID%t - ゲーム開始時刻（UNIXタイムスタンプ形式）%T - 現在時刻（UNIXタイムスタンプ形式）%d - ゲーム開始時刻（YYYYMMDDhhmmss形式）%D - 現在時刻（YYYYMMDDhhmmss形式）%n - プレイヤー名%N - プレイヤー名の最初の1文字
+  %% - 文字通りの「%」%v - バージョン（例：「5.0.1-0」）%u - ゲームのUID%t - ゲーム開始時刻（UNIXタイムスタンプ形式）%T - 現在時刻（UNIXタイムスタンプ形式）%d - ゲーム開始時刻（YYYYMMDDhhmmss形式）%D - 現在時刻（YYYYMMDDhhmmss形式）%n - プレイヤー名%N - プレイヤー名の最初の1文字
 
 - **LIVELOG**
 

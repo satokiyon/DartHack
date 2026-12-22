@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 nhlua.c 2026/09/30_14:47:34 NetHack-5.0:1.175 $ */
 /*      Copyright (c) 2018 by Pasi Kallinen */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1909,6 +1909,8 @@ tutorial(boolean entering)
         nhcore_call_available[NHCORE_ENTER_TUTORIAL]
             = nhcore_call_available[NHCORE_LEAVE_TUTORIAL]
                 = FALSE;
+    } else {
+        pline("チュートリアルのため防具が外され、ACが変化したことに注意してください。");
     }
 }
 

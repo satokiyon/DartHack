@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 priest.c 2026/06/20_22:26:43 NetHack-5.0:1.112 $ */
 /* Copyright (c) Izchak Miller, Steve Linhart, 1989.              */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -326,7 +326,9 @@ priestname(
     /* for high priest(ess), "high" (or "grand" for poohbah) will be inserted
        [this was done near the end but we want 'what' to be updated sooner] */
     if (mon->ispriest || aligned_priest || high_priest)
-        what = jp_priest_role_for_display(do_hallu, mon->female);
+        what = do_hallu ? jp_priest_role_for_display(TRUE, mon->female)
+               : (!aligned_priest && !high_priest) ? mon_pmname(mon)
+               : jp_priest_role_for_display(FALSE, mon->female);
 
     *pname = '\0';
     show_deity = (do_hallu || !high_priest || reveal_high_priest
@@ -378,7 +380,9 @@ en_priestname(
         return strcpy(pname, what);
 
     if (mon->ispriest || aligned_priest || high_priest)
-        what = do_hallu ? "poohbah" : mon->female ? "priestess" : "priest";
+        what = do_hallu ? "poohbah"
+               : (!aligned_priest && !high_priest) ? pmname(mon->data, Mgender(mon))
+               : mon->female ? "priestess" : "priest";
 
     *pname = '\0';
     if (article != ARTICLE_NONE && (!do_hallu || !bogon_is_pname(whatcode))) {

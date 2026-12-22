@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 wintty.h 2026/06/20_22:26:43 NetHack-5.0:1.87 $ */
 /* Copyright (c) David Cohrs, 1991,1992                           */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -68,6 +68,7 @@ struct WinDesc {
     long nitems;           /* total number of items (MENU) */
     short how;             /* menu mode - pick 1 or N (MENU) */
     char menu_ch;          /* menu char (MENU) */
+    boolean cmd_overrides[SIZE(gm.mapped_menu_cmds)];
 #ifdef TTY_PERM_INVENT
     struct tty_perminvent_cell **cells;
 #endif
