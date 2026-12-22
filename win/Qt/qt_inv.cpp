@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 // $NHDT-Header: NetHack 5.0 qt_inv.cpp 2026/04/26_16:42:38 NetHack-5.0:1.32 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -305,7 +305,7 @@ NetHackQtInvUsageWindow::tooltip_event(QHelpEvent *tipevent)
                           ? tips[cellx][celly]
                           : NULL;
     if (tip && *tip) {
-        QToolTip::showText(tipevent->globalPos(), QString(tip));
+        QToolTip::showText(tipevent->globalPos(), QString(tip), this);
     } else {
         QToolTip::hideText();
         tipevent->ignore();

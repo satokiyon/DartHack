@@ -1,6 +1,6 @@
 # A Guide to the Mazes of Menace (Guidebook)
 
-NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04.
+NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22.
 
 **A Guide to the Mazes of Menace (Guidebook for NetHack)**
 
@@ -3208,7 +3208,7 @@ If NetHack is compiled with the SYSCF option, a  system  administrator  should  
 
   A filename where the  end-of-game  dumplog  is  saved.Not  defining  this  will  prevent dumplog from being created.  Onlyavailable if your game is compiled with DUMPLOG.  Allows the follow-ing placeholders:
 
-  %% - literal `%`%v - version (eg. "5.0.0-0")%u - game UID%t - game start time, UNIX timestamp format%T - current time, UNIX timestamp format%d - game start time, YYYYMMDDhhmmss format%D - current time, YYYYMMDDhhmmss format%n - player name%N - first character of player name
+  %% - literal `%`%v - version (eg. "5.0.1-0")%u - game UID%t - game start time, UNIX timestamp format%T - current time, UNIX timestamp format%d - game start time, YYYYMMDDhhmmss format%D - current time, YYYYMMDDhhmmss format%n - player name%N - first character of player name
 
 - **LIVELOG**
 

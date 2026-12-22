@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 topl.c 2026/06/20_22:26:43 NetHack-5.0:1.96 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2009. */
@@ -824,12 +824,20 @@ tty_putmsghistory(const char *msg, boolean restoring_msghist)
     }
 
     if (msg) {
+#if 0
+        /* 
+         * Part of the code from commit aee15099.
+         * This was interfering with some important message receipt,
+         * such as wielding something new when iflags.force_invmenu
+         * was set.
+         */
         /* Caller is asking us to remember a top line that needed more.
            Should we call more?  This can happen when the player has set
            iflags.force_invmenu and they attempt to shoot with nothing in
            the quiver. */
         if (ttyDisplay && ttyDisplay->toplin == TOPLINE_NEED_MORE)
             ttyDisplay->toplin = TOPLINE_NON_EMPTY;
+#endif
 
         /* move most recent message to history, make this become most recent */
         remember_topl();
@@ -838,9 +846,14 @@ tty_putmsghistory(const char *msg, boolean restoring_msghist)
         dumplogmsg(gt.toplines);
 #endif
     } else if (snapshot_mesgs) {
+
+#if 0
+        /* This was part of the code from commit aee15099 that was 
+         * disabled above
+         */
         nhassert(ttyDisplay == NULL ||
                  ttyDisplay->toplin != TOPLINE_NEED_MORE);
-
+#endif
         /* done putting arbitrary messages in; put the snapshot ones back */
         for (idx = 0; snapshot_mesgs[idx]; ++idx) {
             remember_topl();

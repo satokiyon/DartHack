@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
 /* $NHDT-Header: NetHack 5.0 windmain.c 2026/07/31_12:59:20 NetHack-5.0:1.236 $ */
 /* Copyright (c) Derek S. Ray, 2015. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -998,6 +998,9 @@ tty_self_recover_prompt(void)
     ct = 0;
     saved_procs = windowprocs;
 
+#ifdef WIN32CON
+    set_wincon_rawprint_behavior(1);
+#endif
     raw_print("\n");
     raw_print("\n");
     raw_print("\n");
