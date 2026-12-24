@@ -1,12 +1,12 @@
 # NetHack 5.0 ガイドブック (NetHack Guidebook)
 
-NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22.
+NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25.
 
 **脅威の迷宮へのガイド (NetHackガイドブック)**
 
 オリジナル版 - Eric S. Raymond (NetHack 5.0.1用に Mike Stephenson と協力者たちによって編集・拡張された)
 
-2026年9月25日
+2026年12月23日
 
 ## 1 はじめに (Introduction)
 
@@ -2908,7 +2908,7 @@ NetHackが SYSCF オプションを有効にして作成されている場合、
 
 - **CRASHREPORTURL**
 
-  https://www.nethack.org/links/cr-5.0.0.html に設定され、かつサポートが組み込まれている場合、ゲームがパニックを起こしたり内部的に矛盾した状態になったりした際、あるいは#bugreport コマンドが呼び出された際に、問題を報告するために必要な情報があらかじめ入力されたブラウザウィンドウを表示します。
+  https://www.nethack.org/links/cr-5.0.1.html に設定され、かつサポートが組み込まれている場合、ゲームがパニックを起こしたり内部的に矛盾した状態になったりした際、あるいは#bugreport コマンドが呼び出された際に、問題を報告するために必要な情報があらかじめ入力されたブラウザウィンドウを表示します。
 
   10. スコアリング
 
@@ -3067,6 +3067,8 @@ Ray Chason は、 curses インターフェースの移植を含む、 NetHack 5
 11年以上前に NetHack 5.0 の開発が始まって以来、 Windows 版 NetHack 5.0 に貢献した人々には、 Michael Allison、 David Cohrs、 Bart House、 Pasi Kallinen、 Alex Kompel、 Dion Nicolaas、 Derek S. Ray および Yitzhak Sapir が含まれます。
 
 悲しいことに、開発チームは、過去数回の NetHack リリースにおいて OS/2 版 NetHack の唯一のメンテナであった故 Ron Van Iwaarden 氏のこれまでの貢献に謝辞を捧げ、追悼したいと思います。 Ron がいなくなるのは寂しいことです。
+
+NetHack 5.0.1 は 2026年12月23日にリリースされ、 200件以上のバグ修正およびセキュリティ修正が含まれていました。 Ingo Paschke のおかげで、 NetHack 5.0.1 では旧式の m68k Mac と Atari、および PowerPC Mac のサポートが復活しました。 Ray Chason は X11 のフォント処理に必要な近代化を行いました。 Joris Goosen は Nintendo 3DS ポートを追加しました。
 
 NetHack の公式サイトは Ken Lorber によって https://www.nethack.org/ で維持されています。
 

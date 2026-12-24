@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 windsys.c 2026/05/16_16:15:20 NetHack-5.0:1.121 $ */
 /* Copyright (c) Michael Allison, 2026 */
 /* Copyright (c) NetHack PC Development Team 1993, 1994 */
@@ -591,7 +591,7 @@ getreturn(const char *str)
     static boolean in_getreturn = FALSE;
     char buf[BUFSZ];
 
-    if (in_getreturn || !getreturn_enabled)
+    if (in_getreturn || !getreturn_enabled || iflags.debug_fuzzer > 0)
         return;
     in_getreturn = TRUE;
     if (str && !strcmp(str, "to continue"))

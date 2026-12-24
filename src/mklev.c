@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 mklev.c 2026/10/18_15:05:36 NetHack-5.0:1.212 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Alex Smith, 2017. */
@@ -423,6 +423,11 @@ makerooms(void)
             } else {
                 if (!create_room(-1, -1, -1, -1, -1, -1, OROOM, -1))
                     break;;
+#ifdef SPECIALIZATION
+                topologize(&svr.rooms[svn.nroom - 1], FALSE); /* set roomno */
+#else
+                topologize(&svr.rooms[svn.nroom - 1]); /* set roomno */
+#endif
             }
         }
     }
@@ -785,12 +790,12 @@ makeniche(int trap_type)
                     (void) set_levltyp(xx, yy, IRONBARS);
                     if (rn2(3))
                         (void) mkcorpstat(CORPSE, (struct monst *) 0,
-                                          mkclass(S_HUMAN, 0), xx,
-                                          yy + dy, TRUE);
+                                          mkclass(S_HUMAN, 0),
+                                          xx, yy + dy, CORPSTAT_INIT);
                 }
                 if (!svl.level.flags.noteleport)
-                    (void) mksobj_at(SCR_TELEPORTATION, xx, yy + dy, TRUE,
-                                     FALSE);
+                    (void) mksobj_at(SCR_TELEPORTATION,
+                                     xx, yy + dy, TRUE, FALSE);
                 if (!rn2(3))
                     (void) mkobj_at(RANDOM_CLASS, xx, yy + dy, TRUE);
             }

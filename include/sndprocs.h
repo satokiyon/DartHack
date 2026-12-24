@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 sndprocs.h 2026/09/30_14:47:34 NetHack-5.0:1.32 $ */
 /* Copyright (c) Michael Allison, 2022                                */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -54,6 +54,11 @@ struct sound_procs {
     void (*sound_soundeffect)(char *desc, int32_t, int32_t volume);
     void (*sound_hero_playnotes)(int32_t instrument, const char *str,
                                  int32_t volume);
+    /* note: when implementing this for a potentially setuid/setgid install,
+       it will by default have NetHack's permissions, but should open filename
+       with the user's permissions instead (which may involve dropping
+       permissions after forking, or temporarily dropping them to read the
+       file0 */
     void (*sound_play_usersound)(char *filename, int32_t volume, int32_t idx);
     void (*sound_ambience)(int32_t ambience_action, int32_t ambienceid,
                            int32_t proximity);

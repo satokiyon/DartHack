@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-19. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 mdlib.c 2026/09/30_14:47:34 NetHack-5.0:1.85 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Kenneth Lorber, Kensington, Maryland, 2015. */
@@ -507,6 +507,11 @@ static const char *const build_opts[] = {
     "overlays",
 #endif
 #endif
+#endif
+#ifdef SAVECONFIG
+    "#saveoptions",
+#else
+    "no #saveoptions",
 #endif
 #ifdef UNIX
 #if defined(DEF_PAGER) && !defined(DLB)

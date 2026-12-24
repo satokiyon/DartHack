@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 hacklib.c 2026/11/02_21:05:17 NetHack-5.0:1.137 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2007. */
@@ -357,10 +357,10 @@ s_suffix(const char *s)
         Strcat(buf, "s");
     else if (!strcmpi(buf, "you")) /* you -> your */
         Strcat(buf, "r");
-    else if ((unsigned char)buf[0] >= 0x80) {
+    else if ((unsigned char) buf[0] >= 0x80) {
         /* 日本語の場合は何も付加しない */
     }
-    else if (*(eos(buf) - 1) == 's') /* Xs -> Xs' */
+    else if (buf[0] != '\0' && *(eos(buf) - 1) == 's') /* Xs -> Xs' */
         Strcat(buf, "'");
     else /* X -> X's */
         Strcat(buf, "'s");
@@ -643,7 +643,9 @@ strNsubst(
             }
         }
         /* no match (or len==0) so retain current character */
-        *op++ = *bp++;
+        if (op < &workbuf[BUFSZ - 1]) {
+            *op++ = *bp++;
+        }
     }
     if (!len && n == ocount + 1) {
         /* special case: orig=="" (!len) and n==strlen(inoutbuf)+1,

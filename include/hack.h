@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 hack.h 2026/10/27_11:20:36 NetHack-5.0:1.309 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Pasi Kallinen, 2017. */
@@ -710,6 +710,15 @@ enum nhcb_calls {
     NHCB_END_TURN,
 
     NUM_NHCB
+};
+
+/* NetHack's own permissions while the player's are temporarily in use */
+struct nh_privs {
+    boolean dropped; /* TRUE if there is something to regain */
+#ifdef UNIX
+    uid_t uid;
+    gid_t gid;
+#endif
 };
 
 #define NHUUIDSZ 37

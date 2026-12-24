@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 insight.c 2026/06/20_22:26:43 NetHack-5.0:1.141 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /* Copyright (c) Michael Allison, 2024.                           */
@@ -1091,7 +1091,15 @@ status_enlightenment(int mode, int final)
 
         (void) trap_predicament(predicament, final, wizard);
         if (u.usteed) { /* not `Riding' here */
-                Sprintf(buf, "%s%s ", anchored ? "あなたと" : "", steedname);
+            if (!steedname) {
+                /* this can happen, so fix it */
+                steedname = (x_monnam(u.usteed,
+                                      u.usteed->mtame ? ARTICLE_YOUR : ARTICLE_THE,
+                                      (char *) 0,
+                                      (SUPPRESS_SADDLE | SUPPRESS_HALLUCINATION),
+                                      FALSE));
+            }
+            Sprintf(buf, "%s%s ", anchored ? "あなたと" : "", steedname);
             *buf = highc(*buf);
                 enl_msg(buf, (anchored ? "は" : "は"),
                     (anchored ? "は" : "は"), predicament, "");

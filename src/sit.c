@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-07. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 sit.c 2026/06/20_22:26:43 NetHack-5.0:1.114 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -519,7 +519,7 @@ dosit(void)
             if (!rn2(10) && uarm)
                 (void) water_damage(uarm, suit_simple_name(uarm), TRUE);
             if (!rn2(10) && uarmf && uarmf->otyp != WATER_WALKING_BOOTS)
-                (void) water_damage(uarm, suit_simple_name(uarm), TRUE);
+                (void) water_damage(uarmf, suit_simple_name(uarmf), TRUE);
         }
     } else if (IS_SINK(typ)) {
           You("流しの上に座った.");

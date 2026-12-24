@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 nhlua.c 2026/09/30_14:47:34 NetHack-5.0:1.175 $ */
 /*      Copyright (c) 2018 by Pasi Kallinen */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -2491,12 +2491,12 @@ const char *
 get_lua_version(void)
 {
     if (gl.lua_ver[0] == 0) {
-	nh_snprintf(__func__, __LINE__, gl.lua_ver, sizeof(gl.lua_ver),
-		"%d.%d.%d",
-		LUA_VERSION_MAJOR_N,
-		LUA_VERSION_MINOR_N,
-		LUA_VERSION_RELEASE_N
-	);
+        nh_snprintf(__func__, __LINE__, gl.lua_ver, sizeof gl.lua_ver,
+                    "%d.%d.%d",
+                    LUA_VERSION_MAJOR_N,
+                    LUA_VERSION_MINOR_N,
+                    LUA_VERSION_RELEASE_N
+                   );
         if (sizeof LUA_COPYRIGHT <= sizeof gl.lua_copyright)
             Strcpy(gl.lua_copyright, LUA_COPYRIGHT);
     }

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 sp_lev.c 2026/10/18_12:54:26 NetHack-5.0:1.391 $ */
 /*      Copyright (c) 1989 by Jean-Christophe Collet */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -660,7 +660,11 @@ flip_level(
         } else if (mtmp->isshk) {
             Flip_coord(ESHK(mtmp)->shk); /* shk's preferred spot */
             Flip_coord(ESHK(mtmp)->shd); /* shop door */
-        } else if (mtmp->wormno) {
+        }
+        /* Note: a shopkeeper can pass mtmp->isshk, but also
+         * have worm segments if polymorphed
+         */
+        if (mtmp->wormno) {
             if (flp & 1)
                 flip_worm_segs_vertical(mtmp, miny, maxy);
             if (flp & 2)
@@ -1910,11 +1914,21 @@ staticfn unsigned int
 sp_amask_to_amask(unsigned int sp_amask)
 {
     unsigned int amask;
+    /*
+     * Align2amask() is a macro that uses its argument up to three times
+     *   (x == A_NONE ? ... : x == A_LAWFUL ? ... : x + 2)
+     * Having noncoalignment() used as a macro argument, as was previously
+     * done, meant that it would call rn2(2) each time it was used;
+     * the mask could end up coming from a different rn2(2) result than
+     * the test. Do it once here and store it in ncoaresult, and use that
+     * as the macro argument.
+     */
+    int ncoaresult = noncoalignment(u.ualignbase[A_ORIGINAL]);
 
     if (sp_amask == AM_SPLEV_CO)
         amask = Align2amask(u.ualignbase[A_ORIGINAL]);
     else if (sp_amask == AM_SPLEV_NONCO)
-        amask = Align2amask(noncoalignment(u.ualignbase[A_ORIGINAL]));
+        amask = Align2amask(ncoaresult);
     else if (sp_amask == AM_SPLEV_RANDOM)
         amask = induced_align(80);
     else
@@ -2199,7 +2213,6 @@ create_object(object *o, struct mkroom *croom)
     coordxy x, y;
     char c;
     boolean named; /* has a name been supplied in level description? */
-
     named = o->name.str ? TRUE : FALSE;
 
     get_location_coord(&x, &y, DRY, croom, o->coord);
@@ -2318,10 +2331,15 @@ create_object(object *o, struct mkroom *croom)
                 ; /* ['otmp' remains on floor] */
             } else {
                 remove_object(otmp);
-                if (otmp->otyp == SADDLE && can_saddle(invent_carrying_monster))
+                if (otmp->otyp == SADDLE
+                    && can_saddle(invent_carrying_monster)) {
                     put_saddle_on_mon(otmp, invent_carrying_monster);
-                else
-                    (void) mpickobj(invent_carrying_monster, otmp);
+                } else {
+                    if (mpickobj(invent_carrying_monster, otmp) == 1) {
+                        /* otmp merged and is on go.objs_deleted now */
+                        return NULL;
+                    }
+                }
             }
         } else {
             struct obj *cobj = container_obj[container_idx - 1];

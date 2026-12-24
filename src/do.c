@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 do.c 2026/10/17_14:49:13 NetHack-5.0:1.416 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -2101,6 +2101,12 @@ deferred_goto(void)
 
         assign_level(&dest, &u.utolev);
         assign_level(&oldlev, &u.uz);
+
+/*
+ *       if (dest.dnum == -1 || dest.dlevel == -1)
+ *           impossible("deferred_goto() improper destination %d %d",
+ *                      dest.dnum, dest.dlevel);
+ */
         if (gd.dfr_pre_msg)
             pline1(gd.dfr_pre_msg);
         goto_level(&dest, !!(typmask & UTOTYPE_ATSTAIRS),

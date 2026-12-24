@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-28. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 teleport.c 2026/06/20_16:31:09 NetHack-5.0:1.250 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -1485,6 +1485,10 @@ domagicportal(struct trap *ttmp)
      */
     if (In_endgame(&u.uz) && !u.uhave.amulet) {
         You_feel("一瞬めまいがしたが、何も起こらなかった...");
+        return;
+    }
+    if (ttmp->dst.dlevel == -1 || ttmp->dst.dnum == -1) {
+        You("グレート・スモーキー山脈に郷愁を覚えた.");
         return;
     }
 

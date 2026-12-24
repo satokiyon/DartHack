@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 options.c 2026/09/30_14:47:34 NetHack-5.0:1.799 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2008. */
@@ -431,6 +431,7 @@ staticfn void wc_set_font_name(int, char *);
 staticfn int wc_set_window_colors(char *);
 staticfn boolean illegal_menu_cmd_key(uchar);
 staticfn const char *term_for_boolean(int, boolean *);
+staticfn int symset_core(int, int, int, boolean, char *, char *);
 
 /* ask user if they want a tutorial, except if tutorial boolean option has
    been set in config - either on or off - in which case just obey that
@@ -3606,50 +3607,6 @@ optfn_race(
 }
 
 staticfn int
-optfn_roguesymset(
-    int optidx, int req, boolean negated UNUSED,
-    char *opts, char *op)
-{
-    if (req == do_init) {
-        return optn_ok;
-    }
-    if (req == do_set) {
-        if (op != empty_optstr) {
-            if (gs.symset[ROGUESET].name)
-                free((genericptr_t) gs.symset[ROGUESET].name),
-                    gs.symset[ROGUESET].name = 0;
-            gs.symset[ROGUESET].name = dupstr(op);
-            if (!read_sym_file(ROGUESET)) {
-                clear_symsetentry(ROGUESET, TRUE);
-                config_error_add(
-                    "シンボルセット \"%s\" を \"%s\" から読み込めません", op,
-                    SYMBOLS);
-                return optn_err;
-            } else {
-                if (!go.opt_initial && Is_rogue_level(&u.uz))
-                    assign_graphics(ROGUESET);
-                go.opt_need_redraw = go.opt_need_glyph_reset = TRUE;
-                go.opt_symset_changed = TRUE;
-            }
-        } else
-            return optn_err;
-        return optn_ok;
-    }
-    if (req == get_val || req == get_cnf_val) {
-        Sprintf(opts, "%s",
-                gs.symset[ROGUESET].name ? gs.symset[ROGUESET].name
-                                         : "default");
-        if (gc.currentgraphics == ROGUESET && gs.symset[ROGUESET].name)
-            Strcat(opts, ", active");
-        return optn_ok;
-    }
-    if (req == do_handler) {
-        return handler_symset(optidx);
-    }
-    return optn_ok;
-}
-
-staticfn int
 optfn_role(
     int optidx,
     int req,
@@ -4228,7 +4185,8 @@ extern const char *const known_handling[];     /* symbols.c */
 extern const char *const known_restrictions[]; /* symbols.c */
 
 staticfn int
-optfn_symset(
+symset_core(
+    int symsetidx,
     int optidx, int req, boolean negated UNUSED,
     char *opts, char *op)
 {
@@ -4237,28 +4195,30 @@ optfn_symset(
     }
     if (req == do_set) {
         if (op != empty_optstr) {
-            if (gs.symset[PRIMARYSET].name)
-                free((genericptr_t) gs.symset[PRIMARYSET].name),
-                     gs.symset[PRIMARYSET].name = 0;
-            gs.symset[PRIMARYSET].name = dupstr(op);
-            if (!read_sym_file(PRIMARYSET)) {
-                clear_symsetentry(PRIMARYSET, TRUE);
+            if (gs.symset[symsetidx].name)
+                free((genericptr_t) gs.symset[symsetidx].name),
+                gs.symset[symsetidx].name = 0;
+            gs.symset[symsetidx].name = dupstr(op);
+            if (!read_sym_file(symsetidx)) {
+                clear_symsetentry(symsetidx, TRUE);
                 config_error_add(
-                    "シンボルセット \"%s\" を \"%s\" から読み込めません", op,
-                    SYMBOLS);
+                    "%sシンボルセット \"%s\" を \"%s\" から読み込めません",
+                    (symsetidx == ROGUESET) ? "rogue" : "",
+                    op, SYMBOLS);
                 return optn_err;
             } else {
-                if (gs.symset[PRIMARYSET].handling) {
+                if (gs.symset[symsetidx].handling) {
 #ifndef ENHANCED_SYMBOLS
-                    if (gs.symset[PRIMARYSET].handling == H_UTF8) {
+                    if (gs.symset[symsetidx].handling == H_UTF8) {
                         config_error_add(
-                                   "%s 用の symset ハンドラ \"%s\" は利用できません",
-                                         known_handling[H_UTF8], op);
-                        load_symset("default", PRIMARYSET);
+                            "%s 用の %ssymset ハンドラ \"%s\" は利用できません",
+                            known_handling[H_UTF8],
+                            (symsetidx == ROGUESET) ? "rogue" : "", op);
+                        load_symset("default", symsetidx);
                     }
 #endif
                 }
-                switch_symbols(gs.symset[PRIMARYSET].name != (char *) 0);
+                switch_symbols(gs.symset[symsetidx].name != (char *) 0);
                 go.opt_need_redraw = go.opt_need_glyph_reset = TRUE;
                 go.opt_symset_changed = TRUE;
             }
@@ -4268,20 +4228,24 @@ optfn_symset(
     }
     if (req == get_val) {
         Sprintf(opts, "%s",
-                gs.symset[PRIMARYSET].name ? gs.symset[PRIMARYSET].name
-                                          : "default");
-        if (gc.currentgraphics == PRIMARYSET && gs.symset[PRIMARYSET].name)
+                gs.symset[symsetidx].name ? gs.symset[symsetidx].name
+                : "default");
+        if (symsetidx == PRIMARYSET
+            && gc.currentgraphics == PRIMARYSET && gs.symset[PRIMARYSET].name)
             Strcat(opts, ", active");
-        if (gs.symset[PRIMARYSET].handling) {
+        else if (symsetidx == ROGUESET
+                 && gc.currentgraphics == ROGUESET && gs.symset[ROGUESET].name)
+            Strcat(opts, ", active");
+        if (gs.symset[symsetidx].handling) {
             Sprintf(eos(opts), ", handler=%s",
-                    known_handling[gs.symset[PRIMARYSET].handling]);
+                    known_handling[gs.symset[symsetidx].handling]);
         }
         return optn_ok;
     }
     if (req == get_cnf_val) {
         Sprintf(opts, "%s",
-                gs.symset[PRIMARYSET].name ? gs.symset[PRIMARYSET].name
-                                          : "default");
+                gs.symset[symsetidx].name ? gs.symset[symsetidx].name
+                : "default");
         return optn_ok;
     }
     if (req == do_handler) {
@@ -4293,7 +4257,7 @@ optfn_symset(
         if (glyphname_hash_indices_loaded())
             empty_glyphname_hash_indices();
         /* apply_customizations(gc.currentgraphics,
-                        (do_custom_colors | do_custom_symbols)); */
+        (do_custom_colors | do_custom_symbols)); */
         return reslt;
     }
     return optn_ok;
@@ -4352,6 +4316,26 @@ static int optfn_msw_stat_cols(int i, int r, boolean n, char *o, char *p)
 { return optfn_msw_term_size(i, r, n, o, p); }
 static int optfn_msw_stat_rows(int i, int r, boolean n, char *o, char *p)
 { return optfn_msw_term_size(i, r, n, o, p); }
+
+staticfn int
+optfn_symset(
+    int optidx, int req, boolean negated UNUSED,
+    char *opts, char *op)
+{
+    return symset_core(PRIMARYSET,
+                       optidx, req, negated, opts, op);
+}
+
+/* Despite being out of alphabetical order, this is placed
+ * adjacent to optfn_symset() to help simplify maintenance.*/
+staticfn int
+optfn_roguesymset(
+    int optidx, int req, boolean negated UNUSED,
+    char *opts, char *op)
+{
+    return symset_core(ROGUESET,
+                       optidx, req, negated, opts, op);
+}
 
 staticfn int
 optfn_term_cols(

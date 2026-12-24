@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 objnam.c 2026/11/02_21:05:17 NetHack-5.0:1.474 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -86,11 +86,7 @@ struct Jitem {
 /* Concat(): append text to base, adjusted by delta, with bounds checking
    via a pair of behind-the-scenes variables; delta is either 0 for normal
    concatenation or 1 to replace the final character with something */
-#define Concat(base, delta, text) \
-    do {                                                                \
-        Strncat(base ## _eos - delta, text, base ## spaceleft + delta); \
-        ConcUpdate(base);                                               \
-    } while (0)
+#define Concat(base, delta, text) ConcatF1(base, delta, "%s", text)
 #define ConcatF1(base, delta, fmt, arg1) \
     do {                                                                \
         Snprintf(base ## _eos - delta, base ## spaceleft + delta,       \

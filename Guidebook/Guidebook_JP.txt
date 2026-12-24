@@ -7,7 +7,7 @@ NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-1
                        オリジナル版 - Eric S. Raymond
      (NetHack 5.0.1用に Mike Stephenson と協力者たちによって編集・拡張された)
 
-                                  2026年9月25日
+                                  2026年12月23日
 
 
 
@@ -5452,7 +5452,7 @@ NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-1
        環境では、適切にメンテナンスされない限りファイルが非常に大きく
        なる可能性があるため、コメントアウトしたままにしておくべきです。
 
-       CRASHREPORTURL = https://www.nethack.org/links/cr-5.0.0.html に
+       CRASHREPORTURL = https://www.nethack.org/links/cr-5.0.1.html に
        設定され、かつサポートが組み込まれている場合、ゲームがパニックを
        起こしたり内部的に矛盾した状態になったりした際、あるいは
        #bugreport コマンドが呼び出された際に、問題を報告するために必要な
@@ -5907,6 +5907,13 @@ NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-1
      OS/2 版 NetHack の唯一のメンテナであった故 Ron Van Iwaarden 氏の
      これまでの貢献に謝辞を捧げ、追悼したいと思います。 Ron がいなく
      なるのは寂しいことです。
+
+          NetHack 5.0.1 は 2026年12月23日にリリースされ、 200件以上の
+     バグ修正およびセキュリティ修正が含まれていました。 Ingo Paschke の
+     おかげで、 NetHack 5.0.1 では旧式の m68k Mac と Atari、 および
+     PowerPC Mac のサポートが復活しました。 Ray Chason は X11 のフォント
+     処理に必要な近代化を行いました。 Joris Goosen は Nintendo 3DS ポート
+     を追加しました。
 
           NetHack の公式サイトは Ken Lorber によって https://www.nethack.org/ 
      で維持されています。

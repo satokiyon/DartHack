@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 windconf.h 2026/10/31_22:59:35 NetHack-5.0:1.138 $ */
 /* Copyright (c) Michael Allison 2026. */
 /* Copyright (c) NetHack PC Development Team 1993, 1994.  */
@@ -63,7 +63,7 @@
                              LEVELDIR, SAVEDIR, BONESDIR, DATADIR,          \
                              SCOREDIR, LOCKDIR, CONFIGDIR, and TROUBLEDIR */
 #define NO_TERMCAP_HEADERS  /* GUI, NO_TERMS (console), pdcurses don't need
-			       the termcap headers */
+                               the termcap headers */
 #ifdef WIN32CON
 #define NO_TERMS
 #define ASCIIGRAPH

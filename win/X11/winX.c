@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 winX.c 2026/06/20_16:31:50 NetHack-5.0:1.174 $ */
 /* Copyright (c) Dean Luick, 1992                                 */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -1487,7 +1487,7 @@ X11_outrip(winid window, int how, time_t when)
     /* make sure the graphical tombstone is available; it's not easy to
        revert to the ASCII-art text tombstone once we're past this point */
     if (appResources.tombstone && *appResources.tombstone)
-        rip_fp = fopen(appResources.tombstone, "r"); /* "rip.xpm" */
+        rip_fp = fopen_userfile(appResources.tombstone, "r"); /* "rip.xpm" */
     if (!rip_fp) {
         genl_outrip(window, how, when);
         return;
@@ -1657,7 +1657,7 @@ X11_init_nhwindows(int *argcp, char **argv)
     int i;
     Cardinal num_args;
     Arg args[4];
-    uid_t savuid;
+    struct nh_privs privs;
 
     /* Request tabbed menu columns */
     iflags.menu_tab_sep = TRUE;
@@ -1682,14 +1682,16 @@ X11_init_nhwindows(int *argcp, char **argv)
     load_default_resources(); /* create default_resource_data[] */
 
     /*
-     * setuid hack: make sure that if nethack is setuid, to use real uid
-     * when opening X11 connections, in case the user is using xauth, since
-     * the "games" or whatever user probably doesn't have permission to open
-     * a window on the user's display.  This code is harmless if the binary
-     * is not installed setuid.
+     * setuid hack: make sure that if nethack is setuid or setgid, to use
+     * real uid and gid when opening X11 connections, in case the user is
+     * using xauth, since the "games" or whatever user probably doesn't have
+     * permission to open a window on the user's display.  It also prevents
+     * the user from having X read resources from files which the user isn't
+     * allowed to read.  This code is harmless if the binary is not installed
+     * setuid or setgid.
      */
-    savuid = geteuid();
-    (void) seteuid(getuid());
+    if (!nh_drop_privs(&privs))
+        panic("X11: unable to use player's permissions");
 
     /* NetHackJP: X11 UTF-8 text rendering and input support */
     XtSetLanguageProc(NULL, NULL, NULL);
@@ -1757,8 +1759,8 @@ X11_init_nhwindows(int *argcp, char **argv)
             }
     }
 
-    /* end of setuid hack: reset uid back to the "games" uid */
-    (void) seteuid(savuid);
+    /* end of setuid hack: reset uid and gid back to the "games" ones */
+    nh_regain_privs(&privs);
 
     x_inited = TRUE; /* X is now initialized */
     plsel_ask_name = FALSE;
