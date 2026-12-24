@@ -429,7 +429,9 @@ printf("ShellExecute returned: %p\n",rv);   // >32 is ok
             devnull =  open("/dev/null", O_WRONLY);
 #  endif
 
-            (void) execve(CRASHREPORT, (char * const *) xargv, environ);
+            /* the player's environment can influence what this runs */
+            if (nh_surrender_privs())
+                (void) execve(CRASHREPORT, (char * const *) xargv, environ);
             Sprintf(err, "Can't start " CRASHREPORT ": %.*s",
                     (int) (sizeof err
                            - sizeof "Can't start " CRASHREPORT ": "),
@@ -438,7 +440,7 @@ printf("ShellExecute returned: %p\n",rv);   // >32 is ok
 #  ifdef CRASHREPORT_EXEC_NOSTDERR
             (void) close(devnull);
 #  endif
-            exit(1);
+            _exit(EXIT_FAILURE); /* forked child */
         } else {
             int status;
             errno = 0;
@@ -536,6 +538,7 @@ NH_panictrace_gdb(void)
     const char *gdbpath = GDBVAR;
     const char *greppath = GREPVAR;
     char buf[BUFSZ];
+    struct nh_privs privs;
     FILE *gdb;
 
     if (gdbpath == NULL || gdbpath[0] == 0)
@@ -545,7 +548,11 @@ NH_panictrace_gdb(void)
 
     Snprintf(buf, sizeof buf, "%s -n -q %s %d 2>&1 | %s '^#'",
              gdbpath, ARGV0, getpid(), greppath);
+    /* the player controls ARGV0, and popen() has a shell interpret it */
+    if (!nh_drop_privs(&privs))
+        return FALSE;
     gdb = popen(buf, "w");
+    nh_regain_privs(&privs);
     if (gdb) {
         raw_print("  Generating more information you may report:\n");
         (void) fprintf(gdb, "bt\nquit\ny");
