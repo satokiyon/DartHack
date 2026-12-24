@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 allmain.c 2026/08/23_22:51:13 NetHack-5.0:1.309 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -49,8 +49,8 @@ moveloop_preamble(boolean resuming)
     refresh_inventory = (iflags.perm_invent
 #if defined(QT_GRAPHICS)
         /* Qt needs this update_inventory, regardless of iflags.perm_invent,
-	 * to first populate its paperdoll */
-	                || WINDOWPORT(Qt)
+         * to first populate its paperdoll */
+                    || WINDOWPORT(Qt)
 #endif
                         );
 

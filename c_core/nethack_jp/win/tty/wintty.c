@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 wintty.c 2026/11/02_21:05:17 NetHack-5.0:1.444 $ */
 /* Copyright (c) David Cohrs, 1991                                */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -2810,7 +2810,7 @@ tty_display_file(
                 }
                 if (complain)
                     sleep(10); /* want to wait_synch() but stdin is gone */
-                nh_terminate(EXIT_FAILURE);
+                _exit(EXIT_FAILURE); /* forked child */
             }
             (void) close(fd);
             return;

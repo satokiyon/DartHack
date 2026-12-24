@@ -1,12 +1,12 @@
 # A Guide to the Mazes of Menace (Guidebook)
 
-NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22.
+NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25.
 
 **A Guide to the Mazes of Menace (Guidebook for NetHack)**
 
 Original version - Eric S. Raymond (Edited and expanded for NetHack 5.0.1 by Mike Stephenson and others)
 
-September 25, 2026
+December 23, 2026
 
 ## 1 Introduction
 
@@ -3216,7 +3216,7 @@ If NetHack is compiled with the SYSCF option, a  system  administrator  should  
 
 - **CRASHREPORTURL**
 
-  If                      set                      tohttps://www.nethack.org/links/cr-5.0.0.html  and support is compiledin, brings up a browser window pre-populated  with  the  informationneeded  to  report  a  problem  if  the game panics or ends up in an
+  If                      set                      tohttps://www.nethack.org/links/cr-5.0.1.html  and support is compiledin, brings up a browser window pre-populated  with  the  informationneeded  to  report  a  problem  if  the game panics or ends up in an
 
   internally inconsistent state,  or  if  the  #bugreport  command  isinvoked.
 
@@ -3388,13 +3388,13 @@ People that contributed to the Windows port of NetHack 5.0  since the  developme
 
 With  sadness, the devteam would like to acknowledge and remember the past contributions from the late Ron Van  Iwaarden,  who  was  the sole maintainer of NetHack for OS/2 for several past NetHack releases. Ron will be missed.
 
+NetHack 5.0.1 was released on December 23, 2026  containing  over 200 bug and security fixes. NetHack 5.0.1 brought back support for old m68k Mac and Atari, and for PowerPC Mac thanks to Ingo  Paschke.   Ray Chason provided some needed modernization to X11 font-handling.  Joris Goosen added a Nintendo 3DS port.
+
 The official NetHack web site is  maintained  by  Ken  Lorber  at https://www.nethack.org/.
 
 ### 12.1 Special Thanks
 
-On  behalf  of  the  NetHack  community, thank you very much once again to M. Drew Streib and  Pasi  Kallinen  for  providing  a  public NetHack  server  at  nethack.alt.org. Thanks to Keith Simpson and Andy Thomson for hardfought.org. Thanks to all  those  unnamed  dungeoneers
-
-who  invest their time and effort into annual NetHack tournaments such as Junethack, The November  NetHack  Tournament,  and  in  days  past, devnull.net (gone for now, but not forgotten).
+On  behalf  of  the  NetHack  community, thank you very much once again to M. Drew Streib and  Pasi  Kallinen  for  providing  a  public NetHack  server  at  nethack.alt.org. Thanks to Keith Simpson and Andy Thomson for hardfought.org. Thanks to all  those  unnamed  dungeoneers who  invest their time and effort into annual NetHack tournaments such as Junethack, The November  NetHack  Tournament,  and  in  days  past, devnull.net (gone for now, but not forgotten).
 
 ### 12.2 Dungeoneers
 

@@ -340,6 +340,12 @@ Yitzhak Sapirが含まれる。
 NetHackの唯一の維持者であった故Ron Van Iwaardenの過去の貢献を
 認め、記憶に留めたいと思う。Ronがいなくなるのは寂しいことである。
 
+NetHack 5.0.1は2026年12月23日にリリースされ、200件以上のバグ修正
+およびセキュリティ修正が含まれていた。Ingo Paschkeのおかげで、
+NetHack 5.0.1では旧式のm68k Mac、Atari、およびPowerPC Macの
+サポートが復活した。Ray ChasonはX11のフォント処理に必要な近代化を
+施した。Joris GoosenはNintendo 3DSポートを追加した。
+
 公式NetHackウェブサイトは、Ken Lorberによって
 https://www.nethack.org/ で維持されている。
 

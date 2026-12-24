@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 cmd.c 2026/09/30_14:47:34 NetHack-5.0:1.788 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -1869,9 +1869,11 @@ struct ext_func_tab extcmdlist[] = {
               do_rush, PREFIXCMD, NULL },
     { 'S',    "save", "ゲームを保存して終了する",
               dosave, IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
+#ifdef SAVECONFIG
     { '\0',   "saveoptions", "ゲーム設定を保存する",
               do_write_config_file,
               IFBURIED | GENERALCMD | NOFUZZERCMD, NULL },
+#endif
     { 's',    "search", "罠と隠し扉を探す",
               dosearch, IFBURIED | CMD_M_PREFIX, "探索" },
     { '*',    "seeall", "使用中の装備をすべて表示する",

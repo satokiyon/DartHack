@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 hack.c 2026/06/20_16:30:50 NetHack-5.0:1.512 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -3847,10 +3847,12 @@ check_special_room(boolean newlev)
             }
             if (rt == COURT || rt == SWAMP || rt == MORGUE || rt == ZOO)
                 for (mtmp = fmon; mtmp; mtmp = mtmp->nmon) {
+                    coordxy mx = mtmp->mx, my = mtmp->my;
+
                     if (DEADMONSTER(mtmp))
                         continue;
-                    if (!isok(mtmp->mx,mtmp->my)
-                        || roomno != (int) levl[mtmp->mx][mtmp->my].roomno)
+                    if (!isok(mx, my)
+                        || roomno != (int) levl[mx][my].roomno - ROOMOFFSET)
                         continue;
                     if (!Stealth && !rn2(3)) {
                         wake_msg(mtmp, FALSE);

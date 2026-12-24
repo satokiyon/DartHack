@@ -5,22 +5,16 @@ NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-1
 NetHack 5.0 は、Rogue や Hack の遠い子孫であり、NetHack 3.6 の直接の後継
 であるダンジョン探索ゲーム NetHack の拡張版です。
 
-NetHack 5.0.1（開発中バージョン: work-in-progress）は、NetHack の公式
-リリースではありません。主に、次期 5.0.1 リリースに向けた 5.0.0 に対する
-バグ修正で構成されています。
+NetHack 5.0.1 は、NetHack 5.0.0 に続く NetHack のリリース版です。
+200 件以上のバグ修正およびセキュリティ修正で構成されています。
 
-ソース配布物内のファイル doc/fixes5-0-1.txt には、コミットされた修正の
-リストが随時更新・記録されています。
+すべてのユーザーに NetHack 5.0.1 へのアップグレードを推奨します。
 
-5.0.1（開発中バージョン）は正式リリースではないため、依然としてバグが残って
-いる可能性があります。NetHack-5.0.1 開発中バージョンを正式リリース版の
-コードとして扱わないでください。安定性を最優先する場合は、最新の
-NetHack 5.0.0 リリース版をご利用ください。
+ソース配布物内のファイル doc/fixes5-0-1.txt には、NetHack 5.0.0 以降に
+行われたすべての変更のリストが記載されています。
 
-私たちが 5.0.1（開発中バージョン）をリリースに先駆けて公開しているのは、
-皆さんがその継続的な開発状況を確認・テストし、貢献できるようにするためです。
 建設的な提案、GitHub のプルリクエスト、およびバグ報告はすべて大歓迎であり、
-推奨されます。
+NetHack 5.0.1 についても強く推奨されます。
 
 
 NetHack 5.0 では、ゲーム自体やビルドプロセスに対して一般的な
@@ -90,7 +84,7 @@ NetHack 5.0 では、ゲーム自体やビルドプロセスに対して一般�
         Windows 10 または 11 が動作する Intel Pentium 以上
             [コンパイル可能、実行可能]
         Intel ベース、または Apple M1, M2, M3, M4, M5 Mac
-            macOS 10.11 (El Capitan) から macOS 26 (Tahoe) が動作するもの
+            macOS 10.11 (El Capitan) から macOS 27 (Golden Gate) が動作するもの
             [コンパイル可能、実行可能]
             (sys/unix/NewInstall.unx の指示に従ってください)
         DPMI を備えた MS-DOS が動作する Intel 80386 以上
@@ -101,6 +95,27 @@ NetHack 5.0 では、ゲーム自体やビルドプロセスに対して一般�
             実行には Kickstart 39 以上が必要
             最低 6 MB の空き RAM（8 MB 推奨）
             約 5 MB の空き容量があるハードドライブ
+        Nintendo 3DS（全モデル）
+            [Linux または macOS 上でクロスコンパイル可能、3DS またはエミュレータ上で実行可能]
+            devkitARM および libctru 経由でビルド。インストールおよびプレイ手順に
+            ついては sys/3ds/README.3ds を、ツールチェーンの入手方法については
+            ファイル "Cross-compiling"（case sample B8）を参照してください
+
+    NetHack 5.0.1 では以下のプラットフォームのサポートが復活しました：
+
+        System 7.0 以降が動作する 68k Macintosh（68020 以上）
+            [Linux 上で Retro68 を用いてクロスコンパイル可能、Mac または QEMU 上で実行可能]
+            32 ビットアドレッシングが必要
+            最低 6 MB の空き RAM（8 MB 推奨）
+        System 7.x から Mac OS 9 が動作する PowerPC Macintosh
+            [Linux 上で Retro68 を用いてネイティブ PowerPC コードへクロスコンパイル可能]
+            最低 6 MB の空き RAM（8 MB 推奨）
+        TOS、EmuTOS、MagiC または XaAES 付き FreeMiNT 上で GEM が動作する
+            Atari ST/STE、TT または Falcon
+            [Linux 上でクロスコンパイル可能、Atari または Hatari 上で実行可能]
+            最低 6 MB の RAM
+            VGA クラスのディスプレイ（640x480、16 色）
+            (sys/atari/README.tos および sys/atari/README.Crosscompiling を参照してください)
 
     また、以下でも実行/コンパイルにある程度の成功を収めています：
         Alpha および Integrity/Itanium/IA64 上の OpenVMS (別名 VMS) V8.4
@@ -153,6 +168,6 @@ NetHack のソースコードへのパッチを直接電子メールで送信し
 
                   -- 幸運を祈ります。ハッピー・ハッキング --
 
-# $NHDT-Date: 1779926755 2026/05/28 00:05:55 $ $NHDT-Branch: NetHack-5.0 $:$NHDT-Revision: 1.113 $
-# Copyright (c) 2012 by Michael Allison
+# $NHDT-Header: NetHack 5.0 README 2026/12/15_13:07:53 NetHack-5.0:1.118 $
+# Copyright (c) 2026 by Michael Allison
 # NetHack may be freely redistributed.  See license for details.

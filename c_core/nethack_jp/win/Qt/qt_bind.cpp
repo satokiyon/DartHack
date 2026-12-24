@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 // $NHDT-Header: NetHack 5.0 qt_bind.cpp 2026/10/17_14:49:13 NetHack-5.0:1.99 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -193,20 +193,21 @@ NetHackQtBind::qt_init_nhwindows(int *argc, char **argv)
     //
     // Michael Hohmuth <hohmuth@inf.tu-dresden.de>...
     //
-    // As the game runs setuid games, it must seteuid(getuid()) before
-    // calling XOpenDisplay(), and reset the euid afterwards.
+    // As the game runs setuid games (or setgid), it must switch to the
+    // player's uid and gid before calling XOpenDisplay(), then switch back.
     // Otherwise, it can't read the $HOME/.Xauthority file and whines about
     // not being able to open the X display (if a magic-cookie
     // authorization mechanism is being used).
 
-    uid_t gamesuid = geteuid();
-    seteuid(getuid());
+    struct nh_privs privs;
+    if (!nh_drop_privs(&privs))
+        panic("Qt: unable to use player's permissions");
 #endif
 
     instance = new NetHackQtBind(*argc, argv);
 
 #ifdef UNIX
-    seteuid(gamesuid);
+    nh_regain_privs(&privs);
 #endif
 
 #ifdef _WS_WIN_

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 windows.c 2026/09/30_14:47:34 NetHack-5.0:1.153 $ */
 /* Copyright (c) D. Cohrs, 1993. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -6,6 +6,9 @@
 #include "hack.h"
 #include "dlb.h"
 #include <locale.h>
+#ifdef DUMPLOG
+#include <errno.h>
+#endif
 #ifdef TTY_GRAPHICS
 #include "wintty.h"
 #endif
@@ -1284,7 +1287,21 @@ dump_open_log(time_t now)
 #else
     fname = dump_fmtstr(DUMPLOG_FILE, buf, TRUE);
 #endif
-    dumplog_file = fname ? fopen(fname, "w") : 0;
+    /* must be fcreate_userfile because it is semi-common to write the dumplog
+       to /tmp, and in that case, if not for the _userfile, a user could place
+       a symlink at the location the dumplog is about to be written to in
+       order to trick NetHack into overwriting arbitrary files with a
+       dumplog; or if opened with "w", trick it into overwriting one of the
+       current player's files */
+    dumplog_file = fcreate_userfile(fname);
+    if (!dumplog_file) {
+        char reason[BUFSZ + QBUFSZ];
+
+        /* only the administrator can do anything about this */
+        Snprintf(reason, sizeof reason, "can't create \"%s\": %s", fname,
+                 strerror(errno));
+        paniclog("dumplog", reason);
+    }
     dumplog_windowprocs_backup = windowprocs;
 
 #else /*!DUMPLOG*/

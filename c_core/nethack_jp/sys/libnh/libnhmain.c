@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 libnhmain.c 2026/05/31_17:21:25 NetHack-5.0:1.132 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -470,8 +470,12 @@ chdirx(const char *dir, boolean wr)
 #endif
         ) {
 #ifdef SECURE
-        (void) setgid(getgid());
-        (void) setuid(getuid()); /* Ron Wessels */
+        if (setgid(getgid()) == -1) {
+            _exit(EXIT_FAILURE);
+        }
+        if (setuid(getuid()) == -1) {
+            _exit(EXIT_FAILURE);
+        }
 #endif
     } else {
         /* non-default data files is a sign that scores may not be

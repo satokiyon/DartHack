@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 pline.c 2026/06/20_22:26:43 NetHack-5.0:1.152 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2018. */
@@ -662,12 +662,12 @@ execplinehandler(const char *line)
         args[0] = sysopt.msghandler;
         args[1] = line;
         args[2] = NULL;
-        (void) setgid(getgid());
-        (void) setuid(getuid());
-        (void) execv(args[0], (char *const *) args);
+        if (nh_surrender_privs())
+            (void) execv(args[0], (char *const *) args);
+
         perror((char *) 0);
         (void) fprintf(stderr, "Exec to message handler %s failed.\n", sysopt.msghandler);
-        nh_terminate(EXIT_FAILURE);
+        _exit(EXIT_FAILURE); /* forked child */
     } else if (f > 0) {
         int status;
 

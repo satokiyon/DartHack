@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 potion.c 2026/06/20_22:26:43 NetHack-5.0:1.290 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -314,8 +314,15 @@ make_blinded(long xtime, boolean talk)
                 pline("暗闇の雲があなたに降りかかった.");
         }
         /* Before the hero goes blind, set the ball&chain variables. */
-        if (Punished)
-            set_bc(0);
+        if (Punished) {
+            /* need to be careful here; can't assume that uchain
+             * or the ball are on the floor, because we can get
+             * here while falling down the stairs.
+             * Check that first.
+             */
+            if (uchain && uchain->where == OBJ_FLOOR)
+                set_bc(0);
+        }
     } else if (!old && xtime) {
         /* setting temporary blindness without toggling blindness */
         if (talk) {
@@ -1352,8 +1359,11 @@ peffect_polymorph(struct obj *otmp)
             polyself(POLY_NOFLAGS);
         else {
             polyself(POLY_CONTROLLED|POLY_LOW_CTRL);
-            if (u.mtimedone && u.umonnum != u.umonster)
-                u.mtimedone = min(u.mtimedone, rn2(15) + 10);
+            if (u.mtimedone && u.umonnum != u.umonster) {
+                int tmp = rn2(15) + 10;
+
+                u.mtimedone = min(u.mtimedone, tmp);
+            }
         }
     }
 }
