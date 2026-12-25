@@ -1,4 +1,4 @@
-NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-10-16.
+NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25.
 Third-Party Notices
 ===================
 
@@ -21,11 +21,12 @@ exact pinned commit or version listed below.
 2) PDCursesMod
 --------------
 
-- Path: submodules/pdcursesmod
+- Path: lib/pdcursesmod (fetched automatically during Windows VS build via
+   sys/windows/vs/FetchPrereq/fetchprereq.nmake)
 - Upstream: https://github.com/Bill-Gray/PDCursesMod.git
-- Pinned commit: 6cd9c16900fef82754923c718fab7fe85f761bb6
-- License/distribution reference in tree: submodules/pdcursesmod/README.md,
-   sections "Legal Stuff" and "Distribution Status"
+- Version: 4.5.4 (configured in sys/windows/vs/FetchPrereq/fetchprereq.nmake)
+- License/distribution reference in tree (after fetch):
+   lib/pdcursesmod/README.md, sections "Legal Stuff" and "Distribution Status"
 - Practical note: core is described as public domain, but parts are under
    other licenses. Some build helper files (for example config.guess/config.sub)
    are noted as GPL in upstream README.
@@ -33,9 +34,10 @@ exact pinned commit or version listed below.
 Release Checklist (Recommended)
 -------------------------------
 
-- Run: git submodule update --init --recursive
-- Keep this notice file in sync with pinned submodule commits.
-- Before each release, verify whether submodule updates changed license terms.
+- Keep this notice file in sync with the version pinned in
+   sys/windows/vs/FetchPrereq/fetchprereq.nmake and nhlua/lua.
+- Before each release, verify whether third-party component updates changed
+   license terms.
 - If distributing binaries, include required third-party notices in release
    artifacts and accompanying documentation.
 

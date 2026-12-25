@@ -1,4 +1,4 @@
-# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-03.
+# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25.
 name: Weekly Release
 
 on:
@@ -13,11 +13,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          submodules: true
 
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
+
+      - name: Fetch prerequisites (PDCursesMod)
+        run: msbuild sys/windows/vs/FetchPrereq/fetchprereq.vcxproj /p:Configuration=Release /p:Platform=x64
 
       - name: Build NetHack (x64 Release)
         run: msbuild sys/windows/vs/NetHack.sln /p:Configuration=Release /p:Platform=x64
@@ -67,8 +68,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          submodules: true
 
       - name: Install dependencies
         run: |

@@ -1,4 +1,4 @@
-<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. -->
+<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. -->
 <!-- agent-ninja-START -->
 ## Agent Skills
 
@@ -53,7 +53,7 @@
   - マルチバイト文字定数（`'。'`, `'あ'` 等）は禁止。文字列リテラル（`"あ"`）と `%s` を使うこと。
   - ヘッダーの `extern` 宣言と `.c` の `staticfn` 定義でリンケージを一致させること。
   - 旧式 K&R の空括弧 `()` 宣言は禁止。`(void)` や `(const char *, ...)` を明記すること。
-- **Lua / Submodule 構成**: Lua 5.4 は `nhlua/lua/src/` に内包されている（外部取得不要）。submodule は `submodules/pdcursesmod` のみ。
+- **Lua / 外部依存構成**: Lua 5.4 は `nhlua/lua/src/` に内包されている（外部取得不要）。Git submodule は使用せず、Windows ビルド時の `PDCursesMod` は `FetchPrereq` により `lib/pdcursesmod` へ自動取得される（クリーン環境では `FetchPrereq` 実行後にソリューションをビルドすること）。
 
 ## 4. UI ポート別制約（TTY / Curses / X11 / Qt / タイル）
 

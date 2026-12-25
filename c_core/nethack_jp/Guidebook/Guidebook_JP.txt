@@ -7,7 +7,7 @@ NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-1
                        オリジナル版 - Eric S. Raymond
      (NetHack 5.0.1用に Mike Stephenson と協力者たちによって編集・拡張された)
 
-                                  2026年12月23日
+                                  2026年12月24日
 
 
 
@@ -1297,7 +1297,8 @@ NOTICE: Modified by NetHackJP contributor @satokiyon; latest change date: 2026-1
      #saveoptions
           構成オプションを設定ファイルに保存します。この操作はファイルを
           上書きし、すべてのコメントを削除するため、手動で設定ファイルを
-          編集している場合は使用しないでください。
+          編集している場合は使用しないでください。ビルド時に SAVECONFIG
+          が定義されている場合のみ利用可能です。
 
      #search
           周囲の罠や隠し扉を捜索します。デフォルトキーは `s` です。
