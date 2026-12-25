@@ -49,6 +49,7 @@ extern WINDOW *activemenu;         /* curses window for menu requesting a
 #ifndef A_ITALIC
 #define A_ITALIC A_UNDERLINE
 #endif
+
 /* COLOR_PAIR() and PAIR_NUMBER() only carry 8 bits of pair number;
    the wide-character API can address the pairs above 255 that
    256-color mode allocates */
