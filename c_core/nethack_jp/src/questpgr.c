@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 questpgr.c 2026/09/30_14:47:34 NetHack-5.0:1.97 $ */
 /*      Copyright 1991, M. Stephenson                             */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -174,7 +174,7 @@ jp_quest_place_name(boolean homebase)
     if (!strcmpi(fc, "Sam"))
         return homebase ? "太郎一族の城" : "将軍の城";
     if (!strcmpi(fc, "Tou"))
-        return homebase ? "アンク・モルポーク" : "盗賊ギルド会館";
+        return homebase ? "アンク＝モールポーク" : "盗賊ギルド会館";
     if (!strcmpi(fc, "Val"))
         return homebase ? "運命の聖堂" : "スルトの洞窟";
     if (!strcmpi(fc, "Wiz"))

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 do_name.c 2026/08/16_14:31:31 NetHack-5.0:1.342 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Pasi Kallinen, 2018. */
@@ -2400,15 +2400,15 @@ static const char *const sir_Terry_novels[] = {
 
 /* Display-only Japanese titles (same order as sir_Terry_novels[]). */
 static const char *const jp_sir_Terry_novels[] = {
-    "魔法の色彩", "奇天烈な光", "男女平等の儀式", "死神の徒弟",
+    "魔法の色彩", "奇天烈な光", "魔道士エスカリナ", "死神の館",
     "ソーサリー", "三人の魔女", "ピラミッド", "衛兵！衛兵！", "エリック",
-    "ムービング・ピクチャーズ", "死神と刈り入れ人", "旅する魔女たち", "小さな神々",
+    "ムービング・ピクチャーズ", "刈り入れ", "旅する魔女たち", "異端審問",
     "妖精王と女王", "男たち、武器を取れ", "ソウル・ミュージック", "面白い時代",
     "仮面劇", "粘土の足", "ホグファザー", "狂信的愛国主義", "最後の宿命大陸",
     "喉首を掻き切れ", "第5のゾウ", "真実", "時の盗賊",
-    "最後の英雄", "天才猫モーリスとその仲間たち",
-    "夜警", "ちっちゃな自由人", "怪物連隊",
-    "空いっぱいの帽子", "郵便事業、始めました", "サッド！", "冬の鍛冶屋",
+    "最後の英雄", "天才ネコモーリスとその仲間たち",
+    "夜警", "魔女になりたいティファニーと奇妙な仲間たち", "怪物連隊",
+    "見習い魔女ティファニーと懲りない仲間たち", "郵便事業、始めました", "サッド！", "冬の鍛冶屋",
     "株と金と郵便局", "見えざる大学のフットボール", "真夜中を身にまとって", "スナッフ",
     "蒸気を上げろ", "羊飼いの王冠"
 };
