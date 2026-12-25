@@ -17,8 +17,8 @@
 prefix=.
 if [ -f sys/unix/Makefile.top ]; then cd sys/unix; prefix=../..; fi
 
-case "$1" in
-"")      hints=/dev/null
+case "x$1" in
+x)      hints=/dev/null
 	hfile=/dev/null
         ;;
 *)      hints=$prefix/$1

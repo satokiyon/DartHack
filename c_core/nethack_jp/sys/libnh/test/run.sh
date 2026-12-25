@@ -10,7 +10,7 @@ if [ x$1 == "xlib" ]; then
         make spotless
     fi
     cd sys/unix
-    ./setup.sh hints/macOS.500
+    ./setup.sh hints/macOS.501
     cd ../..
     make WANT_LIBNH=1
 fi
@@ -29,7 +29,7 @@ if [ x$1 == "xwasm" ]; then
         make spotless
     fi
     cd sys/unix
-    ./setup.sh hints/macOS.500
+    ./setup.sh hints/macOS.501
     cd ../..
     make CROSS_TO_WASM=1
 fi
@@ -42,7 +42,7 @@ if [ x$1 == "xbin" ]; then
     echo Doing bin...
     make spotless
     cd sys/unix
-    ./setup.sh hints/macOS.500
+    ./setup.sh hints/macOS.501
     cd ../..
     make
 fi
