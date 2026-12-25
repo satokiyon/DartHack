@@ -299,7 +299,7 @@ special_throne_effect(int effect) {
     {
         /* summon demons; a NULL argument to msummon summons demons as
            though they were summoned by the Wizard of Yendor */
-          pline_The("玉座は助けを呼んでいるようだ!");
+        pline_The("玉座は助けを呼んでいるようだ!");
         msummon(NULL);
         msummon(NULL);
         msummon(NULL);
