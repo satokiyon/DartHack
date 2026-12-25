@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
 /* $NHDT-Header: NetHack 5.0 read.c 2026/07/04_18:17:43 NetHack-5.0:1.337 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -649,20 +649,20 @@ doread(void)
         return ECMD_TIME;
     } else if (otyp == CREDIT_CARD) {
         static const char *const card_msgs[] = {
-            "Leprechaun Gold Tru$t - Shamrock Card",
-            "Magic Memory Vault Charge Card",
-            "Larn National Bank",                /* Larn */
-            "First Bank of Omega",               /* Omega */
-            "Bank of Zork - Frobozz Magic Card", /* Zork */
-            "Ankh-Morpork Merchant's Guild Barter Card",
-            "Ankh-Morpork Thieves' Guild Unlimited Transaction Card",
-            "Ransmannsby Moneylenders Association",
-            "Bank of Gehennom - 99% Interest Card",
-            "Yendorian Express - Copper Card",
-            "Yendorian Express - Silver Card",
-            "Yendorian Express - Gold Card",
-            "Yendorian Express - Mithril Card",
-            "Yendorian Express - Platinum Card", /* must be last */
+            "レプラコーン・ゴールド信託 - シャムロックカード",
+            "魔法の記憶金庫 掛売カード",
+            "ラーン国立銀行",                     /* Larn */
+            "オメガ第一銀行",                     /* Omega */
+            "ゾーク銀行 - フロボズ魔法カード",   /* Zork */
+            "アンク＝モールポーク商人ギルド 物々交換カード",
+            "アンク＝モールポーク盗賊ギルド 無制限取引カード",
+            "盗賊ギルド会館 金融組合",
+            "ゲヘナ銀行 - 利率99%カード",
+            "イェンダー印エクスプレス - ブロンズカード",
+            "イェンダー印エクスプレス - シルバーカード",
+            "イェンダー印エクスプレス - ゴールドカード",
+            "イェンダー印エクスプレス - ミスリルカード",
+            "イェンダー印エクスプレス - プラチナカード", /* must be last */
         };
 
         if (Blind) {
