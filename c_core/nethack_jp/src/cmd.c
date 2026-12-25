@@ -4683,6 +4683,7 @@ there_cmd_menu_next2u(
                && test_move(u.ux, u.uy, x - u.ux, y - u.uy, TEST_MOVE)) {
         /* 罠・岩・友好的モンスター等で既に移動項目を追加していない場合のみ追加する */
         mcmd_addmenu(win, MCMD_MOVE_DIR, "ここに移動する"), ++K;
+        *act = MCMD_MOVE_DIR;
     }
     return K;
 }

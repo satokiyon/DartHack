@@ -1681,7 +1681,7 @@ tiphat(void)
     You("%sをいったん脱いだ.", helm_simple_name(uarmh));
 
     if (!u.dx && !u.dy) {
-        if (u.usteed && u.dz >= 0) {
+        if (u.usteed && u.dz > 0) {
             if (helpless(u.usteed))
                 pline("%sは気づいていないようだ.", Monnam(u.usteed));
             else

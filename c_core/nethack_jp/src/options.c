@@ -2681,7 +2681,7 @@ optfn_number_pad(
             }
         }
         reset_commands(FALSE);
-        number_pad(iflags.num_pad ? (1 + iflags.num_pad_mode) : (-1 * iflags.num_pad_mode));
+        number_pad(iflags.num_pad ? 1 : 0);
         return optn_ok;
     }
     if (req == get_val || req == get_cnf_val) {
@@ -6058,7 +6058,7 @@ handler_number_pad(void)
             break;
         }
         reset_commands(FALSE);
-        number_pad(iflags.num_pad ? (1 + iflags.num_pad_mode) : (-1 * iflags.num_pad_mode));
+        number_pad(iflags.num_pad ? 1 : 0);
         free((genericptr_t) mode_pick);
     }
     destroy_nhwindow(tmpwin);
@@ -7485,8 +7485,14 @@ initoptions_init(void)
 
     /* make any symbol parsing quicker, but only if
      * gd.disable_glyphname_hash_indices_prefill is not set to TRUE */
+#ifndef MAC68K
+    /* Skip on classic Mac OS — the prefill iterates thousands of glyphs
+       (Sprintf + hash insertions), taking ~2 minutes on a 68030.  Lazy
+       lookup on first use is cheaper; the cache is only needed for glyph
+       name lookups in config files. */
     if (!glyphname_hash_indices_loaded() && !gd.disable_glyphname_hash_indices_prefill)
         populate_glyphname_hash_indices();
+#endif
 
     /* set up the command parsing */
     reset_commands(TRUE); /* init */
