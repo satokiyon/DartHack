@@ -1,32 +1,54 @@
 ﻿# NetHackJP 本家リポジトリから c_core/nethack_jp へ Git Subtree で更新を取り込むスクリプト
 param (
-    [string]$Branch = "main"
+    [string]$Branch = "main",
+    [switch]$VerifyOnly
 )
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $ErrorActionPreference = "Stop"
 
-Write-Host "===> NetHackJP のリモートリポジトリを確認中..." -ForegroundColor Cyan
-$remotes = git remote
-if ($remotes -notcontains "nethack-jp") {
-    Write-Host "リモート 'nethack-jp' を追加します: https://github.com/satokiyon/NetHackJP.git" -ForegroundColor Yellow
-    git remote add nethack-jp https://github.com/satokiyon/NetHackJP.git
+$preMergeHead = ""
+$postMergeHead = ""
+$shouldVerify = $false
+
+if ($VerifyOnly) {
+    Write-Host "===> -VerifyOnly モード: c_core/nethack_jp の整合性・再発防止チェックのみを実行します..." -ForegroundColor Cyan
+    $postMergeHead = (git rev-parse HEAD).Trim()
+    $parentCheck = git rev-parse --verify --quiet "HEAD^1" 2>$null
+    if ($LASTEXITCODE -eq 0 -and $parentCheck) {
+        $preMergeHead = $parentCheck.Trim()
+    }
+    $shouldVerify = $true
+} else {
+    Write-Host "===> NetHackJP のリモートリポジトリを確認中..." -ForegroundColor Cyan
+    $remotes = git remote
+    if ($remotes -notcontains "nethack-jp") {
+        Write-Host "リモート 'nethack-jp' を追加します: https://github.com/satokiyon/NetHackJP.git" -ForegroundColor Yellow
+        git remote add nethack-jp https://github.com/satokiyon/NetHackJP.git
+    }
+
+    Write-Host "===> NetHackJP の最新コミット情報を取得中 (git fetch nethack-jp)..." -ForegroundColor Cyan
+    git fetch nethack-jp
+
+    # git subtree pull の ensure_clean 判定向けに stat キャッシュをリフレッシュ
+    git update-index -q --refresh
+
+    $preMergeHead = (git rev-parse HEAD).Trim()
+
+    Write-Host "===> c_core/nethack_jp に NetHackJP ($Branch ブランチ) の更新をマージ中 (git subtree pull --squash)..." -ForegroundColor Cyan
+    git subtree pull --prefix=c_core/nethack_jp --squash nethack-jp $Branch
+
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host "===> 正常に NetHackJP の更新を取り込みました！" -ForegroundColor Green
+        $postMergeHead = (git rev-parse HEAD).Trim()
+        $shouldVerify = $true
+    } else {
+        Write-Host "===> マージ中にコンフリクトが発生したか、エラーが発生しました。手動で確認してください。" -ForegroundColor Red
+        Write-Host "コンフリクト解消・コミット後に 'powershell -ExecutionPolicy Bypass -File c_core/sync_nethack_jp.ps1 -VerifyOnly' で整合性チェックを実行してください。" -ForegroundColor Yellow
+    }
 }
 
-Write-Host "===> NetHackJP の最新コミット情報を取得中 (git fetch nethack-jp)..." -ForegroundColor Cyan
-git fetch nethack-jp
-
-# git subtree pull の ensure_clean 判定向けに stat キャッシュをリフレッシュ
-git update-index -q --refresh
-
-$preMergeHead = (git rev-parse HEAD).Trim()
-
-Write-Host "===> c_core/nethack_jp に NetHackJP ($Branch ブランチ) の更新をマージ中 (git subtree pull --squash)..." -ForegroundColor Cyan
-git subtree pull --prefix=c_core/nethack_jp --squash nethack-jp $Branch
-
-if ($LASTEXITCODE -eq 0) {
-    Write-Host "===> 正常に NetHackJP の更新を取り込みました！" -ForegroundColor Green
-
+if ($shouldVerify) {
     Write-Host "===> NetHackJP との重要ファイル（extern.h）の宣言整合性を検証中..." -ForegroundColor Cyan
     try {
         $upstreamExtern = git show "nethack-jp/${Branch}:include/extern.h"
@@ -74,18 +96,17 @@ if ($LASTEXITCODE -eq 0) {
             Write-Host "===> 欠落ファイルチェック完了: src/*.c・include/*.h の欠落はありません。" -ForegroundColor Green
         }
 
-        # 2. 今回のマージで新規追加された src/*.c の CMake 登録リマインド
-        $postMergeHead = (git rev-parse HEAD).Trim()
-        if ($preMergeHead -ne $postMergeHead) {
+        # 2. 直近コミットで新規追加された src/*.c の CMake 登録リマインド
+        if ($preMergeHead -and $postMergeHead -and ($preMergeHead -ne $postMergeHead)) {
             $addedCFiles = @(git diff --name-only --diff-filter=A $preMergeHead $postMergeHead -- "c_core/nethack_jp/src/*.c")
             if (@($addedCFiles).Count -gt 0) {
-                Write-Host "[INFO] 今回の同期で新規 C ソースファイルが追加されました（DartHack_private の nethack_core.cmake への登録要否を確認してください）:" -ForegroundColor Yellow
+                Write-Host "[INFO] 新規 C ソースファイルが追加されました（DartHack_private の nethack_core.cmake への登録要否を確認してください）:" -ForegroundColor Yellow
                 foreach ($af in $addedCFiles) {
                     Write-Host "  + $af" -ForegroundColor Cyan
                 }
             }
 
-            # 3. 今回のマージで extern.h に追加・変更された関数宣言の実体存在簡易チェック
+            # 3. 直近コミットで extern.h に追加・変更された関数宣言の実体存在チェック（呼び出し行を除外）
             $externDiff = @(git diff $preMergeHead $postMergeHead -- "c_core/nethack_jp/include/extern.h")
             $addedFuncNames = @()
             foreach ($line in $externDiff) {
@@ -100,7 +121,9 @@ if ($LASTEXITCODE -eq 0) {
                 $allSrcFiles = @(Get-ChildItem "c_core/nethack_jp/src" -Filter "*.c" -File)
                 $missingDefs = @()
                 foreach ($fn in $addedFuncNames) {
-                    $found = Select-String -Path $allSrcFiles.FullName -Pattern "(?m)^[A-Za-z0-9_\s\*]*\b$([regex]::Escape($fn))\s*\(" -Quiet
+                    # 行頭（インデントなし）の関数定義かつ末尾が ';' でない行のみマッチさせ、関数呼び出し行やプロトタイプ宣言を除外
+                    $defPattern = "^(?:[A-Za-z_][A-Za-z0-9_\s\*]*\s+)?" + [regex]::Escape($fn) + "\s*\([^;]*$"
+                    $found = Select-String -Path $allSrcFiles.FullName -Pattern $defPattern -Quiet
                     if (-not $found) {
                         $missingDefs += $fn
                     }
@@ -110,12 +133,12 @@ if ($LASTEXITCODE -eq 0) {
                     foreach ($md in $missingDefs) {
                         Write-Host "  - $md()" -ForegroundColor Red
                     }
+                } else {
+                    Write-Host "===> 宣言実体チェック完了: extern.h 追加関数の定義はすべて src/*.c に存在します。" -ForegroundColor Green
                 }
             }
         }
     } catch {
         Write-Host "[WARNING] 再発防止チェックの実行中にエラーが発生しました: $_" -ForegroundColor Yellow
     }
-} else {
-    Write-Host "===> マージ中にコンフリクトが発生したか、エラーが発生しました。手動で確認してください。" -ForegroundColor Red
 }
