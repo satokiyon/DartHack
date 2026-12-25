@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-26. */
 // $NHDT-Header: NetHack 5.0 qt_main.cpp 2026/11/06_21:44:16 NetHack-5.0:1.69 $
 // Copyright (c) Warwick Allison, 1999.
 // Qt4 conversion copyright (c) Ray Chason, 2012-2014.
@@ -15,6 +15,7 @@ extern "C" {
 #include <QtGui/QtGui>
 #if QT_VERSION >= 0x060000
 # include <QtGui/QShortcut>
+# include <QTimer>
 #elif QT_VERSION >= 0x050000
 # include <QtWidgets/QShortcut>
 #endif
@@ -1059,7 +1060,14 @@ NetHackQtMainWindow::doQtSettings(bool)
 void
 NetHackQtMainWindow::doAbout(bool)
 {
+#if (QT_VERSION >= 0x060000) && defined(LINUX)
+    /* wayland-friendly code change */
+    QTimer::singleShot(0, this, [this]() {
+        QMessageBox::about(this, "About NetHack-Qt", aboutMsg());
+    });
+#else
     QMessageBox::about(this, "About NetHack-Qt", aboutMsg());
+#endif
 }
 
 // on OSX, "quit nethack" has been selected in the application menu or

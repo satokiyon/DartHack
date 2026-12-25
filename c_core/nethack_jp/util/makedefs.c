@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-26. */
 /* $NHDT-Header: NetHack 5.0 makedefs.c 2026/06/20_22:26:43 NetHack-5.0:1.253 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Kenneth Lorber, Kensington, Maryland, 2015. */
@@ -1464,17 +1464,17 @@ d_filter(char *line)
 }
 
 static const char *special_oracle[] = {
-        "\"...次の定理を突きつけられると、",
-        "いささか心穏やかではいられない。",
-        "[Baker, Gill, Solovay, 1975] より。",
-        "",
-        "定理 7.18  ある再帰言語 A, B が存在して、",
-        "  (1)  P(A) == NP(A) かつ",
-        "  (2)  P(B) != NP(B)",
-        "",
-        "これは、現在利用可能な手法だけでは",
-        "P != NP も P == NP も証明するには不十分であることを",
-        "強く示唆する証拠である。\"  [Garey and Johnson, p. 185.]"
+    "\"...次の定理を突きつけられると、",
+    "いささか心穏やかではいられない。",
+    "[Baker, Gill, Solovay, 1975] より。",
+    "",
+    "定理 7.18  ある再帰言語 A, B が存在して、",
+    "  (1)  P(A) == NP(A) かつ",
+    "  (2)  P(B) != NP(B)",
+    "",
+    "これは、現在利用可能な手法だけでは",
+    "P != NP も P == NP も証明するには不十分であることを",
+    "強く示唆する証拠である。\"  [Garey and Johnson, p. 185.]"
 };
 
 /*
